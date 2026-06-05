@@ -584,7 +584,10 @@
   }
 
   /* ── STORY ── */
-  .story-bg { background: var(--navy); color: var(--white); }
+  .story-bg {
+    background: linear-gradient(135deg,rgba(26,26,69,0.92) 0%,rgba(45,45,107,0.88) 50%,rgba(61,61,138,0.85) 100%), url('img-tokyo-future.jpg') center/cover;
+    color: var(--white);
+  }
 
   .story-bg .section-tag { color: var(--purple-light); }
   .story-bg .section-title { color: var(--white); }
@@ -894,6 +897,15 @@
     </div>
   </div>
 </section>
+
+<!-- TOKYO SKYLINE BAND -->
+<div style="position:relative;width:100%;height:280px;overflow:hidden;">
+  <img src="img-tokyo-skyline.jpg" alt="東京の高層ビル群・人的資本経営の舞台" style="width:100%;height:100%;object-fit:cover;display:block;">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,45,107,0) 0%,rgba(45,45,107,0.15) 50%,rgba(240,232,248,0.85) 100%);"></div>
+  <div style="position:absolute;left:0;right:0;bottom:24px;text-align:center;">
+    <p style="display:inline-block;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);color:var(--navy);font-size:13px;font-weight:700;padding:10px 24px;border-radius:100px;margin:0;letter-spacing:1px;">人的資本経営の舞台へ ── リミーが、その「定着」と「成長」を支えます</p>
+  </div>
+</div>
 
 <!-- HERO IMAGE - SVG illustration -->
 <div style="background: linear-gradient(135deg, #f0e8f8 0%, #e8e4f5 100%); padding: 40px 48px; overflow: hidden;">
