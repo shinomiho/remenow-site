@@ -208,42 +208,107 @@
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
 
-  /* Coming soon placeholder */
-  .coming-soon {
-    background: var(--off-white);
-    border: 2px dashed var(--border);
-    border-radius: 12px;
-    padding: 56px 32px;
-    text-align: center;
+  /* Client cards */
+  .client-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
   }
 
-  .coming-soon .cs-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--purple-pale);
-    color: var(--purple);
-    display: inline-flex;
+  .client-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 32px 28px;
+    transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .client-card:hover {
+    box-shadow: 0 12px 32px rgba(45,45,107,0.10);
+    transform: translateY(-2px);
+    border-color: var(--purple-light);
+  }
+
+  .client-head {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    font-weight: 900;
+    gap: 16px;
     margin-bottom: 20px;
   }
 
-  .coming-soon h3 {
+  .client-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    font-family: 'Noto Serif JP', serif;
+    flex-shrink: 0;
+  }
+
+  .client-id {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .client-name {
     font-size: 18px;
     font-weight: 700;
     color: var(--navy);
-    margin-bottom: 12px;
+    line-height: 1.3;
   }
 
-  .coming-soon p {
+  .client-industry {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .client-status {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    background: var(--purple);
+    padding: 4px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    align-self: flex-start;
+  }
+
+  .client-card p {
     font-size: 14px;
     color: var(--text-muted);
     line-height: 1.95;
-    max-width: 520px;
-    margin: 0 auto;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .client-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 20px 24px;
+    background: var(--off-white);
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .client-grid { grid-template-columns: 1fr; gap: 16px; }
+    .client-card { padding: 24px 22px; }
   }
 
   /* CTA section */
@@ -308,7 +373,6 @@
     .section { padding: 56px 24px; }
     .cta-section { padding: 56px 24px; }
     footer { padding: 32px 24px; }
-    .coming-soon { padding: 40px 20px; }
   }
 
 </style>
@@ -343,15 +407,37 @@
   <div class="section-inner">
     <div class="section-tag reveal">CLIENT CASES</div>
     <h2 class="section-title reveal">クライアント導入実績</h2>
-    <p class="section-lead reveal">IPO準備企業を中心に、人的資本・組織体制パートナーとしてご支援した事例を順次公開予定です。<br>登壇・出展・スポンサー参加などの活動情報は<a href="news.html" style="color:var(--purple);text-decoration:none;border-bottom:1px solid var(--purple-light);">最新情報</a>ページにてご覧いただけます。</p>
+    <p class="section-lead reveal">リミー診断のテスト導入をいただいているクライアント企業様をご紹介します。社名は許諾の範囲でイニシャル表記とさせていただいています。<br>登壇・出展・スポンサー参加などの活動情報は<a href="news.html" style="color:var(--purple);text-decoration:none;border-bottom:1px solid var(--purple-light);">最新情報</a>ページにてご覧いただけます。</p>
 
-    <div class="coming-soon reveal">
-      <div class="cs-icon">＋</div>
-      <h3>導入事例ページを準備中です</h3>
-      <p>現在進行中のクライアント様の事例を、許諾を得た上で順次公開してまいります。
-      具体的な導入事例にご関心のある方は、お問い合わせフォームよりご相談ください。
-      個別にご紹介可能な範囲でご案内いたします。</p>
+    <div class="client-grid">
+
+      <article class="client-card reveal">
+        <div class="client-head">
+          <div class="client-mark">O</div>
+          <div class="client-id">
+            <span class="client-name">O社</span>
+            <span class="client-industry">サステナビリティ・ESGメディア</span>
+          </div>
+        </div>
+        <span class="client-status">Test Pilot</span>
+        <p>リミー診断（6因子オンボーディング診断）のテスト導入をいただいています。サステナビリティ・ESG領域の発信を本業とする中で、社内の人的資本マネジメントにも先進的に取り組まれている1社です。</p>
+      </article>
+
+      <article class="client-card reveal reveal-delay-1">
+        <div class="client-head">
+          <div class="client-mark">P</div>
+          <div class="client-id">
+            <span class="client-name">P社</span>
+            <span class="client-industry">経営コンサルティング</span>
+          </div>
+        </div>
+        <span class="client-status">Test Pilot</span>
+        <p>リミー診断（6因子オンボーディング診断）のテスト導入をいただいています。クライアント企業の組織課題に日々向き合うプロフェッショナルの視点から、リミーの実用性をご検証いただいています。</p>
+      </article>
+
     </div>
+
+    <p class="client-note reveal">他のクライアント企業様の導入事例も、許諾を得た上で順次公開してまいります。具体的な事例にご関心のある方は<a href="contact.html" style="color:var(--purple);text-decoration:none;border-bottom:1px solid var(--purple-light);">お問い合わせフォーム</a>よりご相談ください。</p>
   </div>
 </section>
 
