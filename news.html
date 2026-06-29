@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ9HFMXHJV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EQ9HFMXHJV');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最新情報 | リミー</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #2D2D6B;
+    --navy-dark: #1a1a45;
+    --navy-light: #3d3d8a;
+    --purple: #7B4F9E;
+    --purple-light: #9B6FBE;
+    --purple-pale: #f0e8f8;
+    --accent: #5A3F85;
+    --white: #ffffff;
+    --off-white: #f8f7fc;
+    --text-muted: #6b6b8a;
+    --border: #e0ddf0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 500;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  nav ul a:hover { opacity: 1; }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    opacity: 1 !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--navy-light) !important; opacity: 1 !important; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .page-hero {
+    padding: 120px 48px 64px;
+    background: linear-gradient(135deg, #f0e8f8 0%, #e8e4f5 50%, #f5f0fc 100%);
+    text-align: center;
+  }
+
+  .page-hero-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--purple);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+
+  .page-hero p {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.9;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .section { padding: 80px 48px; }
+
+  .section-inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  footer {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.5);
+    padding: 40px 48px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  footer a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    margin: 0 12px;
+  }
+
+  footer a:hover { color: var(--white); }
+
+  .footer-links { margin-bottom: 12px; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* News list */
+  .news-list { display: flex; flex-direction: column; gap: 24px; }
+
+  .news-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 36px;
+    transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s;
+  }
+
+  .news-card:hover {
+    box-shadow: 0 12px 32px rgba(45,45,107,0.10);
+    transform: translateY(-2px);
+    border-color: var(--purple-light);
+  }
+
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .news-date {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .news-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    background: var(--purple);
+    padding: 4px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .news-tag.tag-sponsor { background: var(--navy); }
+  .news-tag.tag-talk { background: var(--purple); }
+  .news-tag.tag-exhibit { background: var(--purple-light); }
+
+  .news-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .news-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.95;
+    margin-bottom: 12px;
+  }
+
+  .news-card .news-detail {
+    background: var(--off-white);
+    border-left: 3px solid var(--purple-light);
+    padding: 16px 20px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+  }
+
+  .news-card .news-detail p {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .news-card .news-detail p:last-child { margin-bottom: 0; }
+
+  .news-card .news-detail strong {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .news-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--purple);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .news-link:hover { text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-hamburger { display: flex; }
+    nav ul {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0; right: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(8px);
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 0 16px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      z-index: 99;
+    }
+    nav ul.open { display: flex; }
+    nav ul li { width: 100%; }
+    nav ul a { display: block; padding: 14px 24px; font-size: 16px; opacity: 0.85; }
+    nav ul a:hover { opacity: 1; background: rgba(45,45,107,0.05); }
+    .nav-cta { margin: 8px 24px; padding: 12px 20px; text-align: center; border-radius: 6px; }
+    .page-hero { padding: 100px 24px 48px; }
+    .section { padding: 56px 24px; }
+    footer { padding: 32px 24px; }
+    .news-card { padding: 24px 22px; }
+    .news-card h3 { font-size: 17px; }
+  }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')"><img src="limee_logo.jpg" alt="リミー" style="height:40px; width:auto; display:block;"></a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="メニューを開く" onclick="(function(){var btn=document.getElementById('navHamburger');var ul=document.getElementById('navMenu');btn.classList.toggle('open');ul.classList.toggle('open');})()"><span></span><span></span><span></span></button>
+  <ul id="navMenu">
+    <li><a href="index.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">ホーム</a></li>
+    <li><a href="service.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">サービス内容</a></li>
+    <li><a href="news.html" style="opacity:1; font-weight:700;" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">最新情報</a></li>
+    <li><a href="works.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">実績</a></li>
+    <li><a href="faq.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">よくある質問</a></li>
+    <li><a href="representative.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">代表あいさつ</a></li>
+    <li><a href="company.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">会社概要</a></li>
+    <li><a href="contact.html" class="nav-cta" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+
+<div class="page-hero">
+  <div class="page-hero-tag">NEWS</div>
+  <h1>最新情報</h1>
+  <p>リミーの登壇・出展・スポンサー参加など、最新の活動情報をお届けします。</p>
+</div>
+
+
+<section class="section">
+  <div class="section-inner">
+    <div class="news-list">
+
+      <!-- 2026.07 PMI ONDEMAND TALK -->
+      <article class="news-card reveal">
+        <div class="news-meta">
+          <span class="news-date">2026.07.13 — 2026.08.31</span>
+          <span class="news-tag tag-talk">ON-DEMAND TALK</span>
+        </div>
+        <h3>「PMI日本フォーラム2026」スポンサー講演をオンデマンド配信</h3>
+        <p>リミー代表 四戸美穂が、PMI日本フォーラム2026にて下記タイトルのスポンサー講演を行います。会場・オンライン双方の参加者に向けて、約7週間にわたりオンデマンドで配信予定です。</p>
+        <div class="news-detail">
+          <p><strong>講演タイトル：</strong>感情論を排した組織構造化マネジメント<br>― 入社後90日の離職を『仕組み』で防ぐプロジェクト手法 ―</p>
+          <p><strong>登壇：</strong>四戸 美穂（リミー 代表）</p>
+          <p><strong>配信期間：</strong>2026年7月13日（月）〜 8月31日（月）オンデマンド</p>
+        </div>
+        <p>外資系企業25年のマネジメント経験から導いた「組織構造化」理論を、入社後90日のオンボーディングをプロジェクトとして捉える視点で解説。個人特性のデータ化とAI活用による経営陣向けレコメンドで、属人化を排しながら組織投資回収率を最大化する手法を紹介します。</p>
+        <a class="news-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener">講演ページを見る →</a>
+      </article>
+
+      <!-- 2026.07 PMI SPONSOR -->
+      <article class="news-card reveal reveal-delay-1">
+        <div class="news-meta">
+          <span class="news-date">2026.07.11 — 2026.08.31</span>
+          <span class="news-tag tag-sponsor">SPONSOR</span>
+        </div>
+        <h3>「PMI日本フォーラム2026」にオンライン展示スポンサーとして参加</h3>
+        <p>PMI日本支部主催「PMI日本フォーラム2026」に、リミーは<strong>オンライン展示スポンサー</strong>として参加します。フォーラム期間中、リミーの組織構造化マネジメントとAIオンボーディング診断について、オンライン展示ブースにてご紹介します。</p>
+        <div class="news-detail">
+          <p><strong>イベント名：</strong>PMI日本フォーラム2026</p>
+          <p><strong>主催：</strong>PMI日本支部</p>
+          <p><strong>会場：</strong>秋葉原会場（リアル）／オンライン</p>
+          <p><strong>開催日：</strong>2026年7月11日（金）〜 12日（土）リアルタイム配信<br>　　　　　2026年7月13日（月）〜 8月31日（月）オンデマンド配信</p>
+        </div>
+        <a class="news-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener">公式サイトを見る →</a>
+      </article>
+
+      <!-- 2026.02 TOSHIMA MESSE -->
+      <article class="news-card reveal reveal-delay-2">
+        <div class="news-meta">
+          <span class="news-date">2026.02</span>
+          <span class="news-tag tag-exhibit">EXHIBITION</span>
+        </div>
+        <h3>「豊島区ものづくりメッセ2026」に出展しました</h3>
+        <p>2026年2月、豊島区主催「豊島区ものづくりメッセ2026」にリミーが出展しました。地域企業の皆さまへ、入社後90日に特化した採用後支援HRテック「リミー」をご紹介する機会となりました。</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-links">
+    <a href="privacy.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">プライバシーポリシー</a>
+    <span style="color:rgba(255,255,255,0.3); margin:0 4px">｜</span>
+    <a href="terms.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">利用規約</a>
+    <span style="color:rgba(255,255,255,0.3); margin:0 4px">｜</span>
+    <a href="tokushoho.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">特商法</a>
+  </div>
+  <p>リミーは入社後90日に特化した採用後支援HRテックです</p>
+  <p style="margin-top:8px">© 2026 リミー All rights reserved.</p>
+</footer>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
