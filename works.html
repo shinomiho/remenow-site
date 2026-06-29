@@ -219,7 +219,7 @@
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 28px 28px 24px;
+    overflow: hidden;
     transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s;
     display: flex;
     flex-direction: column;
@@ -229,6 +229,48 @@
     box-shadow: 0 12px 32px rgba(45,45,107,0.10);
     transform: translateY(-2px);
     border-color: var(--purple-light);
+  }
+
+  .activity-card .a-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--off-white);
+    position: relative;
+  }
+
+  .activity-card .a-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .activity-card:hover .a-thumb img {
+    transform: scale(1.05);
+  }
+
+  .activity-card .a-thumb-host {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(45,45,107,0.92);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+  }
+
+  .activity-card .a-body {
+    padding: 22px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
   }
 
   .activity-card .a-date {
@@ -426,26 +468,40 @@
     <div class="activity-grid">
 
       <article class="activity-card reveal">
-        <div class="a-date">2026.07.13 — 08.31</div>
-        <span class="a-tag tag-talk">On-Demand Talk</span>
-        <h3>PMI日本フォーラム2026 スポンサー講演</h3>
-        <p>「感情論を排した組織構造化マネジメント ― 入社後90日の離職を『仕組み』で防ぐプロジェクト手法 ―」と題し、代表 四戸美穂が登壇。約7週間にわたりオンデマンド配信。</p>
-        <a class="a-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener">講演ページ →</a>
+        <a class="a-thumb" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener" aria-label="PMI日本フォーラム2026 スポンサー講演ページへ">
+          <img src="thumbnail_pmi.png" alt="PMI日本フォーラム2026 スポンサー講演">
+          <span class="a-thumb-host">pmi-japan.eventos.tokyo</span>
+        </a>
+        <div class="a-body">
+          <div class="a-date">2026.07.13 — 08.31</div>
+          <span class="a-tag tag-talk">On-Demand Talk</span>
+          <h3>PMI日本フォーラム2026 スポンサー講演</h3>
+          <p>「感情論を排した組織構造化マネジメント ― 入社後90日の離職を『仕組み』で防ぐプロジェクト手法 ―」と題し、代表 四戸美穂が登壇。約7週間にわたりオンデマンド配信。</p>
+          <a class="a-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener">講演ページ →</a>
+        </div>
       </article>
 
       <article class="activity-card reveal reveal-delay-1">
-        <div class="a-date">2026.07.11 — 08.31</div>
-        <span class="a-tag tag-sponsor">Sponsor</span>
-        <h3>PMI日本フォーラム2026 オンライン展示スポンサー</h3>
-        <p>PMI日本支部主催の年次フォーラムにオンライン展示スポンサーとして参加。秋葉原会場およびオンライン参加者向けに、リミーのサービスと組織構造化マネジメントを紹介。</p>
-        <a class="a-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener">公式サイト →</a>
+        <a class="a-thumb" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener" aria-label="PMI日本フォーラム2026 公式サイトへ">
+          <img src="thumbnail_pmi.png" alt="PMI日本フォーラム2026">
+          <span class="a-thumb-host">pmi-japan.eventos.tokyo</span>
+        </a>
+        <div class="a-body">
+          <div class="a-date">2026.07.11 — 08.31</div>
+          <span class="a-tag tag-sponsor">Sponsor</span>
+          <h3>PMI日本フォーラム2026 オンライン展示スポンサー</h3>
+          <p>PMI日本支部主催の年次フォーラムにオンライン展示スポンサーとして参加。秋葉原会場およびオンライン参加者向けに、リミーのサービスと組織構造化マネジメントを紹介。</p>
+          <a class="a-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener">公式サイト →</a>
+        </div>
       </article>
 
       <article class="activity-card reveal reveal-delay-2">
-        <div class="a-date">2026.02</div>
-        <span class="a-tag tag-exhibit">Exhibition</span>
-        <h3>豊島区ものづくりメッセ2026 出展</h3>
-        <p>豊島区主催の地域企業向け展示会「豊島区ものづくりメッセ2026」に出展。地域企業の皆さまへ、入社後90日に特化した採用後支援HRテック「リミー」をご紹介。</p>
+        <div class="a-body" style="padding-top:28px;">
+          <div class="a-date">2026.02</div>
+          <span class="a-tag tag-exhibit">Exhibition</span>
+          <h3>豊島区ものづくりメッセ2026 出展</h3>
+          <p>豊島区主催の地域企業向け展示会「豊島区ものづくりメッセ2026」に出展。地域企業の皆さまへ、入社後90日に特化した採用後支援HRテック「リミー」をご紹介。</p>
+        </div>
       </article>
 
     </div>

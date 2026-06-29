@@ -279,6 +279,81 @@
 
   .news-link:hover { text-decoration: underline; }
 
+  /* Thumbnail card variant — large image-led link card */
+  .news-card.has-thumb {
+    padding: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    align-items: stretch;
+  }
+
+  .news-thumb {
+    position: relative;
+    background: var(--off-white);
+    overflow: hidden;
+    min-height: 220px;
+  }
+
+  .news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .news-card.has-thumb:hover .news-thumb img {
+    transform: scale(1.04);
+  }
+
+  .news-thumb-host {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    background: rgba(45,45,107,0.92);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+  }
+
+  .news-card.has-thumb .news-body {
+    padding: 28px 32px 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .news-card.has-thumb .news-meta {
+    margin-bottom: 12px;
+  }
+
+  .news-card.has-thumb h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .news-card.has-thumb p {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .news-card.has-thumb .news-link {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .news-card.has-thumb {
+      grid-template-columns: 1fr;
+    }
+    .news-thumb { min-height: 180px; aspect-ratio: 16/9; }
+    .news-card.has-thumb .news-body { padding: 22px 22px 24px; }
+  }
+
   @media (max-width: 768px) {
     nav { padding: 0 20px; }
     .nav-hamburger { display: flex; }
@@ -340,37 +415,47 @@
     <div class="news-list">
 
       <!-- 2026.07 PMI ONDEMAND TALK -->
-      <article class="news-card reveal">
-        <div class="news-meta">
-          <span class="news-date">2026.07.13 — 2026.08.31</span>
-          <span class="news-tag tag-talk">ON-DEMAND TALK</span>
+      <article class="news-card has-thumb reveal">
+        <a class="news-thumb" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener" aria-label="PMI日本フォーラム2026 スポンサー講演ページへ">
+          <img src="thumbnail_pmi.png" alt="PMI日本フォーラム2026 スポンサー講演">
+          <span class="news-thumb-host">pmi-japan.eventos.tokyo</span>
+        </a>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-date">2026.07.13 — 2026.08.31</span>
+            <span class="news-tag tag-talk">ON-DEMAND TALK</span>
+          </div>
+          <h3>「PMI日本フォーラム2026」スポンサー講演をオンデマンド配信</h3>
+          <p>リミー代表 四戸美穂が、PMI日本フォーラム2026にてスポンサー講演を行います。約7週間にわたりオンデマンド配信予定です。</p>
+          <div class="news-detail">
+            <p><strong>講演タイトル：</strong>感情論を排した組織構造化マネジメント<br>― 入社後90日の離職を『仕組み』で防ぐプロジェクト手法 ―</p>
+            <p><strong>登壇：</strong>四戸 美穂（リミー 代表）</p>
+            <p><strong>配信期間：</strong>2026年7月13日（月）〜 8月31日（月）オンデマンド</p>
+          </div>
+          <a class="news-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener">講演ページを見る →</a>
         </div>
-        <h3>「PMI日本フォーラム2026」スポンサー講演をオンデマンド配信</h3>
-        <p>リミー代表 四戸美穂が、PMI日本フォーラム2026にて下記タイトルのスポンサー講演を行います。会場・オンライン双方の参加者に向けて、約7週間にわたりオンデマンドで配信予定です。</p>
-        <div class="news-detail">
-          <p><strong>講演タイトル：</strong>感情論を排した組織構造化マネジメント<br>― 入社後90日の離職を『仕組み』で防ぐプロジェクト手法 ―</p>
-          <p><strong>登壇：</strong>四戸 美穂（リミー 代表）</p>
-          <p><strong>配信期間：</strong>2026年7月13日（月）〜 8月31日（月）オンデマンド</p>
-        </div>
-        <p>外資系企業25年のマネジメント経験から導いた「組織構造化」理論を、入社後90日のオンボーディングをプロジェクトとして捉える視点で解説。個人特性のデータ化とAI活用による経営陣向けレコメンドで、属人化を排しながら組織投資回収率を最大化する手法を紹介します。</p>
-        <a class="news-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener">講演ページを見る →</a>
       </article>
 
       <!-- 2026.07 PMI SPONSOR -->
-      <article class="news-card reveal reveal-delay-1">
-        <div class="news-meta">
-          <span class="news-date">2026.07.11 — 2026.08.31</span>
-          <span class="news-tag tag-sponsor">SPONSOR</span>
+      <article class="news-card has-thumb reveal reveal-delay-1">
+        <a class="news-thumb" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener" aria-label="PMI日本フォーラム2026 公式サイトへ">
+          <img src="thumbnail_pmi.png" alt="PMI日本フォーラム2026">
+          <span class="news-thumb-host">pmi-japan.eventos.tokyo</span>
+        </a>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-date">2026.07.11 — 2026.08.31</span>
+            <span class="news-tag tag-sponsor">SPONSOR</span>
+          </div>
+          <h3>「PMI日本フォーラム2026」にオンライン展示スポンサーとして参加</h3>
+          <p>PMI日本支部主催「PMI日本フォーラム2026」に、リミーは<strong>オンライン展示スポンサー</strong>として参加します。フォーラム期間中、オンライン展示ブースにてリミーをご紹介。</p>
+          <div class="news-detail">
+            <p><strong>主催：</strong>PMI日本支部</p>
+            <p><strong>会場：</strong>秋葉原会場（リアル）／オンライン</p>
+            <p><strong>開催日：</strong>7月11日（金）〜 12日（土）リアルタイム<br>　　　　　7月13日（月）〜 8月31日（月）オンデマンド</p>
+          </div>
+          <a class="news-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener">公式サイトを見る →</a>
         </div>
-        <h3>「PMI日本フォーラム2026」にオンライン展示スポンサーとして参加</h3>
-        <p>PMI日本支部主催「PMI日本フォーラム2026」に、リミーは<strong>オンライン展示スポンサー</strong>として参加します。フォーラム期間中、リミーの組織構造化マネジメントとAIオンボーディング診断について、オンライン展示ブースにてご紹介します。</p>
-        <div class="news-detail">
-          <p><strong>イベント名：</strong>PMI日本フォーラム2026</p>
-          <p><strong>主催：</strong>PMI日本支部</p>
-          <p><strong>会場：</strong>秋葉原会場（リアル）／オンライン</p>
-          <p><strong>開催日：</strong>2026年7月11日（金）〜 12日（土）リアルタイム配信<br>　　　　　2026年7月13日（月）〜 8月31日（月）オンデマンド配信</p>
-        </div>
-        <a class="news-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener">公式サイトを見る →</a>
       </article>
 
       <!-- 2026.02 TOSHIMA MESSE -->
