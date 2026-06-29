@@ -208,126 +208,6 @@
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
 
-  /* Activity (登壇・出展) grid */
-  .activity-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-
-  .activity-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .activity-card:hover {
-    box-shadow: 0 12px 32px rgba(45,45,107,0.10);
-    transform: translateY(-2px);
-    border-color: var(--purple-light);
-  }
-
-  .activity-card .a-thumb {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: var(--off-white);
-    position: relative;
-  }
-
-  .activity-card .a-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-  }
-
-  .activity-card:hover .a-thumb img {
-    transform: scale(1.05);
-  }
-
-  .activity-card .a-thumb-host {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    background: rgba(45,45,107,0.92);
-    color: var(--white);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    padding: 4px 9px;
-    border-radius: 4px;
-    backdrop-filter: blur(4px);
-  }
-
-  .activity-card .a-body {
-    padding: 22px 24px 22px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-  }
-
-  .activity-card .a-date {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
-
-  .activity-card .a-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: var(--white);
-    background: var(--purple);
-    padding: 3px 10px;
-    border-radius: 4px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    align-self: flex-start;
-  }
-
-  .activity-card .a-tag.tag-sponsor { background: var(--navy); }
-  .activity-card .a-tag.tag-talk { background: var(--purple); }
-  .activity-card .a-tag.tag-exhibit { background: var(--purple-light); }
-
-  .activity-card h3 {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1.55;
-    margin-bottom: 12px;
-  }
-
-  .activity-card p {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.9;
-    margin-bottom: 0;
-    flex-grow: 1;
-  }
-
-  .activity-card a.a-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--purple);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 14px;
-  }
-
-  .activity-card a.a-link:hover { text-decoration: underline; }
-
   /* Coming soon placeholder */
   .coming-soon {
     background: var(--off-white);
@@ -454,67 +334,16 @@
 <div class="page-hero">
   <div class="page-hero-tag">WORKS</div>
   <h1>実績</h1>
-  <p>リミーのこれまでの登壇・出展・スポンサー参加、そしてクライアント導入実績をご紹介します。</p>
+  <p>IPO準備企業を中心に、人的資本・組織体制パートナーとしてご支援してきたクライアント導入実績をご紹介します。</p>
 </div>
 
 
-<!-- ACTIVITIES -->
-<section class="section">
-  <div class="section-inner">
-    <div class="section-tag reveal">ACTIVITIES</div>
-    <h2 class="section-title reveal">登壇・出展・スポンサー</h2>
-    <p class="section-lead reveal">業界フォーラムや地域イベントを通じて、入社後90日に特化した採用後支援HRテック「リミー」をご紹介しています。</p>
-
-    <div class="activity-grid">
-
-      <article class="activity-card reveal">
-        <a class="a-thumb" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener" aria-label="PMI日本フォーラム2026 スポンサー講演ページへ">
-          <img src="thumbnail_pmi.png" alt="PMI日本フォーラム2026 スポンサー講演">
-          <span class="a-thumb-host">pmi-japan.eventos.tokyo</span>
-        </a>
-        <div class="a-body">
-          <div class="a-date">2026.07.13 — 08.31</div>
-          <span class="a-tag tag-talk">On-Demand Talk</span>
-          <h3>PMI日本フォーラム2026 スポンサー講演</h3>
-          <p>「感情論を排した組織構造化マネジメント ― 入社後90日の離職を『仕組み』で防ぐプロジェクト手法 ―」と題し、代表 四戸美穂が登壇。約7週間にわたりオンデマンド配信。</p>
-          <a class="a-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601/module/booth/430877/415575" target="_blank" rel="noopener">講演ページ →</a>
-        </div>
-      </article>
-
-      <article class="activity-card reveal reveal-delay-1">
-        <a class="a-thumb" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener" aria-label="PMI日本フォーラム2026 公式サイトへ">
-          <img src="thumbnail_pmi.png" alt="PMI日本フォーラム2026">
-          <span class="a-thumb-host">pmi-japan.eventos.tokyo</span>
-        </a>
-        <div class="a-body">
-          <div class="a-date">2026.07.11 — 08.31</div>
-          <span class="a-tag tag-sponsor">Sponsor</span>
-          <h3>PMI日本フォーラム2026 オンライン展示スポンサー</h3>
-          <p>PMI日本支部主催の年次フォーラムにオンライン展示スポンサーとして参加。秋葉原会場およびオンライン参加者向けに、リミーのサービスと組織構造化マネジメントを紹介。</p>
-          <a class="a-link" href="https://pmi-japan.eventos.tokyo/web/portal/426/event/15601" target="_blank" rel="noopener">公式サイト →</a>
-        </div>
-      </article>
-
-      <article class="activity-card reveal reveal-delay-2">
-        <div class="a-body" style="padding-top:28px;">
-          <div class="a-date">2026.02</div>
-          <span class="a-tag tag-exhibit">Exhibition</span>
-          <h3>豊島区ものづくりメッセ2026 出展</h3>
-          <p>豊島区主催の地域企業向け展示会「豊島区ものづくりメッセ2026」に出展。地域企業の皆さまへ、入社後90日に特化した採用後支援HRテック「リミー」をご紹介。</p>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-
 <!-- CLIENT CASES -->
-<section class="section" style="background:var(--off-white);">
+<section class="section">
   <div class="section-inner">
     <div class="section-tag reveal">CLIENT CASES</div>
     <h2 class="section-title reveal">クライアント導入実績</h2>
-    <p class="section-lead reveal">IPO準備企業を中心に、人的資本・組織体制パートナーとしてご支援した事例を順次公開予定です。</p>
+    <p class="section-lead reveal">IPO準備企業を中心に、人的資本・組織体制パートナーとしてご支援した事例を順次公開予定です。<br>登壇・出展・スポンサー参加などの活動情報は<a href="news.html" style="color:var(--purple);text-decoration:none;border-bottom:1px solid var(--purple-light);">最新情報</a>ページにてご覧いただけます。</p>
 
     <div class="coming-soon reveal">
       <div class="cs-icon">＋</div>
