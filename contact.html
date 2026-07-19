@@ -479,26 +479,38 @@
       </div>
 
       <div class="contact-form reveal">
-        <form action="https://remenow.tokyo/inquiry/" method="POST">
+        <form id="inquiryForm">
           <div class="form-group">
             <label>会社名</label>
             <input type="text" name="company" placeholder="株式会社〇〇">
           </div>
           <div class="form-group">
             <label>お名前<span class="required">必須</span></label>
-            <input type="text" name="name" placeholder="四戸 美穂" required>
+            <input type="text" name="name" placeholder="四戸 美穂" required maxlength="200">
           </div>
           <div class="form-group">
             <label>メールアドレス<span class="required">必須</span></label>
-            <input type="email" name="email" placeholder="example@company.com" required>
+            <input type="email" name="email" placeholder="example@company.com" required maxlength="300">
           </div>
           <div class="form-group">
             <label>お問い合わせ内容<span class="required">必須</span></label>
-            <textarea name="message" placeholder="サービスについて詳しく聞きたい、資料が欲しいなど、お気軽にお書きください。" required></textarea>
+            <textarea name="message" placeholder="サービスについて詳しく聞きたい、資料が欲しいなど、お気軽にお書きください。" required maxlength="5000"></textarea>
           </div>
-          <button type="submit" class="form-submit">送信する →</button>
+          <button type="submit" class="form-submit" id="inquirySubmit">送信する →</button>
           <p class="form-note">送信いただいた内容は、リミーのプライバシーポリシーに基づき適切に管理いたします。</p>
+          <p id="inquiryError" style="display:none;color:#DC2626;font-size:13px;margin-top:12px;text-align:center;"></p>
         </form>
+        <div id="inquirySuccess" style="display:none;text-align:center;padding:48px 24px;">
+          <div style="font-size:56px;margin-bottom:12px;">✅</div>
+          <h3 style="font-size:20px;color:#1F2937;margin:0 0 12px;font-weight:800;">お問い合わせを受け付けました</h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.9;margin:0 0 8px;">
+            <strong style="color:#4F46E5;">2営業日以内</strong>に、担当の四戸美穂よりご返信いたします。<br>
+            確認メールを送信しましたので、迷惑メールフォルダもご確認ください。
+          </p>
+          <p style="font-size:12px;color:#9CA3AF;margin-top:20px;">
+            緊急のご連絡は <a href="mailto:miho.shinohe@remenow.com" style="color:#4F46E5;">miho.shinohe@remenow.com</a> まで
+          </p>
+        </div>
       </div>
 
     </div>
@@ -522,6 +534,59 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // 問い合わせフォーム → Cloudflare Workers (belong-workers)
+  (function() {
+    var INQUIRY_ENDPOINT = 'https://belong-workers.remeops.workers.dev/public/inquiry';
+    var form = document.getElementById('inquiryForm');
+    if (!form) return;
+    var btn = document.getElementById('inquirySubmit');
+    var errEl = document.getElementById('inquiryError');
+    var successEl = document.getElementById('inquirySuccess');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      errEl.style.display = 'none';
+      btn.disabled = true;
+      var originalLabel = btn.textContent;
+      btn.textContent = '送信中...';
+
+      var data = {
+        company: form.company.value.trim(),
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        message: form.message.value.trim(),
+        source: 'remenow.tokyo/contact'
+      };
+
+      try {
+        var controller = new AbortController();
+        var timer = setTimeout(function(){ controller.abort(); }, 20000);
+        var res = await fetch(INQUIRY_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        var json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || '送信に失敗しました');
+        form.style.display = 'none';
+        successEl.style.display = 'block';
+        successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+        var msg = err && err.name === 'AbortError'
+          ? '通信タイムアウトが発生しました。ネットワークをご確認の上、もう一度お試しください。'
+          : (err && err.message) ? err.message
+          : '送信エラーが発生しました。時間をおいて再度お試しください。';
+        errEl.textContent = '❌ ' + msg + '\n\nお急ぎの場合は miho.shinohe@remenow.com へ直接メールをお送りください。';
+        errEl.style.display = 'block';
+        errEl.style.whiteSpace = 'pre-line';
+      }
+    });
+  })();
 </script>
 </body>
 </html>
