@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>15分でつくる、これからの事業設計図</title>
+<meta name="description" content="事業と働き方を一度立ち止まって整理するための、簡易セルフチェックです。入力内容はブラウザの中だけで扱われます。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site-head">
+    <p class="eyebrow">事業と働き方の棚卸し</p>
+    <h1 class="site-title">15分でつくる、<br>これからの事業設計図</h1>
+    <p class="lede">
+      正解を出すためのものではありません。<br>
+      いま自分がどこに立っているのかを、ひとつずつ言葉にしていくための簡易ツールです。
+    </p>
+    <p class="privacy-note">入力した内容は、このブラウザの中だけで扱われます。外部には送信されません。</p>
+  </header>
+
+  <!-- ===== 入力パート ===== -->
+  <main id="app">
+
+    <div class="progress" id="progress">
+      <p class="progress-label">STEP <span id="stepNow">1</span> / 7</p>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <p class="progress-title" id="progressTitle">3年後の働き方</p>
+    </div>
+
+    <form id="form" autocomplete="off" novalidate>
+
+      <!-- Q1 -->
+      <section class="step is-active" data-step="1" data-title="3年後の働き方">
+        <p class="qno">Q1</p>
+        <h2 class="qtitle">3年後、どんな働き方をしたいですか？</h2>
+        <p class="qlead">いまできるかどうかは、いったん脇に置いて構いません。</p>
+
+        <div class="field">
+          <label for="q1_days">週に何日働きたいですか</label>
+          <div class="inline">
+            <input type="text" id="q1_days" name="q1_days" class="num short" inputmode="numeric" placeholder="4">
+            <span class="unit">日 / 週</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="q1_hours">1日あたり、何時間くらい働きたいですか</label>
+          <div class="inline">
+            <input type="text" id="q1_hours" name="q1_hours" class="num short" inputmode="decimal" placeholder="6">
+            <span class="unit">時間 / 日</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="q1_want">そのなかで、自分がやりたい仕事</label>
+          <textarea id="q1_want" name="q1_want" rows="3" placeholder="例：既存のお客さまとの打ち合わせ／新しい企画を考える時間"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="q1_less">できれば減らしたい・やめたい仕事</label>
+          <textarea id="q1_less" name="q1_less" rows="3" placeholder="例：見積書の作成／日程調整／一次対応の電話"></textarea>
+        </div>
+      </section>
+
+      <!-- Q2 -->
+      <section class="step" data-step="2" data-title="必要な年間金額">
+        <p class="qno">Q2</p>
+        <h2 class="qtitle">その働き方を続けるために、年間いくら必要ですか？</h2>
+        <p class="qlead">概算で構いません。きりのいい数字で大丈夫です。</p>
+
+        <div class="field">
+          <label for="q2_income">自分が得たい年間金額</label>
+          <div class="inline">
+            <input type="text" id="q2_income" name="q2_income" class="money" inputmode="numeric" placeholder="0">
+            <span class="unit">円</span>
+          </div>
+          <p class="reading" data-reading-for="q2_income"></p>
+        </div>
+
+        <div class="field">
+          <label for="q2_cost">事業を維持する年間費用</label>
+          <p class="sublabel">家賃・外注費・システム・仕入れなど</p>
+          <div class="inline">
+            <input type="text" id="q2_cost" name="q2_cost" class="money" inputmode="numeric" placeholder="0">
+            <span class="unit">円</span>
+          </div>
+          <p class="reading" data-reading-for="q2_cost"></p>
+        </div>
+
+        <div class="field">
+          <label for="q2_invest">将来への投資額</label>
+          <p class="sublabel">学び直し・設備・人・仕組みづくりなど</p>
+          <div class="inline">
+            <input type="text" id="q2_invest" name="q2_invest" class="money" inputmode="numeric" placeholder="0">
+            <span class="unit">円</span>
+          </div>
+          <p class="reading" data-reading-for="q2_invest"></p>
+        </div>
+
+        <div class="calc" id="calcNeed">
+          <p class="calc-label">事業として最低限必要な年間金額</p>
+          <p class="calc-value" id="needValue">—</p>
+          <p class="calc-note">3つの合計を、そのまま表示しています。正式な会計計算や利益計画ではなく、考えるための簡易的な目安です。</p>
+        </div>
+      </section>
+
+      <!-- Q3 -->
+      <section class="step" data-step="3" data-title="いまの事業の状態">
+        <p class="qno">Q3</p>
+        <h2 class="qtitle">現在の事業は、どんな状態ですか？</h2>
+        <p class="qlead">直近1年の、だいたいの数字で構いません。</p>
+
+        <div class="field">
+          <label for="q3_sales">年間売上</label>
+          <div class="inline">
+            <input type="text" id="q3_sales" name="q3_sales" class="money" inputmode="numeric" placeholder="0">
+            <span class="unit">円</span>
+          </div>
+          <p class="reading" data-reading-for="q3_sales"></p>
+        </div>
+
+        <div class="field">
+          <label for="q3_expense">年間経費</label>
+          <div class="inline">
+            <input type="text" id="q3_expense" name="q3_expense" class="money" inputmode="numeric" placeholder="0">
+            <span class="unit">円</span>
+          </div>
+          <p class="reading" data-reading-for="q3_expense"></p>
+        </div>
+
+        <div class="field">
+          <label for="q3_hours">週の平均労働時間</label>
+          <div class="inline">
+            <input type="text" id="q3_hours" name="q3_hours" class="num short" inputmode="decimal" placeholder="50">
+            <span class="unit">時間 / 週</span>
+          </div>
+        </div>
+
+        <div class="calc" id="calcNow">
+          <div class="calc-row">
+            <p class="calc-label">年間の簡易収支</p>
+            <p class="calc-value" id="balanceValue">—</p>
+          </div>
+          <div class="calc-row">
+            <p class="calc-label">Q2で挙げた金額との差</p>
+            <p class="calc-value sub" id="diffValue">—</p>
+          </div>
+          <p class="calc-note">売上から経費を引いただけの、ごく簡易な数字です。税・社会保険・借入返済などは含んでいません。</p>
+        </div>
+      </section>
+
+      <!-- Q4 -->
+      <section class="step" data-step="4" data-title="このまま3年続けたら">
+        <p class="qno">Q4</p>
+        <h2 class="qtitle">今のまま3年間続けたら、希望する働き方に近づけそうですか？</h2>
+        <p class="qlead">直感で選んでいただいて構いません。</p>
+
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="q4" value="near">
+            <span class="choice-body"><span class="choice-title">近づく</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="q4" value="unknown">
+            <span class="choice-body"><span class="choice-title">わからない</span></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="q4" value="hard">
+            <span class="choice-body"><span class="choice-title">このままでは難しい</span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Q5 -->
+      <section class="step" data-step="5" data-title="変えたいこと">
+        <p class="qno">Q5</p>
+        <h2 class="qtitle">今、何を変えたいですか？</h2>
+        <p class="qlead">あてはまるものを選んでください（複数可）。選ぶと、書き込む欄がひらきます。</p>
+
+        <div class="wishlist" id="wishlist">
+          <!-- JSが生成 -->
+        </div>
+      </section>
+
+      <!-- Q6 -->
+      <section class="step" data-step="6" data-title="1か月休んだら">
+        <p class="qno">Q6</p>
+        <h2 class="qtitle">もし明日から1か月、自分が仕事を休んだら？</h2>
+        <p class="qlead">止まりそうな仕事を、思いつくまま書き出してください。ひとつ書くごとに「追加」を押すと、下に並びます。</p>
+
+        <div class="field">
+          <label for="q6_input">止まりそうな仕事</label>
+          <div class="adder">
+            <input type="text" id="q6_input" placeholder="例：新規のお問い合わせ対応">
+            <button type="button" id="q6_add" class="btn-add">追加</button>
+          </div>
+          <p class="hint">スマホでは、変換を確定してから「追加」を押してください。</p>
+        </div>
+
+        <div class="tasklist" id="tasklist" aria-live="polite"></div>
+
+        <p class="tasklist-guide" id="tasklistGuide">
+          書き出したら、それぞれを2つのどちらかに分けてみてください。<br>
+          <b>自分にしかできない仕事</b>と、<b>自分しかやり方を知らない仕事</b>は、似ているようで扱いが変わります。
+        </p>
+
+        <div class="field">
+          <label for="q6_memo">書きながら気づいたこと（任意）</label>
+          <textarea id="q6_memo" name="q6_memo" rows="3" placeholder="自由に書いて構いません"></textarea>
+        </div>
+      </section>
+
+      <!-- Q7 -->
+      <section class="step" data-step="7" data-title="次の90日">
+        <p class="qno">Q7</p>
+        <h2 class="qtitle">次の90日で、ひとつだけ変えるなら？</h2>
+        <p class="qlead">小さなことで構いません。いま頭に浮かんだものを、そのまま書いてください。</p>
+
+        <div class="field">
+          <textarea id="q7_one" name="q7_one" rows="5" placeholder="例：見積書のひな形をつくって、誰でも出せるようにする"></textarea>
+        </div>
+      </section>
+
+    </form>
+
+    <div class="nav">
+      <button type="button" id="prevBtn" class="btn btn-ghost">戻る</button>
+      <button type="button" id="nextBtn" class="btn btn-main">次へ</button>
+    </div>
+
+    <p class="reset-line"><button type="button" id="resetBtn" class="linkish">入力内容を消してはじめから</button></p>
+
+  </main>
+
+  <!-- ===== 結果パート ===== -->
+  <section id="result" class="result" hidden>
+
+    <header class="result-head">
+      <p class="eyebrow">整理してみた結果</p>
+      <h2 class="result-title">これからの事業設計図（下書き）</h2>
+      <p class="result-lede">診断ではありません。いま書き出したことを、4つの視点で並べ直しただけのものです。</p>
+    </header>
+
+    <article class="card">
+      <p class="card-no">01</p>
+      <h3 class="card-title">今の事業の状態</h3>
+      <div class="card-body" id="r1"></div>
+    </article>
+
+    <article class="card">
+      <p class="card-no">02</p>
+      <h3 class="card-title">理想とのギャップ</h3>
+      <div class="card-body" id="r2"></div>
+    </article>
+
+    <article class="card">
+      <p class="card-no">03</p>
+      <h3 class="card-title">自分依存度</h3>
+      <div class="dep" id="depMeter">
+        <div class="dep-scale">
+          <span class="dep-step" data-level="low">低め</span>
+          <span class="dep-step" data-level="mid">中程度</span>
+          <span class="dep-step" data-level="high">高め</span>
+        </div>
+      </div>
+      <div class="card-body" id="r3"></div>
+      <p class="card-note">高いことが悪いという意味ではありません。今後どこを仕組みにできそうかを見るための、目安の指標です。</p>
+    </article>
+
+    <article class="card">
+      <p class="card-no">04</p>
+      <h3 class="card-title">次の90日の一手</h3>
+      <div class="card-body" id="r4"></div>
+    </article>
+
+    <article class="card card-quiet" id="recapCard">
+      <h3 class="card-title">書き出した言葉</h3>
+      <div class="card-body" id="recap"></div>
+    </article>
+
+    <div class="result-actions">
+      <button type="button" id="printBtn" class="btn btn-main">結果を保存（印刷・PDF）</button>
+      <button type="button" id="backBtn" class="btn btn-ghost">回答に戻る</button>
+    </div>
+
+    <aside class="handoff">
+      <p class="handoff-lead">ここまで書いたものを、誰かと一度読み合わせてみたい場合は。</p>
+      <p class="handoff-body">同じ問いを、売上の構造や業務の流れまで下ろして一緒に整理する場もあります。結論が出ていない状態のままで構いません。</p>
+      <a class="handoff-link" href="https://remenow.tokyo/contact.html">お問い合わせ</a>
+    </aside>
+
+    <footer class="result-foot">
+      <p class="foot-small">この簡易ツールは、AIを活用しながら設計・開発しています。</p>
+      <p class="foot-small">本格的な事業戦略では、売上構造・顧客構成・収益性・業務負荷・リスクなどを、さらに深く確認していきます。</p>
+    </footer>
+
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
