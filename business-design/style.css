@@ -750,3 +750,47 @@ textarea:focus{
 @media (prefers-reduced-motion: reduce){
   *{ transition: none !important; }
 }
+
+/* ---------- v2: 選択式（減らす・整える・渡す） ---------- */
+
+.picklist{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px){ .picklist{ grid-template-columns: 1fr; } }
+.picklist .wish{ margin: 0; }
+.picklist .wish-head{ padding: 13px 14px; }
+.picklist .wish-label{ font-size: 14.5px; line-height: 1.4; }
+
+.other-field{ margin-top: 16px; }
+.other-field input[type="text"]{
+  width: 100%; font: inherit; font-size: 15px; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--white); color: var(--ink);
+}
+.other-field input[type="text"]:focus{ outline: none; border-color: var(--sage); }
+
+.empty-hint{ margin-top: 8px; }
+
+.choice-cat{
+  display: inline-block; font-size: 11.5px; letter-spacing: .06em; font-weight: 600;
+  color: var(--sage-deep); background: var(--sage-pale); border-radius: 999px; padding: 2px 9px; margin-right: 10px; vertical-align: 1px;
+}
+.choice-hint{ color: var(--ink-mute); font-size: 13.5px; margin-left: 6px; }
+
+.card-sub{ font-size: 13.5px; line-height: 1.7; color: var(--ink-mute); margin: -6px 0 14px; }
+
+.cand-list{ list-style: none; padding: 0; margin: 0; }
+.cand-list li{
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 11px 0; border-bottom: 1px solid var(--line);
+}
+.cand-list li:last-child{ border-bottom: none; }
+.cand-name{ font-size: 15px; font-weight: 600; color: var(--ink); }
+.cand-hint{ font-size: 13.5px; color: var(--sage-deep); white-space: nowrap; }
+.card-body .empty{ font-size: 14px; line-height: 1.8; color: var(--ink-mute); }
+
+.dep{ margin-top: 18px; }
+.dep-label{ font-size: 12.5px; letter-spacing: .04em; color: var(--ink-mute); margin-bottom: 8px; }
+
+.result-caveat{
+  margin: 6px 0 22px; padding: 14px 18px; border-left: 3px solid var(--sage);
+  background: var(--ivory-deep); font-size: 14px; line-height: 1.8; color: var(--ink);
+}
+@media print { .result-caveat{ border-left-color: #999; } }
