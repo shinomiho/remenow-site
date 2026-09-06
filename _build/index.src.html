@@ -486,6 +486,13 @@
           <li>レポート生成に使うAIへ氏名・メールは送らず、学習にも使われません</li>
           <li>販売パートナーは診断データを受領しません</li>
         </ul>
+        <div style="margin-top:16px;border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:13px;background:#fff;">
+          <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">データの通り道と置き場所</div>
+          <div><strong>配信</strong>　診断画面・管理画面は Cloudflare Pages（全通信HTTPS）</div>
+          <div><strong>処理</strong>　フォーム・集計APIは Cloudflare Workers</div>
+          <div><strong>保管</strong>　回答データは Google Workspace 上で暗号化保管。アクセスは運営者のみ</div>
+          <div><strong>生成</strong>　レポート文面は Anthropic の Claude API。氏名・メールは送らず、学習に使われません</div>
+        </div>
       </div>
     </div>
     <!-- 業務提携 -->
