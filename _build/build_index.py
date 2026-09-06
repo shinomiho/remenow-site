@@ -3,7 +3,7 @@
 実行: python3 _build/build_index.py
 """
 import os, re
-from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS, WP_PDF
+from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS, WP_PDF, REP, INCORPORATED
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, '_build', 'index.src.html'), encoding='utf-8').read()
 s = src
@@ -35,11 +35,11 @@ head_extra = f'''{GA}
 {{
   "@context": "https://schema.org",
   "@graph": [
-    {{"@type": "Organization", "@id": "https://remenow.tokyo/#organization", "name": "リミー", "legalName": "{COMPANY}", "alternateName": ["RE:Me", "Remenow"], "url": "https://remenow.tokyo/", "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
+    {{"@type": "Organization", "@id": "https://remenow.tokyo/#organization", "name": "リミー", {("\"legalName\": \"株式会社リミー\", " if INCORPORATED else "")} "alternateName": ["RE:Me", "Remenow"], "url": "https://remenow.tokyo/", "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
      "description": "全社員を90日ごとに6因子で測り、経営判断と人的資本開示に同じ数字を渡す「人的資本の先行指標」。",
-     "address": {{"@type": "PostalAddress", "postalCode": "170-0013", "addressRegion": "東京都", "addressLocality": "豊島区", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206", "addressCountry": "JP"}},
+     "address": {{"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP"{(", \"postalCode\": \"170-0013\", \"streetAddress\": \"東池袋2丁目62番8号 BIGオフィスプラザ池袋1206\"" if INCORPORATED else "")}}},
      "founder": {{"@id": "https://remenow.tokyo/representative.html#person"}}, "areaServed": "JP"}},
-    {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.png", "jobTitle": "代表取締役", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
+    {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.png", "jobTitle": "{'代表取締役' if INCORPORATED else '代表'}", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
     {{"@type": "WebSite", "url": "https://remenow.tokyo/", "name": "リミー", "inLanguage": "ja"}}
   ]
 }}
@@ -144,7 +144,7 @@ footer_new = f'''<footer>
       <img src="assets/logo_reme.png" alt="リミー（RE:Me）" style="height:30px;width:auto;display:block;margin-bottom:8px;">
       <div>人的資本の先行指標｜開示の前に、計測を。</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
-      <div>代表取締役 四戸美穂　{EMAIL}</div>
+      <div>{REP}　{EMAIL}</div>
     </div>
     <ul>
       <li><a href="service.html">サービス内容</a></li>
@@ -166,7 +166,7 @@ s = re.sub(r'<footer>.*?</footer>\n', footer_new, s, count=1, flags=re.S)
 
 # ── 残っていた注記コメント
 s = s.replace('<!-- TODO(CEO判断): 法人名（株式会社リミー）の表記は登記確認後に差し替え -->\n', '')
-s = s.replace('リミー代表／株式会社オルタナ 人材・教育部門担当', COMPANY + ' 代表取締役／株式会社オルタナ 人材・教育部門担当')
+
 
 assert '#contact' in s and 'id="whitepaper"' in s and BOOK_EMBED in s
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(s)

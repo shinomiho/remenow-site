@@ -6,8 +6,14 @@
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-COMPANY = '株式会社リミー'
-ADDRESS = '〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206'
+# 法人登記（2026年10月1日目標）が完了したら INCORPORATED = True にして再生成する
+INCORPORATED = False
+COMPANY = '株式会社リミー' if INCORPORATED else 'リミー'
+ADDRESS = '〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206' if INCORPORATED else '東京都豊島区（詳細住所はお取引先様にのみ開示します）'
+REP = '代表取締役 四戸美穂' if INCORPORATED else '代表 四戸美穂'
+REP_TITLE = '代表取締役　四戸 美穂（Miho Shinohe）' if INCORPORATED else '四戸 美穂（Miho Shinohe）'
+ENTITY_ROW = ('<dt>会社名</dt><dd>株式会社リミー（英文表記：Rimee Inc.）</dd>' if INCORPORATED else '<dt>屋号（サービス名）</dt><dd>リミー（RE:Me）</dd><dt>事業形態</dt><dd>個人事業（2026年10月に法人化予定）</dd>')
+FOUNDED = '2026年（2025年1月より個人事業として開始）' if INCORPORATED else '2025年1月'
 EMAIL = 'miho.shinohe@remenow.com'
 BOOK_EMBED = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ21DyAxGPOSS3sPLHISz009PLnUrcQ2YzNVMiIFjUfTHGEY7bieWelZd-o8N5877HGsuvsEPLQc?gv=true'
 BOOK_LINK = 'https://calendar.app.google/fSD6ZbRYG7FcXkXo7'
@@ -72,7 +78,7 @@ FOOTER = f'''<footer class="site">
       <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
       <div>人的資本の先行指標｜開示の前に、計測を。</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
-      <div>代表取締役 四戸美穂　{EMAIL}</div>
+      <div>{REP}　{EMAIL}</div>
     </div>
     <ul>
       <li><a href="service.html">サービス内容</a></li>
@@ -260,7 +266,7 @@ pages['representative.html'] = (
 <section>
   <div class="wrap">
     <div class="grid" style="grid-template-columns:200px 1fr;gap:40px;align-items:start;">
-      <div><img src="assets/portrait_miho.png" alt="四戸美穂" style="width:200px;height:200px;object-fit:cover;object-position:top;border-radius:50%;border:1px solid var(--line);"><p style="margin-top:12px;font-size:14px;"><strong>四戸 美穂</strong><br>{COMPANY} 代表取締役<br>株式会社オルタナ 人材・教育部門担当</p></div>
+      <div><img src="assets/portrait_miho.png" alt="四戸美穂" style="width:200px;height:200px;object-fit:cover;object-position:top;border-radius:50%;border:1px solid var(--line);"><p style="margin-top:12px;font-size:14px;"><strong>四戸 美穂</strong><br>リミー 代表<br>株式会社オルタナ 人材・教育部門担当</p></div>
       <div>
         <p>私はこれまで25年以上、大手外資系企業で働いてきました。いわゆる「即戦力」として成果を求められる環境で、事業・組織・プロジェクトに携わってきました。</p>
         <p style="margin-top:14px;">しかし51歳のとき、正社員としてのキャリアを終え、再び採用市場に立ったことで、別の現実を知ることになります。経験が広すぎること、即戦力として100％一致しないこと、離職期間があること。こうした理由から、能力や実績とは関係なく、多くの選考で前に進むことができませんでした。</p>
@@ -278,7 +284,7 @@ pages['representative.html'] = (
     <p class="lead">Hewlett-Packard・Crocs・西友（Walmart Japan）・Delivery Hero・Uber Eats など、グローバル外資系企業にて約25年間、事業マネジメント・商品開発・サプライチェーン・プロジェクト推進に従事。P/L管理から海外本社連携まで、バリューチェーン全体を横断した実務経験を持つ。</p>
     <div class="tablewrap"><table>
       <tr><th>2026.5 —</th><td>株式会社オルタナ／一般社団法人サステナ経営協会　人材・教育部門担当。ESG経営・人的資本領域の事業推進、be-long の設計・開発</td></tr>
-      <tr><th>2025.1 —</th><td>リミー 代表（2026年に{COMPANY}として法人化）。90日ごとの状態計測と人的資本の先行指標を提供。6因子（3Ps＋WAT）モデルを設計</td></tr>
+      <tr><th>2025.1 —</th><td>リミー 代表。90日ごとの状態計測と人的資本の先行指標を提供。6因子（3Ps＋WAT）モデルを設計</td></tr>
       <tr><th>2022 — 2023</th><td>Uber Eats Japan　Procurement Manager。グロッサリー配送の新規事業立ち上げ。1,000SKUのアソート最適化、海外本社との折衝</td></tr>
       <tr><th>2021 — 2022</th><td>Delivery Hero Japan　カテゴリーマネージャー。Qコマース事業立ち上げ支援、物流SOP構築、業務標準化</td></tr>
       <tr><th>2016 — 2021</th><td>西友（Walmart Japan）　PB「みなさまのお墨付き」酒類・飲料部門 開発統括／FP&amp;A。約500SKUを管理し、データ分析に基づく商品開発で1SKUの利益を年間3億円改善</td></tr>
@@ -309,10 +315,10 @@ pages['company.html'] = (
  hero('COMPANY', '会社概要') + f'''
 <section><div class="narrow legal">
   <dl>
-    <dt>会社名</dt><dd>{COMPANY}（英文表記：Rimee Inc.）</dd>
-    <dt>代表者</dt><dd>代表取締役　四戸 美穂（Miho Shinohe）</dd>
+    {ENTITY_ROW}
+    <dt>代表者</dt><dd>{REP_TITLE}</dd>
     <dt>所在地</dt><dd>{ADDRESS}</dd>
-    <dt>設立</dt><dd>2026年（2025年1月より個人事業として開始）</dd>
+    <dt>設立・開始</dt><dd>{FOUNDED}</dd>
     <dt>事業内容</dt><dd>・人的資本の先行指標「REME（リミー）」の開発・運営（全社員を90日ごとに6因子で計測し、経営判断と人的資本開示に使える指標を提供）<br>・人的資本の指標設計・開示記載の支援<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応は行いません（専門家・監査法人と連携）</dd>
     <dt>連絡先</dt><dd><a href="contact.html">お問い合わせフォーム</a>／{EMAIL}</dd>
     <dt>業務提携先</dt><dd>・<a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>（be-long の販売パートナー。開発・運営はリミー）<br>・一般社団法人サステナ経営協会</dd>
@@ -448,7 +454,7 @@ pages['privacy.html'] = (
  f'{COMPANY}のプライバシーポリシー。',
  hero('PRIVACY POLICY', 'プライバシーポリシー', '制定日：2025年1月1日　最終更新日：2026年9月6日') + f'''
 <section><div class="narrow legal">
-  <h2>1. 事業者</h2><p>{COMPANY}（以下「当社」）　代表取締役 四戸美穂　{ADDRESS}</p>
+  <h2>1. 事業者</h2><p>{COMPANY}（以下「当社」）　{REP}　{ADDRESS}</p>
   <h2>2. 取得する個人情報</h2><p>当社は、お問い合わせフォームの利用、サービスのお申し込み、および状態計測サービスのご利用にあたり、以下の個人情報を取得する場合があります。</p>
   <ul><li>氏名・会社名・部署名</li><li>メールアドレス</li><li>お問い合わせ・ご相談内容</li><li>状態計測サービスご利用に伴う回答データ（性別・年齢・職種・入社形態・30問への回答）と、生成されたレポート</li><li>管理者・人事担当者の氏名とメールアドレス</li></ul>
   <h2>3. 利用目的</h2><ul><li>お問い合わせへの回答・ご連絡</li><li>状態計測レポートの生成・配信、管理者へのフィードバック、ダッシュボードの表示、月次レポートの配信</li><li>サービスの提供・運営・改善（個人を特定しない統計的分析）</li><li>サービスに関するご案内・情報提供</li></ul>
@@ -488,7 +494,7 @@ pages['terms.html'] = (
   <h2>第13条（規約の変更）</h2><p>当社は、本規約を必要に応じて変更することがあります。重要な変更は本サイト上または登録メールアドレスへの通知により告知します。</p>
   <h2>第14条（合意管轄）</h2><p>本規約および本サービスに関して生じた紛争については、東京地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
   <h2>事業者情報</h2>
-  <dl><dt>会社名</dt><dd>{COMPANY}</dd><dt>代表者</dt><dd>代表取締役 四戸美穂</dd><dt>所在地</dt><dd>{ADDRESS}</dd><dt>連絡先</dt><dd>{EMAIL}</dd></dl>
+  <dl><dt>事業者</dt><dd>{COMPANY}</dd><dt>代表者</dt><dd>{REP}</dd><dt>所在地</dt><dd>{ADDRESS}</dd><dt>連絡先</dt><dd>{EMAIL}</dd></dl>
 </div></section>
 ''')
 
@@ -500,7 +506,7 @@ pages['tokushoho.html'] = (
 <section><div class="narrow legal">
   <dl>
     <dt>販売事業者</dt><dd>{COMPANY}</dd>
-    <dt>代表者</dt><dd>代表取締役 四戸 美穂</dd>
+    <dt>代表者</dt><dd>{REP}</dd>
     <dt>所在地</dt><dd>{ADDRESS}</dd>
     <dt>連絡先</dt><dd>{EMAIL}／<a href="contact.html">お問い合わせフォーム</a>（通常2〜3営業日以内にご返答します）</dd>
     <dt>サービス内容</dt><dd>REME（リミー）：全社員を対象とした90日ごとの状態計測、本人・管理者向けレポートの配信、ダッシュボード、指標定義書の提供</dd>
