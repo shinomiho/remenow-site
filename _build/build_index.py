@@ -7,6 +7,9 @@ from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, '_build', 'index.src.html'), encoding='utf-8').read()
 s = src
+LEGAL = '"legalName": "株式会社リミー", ' if INCORPORATED else ''
+ADDR_EXTRA = ', "postalCode": "170-0013", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206"' if INCORPORATED else ''
+JOB = '代表取締役' if INCORPORATED else '代表'
 
 TITLE = 'リミー（RE:Me）｜人的資本の先行指標 ── P/Lに出る前に、人で分かる。'
 DESC = 'REME（リミー）は全社員を90日ごとに6因子で測り、辞める予兆と活躍の度合いを、経営判断と有価証券報告書に同じ数字で渡す「人的資本の先行指標」です。開示の前に、計測を。'
@@ -35,11 +38,11 @@ head_extra = f'''{GA}
 {{
   "@context": "https://schema.org",
   "@graph": [
-    {{"@type": "Organization", "@id": "https://remenow.tokyo/#organization", "name": "リミー", {("\"legalName\": \"株式会社リミー\", " if INCORPORATED else "")} "alternateName": ["RE:Me", "Remenow"], "url": "https://remenow.tokyo/", "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
+    {{"@type": "Organization", "@id": "https://remenow.tokyo/#organization", "name": "リミー", {LEGAL} "alternateName": ["RE:Me", "Remenow"], "url": "https://remenow.tokyo/", "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
      "description": "全社員を90日ごとに6因子で測り、経営判断と人的資本開示に同じ数字を渡す「人的資本の先行指標」。",
-     "address": {{"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP"{(", \"postalCode\": \"170-0013\", \"streetAddress\": \"東池袋2丁目62番8号 BIGオフィスプラザ池袋1206\"" if INCORPORATED else "")}}},
+     "address": {{"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP"{ADDR_EXTRA}}},
      "founder": {{"@id": "https://remenow.tokyo/representative.html#person"}}, "areaServed": "JP"}},
-    {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.png", "jobTitle": "{'代表取締役' if INCORPORATED else '代表'}", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
+    {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.png", "jobTitle": "{JOB}", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
     {{"@type": "WebSite", "url": "https://remenow.tokyo/", "name": "リミー", "inLanguage": "ja"}}
   ]
 }}
