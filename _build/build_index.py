@@ -5,6 +5,8 @@
 import os, re
 from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS, WP_PDF, REP, INCORPORATED
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INQUIRY = 'https://belong-workers.remeops.workers.dev/public/inquiry'   # 問い合わせ台帳（Cloudflare Workers）
+RISK = 'https://reme-risk-diagnosis.pages.dev/'                          # 3分の簡易リスク診断（無料）
 src = open(os.path.join(ROOT, '_build', 'index.src.html'), encoding='utf-8').read()
 s = src
 LEGAL = '"legalName": "株式会社リミー", ' if INCORPORATED else ''
@@ -92,9 +94,13 @@ whitepaper = f'''
       </div>
       <div class="card" style="padding:28px;">
         <form id="wpForm" onsubmit="submitWhitepaper(event)">
-          <label for="wpEmail" style="display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;">メールアドレス</label>
-          <input type="email" id="wpEmail" required placeholder="example@company.co.jp" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-family:inherit;outline:none;">
-          <button type="submit" id="wpBtn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px;">指標定義書を受け取る</button>
+          <label for="wpCompany" style="display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;">会社名</label>
+          <input type="text" id="wpCompany" required maxlength="200" placeholder="株式会社〇〇" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-family:inherit;outline:none;">
+          <label for="wpName" style="display:block;font-size:13px;font-weight:700;color:var(--navy);margin:14px 0 8px;">ご担当者名</label>
+          <input type="text" id="wpName" required maxlength="200" placeholder="人事部　山田 太郎" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-family:inherit;outline:none;">
+          <label for="wpEmail" style="display:block;font-size:13px;font-weight:700;color:var(--navy);margin:14px 0 8px;">メールアドレス</label>
+          <input type="email" id="wpEmail" required maxlength="300" placeholder="example@company.co.jp" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-family:inherit;outline:none;">
+          <button type="submit" id="wpBtn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;">指標定義書を受け取る</button>
           <p style="font-size:12px;color:var(--muted);margin-top:10px;">ご登録のアドレスに、リミーからの案内をお送りすることがあります。いつでも配信停止できます。</p>
         </form>
         <div id="wpDone" style="display:none;">
@@ -109,10 +115,15 @@ whitepaper = f'''
 <script>
 function submitWhitepaper(e) {{
   e.preventDefault();
-  var email = document.getElementById('wpEmail').value;
+  var company = document.getElementById('wpCompany').value.trim();
+  var name = document.getElementById('wpName').value.trim();
+  var email = document.getElementById('wpEmail').value.trim();
   var btn = document.getElementById('wpBtn'); btn.disabled = true; btn.textContent = '送信中...';
-  var url = '{GAS}' + '?email=' + encodeURIComponent(email) + '&source=remenow.tokyo_whitepaper';
-  fetch(url, {{ mode: 'no-cors' }}).catch(function(){{}}).then(function(){{
+  // 会社名・担当者名つきで問い合わせ台帳（Cloudflare Workers）へ。メール配信リストにはGASで登録。
+  var lead = fetch('{INQUIRY}', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
+    body: JSON.stringify({{ company: company, name: name, email: email, message: '【指標定義書 v1.0 ダウンロード】会社名：' + company + '／担当者：' + name, source: 'remenow.tokyo/whitepaper' }}) }}).catch(function(){{}});
+  var list = fetch('{GAS}' + '?email=' + encodeURIComponent(email) + '&company=' + encodeURIComponent(company) + '&name=' + encodeURIComponent(name) + '&source=remenow.tokyo_whitepaper', {{ mode: 'no-cors' }}).catch(function(){{}});
+  Promise.all([lead, list]).then(function(){{
     document.getElementById('wpForm').style.display = 'none';
     document.getElementById('wpDone').style.display = 'block';
   }});
@@ -146,6 +157,14 @@ contact_new = f'''<!-- 14 最終CTA -->
     <div class="actions">
       <a href="{BOOK_LINK}" target="_blank" rel="noopener" class="btn btn-primary" style="background:#FFFFFF;color:var(--navy);">別ウィンドウで予約する</a>
       <a href="#whitepaper" class="btn btn-secondary">指標定義書を受け取る</a>
+    </div>
+    <div style="margin-top:40px;padding:24px 28px;border:1px solid rgba(255,255,255,.25);border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;">
+      <div style="flex:1 1 360px;">
+        <div class="eyebrow" style="color:#BDB9D8;">Free Check</div>
+        <h3 style="font-family:'Noto Sans JP',sans-serif;font-size:18px;color:#fff;margin:6px 0 6px;">相談の前に、まず3分で。御社の離職リスク簡易診断（無料）</h3>
+        <p style="font-size:14px;color:#D9D6EE;margin:0;">いくつかの質問に答えるだけで、いま御社のどこに離職リスクが偏っているかの目安が出ます。結果をもとに個別相談へ進めます。</p>
+      </div>
+      <a href="{RISK}" target="_blank" rel="noopener" class="btn btn-secondary" style="flex:0 0 auto;">3分で簡易診断する</a>
     </div>
   </div>
 </section>
