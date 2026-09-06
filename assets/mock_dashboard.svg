@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" font-family="'Noto Sans JP','Hiragino Sans','IPAPGothic',sans-serif">
+  <title>KPIダッシュボードのイメージ（5指標・トレンド・部署別）</title>
+  <rect x="0" y="0" width="900" height="460" fill="#F5F4FA"/>
+  <rect x="20" y="16" width="860" height="428" rx="10" fill="#FFFFFF" stroke="#E0DDF0"/>
+  <text x="40" y="44" font-size="14" font-weight="700" fill="#2D2D6B">人的資本 先行指標ダッシュボード</text>
+  <text x="40" y="62" font-size="10" fill="#6B6B8A">計測期間：2026年4月〜6月（第1四半期）　前期比は同じ長さの直前期間との差</text>
+  <rect x="700" y="30" width="160" height="24" rx="4" fill="#2D2D6B"/>
+  <text x="780" y="46" font-size="10" fill="#FFFFFF" text-anchor="middle">有報 記載用テキストをコピー</text>
+  <!-- KPI tiles -->
+  <g font-size="10">
+    <g transform="translate(40,80)">
+      <rect width="160" height="86" rx="6" fill="#FFFFFF" stroke="#E0DDF0"/>
+      <text x="12" y="20" fill="#6B6B8A">① エンゲージメントスコア</text>
+      <text x="12" y="54" font-size="26" font-weight="700" fill="#2D2D6B">3.6</text>
+      <text x="60" y="54" fill="#6B6B8A">/ 5</text>
+      <text x="12" y="74" fill="#1F7A57">▲ 0.2　前期比</text>
+    </g>
+    <g transform="translate(210,80)">
+      <rect width="160" height="86" rx="6" fill="#FFFFFF" stroke="#E0DDF0"/>
+      <text x="12" y="20" fill="#6B6B8A">② 定着率</text>
+      <text x="12" y="54" font-size="26" font-weight="700" fill="#2D2D6B">82%</text>
+      <text x="12" y="74" fill="#1F7A57">▲ 4pt　前期比</text>
+    </g>
+    <g transform="translate(380,80)">
+      <rect width="160" height="86" rx="6" fill="#FFFFFF" stroke="#E0DDF0"/>
+      <text x="12" y="20" fill="#6B6B8A">③ アクション実施率</text>
+      <text x="12" y="54" font-size="26" font-weight="700" fill="#2D2D6B">71%</text>
+      <text x="12" y="74" fill="#6B6B8A">― 横ばい</text>
+    </g>
+    <g transform="translate(550,80)">
+      <rect width="160" height="86" rx="6" fill="#FFFFFF" stroke="#C4841D"/>
+      <text x="12" y="20" fill="#6B6B8A">④ 早期離職リスク検知率</text>
+      <text x="12" y="54" font-size="26" font-weight="700" fill="#C4841D">23%</text>
+      <text x="12" y="74" fill="#B5452B">▲ 5pt　要確認</text>
+    </g>
+    <g transform="translate(720,80)">
+      <rect width="140" height="86" rx="6" fill="#FFFFFF" stroke="#E0DDF0"/>
+      <text x="12" y="20" fill="#6B6B8A">⑤ 職場環境スコア</text>
+      <text x="12" y="54" font-size="26" font-weight="700" fill="#2D2D6B">3.4</text>
+      <text x="12" y="74" fill="#B5452B">▼ 0.1　前期比</text>
+    </g>
+  </g>
+  <!-- trend -->
+  <g transform="translate(40,190)">
+    <rect width="400" height="236" rx="6" fill="#FFFFFF" stroke="#E0DDF0"/>
+    <text x="14" y="22" font-size="11" font-weight="700" fill="#1F2340">エンゲージメントスコアの推移（四半期）</text>
+    <text x="14" y="38" font-size="9" fill="#6B6B8A">点線＝貴社の中期目標 3.8</text>
+    <g stroke="#E0DDF0" stroke-width="1">
+      <line x1="40" y1="70" x2="380" y2="70"/><line x1="40" y1="110" x2="380" y2="110"/><line x1="40" y1="150" x2="380" y2="150"/><line x1="40" y1="190" x2="380" y2="190"/>
+    </g>
+    <g font-size="9" fill="#6B6B8A" text-anchor="end">
+      <text x="34" y="74">4.0</text><text x="34" y="114">3.5</text><text x="34" y="154">3.0</text><text x="34" y="194">2.5</text>
+    </g>
+    <line x1="40" y1="86" x2="380" y2="86" stroke="#C4841D" stroke-width="1" stroke-dasharray="4 4"/>
+    <polyline points="70,150 150,142 230,122 310,110 370,102" fill="none" stroke="#2D2D6B" stroke-width="2.5"/>
+    <g fill="#2D2D6B"><circle cx="70" cy="150" r="3.5"/><circle cx="150" cy="142" r="3.5"/><circle cx="230" cy="122" r="3.5"/><circle cx="310" cy="110" r="3.5"/><circle cx="370" cy="102" r="3.5" fill="#C4841D"/></g>
+    <g font-size="9" fill="#6B6B8A" text-anchor="middle">
+      <text x="70" y="212">25Q2</text><text x="150" y="212">25Q3</text><text x="230" y="212">25Q4</text><text x="310" y="212">26Q1</text><text x="370" y="212">26Q2</text>
+    </g>
+  </g>
+  <!-- department -->
+  <g transform="translate(460,190)">
+    <rect width="400" height="236" rx="6" fill="#FFFFFF" stroke="#E0DDF0"/>
+    <text x="14" y="22" font-size="11" font-weight="700" fill="#1F2340">部署別　要注視の人数と職場環境スコア</text>
+    <text x="14" y="38" font-size="9" fill="#6B6B8A">回答者5名未満の部署は表示しません</text>
+    <g font-size="10" fill="#1F2340">
+      <text x="14" y="70">営業1部（n=18）</text><rect x="120" y="60" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="60" width="96" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="70" fill="#6B6B8A">3.5</text><text x="330" y="70" fill="#C4841D" font-weight="700">要注視 2名</text>
+      <text x="14" y="100">営業2部（n=15）</text><rect x="120" y="90" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="90" width="66" height="12" rx="2" fill="#C4841D"/><text x="280" y="100" fill="#6B6B8A">2.9</text><text x="330" y="100" fill="#C4841D" font-weight="700">要注視 5名</text>
+      <text x="14" y="130">開発部（n=22）</text><rect x="120" y="120" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="120" width="108" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="130" fill="#6B6B8A">3.8</text><text x="330" y="130" fill="#6B6B8A">要注視 1名</text>
+      <text x="14" y="160">CS部（n=11）</text><rect x="120" y="150" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="150" width="84" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="160" fill="#6B6B8A">3.3</text><text x="330" y="160" fill="#C4841D" font-weight="700">要注視 3名</text>
+      <text x="14" y="190">管理部（n=9）</text><rect x="120" y="180" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="180" width="114" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="190" fill="#6B6B8A">3.9</text><text x="330" y="190" fill="#6B6B8A">要注視 0名</text>
+    </g>
+    <text x="14" y="222" font-size="9" fill="#6B6B8A">営業2部：Workload と Team Sharing が同時に低下 → 増員より先に配置を見直す対象</text>
+  </g>
+  <text x="450" y="452" font-size="9" fill="#6B6B8A" text-anchor="middle">画面イメージ（数値は表示例。個人名は表示しません）</text>
+</svg>

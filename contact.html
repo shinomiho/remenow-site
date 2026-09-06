@@ -11,603 +11,123 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>お問い合わせ｜リミー（無料相談・導入見積もり）</title>
-<meta name="description" content="リミー（Remenow）へのお問い合わせ・導入相談はこちら。代表：四戸美穂（Miho Shinohe）。サービス内容・料金・導入期間など、お気軽にご相談ください。">
-<meta name="keywords" content="リミー,Remenow,お問い合わせ,無料相談,導入見積もり,四戸美穂,人的資本コンサル">
+<title>お問い合わせ・30分個別相談｜リミー</title>
+<meta name="description" content="30分の個別相談（無料）で、御社の先行指標を1枚にまとめてお渡しします。フォームでのお問い合わせも受け付けています。">
 <link rel="canonical" href="https://remenow.tokyo/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remenow.tokyo/contact.html">
-<meta property="og:title" content="お問い合わせ｜リミー">
-<meta property="og:description" content="リミーへのお問い合わせ・導入相談はこちら。代表：四戸美穂（Miho Shinohe）。">
+<meta property="og:title" content="お問い合わせ・30分個別相談｜リミー">
+<meta property="og:description" content="30分の個別相談（無料）で、御社の先行指標を1枚にまとめてお渡しします。フォームでのお問い合わせも受け付けています。">
 <meta property="og:image" content="https://remenow.tokyo/ogp.jpg">
 <meta property="og:site_name" content="リミー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="お問い合わせ｜リミー">
-<meta name="twitter:description" content="リミーへのお問い合わせ・導入相談はこちら。代表：四戸美穂（Miho Shinohe）。">
-<meta name="twitter:image" content="https://remenow.tokyo/ogp.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
-<style>
-
-  :root {
-    --navy: #2D2D6B;
-    --navy-dark: #1a1a45;
-    --navy-light: #3d3d8a;
-    --purple: #7B4F9E;
-    --purple-light: #9B6FBE;
-    --purple-pale: #f0e8f8;
-    --accent: #5A3F85;
-    --white: #ffffff;
-    --off-white: #f8f7fc;
-    --text-muted: #6b6b8a;
-    --border: #e0ddf0;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Noto Sans JP', sans-serif;
-    color: var(--navy);
-    background: var(--white);
-    overflow-x: hidden;
-  }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 48px;
-    height: 64px;
-    background: rgba(255,255,255,0.97);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-size: 22px;
-    font-weight: 900;
-    color: var(--navy);
-    letter-spacing: -0.5px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-  }
-
-  .nav-logo-mark { width: 32px; height: 32px; }
-
-  nav ul {
-    list-style: none;
-    display: flex;
-    gap: 28px;
-  }
-
-  nav ul a {
-    text-decoration: none;
-    font-size: 14px;
-    color: var(--navy);
-    font-weight: 500;
-    opacity: 0.7;
-    transition: opacity 0.2s;
-  }
-
-  nav ul a:hover { opacity: 1; }
-
-  .nav-cta {
-    background: var(--navy);
-    color: var(--white) !important;
-    opacity: 1 !important;
-    padding: 8px 20px;
-    border-radius: 4px;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    transition: background 0.2s !important;
-  }
-
-  .nav-cta:hover { background: var(--navy-light) !important; opacity: 1 !important; }
-
-  .nav-hamburger {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-  }
-  .nav-hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--navy);
-    border-radius: 2px;
-    transition: transform 0.25s, opacity 0.25s;
-  }
-  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .page-hero {
-    padding: 120px 48px 64px;
-    background:
-      linear-gradient(135deg, rgba(248,247,252,0.86) 0%, rgba(240,232,248,0.78) 50%, rgba(216,212,240,0.82) 100%),
-      url('img-woman-office.jpg') center/cover no-repeat;
-    text-align: center;
-  }
-
-  .page-hero-tag {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--purple);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .page-hero h1 {
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 900;
-    color: var(--navy);
-    line-height: 1.3;
-    margin-bottom: 20px;
-  }
-
-  .page-hero p {
-    font-size: 16px;
-    color: var(--text-muted);
-    line-height: 1.9;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  .section { padding: 80px 48px; }
-
-  .section-inner {
-    max-width: 960px;
-    margin: 0 auto;
-  }
-
-  .section-tag {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--purple);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    font-size: clamp(24px, 3.5vw, 36px);
-    font-weight: 900;
-    color: var(--navy);
-    line-height: 1.3;
-    margin-bottom: 48px;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--navy);
-    color: var(--white);
-    text-decoration: none;
-    padding: 16px 32px;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 700;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .btn-primary:hover { background: var(--navy-light); transform: translateY(-1px); }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--purple);
-    text-decoration: none;
-    padding: 16px 20px;
-    font-size: 15px;
-    font-weight: 700;
-    border: 2px solid var(--purple);
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-
-  .btn-secondary:hover { background: var(--purple); color: var(--white); }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--navy);
-    text-decoration: none;
-    padding: 14px 28px;
-    font-size: 14px;
-    font-weight: 700;
-    border: 2px solid var(--border);
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-
-  .btn-outline:hover { border-color: var(--navy); }
-
-  footer {
-    background: var(--navy-dark);
-    color: rgba(255,255,255,0.5);
-    padding: 40px 48px;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  footer a {
-    color: rgba(255,255,255,0.6);
-    text-decoration: none;
-    margin: 0 12px;
-  }
-
-  footer a:hover { color: var(--white); }
-
-  .footer-links { margin-bottom: 12px; }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-
-  @media (max-width: 768px) {
-    nav { padding: 0 20px; }
-    .nav-hamburger { display: flex; }
-    nav ul {
-      display: none;
-      position: fixed;
-      top: 64px;
-      left: 0; right: 0;
-      background: rgba(255,255,255,0.98);
-      backdrop-filter: blur(8px);
-      flex-direction: column;
-      gap: 0;
-      padding: 8px 0 16px;
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      z-index: 99;
-    }
-    nav ul.open { display: flex; }
-    nav ul li { width: 100%; }
-    nav ul a { display: block; padding: 14px 24px; font-size: 16px; opacity: 0.85; }
-    nav ul a:hover { opacity: 1; background: rgba(45,45,107,0.05); }
-    .nav-cta { margin: 8px 24px; padding: 12px 20px; text-align: center; border-radius: 6px; }
-    .page-hero { padding: 100px 24px 48px; }
-    .section { padding: 56px 24px; }
-    footer { padding: 32px 24px; }
-  }
-
-
-  .contact-wrap {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 64px;
-    align-items: flex-start;
-  }
-
-  .contact-info h2 {
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--navy);
-    margin-bottom: 16px;
-    line-height: 1.4;
-  }
-
-  .contact-info p {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.9;
-    margin-bottom: 32px;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .contact-link-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 20px;
-    background: var(--off-white);
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--navy);
-    font-size: 14px;
-    font-weight: 700;
-    transition: all 0.2s;
-  }
-
-  .contact-link-item:hover { background: var(--purple-pale); color: var(--purple); }
-
-  .contact-link-icon {
-    width: 36px;
-    height: 36px;
-    background: var(--white);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-
-  .contact-form {
-    background: var(--off-white);
-    border-radius: 16px;
-    padding: 40px;
-  }
-
-  .form-group {
-    margin-bottom: 24px;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 8px;
-  }
-
-  .required {
-    display: inline-block;
-    font-size: 10px;
-    color: var(--white);
-    background: var(--purple);
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-
-  .form-group input, .form-group textarea {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-family: 'Noto Sans JP', sans-serif;
-    font-size: 14px;
-    color: var(--navy);
-    background: var(--white);
-    transition: border-color 0.2s;
-    outline: none;
-  }
-
-  .form-group input:focus, .form-group textarea:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px var(--purple-pale);
-  }
-
-  .form-group textarea {
-    min-height: 140px;
-    resize: vertical;
-    line-height: 1.8;
-  }
-
-  .form-submit {
-    width: 100%;
-    padding: 16px;
-    background: var(--navy);
-    color: var(--white);
-    border: none;
-    border-radius: 8px;
-    font-family: 'Noto Sans JP', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .form-submit:hover { background: var(--navy-light); transform: translateY(-1px); }
-
-  .form-note {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 12px;
-    text-align: center;
-    line-height: 1.7;
-  }
-
-  @media (max-width: 768px) {
-    .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
-    .contact-form { padding: 28px 20px; }
-  }
-
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')"><img src="limee_logo.jpg" alt="リミー" style="height:40px; width:auto; display:block;"></a>
-  <button class="nav-hamburger" id="navHamburger" aria-label="メニューを開く" onclick="(function(){var btn=document.getElementById('navHamburger');var ul=document.getElementById('navMenu');btn.classList.toggle('open');ul.classList.toggle('open');})()"><span></span><span></span><span></span></button>
-  <ul id="navMenu">
-    <li><a href="index.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">ホーム</a></li>
-    <li><a href="service.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">サービス内容</a></li>
-    <li><a href="news.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">最新情報</a></li>
-    <li><a href="works.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">実績</a></li>
-    <li><a href="faq.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">よくある質問</a></li>
-    <li><a href="representative.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">代表あいさつ</a></li>
-    <li><a href="company.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">会社概要</a></li>
-    <li><a href="contact.html" class="nav-cta" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">お問い合わせ</a></li>
-  </ul>
+<nav class="site">
+  <div class="wrap">
+    <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+    <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <ul id="navMenu">
+      <li><a href="service.html">サービス内容</a></li>
+      <li><a href="news.html">最新情報</a></li>
+      <li><a href="works.html">実績</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="representative.html">代表あいさつ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="contact.html#book" class="btn btn-primary">30分個別相談</a></li>
+    </ul>
+  </div>
 </nav>
+<div class="page-hero"><div class="wrap"><div class="eyebrow">CONTACT</div><h1>まず、御社の先行指標を1枚に。</h1><p>30分の個別相談で、測る対象と導入方法・90日サイクルの運用イメージ・費用感とスケジュール・データの取り扱い範囲・補助金の候補を1枚にまとめてお渡しします。</p></div></div>
 
-
-<div class="page-hero">
-  <div class="page-hero-tag">CONTACT</div>
-  <h1>お問い合わせ</h1>
-  <p>サービスへのご質問、資料請求、導入検討など<br>お気軽にご連絡ください。</p>
-</div>
-
-<section class="section">
-  <div class="section-inner">
-    <div class="contact-wrap">
-
-      <div class="contact-info reveal">
-        <h2>お気軽に<br>ご連絡ください</h2>
-        <p>サービスへのご質問、資料のご請求、導入の検討など、どのようなことでもお気軽にお問い合わせください。<br><br>通常2〜3営業日以内にご返答いたします。</p>
-        <div class="contact-links">
-          <a href="https://gamma.app/docs/-11dhzmrsrjapm3l" class="contact-link-item" target="_blank" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">
-            <div class="contact-link-icon">📄</div>
-            <span>資料を見る（Gamma）</span>
-          </a>
-          <a href="https://reme-risk-diagnosis.pages.dev/" class="contact-link-item" target="_blank" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">
-            <div class="contact-link-icon">🚀</div>
-            <span>無料でリスク診断</span>
-          </a>
-        </div>
+<section id="book">
+  <div class="wrap">
+    <div class="eyebrow">Book a meeting</div>
+    <h2>30分個別相談（無料・オンライン）</h2>
+    <p class="lead">代表 四戸美穂が直接お話しします。ご都合の良い日時をお選びください。</p>
+    <div style="max-width:900px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;">
+      <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ21DyAxGPOSS3sPLHISz009PLnUrcQ2YzNVMiIFjUfTHGEY7bieWelZd-o8N5877HGsuvsEPLQc?gv=true" style="border:0;width:100%;height:720px;display:block;border-radius:6px;" title="30分個別相談の予約カレンダー" loading="lazy"></iframe>
+    </div>
+    <p class="src">カレンダーが表示されない場合は <a href="https://calendar.app.google/fSD6ZbRYG7FcXkXo7" target="_blank" rel="noopener">こちら</a> から直接ご予約ください。</p>
+  </div>
+</section>
+<section class="soft" id="form">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:start;">
+      <div>
+        <div class="eyebrow">Inquiry</div>
+        <h2>フォームでのお問い合わせ</h2>
+        <p class="lead">資料のご請求、導入のご相談、登壇・取材のご依頼など。通常2〜3営業日以内にご返答いたします。</p>
+        <p style="font-size:14px;"><a href="index.html#whitepaper">指標定義書（PDF）はこちらから受け取れます</a></p>
+        <p style="font-size:14px;margin-top:8px;"><a href="https://reme-risk-diagnosis.pages.dev/" target="_blank" rel="noopener">3分の簡易診断（無料）</a></p>
       </div>
-
-      <div class="contact-form reveal">
+      <div class="form" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;">
         <form id="inquiryForm">
-          <div class="form-group">
-            <label>会社名</label>
-            <input type="text" name="company" placeholder="株式会社〇〇">
-          </div>
-          <div class="form-group">
-            <label>お名前<span class="required">必須</span></label>
-            <input type="text" name="name" placeholder="四戸 美穂" required maxlength="200">
-          </div>
-          <div class="form-group">
-            <label>メールアドレス<span class="required">必須</span></label>
-            <input type="email" name="email" placeholder="example@company.com" required maxlength="300">
-          </div>
-          <div class="form-group">
-            <label>お問い合わせ内容<span class="required">必須</span></label>
-            <textarea name="message" placeholder="サービスについて詳しく聞きたい、資料が欲しいなど、お気軽にお書きください。" required maxlength="5000"></textarea>
-          </div>
-          <button type="submit" class="form-submit" id="inquirySubmit">送信する →</button>
-          <p class="form-note">送信いただいた内容は、リミーのプライバシーポリシーに基づき適切に管理いたします。</p>
-          <p id="inquiryError" style="display:none;color:#DC2626;font-size:13px;margin-top:12px;text-align:center;"></p>
+          <label>会社名</label><input type="text" name="company" placeholder="株式会社〇〇">
+          <label>お名前<span class="req">必須</span></label><input type="text" name="name" required maxlength="200">
+          <label>メールアドレス<span class="req">必須</span></label><input type="email" name="email" required maxlength="300">
+          <label>お問い合わせ内容<span class="req">必須</span></label><textarea name="message" required maxlength="5000" placeholder="導入を検討したい、資料が欲しい、など"></textarea>
+          <button type="submit" class="btn btn-primary" id="inquirySubmit" style="width:100%;justify-content:center;margin-top:18px;">送信する</button>
+          <p class="note">送信いただいた内容は、プライバシーポリシーに基づき管理します。</p>
+          <p id="inquiryError" style="display:none;color:var(--warn);font-size:13px;margin-top:12px;white-space:pre-line;"></p>
         </form>
-        <div id="inquirySuccess" style="display:none;text-align:center;padding:48px 24px;">
-          <div style="font-size:56px;margin-bottom:12px;">✅</div>
-          <h3 style="font-size:20px;color:#1F2937;margin:0 0 12px;font-weight:800;">お問い合わせを受け付けました</h3>
-          <p style="font-size:14px;color:#4B5563;line-height:1.9;margin:0 0 8px;">
-            <strong style="color:#4F46E5;">2営業日以内</strong>に、担当の四戸美穂よりご返信いたします。<br>
-            確認メールを送信しましたので、迷惑メールフォルダもご確認ください。
-          </p>
-          <p style="font-size:12px;color:#9CA3AF;margin-top:20px;">
-            緊急のご連絡は <a href="mailto:miho.shinohe@remenow.com" style="color:#4F46E5;">miho.shinohe@remenow.com</a> まで
-          </p>
+        <div id="inquirySuccess" style="display:none;padding:24px 8px;">
+          <h3>お問い合わせを受け付けました</h3>
+          <p style="font-size:14px;">2営業日以内に、四戸美穂よりご返信いたします。確認メールを送信しましたので、迷惑メールフォルダもご確認ください。お急ぎの場合は miho.shinohe@remenow.com まで。</p>
         </div>
       </div>
-
     </div>
   </div>
 </section>
-
-<section class="section" style="background:var(--off-white);">
-  <div class="section-inner">
-    <div class="section-tag" style="color:var(--purple);font-size:12px;letter-spacing:0.2em;font-weight:700;text-align:center;margin-bottom:12px;">BOOK A MEETING</div>
-    <h2 class="section-title" style="text-align:center;">無料面談予約（30分）</h2>
-    <p style="text-align:center;color:var(--text-muted);font-size:15px;line-height:1.9;max-width:640px;margin:0 auto 32px;">
-      サービスのご説明・導入相談・料金のお見積もりなど、代表 四戸美穂が直接オンラインで承ります。<br>ご都合の良い日時をお選びください。
-    </p>
-    <div class="reveal" style="max-width:900px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 8px 32px rgba(45,45,107,0.08);padding:16px;">
-      <iframe
-        src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ21DyAxGPOSS3sPLHISz009PLnUrcQ2YzNVMiIFjUfTHGEY7bieWelZd-o8N5877HGsuvsEPLQc?gv=true"
-        style="border:0;width:100%;height:720px;display:block;border-radius:8px;"
-        frameborder="0"
-        title="無料面談予約カレンダー"
-        loading="lazy"></iframe>
-    </div>
-    <p style="text-align:center;color:var(--text-muted);font-size:13px;margin-top:20px;">
-      カレンダーが表示されない場合は <a href="https://calendar.app.google/fSD6ZbRYG7FcXkXo7" target="_blank" style="color:var(--purple);">こちら</a> から直接ご予約ください。
-    </p>
-  </div>
-</section>
-
-
-<footer>
-  <div class="footer-links">
-    <a href="privacy.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">プライバシーポリシー</a>
-    <span style="color:rgba(255,255,255,0.3); margin:0 4px">｜</span>
-    <a href="terms.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">利用規約</a>
-    <span style="color:rgba(255,255,255,0.3); margin:0 4px">｜</span>
-    <a href="tokushoho.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">特商法</a>
-  </div>
-  <p>リミーは人的資本経営PDCAプラットフォームです</p>
-  <p style="margin-top:8px">© 2026 リミー All rights reserved.</p>
-</footer>
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // 問い合わせフォーム → Cloudflare Workers (belong-workers)
-  (function() {
-    var INQUIRY_ENDPOINT = 'https://belong-workers.remeops.workers.dev/public/inquiry';
-    var form = document.getElementById('inquiryForm');
-    if (!form) return;
-    var btn = document.getElementById('inquirySubmit');
-    var errEl = document.getElementById('inquiryError');
-    var successEl = document.getElementById('inquirySuccess');
-
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      errEl.style.display = 'none';
-      btn.disabled = true;
-      var originalLabel = btn.textContent;
-      btn.textContent = '送信中...';
-
-      var data = {
-        company: form.company.value.trim(),
-        name: form.name.value.trim(),
-        email: form.email.value.trim(),
-        message: form.message.value.trim(),
-        source: 'remenow.tokyo/contact'
-      };
-
-      try {
-        var controller = new AbortController();
-        var timer = setTimeout(function(){ controller.abort(); }, 20000);
-        var res = await fetch(INQUIRY_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-        var json = await res.json();
-        if (!res.ok || !json.success) throw new Error(json.error || '送信に失敗しました');
-        form.style.display = 'none';
-        successEl.style.display = 'block';
-        successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } catch (err) {
-        btn.disabled = false;
-        btn.textContent = originalLabel;
-        var msg = err && err.name === 'AbortError'
-          ? '通信タイムアウトが発生しました。ネットワークをご確認の上、もう一度お試しください。'
-          : (err && err.message) ? err.message
-          : '送信エラーが発生しました。時間をおいて再度お試しください。';
-        errEl.textContent = '❌ ' + msg + '\n\nお急ぎの場合は miho.shinohe@remenow.com へ直接メールをお送りください。';
-        errEl.style.display = 'block';
-        errEl.style.whiteSpace = 'pre-line';
-      }
-    });
-  })();
+(function() {
+  var INQUIRY_ENDPOINT = 'https://belong-workers.remeops.workers.dev/public/inquiry';
+  var form = document.getElementById('inquiryForm'); if (!form) return;
+  var btn = document.getElementById('inquirySubmit'), errEl = document.getElementById('inquiryError'), successEl = document.getElementById('inquirySuccess');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault(); errEl.style.display = 'none'; btn.disabled = true; var originalLabel = btn.textContent; btn.textContent = '送信中...';
+    var data = { company: form.company.value.trim(), name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim(), source: 'remenow.tokyo/contact' };
+    try {
+      var controller = new AbortController(); var timer = setTimeout(function(){ controller.abort(); }, 20000);
+      var res = await fetch(INQUIRY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: controller.signal });
+      clearTimeout(timer); var json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || '送信に失敗しました');
+      form.style.display = 'none'; successEl.style.display = 'block'; successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (err) {
+      btn.disabled = false; btn.textContent = originalLabel;
+      var msg = err && err.name === 'AbortError' ? '通信タイムアウトが発生しました。ネットワークをご確認の上、もう一度お試しください。' : (err && err.message) ? err.message : '送信エラーが発生しました。時間をおいて再度お試しください。';
+      errEl.textContent = msg + '\n\nお急ぎの場合は miho.shinohe@remenow.com へ直接メールをお送りください。'; errEl.style.display = 'block';
+    }
+  });
+})();
 </script>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+      <div>人的資本の先行指標｜開示の前に、計測を。</div>
+      <div style="margin-top:6px;">リミー　〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</div>
+      <div>代表 四戸美穂　miho.shinohe@remenow.com</div>
+    </div>
+    <ul>
+      <li><a href="service.html">サービス内容</a></li>
+      <li><a href="news.html">最新情報</a></li>
+      <li><a href="works.html">実績</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="representative.html">代表あいさつ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="contact.html">お問い合わせ</a></li>
+      <li><a href="privacy.html">プライバシーポリシー</a></li>
+      <li><a href="terms.html">利用規約</a></li>
+      <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+    </ul>
+    <div>© 2026 リミー</div>
+  </div>
+</footer>
 </body>
 </html>
