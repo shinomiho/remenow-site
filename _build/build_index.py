@@ -57,6 +57,13 @@ s = s.replace('''      <li><a href="#trust">代表</a></li>
       <li><a href="#contact" class="btn btn-primary">30分個別相談</a></li>''')
 s = s.replace('<a href="/" class="logo">', '<a href="index.html" class="logo">')
 
+# ── 動画（YouTube にアップしたら VIDEO_ID を入れる。空なら静止画のまま）
+VIDEO_ID = ''
+if VIDEO_ID:
+    s = re.sub(r'<!-- VIDEO_SLOT -->.*?</figure>',
+               f'<div style="position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;border:1px solid var(--line);"><iframe src="https://www.youtube-nocookie.com/embed/{VIDEO_ID}?rel=0" title="1分でわかる、リミーの仕組み" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>',
+               s, count=1, flags=re.S)
+
 # ── CTA リンク
 s = s.replace('https://remenow.tokyo/inquiry/?type=whitepaper', '#whitepaper')
 s = s.replace('https://remenow.tokyo/inquiry/?type=sample', 'service.html#reports')
