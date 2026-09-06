@@ -1,0 +1,173 @@
+# -*- coding: utf-8 -*-
+"""index.html 生成：_build/index.src.html（LPの設計原本）にサイト固有の要素を差し込む。
+実行: python3 _build/build_index.py
+"""
+import os, re
+from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS, WP_PDF
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = open(os.path.join(ROOT, '_build', 'index.src.html'), encoding='utf-8').read()
+s = src
+
+TITLE = 'リミー（RE:Me）｜人的資本の先行指標 ── P/Lに出る前に、人で分かる。'
+DESC = 'REME（リミー）は全社員を90日ごとに6因子で測り、辞める予兆と活躍の度合いを、経営判断と有価証券報告書に同じ数字で渡す「人的資本の先行指標」です。開示の前に、計測を。'
+
+# ── head
+head_extra = f'''{GA}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{TITLE}</title>
+<meta name="description" content="{DESC}">
+<meta name="keywords" content="リミー,RE:Me,Remenow,四戸美穂,人的資本,先行指標,人的資本開示,有価証券報告書,エンゲージメント,90日,6因子,離職">
+<link rel="canonical" href="https://remenow.tokyo/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remenow.tokyo/">
+<meta property="og:title" content="{TITLE}">
+<meta property="og:description" content="{DESC}">
+<meta property="og:image" content="https://remenow.tokyo/ogp.jpg">
+<meta property="og:site_name" content="リミー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{TITLE}">
+<meta name="twitter:description" content="{DESC}">
+<meta name="twitter:image" content="https://remenow.tokyo/ogp.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@graph": [
+    {{"@type": "Organization", "@id": "https://remenow.tokyo/#organization", "name": "リミー", "legalName": "{COMPANY}", "alternateName": ["RE:Me", "Remenow"], "url": "https://remenow.tokyo/", "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
+     "description": "全社員を90日ごとに6因子で測り、経営判断と人的資本開示に同じ数字を渡す「人的資本の先行指標」。",
+     "address": {{"@type": "PostalAddress", "postalCode": "170-0013", "addressRegion": "東京都", "addressLocality": "豊島区", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206", "addressCountry": "JP"}},
+     "founder": {{"@id": "https://remenow.tokyo/representative.html#person"}}, "areaServed": "JP"}},
+    {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.png", "jobTitle": "代表取締役", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
+    {{"@type": "WebSite", "url": "https://remenow.tokyo/", "name": "リミー", "inLanguage": "ja"}}
+  ]
+}}
+</script>'''
+s = re.sub(r'<head>.*?<link rel="preconnect"', '<head>\n' + head_extra + '\n<link rel="preconnect"', s, count=1, flags=re.S)
+
+# ── nav：ページリンクを追加
+s = s.replace('''      <li><a href="#trust">代表</a></li>
+      <li><a href="https://remenow.tokyo/inquiry/" class="btn btn-primary">30分個別相談</a></li>''',
+'''      <li><a href="representative.html">代表</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="#contact" class="btn btn-primary">30分個別相談</a></li>''')
+s = s.replace('<a href="/" class="logo">', '<a href="index.html" class="logo">')
+
+# ── CTA リンク
+s = s.replace('https://remenow.tokyo/inquiry/?type=whitepaper', '#whitepaper')
+s = s.replace('https://remenow.tokyo/inquiry/?type=sample', 'service.html#reports')
+s = s.replace('https://remenow.tokyo/inquiry/', '#contact')
+
+# ── 指標定義書セクション（開示セクションの直後）
+whitepaper = f'''
+<!-- 08b 指標定義書 -->
+<section id="whitepaper">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center;">
+      <div>
+        <div class="eyebrow">Whitepaper</div>
+        <h2>指標定義書 v1.0（PDF・無料）</h2>
+        <p class="lead">5指標と定期レビュー参加率・実離職率の計7指標について、定義・算定方法・限界・仮定と、有価証券報告書の記載テンプレートをまとめました。メールアドレスを入力すると、その場でダウンロードできます。</p>
+        <ul class="plain" style="font-size:14px;">
+          <li>可視化指針（改訂版）が独自指標に求める4点に沿った書式</li>
+          <li>各指標の記載テンプレート（空欄に数値を入れるだけ）</li>
+          <li>旧因子名との対応表、データ取扱の注記文</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:28px;">
+        <form id="wpForm" onsubmit="submitWhitepaper(event)">
+          <label for="wpEmail" style="display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;">メールアドレス</label>
+          <input type="email" id="wpEmail" required placeholder="example@company.co.jp" style="width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-family:inherit;outline:none;">
+          <button type="submit" id="wpBtn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px;">指標定義書を受け取る</button>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px;">ご登録のアドレスに、リミーからの案内をお送りすることがあります。いつでも配信停止できます。</p>
+        </form>
+        <div id="wpDone" style="display:none;">
+          <h3 style="font-family:'Noto Sans JP',sans-serif;font-size:16px;color:var(--ink);">ありがとうございます。</h3>
+          <p style="font-size:14px;color:var(--muted);">下のボタンからダウンロードできます。</p>
+          <a class="btn btn-primary" href="{WP_PDF}" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:14px;">指標定義書 v1.0 を開く（PDF）</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+function submitWhitepaper(e) {{
+  e.preventDefault();
+  var email = document.getElementById('wpEmail').value;
+  var btn = document.getElementById('wpBtn'); btn.disabled = true; btn.textContent = '送信中...';
+  var url = '{GAS}' + '?email=' + encodeURIComponent(email) + '&source=remenow.tokyo_whitepaper';
+  fetch(url, {{ mode: 'no-cors' }}).catch(function(){{}}).then(function(){{
+    document.getElementById('wpForm').style.display = 'none';
+    document.getElementById('wpDone').style.display = 'block';
+  }});
+}}
+</script>
+'''
+s = s.replace('<!-- 09 導入で変わること -->', whitepaper + '\n<!-- 09 導入で変わること -->')
+
+# ── 最終CTA：予約カレンダーを埋め込む
+contact_new = f'''<!-- 14 最終CTA -->
+<section id="contact" class="deep">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>まず、御社の先行指標を1枚に。</h2>
+    <p class="lead" style="color:#D9D6EE;">30分の個別相談（無料・オンライン）で、次の5点を1枚にまとめてお渡しします。ご都合の良い日時をお選びください。</p>
+    <div class="grid g2" style="max-width:760px;">
+      <ul class="plain" style="font-size:15px;">
+        <li>御社で測る対象と、導入方法</li>
+        <li>90日サイクルの運用イメージ</li>
+        <li>費用感とスケジュール</li>
+      </ul>
+      <ul class="plain" style="font-size:15px;">
+        <li>データの取り扱い範囲</li>
+        <li>活用できる補助金・助成金の候補</li>
+      </ul>
+    </div>
+    <div style="margin-top:32px;background:#fff;border-radius:8px;padding:12px;">
+      <iframe src="{BOOK_EMBED}" style="border:0;width:100%;height:680px;display:block;border-radius:6px;" title="30分個別相談の予約カレンダー" loading="lazy"></iframe>
+    </div>
+    <p style="font-size:13px;color:#BDB9D8;margin-top:12px;">カレンダーが表示されない場合は <a href="{BOOK_LINK}" target="_blank" rel="noopener" style="color:#fff;">こちら</a> から直接ご予約ください。日程が合わない方は <a href="contact.html#form" style="color:#fff;">フォーム</a> からどうぞ。</p>
+    <div class="actions">
+      <a href="{BOOK_LINK}" target="_blank" rel="noopener" class="btn btn-primary" style="background:#FFFFFF;color:var(--navy);">別ウィンドウで予約する</a>
+      <a href="#whitepaper" class="btn btn-secondary">指標定義書を受け取る</a>
+    </div>
+  </div>
+</section>
+'''
+s = re.sub(r'<!-- 14 最終CTA -->.*?</section>\n', contact_new, s, count=1, flags=re.S)
+
+# ── footer
+footer_new = f'''<footer>
+  <div class="wrap">
+    <div>
+      <img src="assets/logo_reme.png" alt="リミー（RE:Me）" style="height:30px;width:auto;display:block;margin-bottom:8px;">
+      <div>人的資本の先行指標｜開示の前に、計測を。</div>
+      <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
+      <div>代表取締役 四戸美穂　{EMAIL}</div>
+    </div>
+    <ul>
+      <li><a href="service.html">サービス内容</a></li>
+      <li><a href="news.html">最新情報</a></li>
+      <li><a href="works.html">実績</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="representative.html">代表あいさつ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="contact.html">お問い合わせ</a></li>
+      <li><a href="privacy.html">プライバシーポリシー</a></li>
+      <li><a href="terms.html">利用規約</a></li>
+      <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+    </ul>
+    <div>© 2026 {COMPANY}</div>
+  </div>
+</footer>
+'''
+s = re.sub(r'<footer>.*?</footer>\n', footer_new, s, count=1, flags=re.S)
+
+# ── 残っていた注記コメント
+s = s.replace('<!-- TODO(CEO判断): 法人名（株式会社リミー）の表記は登記確認後に差し替え -->\n', '')
+s = s.replace('リミー代表／株式会社オルタナ 人材・教育部門担当', COMPANY + ' 代表取締役／株式会社オルタナ 人材・教育部門担当')
+
+assert '#contact' in s and 'id="whitepaper"' in s and BOOK_EMBED in s
+open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(s)
+print('wrote index.html', len(s))

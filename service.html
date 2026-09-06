@@ -11,1240 +11,169 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>サービス内容｜リミー（90日サイクルの組織開発診断・人的資本開示KPI生成）</title>
-<meta name="description" content="リミーのサービス内容。90日サイクルの組織開発期間をAIで可視化し、人的資本開示KPI（エンゲージメントスコア／定着率／離職リスク等）を自動生成。代表：四戸美穂（Miho Shinohe）。">
-<meta name="keywords" content="リミー,Remenow,サービス,人的資本開示,組織開発診断,離職リスク,有報KPI,四戸美穂">
+<title>サービス内容｜リミー（90日ごとの状態計測と人的資本の先行指標）</title>
+<meta name="description" content="全社員を90日ごとに6因子で測り、経営判断と有価証券報告書に同じ数字を渡す。仕組み・6因子の根拠・レポート・5指標の定義。">
 <link rel="canonical" href="https://remenow.tokyo/service.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remenow.tokyo/service.html">
-<meta property="og:title" content="サービス内容｜リミー">
-<meta property="og:description" content="90日サイクルをAIで可視化、人的資本開示KPIを自動生成するHRテック。">
+<meta property="og:title" content="サービス内容｜リミー（90日ごとの状態計測と人的資本の先行指標）">
+<meta property="og:description" content="全社員を90日ごとに6因子で測り、経営判断と有価証券報告書に同じ数字を渡す。仕組み・6因子の根拠・レポート・5指標の定義。">
 <meta property="og:image" content="https://remenow.tokyo/ogp.jpg">
 <meta property="og:site_name" content="リミー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="サービス内容｜リミー">
-<meta name="twitter:description" content="90日サイクルをAIで可視化、人的資本開示KPIを自動生成するHRテック。">
-<meta name="twitter:image" content="https://remenow.tokyo/ogp.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "リミー｜90日サイクル 組織開発診断",
-  "provider": {
-    "@type": "Organization",
-    "name": "リミー",
-    "alternateName": ["Remenow", "Limee"],
-    "url": "https://remenow.tokyo/",
-    "founder": {
-      "@type": "Person",
-      "name": "四戸美穂",
-      "alternateName": "Miho Shinohe"
-    }
-  },
-  "description": "90日サイクルの組織開発期間をAIで可視化し、人的資本開示KPIを自動生成するHRテックサービス。",
-  "areaServed": "JP",
-  "serviceType": ["人的資本開示支援", "組織開発診断", "組織診断"]
-}
-</script>
-<style>
-
-  :root {
-    --navy: #2D2D6B;
-    --navy-dark: #1a1a45;
-    --navy-light: #3d3d8a;
-    --purple: #7B4F9E;
-    --purple-light: #9B6FBE;
-    --purple-pale: #f0e8f8;
-    --accent: #5A3F85;
-    --white: #ffffff;
-    --off-white: #f8f7fc;
-    --text-muted: #6b6b8a;
-    --border: #e0ddf0;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Noto Sans JP', sans-serif;
-    color: var(--navy);
-    background: var(--white);
-    overflow-x: hidden;
-  }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 48px;
-    height: 64px;
-    background: rgba(255,255,255,0.97);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-size: 22px;
-    font-weight: 900;
-    color: var(--navy);
-    letter-spacing: -0.5px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-  }
-
-  .nav-logo-mark { width: 32px; height: 32px; }
-
-  nav ul {
-    list-style: none;
-    display: flex;
-    gap: 28px;
-  }
-
-  nav ul a {
-    text-decoration: none;
-    font-size: 14px;
-    color: var(--navy);
-    font-weight: 500;
-    opacity: 0.7;
-    transition: opacity 0.2s;
-  }
-
-  nav ul a:hover { opacity: 1; }
-
-  .nav-cta {
-    background: var(--navy);
-    color: var(--white) !important;
-    opacity: 1 !important;
-    padding: 8px 20px;
-    border-radius: 4px;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    transition: background 0.2s !important;
-  }
-
-  .nav-cta:hover { background: var(--navy-light) !important; opacity: 1 !important; }
-
-  .nav-hamburger {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-  }
-  .nav-hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--navy);
-    border-radius: 2px;
-    transition: transform 0.25s, opacity 0.25s;
-  }
-  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .page-hero {
-    padding: 120px 48px 64px;
-    background:
-      linear-gradient(135deg, rgba(248,247,252,0.86) 0%, rgba(240,232,248,0.78) 50%, rgba(216,212,240,0.82) 100%),
-      url('img-1on1.jpg') center/cover no-repeat;
-    text-align: center;
-  }
-
-  .page-hero-tag {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--purple);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .page-hero h1 {
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 900;
-    color: var(--navy);
-    line-height: 1.3;
-    margin-bottom: 20px;
-  }
-
-  .page-hero p {
-    font-size: 16px;
-    color: var(--text-muted);
-    line-height: 1.9;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  .section { padding: 80px 48px; }
-
-  .section-inner {
-    max-width: 960px;
-    margin: 0 auto;
-  }
-
-  .section-tag {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--purple);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    font-size: clamp(24px, 3.5vw, 36px);
-    font-weight: 900;
-    color: var(--navy);
-    line-height: 1.3;
-    margin-bottom: 48px;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--navy);
-    color: var(--white);
-    text-decoration: none;
-    padding: 16px 32px;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 700;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .btn-primary:hover { background: var(--navy-light); transform: translateY(-1px); }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--purple);
-    text-decoration: none;
-    padding: 16px 20px;
-    font-size: 15px;
-    font-weight: 700;
-    border: 2px solid var(--purple);
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-
-  .btn-secondary:hover { background: var(--purple); color: var(--white); }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--navy);
-    text-decoration: none;
-    padding: 14px 28px;
-    font-size: 14px;
-    font-weight: 700;
-    border: 2px solid var(--border);
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-
-  .btn-outline:hover { border-color: var(--navy); }
-
-  footer {
-    background: var(--navy-dark);
-    color: rgba(255,255,255,0.5);
-    padding: 40px 48px;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  footer a {
-    color: rgba(255,255,255,0.6);
-    text-decoration: none;
-    margin: 0 12px;
-  }
-
-  footer a:hover { color: var(--white); }
-
-  .footer-links { margin-bottom: 12px; }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-
-  @media (max-width: 768px) {
-    nav { padding: 0 20px; }
-    .nav-hamburger { display: flex; }
-    nav ul {
-      display: none;
-      position: fixed;
-      top: 64px;
-      left: 0; right: 0;
-      background: rgba(255,255,255,0.98);
-      backdrop-filter: blur(8px);
-      flex-direction: column;
-      gap: 0;
-      padding: 8px 0 16px;
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      z-index: 99;
-    }
-    nav ul.open { display: flex; }
-    nav ul li { width: 100%; }
-    nav ul a { display: block; padding: 14px 24px; font-size: 16px; opacity: 0.85; }
-    nav ul a:hover { opacity: 1; background: rgba(45,45,107,0.05); }
-    .nav-cta { margin: 8px 24px; padding: 12px 20px; text-align: center; border-radius: 6px; }
-    .page-hero { padding: 100px 24px 48px; }
-    .section { padding: 56px 24px; }
-    footer { padding: 32px 24px; }
-  }
-
-
-  .service-hero-quote {
-    font-size: clamp(24px, 3.5vw, 40px);
-    font-weight: 900;
-    color: var(--navy);
-    line-height: 1.4;
-    text-align: center;
-    margin-bottom: 0;
-  }
-
-  .pain-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-bottom: 48px;
-  }
-
-  .pain-card {
-    background: var(--off-white);
-    border-radius: 12px;
-    padding: 28px;
-    border-left: 4px solid var(--purple);
-  }
-
-  .pain-card h3 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 10px;
-  }
-
-  .pain-card p {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.8;
-  }
-
-  .step-block {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 32px;
-    align-items: flex-start;
-    margin-bottom: 40px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .step-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-
-  .step-num-big {
-    font-size: 72px;
-    font-weight: 900;
-    color: var(--border);
-    line-height: 1;
-    font-family: 'Noto Serif JP', serif;
-    width: 80px;
-    flex-shrink: 0;
-  }
-
-  .step-block h3 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 12px;
-  }
-
-  .step-label {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--purple);
-    letter-spacing: 1px;
-    background: var(--purple-pale);
-    padding: 4px 12px;
-    border-radius: 100px;
-    margin-bottom: 12px;
-  }
-
-  .step-block p {
-    font-size: 15px;
-    color: var(--text-muted);
-    line-height: 1.9;
-  }
-
-  .effects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .effect-card {
-    background: var(--navy);
-    border-radius: 12px;
-    padding: 32px 24px;
-    color: var(--white);
-    text-align: center;
-  }
-
-  .effect-icon {
-    font-size: 36px;
-    margin-bottom: 16px;
-  }
-
-  .effect-card h3 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 12px;
-    line-height: 1.4;
-  }
-
-  .effect-card p {
-    font-size: 13px;
-    color: rgba(255,255,255,0.7);
-    line-height: 1.8;
-  }
-
-  .cta-bar {
-    background: var(--navy);
-    border-radius: 16px;
-    padding: 48px;
-    text-align: center;
-    margin-top: 64px;
-  }
-
-  .cta-bar h2 {
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--white);
-    margin-bottom: 12px;
-  }
-
-  .cta-bar p {
-    font-size: 15px;
-    color: rgba(255,255,255,0.7);
-    margin-bottom: 32px;
-    line-height: 1.8;
-  }
-
-  .cta-buttons {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .btn-white {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--white);
-    color: var(--navy);
-    text-decoration: none;
-    padding: 14px 28px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: all 0.2s;
-  }
-
-  .btn-white:hover { background: var(--off-white); transform: translateY(-1px); }
-
-  .btn-purple {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--purple);
-    color: var(--white);
-    text-decoration: none;
-    padding: 14px 28px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    transition: all 0.2s;
-  }
-
-  .btn-purple:hover { background: var(--purple-light); transform: translateY(-1px); }
-
-  /* KPI TABLE */
-  .kpi-table {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .kpi-header {
-    display: grid;
-    grid-template-columns: 1fr 48px 1fr;
-    background: var(--navy);
-    padding: 16px 28px;
-    gap: 16px;
-    align-items: center;
-  }
-
-  .kpi-col-need, .kpi-col-support {
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.5;
-  }
-
-  .kpi-header .kpi-col-need, .kpi-header .kpi-col-support {
-    color: rgba(255,255,255,0.8);
-  }
-
-  .kpi-col-arrow {
-    font-size: 20px;
-    color: var(--purple-light);
-    font-weight: 900;
-    text-align: center;
-  }
-
-  .kpi-row {
-    display: grid;
-    grid-template-columns: 1fr 48px 1fr;
-    gap: 16px;
-    padding: 28px;
-    border-top: 1px solid var(--border);
-    align-items: flex-start;
-    transition: background 0.2s;
-  }
-
-  .kpi-row:hover { background: var(--off-white); }
-
-  .kpi-row .kpi-col-arrow {
-    color: var(--purple);
-    padding-top: 28px;
-  }
-
-  .kpi-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--purple);
-    background: var(--purple-pale);
-    padding: 3px 10px;
-    border-radius: 100px;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-  }
-
-  .kpi-col-need strong, .kpi-col-support strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 8px;
-    line-height: 1.5;
-  }
-
-  .kpi-col-need p, .kpi-col-support p {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.8;
-  }
-
-  .kpi-col-support {
-    background: rgba(123,79,158,0.04);
-    border-radius: 8px;
-    padding: 16px;
-    border-left: 3px solid var(--purple-light);
-  }
-
-  @media (max-width: 768px) {
-    .pain-grid { grid-template-columns: 1fr; }
-    .effects-grid { grid-template-columns: 1fr; }
-    .step-block { grid-template-columns: 1fr; gap: 8px; }
-    .step-num-big { font-size: 48px; }
-    .cta-bar { padding: 32px 24px; }
-    .kpi-header { grid-template-columns: 1fr; }
-    .kpi-header .kpi-col-arrow { display: none; }
-    .kpi-row { grid-template-columns: 1fr; gap: 12px; }
-    .kpi-row .kpi-col-arrow { display: none; }
-  }
-
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')"><img src="limee_logo.jpg" alt="リミー" style="height:40px; width:auto; display:block;"></a>
-  <button class="nav-hamburger" id="navHamburger" aria-label="メニューを開く" onclick="(function(){var btn=document.getElementById('navHamburger');var ul=document.getElementById('navMenu');btn.classList.toggle('open');ul.classList.toggle('open');})()"><span></span><span></span><span></span></button>
-  <ul id="navMenu">
-    <li><a href="index.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">ホーム</a></li>
-    <li><a href="service.html" style="opacity:1; font-weight:700;" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">サービス内容</a></li>
-    <li><a href="news.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">最新情報</a></li>
-    <li><a href="works.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">実績</a></li>
-    <li><a href="faq.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">よくある質問</a></li>
-    <li><a href="representative.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">代表あいさつ</a></li>
-    <li><a href="company.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">会社概要</a></li>
-    <li><a href="contact.html" class="nav-cta" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">お問い合わせ</a></li>
-  </ul>
+<nav class="site">
+  <div class="wrap">
+    <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+    <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <ul id="navMenu">
+      <li><a href="service.html">サービス内容</a></li>
+      <li><a href="news.html">最新情報</a></li>
+      <li><a href="works.html">実績</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="representative.html">代表あいさつ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="contact.html#book" class="btn btn-primary">30分個別相談</a></li>
+    </ul>
+  </div>
 </nav>
+<div class="page-hero"><div class="wrap"><div class="eyebrow">SERVICE</div><h1>先に測る。本人に返す。90日で確かめる。</h1><p>全社員を90日ごとに6因子で測り、辞める予兆と活躍の度合いを、経営判断にも有価証券報告書にも同じ数字で使える形にします。</p></div></div>
 
-
-<!-- PAGE HERO -->
-<div class="page-hero">
-  <div class="page-hero-tag">SERVICE</div>
-  <h1 class="service-hero-quote">「辞めます」と言われてからでは、<br>もう遅い。</h1>
-</div>
-
-<!-- HERO VISUAL -->
-<div style="width:100%; padding:48px; background:linear-gradient(135deg, #f0e8f8 0%, #e8e4f5 100%); display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
-  <div style="background:white; border-radius:16px; padding:28px 32px; box-shadow:0 8px 32px rgba(45,45,107,0.12); min-width:200px; text-align:center;">
-    <div style="font-size:11px; font-weight:700; color:#7B4F9E; letter-spacing:1.5px; margin-bottom:12px;">STEP 1</div>
-    <div style="font-size:36px; margin-bottom:8px;">📱</div>
-    <div style="font-size:14px; font-weight:700; color:#2D2D6B;">月2回・10分の<br>AI診断</div>
-  </div>
-  <div style="display:flex; align-items:center; font-size:24px; color:#9B6FBE; font-weight:900;">→</div>
-  <div style="background:#2D2D6B; border-radius:16px; padding:28px 32px; box-shadow:0 8px 32px rgba(45,45,107,0.2); min-width:200px; text-align:center;">
-    <div style="font-size:11px; font-weight:700; color:#9B6FBE; letter-spacing:1.5px; margin-bottom:12px;">STEP 2</div>
-    <div style="font-size:36px; margin-bottom:8px;">📊</div>
-    <div style="font-size:14px; font-weight:700; color:white;">6軸で離職リスクを<br>可視化</div>
-  </div>
-  <div style="display:flex; align-items:center; font-size:24px; color:#9B6FBE; font-weight:900;">→</div>
-  <div style="background:white; border-radius:16px; padding:28px 32px; box-shadow:0 8px 32px rgba(45,45,107,0.12); min-width:200px; text-align:center;">
-    <div style="font-size:11px; font-weight:700; color:#7B4F9E; letter-spacing:1.5px; margin-bottom:12px;">STEP 3</div>
-    <div style="font-size:36px; margin-bottom:8px;">💬</div>
-    <div style="font-size:14px; font-weight:700; color:#2D2D6B;">管理者へ具体的な<br>アドバイス</div>
-  </div>
-  <div style="display:flex; align-items:center; font-size:24px; color:#9B6FBE; font-weight:900;">→</div>
-  <div style="background:#2D2D6B; border-radius:16px; padding:28px 32px; box-shadow:0 8px 32px rgba(45,45,107,0.2); min-width:200px; text-align:center;">
-    <div style="font-size:11px; font-weight:700; color:#9B6FBE; letter-spacing:1.5px; margin-bottom:12px;">STEP 4</div>
-    <div style="font-size:36px; margin-bottom:8px;">📈</div>
-    <div style="font-size:14px; font-weight:700; color:white;">人的資本開示の<br>5つのKPI</div>
-  </div>
-</div>
-
-<!-- POSITIONING -->
-<section class="section" style="background:linear-gradient(135deg,#f8f7fc 0%,#eef2ff 100%);">
-  <div class="section-inner" style="max-width:880px;">
-    <div class="section-tag" style="text-align:center;">FOR LISTED COMPANIES</div>
-    <h2 class="section-title" style="text-align:center;margin-bottom:36px;">開示の前に、<br>まず"計測"から。</h2>
-
-    <!-- 主軸メッセージ -->
-    <div style="background:#fff;border-radius:16px;padding:32px 36px;margin-bottom:18px;border-left:4px solid var(--navy);box-shadow:0 4px 16px rgba(45,45,107,0.08);">
-      <p style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:2px;margin:0 0 12px;">リミーが担うこと</p>
-      <p style="font-size:17px;line-height:1.9;color:var(--navy);font-weight:700;margin:0;">
-        リミーは、<strong>90日サイクルの"変化"を計測し、人的資本KPIとして残す</strong>サービスです。<br>
-        人的資本開示が義務化された上場企業で、<strong>「開示すべき数字が現場に無い」</strong>という課題を、仕組みで解決します。
-      </p>
-    </div>
-
-    <!-- 境界線 -->
-    <div style="background:#fff8e1;border-radius:16px;padding:24px 32px;margin-bottom:18px;border-left:4px solid #f59e0b;">
-      <p style="font-size:11px;font-weight:800;color:#a16207;letter-spacing:2px;margin:0 0 8px;">やらないこと</p>
-      <p style="font-size:14px;line-height:1.9;color:#78350f;margin:0;">
-        私たちは<strong>「人と組織の可視化と定着」</strong>、そこだけに専念します。<br>
-        財務・監査・制度設計そのものには立ち入りません。
-      </p>
-    </div>
-
-    <!-- 信頼の根拠 -->
-    <div style="background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 60%,var(--navy-light) 100%);border-radius:16px;padding:32px 36px;color:#fff;box-shadow:0 10px 30px rgba(26,26,69,0.18);">
-      <p style="font-size:11px;font-weight:800;color:#a8d8ff;letter-spacing:2px;margin:0 0 12px;">なぜリミーに任せられるのか</p>
-      <h3 style="font-size:22px;font-weight:800;margin:0 0 18px;line-height:1.5;">「人への投資」を、数字で語れる仕組みに。</h3>
-      <p style="font-size:14px;line-height:1.9;color:rgba(255,255,255,0.92);margin:0;">
-        感覚のマネジメントでは、開示できる数字は残りません。<br>
-        リミーは、上場企業で<strong>KPI設計・業務標準化</strong>を担ってきた代表が設計。<br>
-        有報開示で問われる人的資本まわりを、<strong>仕組みで動くKPI</strong>にして残します。
-      </p>
-    </div>
-
-
-  </div>
-</section>
-
-<!-- PROBLEM SECTION -->
-<section class="section">
-  <div class="section-inner">
-    <div style="margin-bottom:40px;border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(45,45,107,0.15);position:relative;aspect-ratio:16/6;">
-      <img src="img-1on1.jpg" alt="思案するマネージャー・1on1の場面" style="width:100%;height:100%;object-fit:cover;display:block;">
-      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,26,69,0.35) 0%,transparent 50%,rgba(123,79,158,0.3) 100%);"></div>
-    </div>
-    <div class="section-tag">PROBLEM</div>
-    <h2 class="section-title">このような組織の痛みを<br>放置していませんか？</h2>
-    <div class="pain-grid">
-      <div class="pain-card reveal reveal-delay-1">
-        <div style="width:64px;height:64px;background:linear-gradient(135deg,#2D2D6B,#7B4F9E);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 4px 12px rgba(45,45,107,0.2);">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 4h14l-2 16H7L5 4z"/>
-            <line x1="9" y1="9" x2="9.01" y2="9"/>
-            <line x1="15" y1="9" x2="15.01" y2="9"/>
-            <path d="M8 15c0-1.5 1.5-3 4-3"/>
-          </svg>
-        </div>
-        <h3>穴の空いたバケツ</h3>
-        <p>採用しても、それ以上のスピードで人が辞めていく。採用コストが利益を食い続ける負のサイクル。</p>
-      </div>
-      <div class="pain-card reveal reveal-delay-2">
-        <div style="width:64px;height:64px;background:linear-gradient(135deg,#3d3d8a,#9B6FBE);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 4px 12px rgba(45,45,107,0.2);">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <line x1="3" y1="9" x2="21" y2="9"/>
-            <circle cx="12" cy="15" r="2.5"/>
-          </svg>
-        </div>
-        <h3>現場のブラックボックス化</h3>
-        <p>店長に任せきりでスタッフの本音が社長まで届かない。問題が表面化してから気づく繰り返し。</p>
-      </div>
-      <div class="pain-card reveal reveal-delay-3">
-        <div style="width:64px;height:64px;background:linear-gradient(135deg,#1a1a45,#3d3d8a);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 4px 12px rgba(45,45,107,0.2);">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/>
-            <line x1="16" y1="17" x2="8" y2="17"/>
-            <polyline points="10 9 9 9 8 9"/>
-          </svg>
-        </div>
-        <h3>「突然」の退職届</h3>
-        <p>昨日まで普通に働いていたスタッフから、突然辞表を出される。サインを見逃していただけ。</p>
-      </div>
-      <div class="pain-card reveal reveal-delay-4">
-        <div style="width:64px;height:64px;background:linear-gradient(135deg,#7B4F9E,#2D2D6B);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 4px 12px rgba(45,45,107,0.2);">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2v6"/>
-            <circle cx="12" cy="14" r="6"/>
-            <path d="M9 14h6M12 11v6"/>
-            <path d="M5 22l2-2M19 22l-2-2"/>
-          </svg>
-        </div>
-        <h3>教育コストの浪費</h3>
-        <p>育った頃に辞められ、ゼロから教え直す日々を繰り返している。ノウハウが組織に蓄積されない。</p>
-      </div>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>回答10分。あとは自動で届きます。</h2>
+    <p class="lead">人事の手作業はありません。増える仕事は、招待メールを送ることだけです。</p>
+    <div class="grid g4">
+      <div class="card"><h3>1. 企業登録・従業員招待</h3><p>会社名とメールを入れると専用URLが発行されます。従業員は氏名とメールを入れるだけで招待メールが届きます。</p></div>
+      <div class="card"><h3>2. 30問に回答（約10分）</h3><p>スマホ・PCから。90日ごとに同じ設問で測るため、変化が読めます。設問は状態を聞くもので、感情の告白ではありません。</p></div>
+      <div class="card"><h3>3. レポート自動配信</h3><p>本人向けと管理者向け、2種類のレポートが回答直後に届きます。管理者には「今日使える声かけ」が付きます。</p></div>
+      <div class="card"><h3>4. KPIが蓄積</h3><p>ダッシュボードに5指標が蓄積。毎月1日・15日のチームレポート、月2回のアクションチェックも自動です。</p></div>
     </div>
   </div>
 </section>
-
-<!-- PDCA CYCLE -->
-<section class="section" style="background:#fff;">
-  <div class="section-inner" style="max-width:1040px;">
-    <div class="section-tag" style="text-align:center;">PDCA CYCLE</div>
-    <h2 class="section-title" style="text-align:center;margin-bottom:16px;">AIが人的資本経営の<br>PDCAを回す。</h2>
-    <p style="text-align:center;font-size:15px;color:var(--text-muted);line-height:1.9;margin-bottom:48px;">
-      Plan → Do → Check → Act を継続的に回し、人的資本経営を実現します。
-    </p>
-
-    <div class="pdca-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;">
-
-      <!-- P -->
-      <div style="background:#fff;border-radius:16px;padding:24px 20px;box-shadow:0 6px 20px rgba(45,45,107,0.10);border-top:4px solid #5A8A5A;">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-          <div style="width:44px;height:44px;border-radius:50%;background:#5A8A5A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0;">P</div>
-          <div>
-            <div style="font-size:11px;font-weight:800;color:#5A8A5A;letter-spacing:1px;">Plan</div>
-            <div style="font-size:14px;font-weight:800;color:var(--navy);line-height:1.4;">AI診断</div>
-          </div>
-        </div>
-        <p style="font-size:12px;color:var(--text-muted);line-height:1.7;margin:0 0 12px;">90日サイクル診断</p>
-        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:#5A8A5A;border-radius:50%;"></span>6因子モデルで個人の状態を診断</li>
-        </ul>
-      </div>
-
-      <!-- D -->
-      <div style="background:#fff;border-radius:16px;padding:24px 20px;box-shadow:0 6px 20px rgba(45,45,107,0.10);border-top:4px solid #D97A3E;">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-          <div style="width:44px;height:44px;border-radius:50%;background:#D97A3E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0;">D</div>
-          <div>
-            <div style="font-size:11px;font-weight:800;color:#D97A3E;letter-spacing:1px;">Do</div>
-            <div style="font-size:14px;font-weight:800;color:var(--navy);line-height:1.4;">レポート配信</div>
-          </div>
-        </div>
-        <p style="font-size:12px;color:var(--text-muted);line-height:1.7;margin:0 0 12px;">本人・管理者へ</p>
-        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:#D97A3E;border-radius:50%;"></span>本人へAIレポート／自己理解と行動変容を支援</li>
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:#D97A3E;border-radius:50%;"></span>管理者へAIレポート／1on1・マネジメント施策を支援</li>
-        </ul>
-      </div>
-
-      <!-- C -->
-      <div style="background:#fff;border-radius:16px;padding:24px 20px;box-shadow:0 6px 20px rgba(45,45,107,0.10);border-top:4px solid var(--navy);">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-          <div style="width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0;">C</div>
-          <div>
-            <div style="font-size:11px;font-weight:800;color:var(--navy);letter-spacing:1px;">Check</div>
-            <div style="font-size:14px;font-weight:800;color:var(--navy);line-height:1.4;">改善アクション</div>
-          </div>
-        </div>
-        <p style="font-size:12px;color:var(--text-muted);line-height:1.7;margin:0 0 12px;">1on1・施策実行</p>
-        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy);border-radius:50%;"></span>1on1での対話</li>
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy);border-radius:50%;"></span>フォロー施策の実施</li>
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy);border-radius:50%;"></span>組織・制度の改善</li>
-        </ul>
-      </div>
-
-      <!-- A -->
-      <div style="background:#fff;border-radius:16px;padding:24px 20px;box-shadow:0 6px 20px rgba(45,45,107,0.10);border-top:4px solid #7A9080;">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-          <div style="width:44px;height:44px;border-radius:50%;background:#7A9080;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0;">A</div>
-          <div>
-            <div style="font-size:11px;font-weight:800;color:#7A9080;letter-spacing:1px;">Act</div>
-            <div style="font-size:14px;font-weight:800;color:var(--navy);line-height:1.4;">人的資本KPIを改善</div>
-          </div>
-        </div>
-        <p style="font-size:12px;color:var(--text-muted);line-height:1.7;margin:0 0 12px;">PDCAを継続</p>
-        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:#7A9080;border-radius:50%;"></span>定着率・活躍の向上</li>
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:#7A9080;border-radius:50%;"></span>離職リスクの低減</li>
-          <li style="font-size:12px;color:var(--navy);line-height:1.6;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:#7A9080;border-radius:50%;"></span>人的資本開示へ活用</li>
-        </ul>
-      </div>
-
+<section class="soft" id="reports">
+  <div class="wrap">
+    <div class="eyebrow">Reports</div>
+    <h2>誰に、何が届くか。</h2>
+    <div class="grid g3" style="align-items:start;">
+      <figure><img class="frame" src="assets/mock_phone.svg" alt="診断画面のイメージ"><figcaption><strong>本人</strong>　回答直後に本人向けレポート。6因子の現在地と、自分でできる次の一歩。個人の結果は本人と直属の管理者のみ。</figcaption></figure>
+      <figure><img class="frame" src="assets/mock_report.svg" alt="管理者向けレポートのイメージ"><figcaption><strong>管理者</strong>　要注視ラベル、放置した場合の見立て、今日使える声かけ。設問ごとの回答は共有されません。</figcaption></figure>
+      <figure><img class="frame" src="assets/mock_dashboard.svg" alt="ダッシュボードのイメージ"><figcaption><strong>経営・人事</strong>　5指標・推移・部署別。集計値のみ。回答者5名未満の区分は表示しません。</figcaption></figure>
     </div>
-
-    <div style="text-align:center;margin-top:32px;font-size:15px;color:var(--navy);font-weight:700;letter-spacing:0.5px;">
-      Plan → Do → Check → Act を継続的に回し、<span style="color:var(--purple);">人的資本経営</span>を実現します。
-    </div>
+    <p class="src">画面イメージ。数値は表示例です。</p>
   </div>
-
-  <style>
-    @media (max-width:960px){ .pdca-grid{grid-template-columns:repeat(2,1fr) !important;} }
-    @media (max-width:520px){ .pdca-grid{grid-template-columns:1fr !important;} }
-  </style>
 </section>
-
-<!-- HOW IT WORKS -->
-<section class="section" style="background: var(--off-white);">
-  <div class="section-inner">
-    <div class="section-tag">HOW IT WORKS</div>
-    <h2 class="section-title">リミーの4つの武器</h2>
-
-    <div class="step-block reveal">
-      <div class="step-num-big">01</div>
+<section id="factors">
+  <div class="wrap">
+    <div class="eyebrow">Six factors</div>
+    <h2>辞めないか、だけでは足りない。</h2>
+    <p class="lead">負担（JD-Rモデル）と働きがい（UWES）を重ねて、初めて「無理なく活躍できているか」が分かります。</p>
+    <div class="grid g2" style="align-items:center;">
+      <figure><img class="frame" src="assets/fig_6factors.png" alt="6因子モデル（3Ps＋WAT）"></figure>
+      <div style="border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:20px 22px;">
+        <div class="eyebrow" style="margin-bottom:8px;">厚生労働省が採用した枠組み</div>
+        <p style="font-size:15px;"><strong>厚生労働省『令和元年版 労働経済の分析』</strong>が働き方を論じる枠組みとして採用したJD-Rモデルを土台にしています。国のストレスチェック（新職業性ストレス簡易調査票）と同じ考え方です。そこに、30か国以上で妥当性が検証された働きがいの尺度 UWES を重ねました。</p>
+      </div>
+    </div>
+    <div class="tablewrap" style="margin-top:32px;">
+      <table>
+        <tr><th>因子</th><th>測っていること</th><th>主な理論的根拠</th></tr>
+        <tr><td><strong>Purpose</strong>（パーパスの理解度）</td><td>組織が何を目指しているかを理解しているか</td><td>自己決定理論（Deci &amp; Ryan, 2000）／UWES</td></tr>
+        <tr><td><strong>Workload</strong>（業務負荷）</td><td>業務の量と負荷が、続けられる範囲に収まっているか</td><td>JD-Rモデル（Demerouti, Bakker, Nachreiner &amp; Schaufeli, 2001）</td></tr>
+        <tr><td><strong>Adaptability</strong>（業務適応力）</td><td>自らの業務に適応しているか</td><td>組織社会化理論（Bauer et al., 2007）</td></tr>
+        <tr><td><strong>Psychological Safety</strong>（心理的安全性）</td><td>安心して意見を出せる関係性にあるか</td><td>Edmondson (1999)</td></tr>
+        <tr><td><strong>Team Sharing</strong>（組織との共有度）</td><td>組織と自らのミッションを同軸化できているか</td><td>Gallup Q12／社会的サポート理論（Cohen &amp; Wills, 1985）</td></tr>
+        <tr><td><strong>Personal Transformation</strong>（行動変容）</td><td>自己変革に向けての意識と行動は伴っているか</td><td>離脱行動モデル（Hanisch &amp; Hulin, 1990）＋リミー独自設計</td></tr>
+        <tr><td><strong>継続定着意思</strong>（アウトカム）</td><td>「ここで続けたい」という意思。6因子の結果として現れる</td><td>離職意図モデル（Mobley, 1977／Tett &amp; Meyer, 1993）</td></tr>
+      </table>
+    </div>
+    <figure style="margin-top:28px;"><img class="frame" src="assets/fig_jdr_uwes.svg" alt="JD-Rモデル × UWES"><figcaption>負荷と資源を分けて見るJD-Rモデルと、働きがいを測るUWES。2つを重ねて6因子にしています。</figcaption></figure>
+    <p class="src">出所：厚生労働省『令和元年版 労働経済の分析』第2-(3)-8図／Schaufeli et al., Work Engagement: A meta-Analysis Using the JD-R Model／UWES-9 validation, Scientific Reports 2025</p>
+  </div>
+</section>
+<section class="soft" id="kpi">
+  <div class="wrap">
+    <div class="eyebrow">Disclosure</div>
+    <h2>同じ数字が、有価証券報告書に載る。</h2>
+    <p class="lead">5つの指標には、定義・算定方法・限界・仮定を付けた「指標定義書」が付きます。人的資本可視化指針（改訂版）が独自指標に求める要件に、最初から合わせてあります。</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th>指標</th><th>定義</th><th>対応する開示領域（ISO 30414 など）</th></tr>
+        <tr><td>① エンゲージメントスコア</td><td>6因子の平均（1〜5点）</td><td>Engagement／人材版伊藤レポート2.0「従業員エンゲージメント」</td></tr>
+        <tr><td>② 定着率</td><td>継続定着意思3.5以上の割合。実離職率と併記して突合</td><td>Retention／離職率の先行指標</td></tr>
+        <tr><td>③ マネジメントアクション実施率</td><td>推奨アクションの実施割合（管理者の自己申告）</td><td>Leadership／プロセス指標</td></tr>
+        <tr><td>④ 早期離職リスク検知率</td><td>要注視に該当する割合（低いほど良い）</td><td>Workforce Health &amp; Safety／先行指標</td></tr>
+        <tr><td>⑤ 職場環境スコア</td><td>心理的安全性・組織との共有度の平均</td><td>Organizational Culture／「心理的安全性」</td></tr>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:28px;align-items:start;">
+      <figure><img class="frame" src="assets/mock_document.svg" alt="有価証券報告書の記載イメージ"><figcaption>「記載用テキストをコピー」で、表示中の期間の数値がこの形の文章になります。数値は表示例。</figcaption></figure>
       <div>
-        <div class="step-label">STEP1 ── 予見</div>
-        <h3>10分で完了する「AI心理診断」</h3>
-        <p>現場に負担はかけません。スタッフは月に一度、スマホで数問の質問に答えるだけ。AIが「心のガソリン残量」を分析し、離職リスクがあるスタッフを自動でリストアップします。</p>
-      </div>
-    </div>
-
-    <div class="step-block reveal">
-      <div class="step-num-big">02</div>
-      <div>
-        <div class="step-label">STEP2 ── 可視化</div>
-        <h3>6つの因子で「辞める理由」を特定</h3>
-        <p>「業務負荷」「業務適応」「関係性の共有度」「関係性の心理的安全性」「自己調整感」「行動の変化」の6因子と、アウトカム指標「継続定着意思」をAIがスコア化。「なぜ、あの人はやる気を失っているのか」が、データとして客観的にわかります。</p>
-      </div>
-    </div>
-
-    <div class="step-block reveal">
-      <div class="step-num-big">03</div>
-      <div>
-        <div class="step-label">STEP3 ── 実行</div>
-        <h3>管理者へ「具体的なセリフ」を指示</h3>
-        <p>リミーは、店長や管理者に「今、その部下に掛けるべき具体的な一言」をアドバイス。経験の浅い管理者でも、データに基づいた的確なフォローが可能になり、組織全体のマネジメント能力を底上げします。</p>
-      </div>
-    </div>
-
-    <div class="step-block reveal">
-      <div class="step-num-big">04</div>
-      <div>
-        <div class="step-label">STEP4 ── 開示</div>
-        <h3>人的資本開示KPIへ自動変換</h3>
-        <p>蓄積された診断データを<strong>エンゲージメントスコア推移／定着率／マネジメントアクション実施率／早期離職リスク検知率／関係性スコア</strong>の5指標に自動集計。<strong>有価証券報告書・統合報告書・ESGレポート</strong>にそのまま記載できる形式で出力します。「人への投資」を経営として証明する、リミー最大の武器です。</p>
+        <p style="font-size:15px;">ISO 30414 は各指標の対応領域を定義書に記載します（「準拠」の認証を主張するものではありません）。「SSBJ基準に準拠」とも書きません。書けるのは開示要素へのマッピングまでです。</p>
+        <p style="margin-top:14px;"><a class="btn btn-secondary" href="index.html#whitepaper">指標定義書（PDF）を受け取る</a></p>
       </div>
     </div>
   </div>
 </section>
-
-<!-- DIAGNOSIS DESIGN -->
-<section class="section" style="background:var(--off-white);">
-  <div class="section-inner">
-    <div style="margin-bottom:40px;border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(45,45,107,0.15);position:relative;aspect-ratio:16/6;">
-      <img src="img-jp-1on1.jpg" alt="1on1ミーティングで対話するシーン" style="width:100%;height:100%;object-fit:cover;display:block;">
-      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,26,69,0.3) 0%,transparent 50%,rgba(123,79,158,0.25) 100%);"></div>
-    </div>
-    <div class="section-tag">DIAGNOSIS DESIGN</div>
-    <h2 class="section-title">なぜ、この6因子なのか？</h2>
-    <p style="font-size:15px;color:var(--text-muted);line-height:1.9;margin-bottom:36px;">
-      リミーの診断軸は思いつきではなく、<strong style="color:var(--navy);">国内外の組織心理学・組織行動論の研究知見</strong>をもとに設計されています。<br>
-      90日サイクルに焦点を当てたとき「定着・成長」を予測する変数として何が必要か——JD-Rモデル・組織社会化理論・心理的安全性研究・自己決定理論・離職意図モデルなどを統合し、日本の職場文脈に合わせて再設計したのが、この<strong style="color:var(--navy);">6因子＋アウトカム1因子</strong>の構造です。
-    </p>
-
-    <!-- 科学的根拠：JD-R × UWES → 独自6因子 -->
-    <div style="background:linear-gradient(135deg,#f8f7fc 0%,#f0e8f8 100%);border-radius:16px;padding:32px 28px;margin-bottom:48px;">
-      <div style="text-align:center;font-size:12px;font-weight:800;color:var(--purple);letter-spacing:2px;margin-bottom:24px;">SCIENTIFIC FOUNDATION ── 科学的根拠に基づいた設計</div>
-      <div class="jdr-uwes-grid" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:stretch;">
-
-        <div style="background:#fff;border-radius:12px;padding:22px 20px;box-shadow:0 4px 14px rgba(45,45,107,0.08);">
-          <div style="font-size:22px;margin-bottom:10px;">🌱</div>
-          <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px;">JD-Rモデル</div>
-          <p style="font-size:12px;color:var(--text-muted);line-height:1.7;margin:0;">職場環境のストレスとリソースが、行動や意欲・パフォーマンスにどう影響するかを説明する理論。</p>
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--purple);">×</div>
-
-        <div style="background:#fff;border-radius:12px;padding:22px 20px;box-shadow:0 4px 14px rgba(45,45,107,0.08);">
-          <div style="font-size:22px;margin-bottom:10px;">💗</div>
-          <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px;">UWES</div>
-          <p style="font-size:12px;color:var(--text-muted);line-height:1.7;margin:0;">世界的に信頼される<strong>エンゲージメント測定尺度</strong>（Utrecht Work Engagement Scale）。</p>
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--purple);">→</div>
-
-        <div style="background:linear-gradient(135deg,var(--navy) 0%,var(--purple) 100%);border-radius:12px;padding:22px 20px;color:#fff;box-shadow:0 6px 18px rgba(45,45,107,0.20);">
-          <div style="font-size:22px;margin-bottom:10px;">📋</div>
-          <div style="font-size:15px;font-weight:800;margin-bottom:8px;">独自の6因子モデル</div>
-          <p style="font-size:12px;color:rgba(255,255,255,0.92);line-height:1.7;margin:0;">これらを参考に、<strong>人的資本経営に必要な視点</strong>で再構成したリミー独自の設計。</p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- インプット6因子 -->
-    <div style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:2px;margin-bottom:14px;">INPUT — インプット6因子（先行指標）</div>
-    <div class="factor-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:48px;">
-
-      <div style="background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 2px 10px rgba(45,45,107,0.08);border-left:4px solid var(--navy);">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:1px;">A</span><strong style="font-size:16px;color:var(--navy);">業務負荷</strong></div>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0 0 14px;">仕事量と時間的圧力。過大だと燃え尽き、過小だと意欲低下を招く。</p>
-        <p style="font-size:11px;color:var(--navy-light);line-height:1.7;margin:0;border-top:1px solid #e5e3ee;padding-top:10px;">出典：<strong>JD-R モデル</strong>（Demerouti, Bakker, Nachreiner, &amp; Schaufeli, 2001, <em>Journal of Applied Psychology</em>）</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 2px 10px rgba(45,45,107,0.08);border-left:4px solid var(--navy);">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:1px;">B</span><strong style="font-size:16px;color:var(--navy);">業務適応</strong></div>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0 0 14px;">業務内容を理解し、優先順位を自分で組み立てられる感覚。新人定着の中核変数。</p>
-        <p style="font-size:11px;color:var(--navy-light);line-height:1.7;margin:0;border-top:1px solid #e5e3ee;padding-top:10px;">出典：<strong>組織社会化理論</strong>（Bauer, Bodner, Erdogan, Truxillo, &amp; Tucker, 2007, <em>Journal of Applied Psychology</em>）</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 2px 10px rgba(45,45,107,0.08);border-left:4px solid var(--navy);">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:1px;">C</span><strong style="font-size:16px;color:var(--navy);">関係性の共有度</strong></div>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0 0 14px;">同僚・上司との接点と、相談しやすさ。雑談・業務外の会話も含む。</p>
-        <p style="font-size:11px;color:var(--navy-light);line-height:1.7;margin:0;border-top:1px solid #e5e3ee;padding-top:10px;">出典：<strong>Gallup Q12</strong>／社会的サポート理論（Cohen &amp; Wills, 1985, <em>Psychological Bulletin</em>）</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 2px 10px rgba(45,45,107,0.08);border-left:4px solid var(--navy);">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:1px;">D</span><strong style="font-size:16px;color:var(--navy);">関係性の心理的安全性</strong></div>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0 0 14px;">本音で発言・質問・反対意見を出せる安心感。学習行動とイノベーションの土台。</p>
-        <p style="font-size:11px;color:var(--navy-light);line-height:1.7;margin:0;border-top:1px solid #e5e3ee;padding-top:10px;">出典：<strong>Edmondson (1999)</strong> <em>Administrative Science Quarterly</em>「Psychological Safety and Learning Behavior in Work Teams」</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 2px 10px rgba(45,45,107,0.08);border-left:4px solid var(--navy);">
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:1px;">E</span><strong style="font-size:16px;color:var(--navy);">自己調整感</strong></div>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0 0 14px;">自分の気持ち・コンディションを整える感覚。心の余白＝介入優先度の高い軸。</p>
-        <p style="font-size:11px;color:var(--navy-light);line-height:1.7;margin:0;border-top:1px solid #e5e3ee;padding-top:10px;">出典：<strong>自己決定理論 (SDT)</strong>（Deci &amp; Ryan, 2000, <em>Psychological Inquiry</em>）／自己効力感（Bandura, 1977）</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:24px 22px;box-shadow:0 2px 10px rgba(45,45,107,0.10);border-left:4px solid var(--navy-light);position:relative;">
-        <div style="position:absolute;top:14px;right:14px;background:var(--navy-light);color:#fff;font-size:9px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:99px;">独自指標</div>
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;"><span style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:1px;">F</span><strong style="font-size:16px;color:var(--navy);">行動の変化</strong></div>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0 0 14px;">遅刻・連絡減・指示待ち化など、離脱前の<strong>早期行動シグナル</strong>。市場の他HRテックにない、リミー独自の早期警告指標。</p>
-        <p style="font-size:11px;color:var(--navy-light);line-height:1.7;margin:0;border-top:1px solid #e5e3ee;padding-top:10px;">出典：<strong>離脱行動モデル</strong>（Hanisch &amp; Hulin, 1990, <em>Journal of Vocational Behavior</em>）+ リミー独自設計</p>
-      </div>
-
-    </div>
-
-    <!-- アウトカム1因子 -->
-    <div style="font-size:11px;font-weight:800;color:var(--navy-light);letter-spacing:2px;margin-bottom:14px;">OUTCOME — アウトカム指標（結果指標）</div>
-    <div style="background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 60%,var(--navy-light) 100%);border-radius:14px;padding:28px;color:#fff;margin-bottom:48px;box-shadow:0 6px 20px rgba(26,26,69,0.18);">
-      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px;"><span style="font-size:11px;font-weight:800;color:#a8d8ff;letter-spacing:1px;">G</span><strong style="font-size:18px;color:#fff;">継続定着意思</strong></div>
-      <p style="font-size:14px;color:rgba(255,255,255,0.92);line-height:1.9;margin:0 0 14px;">「ここで続けたい」「成長を描ける」という主観的意欲。6因子の効果が結実したかを測る<strong>結果指標</strong>。実離職率の<strong>先行指標</strong>として機能します。</p>
-      <p style="font-size:11px;color:#a8d8ff;line-height:1.7;margin:0;border-top:1px solid rgba(255,255,255,0.18);padding-top:10px;">出典：<strong>離職意図モデル</strong>（Mobley, 1977, <em>Journal of Applied Psychology</em>／Tett &amp; Meyer, 1993, <em>Personnel Psychology</em>）</p>
-    </div>
-
-    <!-- 実務・政策フレームワーク -->
-    <div style="background:#fff;border-radius:14px;padding:28px 30px;border:1.5px solid #d6d4e8;">
-      <div style="font-size:11px;font-weight:800;color:var(--navy);letter-spacing:2px;margin-bottom:12px;">FRAMEWORK ALIGNMENT</div>
-      <h3 style="font-size:17px;color:var(--navy);margin:0 0 14px;font-weight:800;">実務・政策フレームワークとの整合</h3>
-      <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin:0 0 16px;">6因子＋アウトカム1因子は、人的資本開示で参照される主要な政策ガイドラインの考え方とも整合しています。</p>
-      <ul style="margin:0;padding-left:20px;font-size:13px;color:var(--navy);line-height:2;">
-        <li><strong>経済産業省「人材版伊藤レポート 2.0」</strong>（2022年5月）— 人材戦略を経営戦略と接続するための実践指針</li>
-        <li><strong>内閣官房「人的資本可視化指針」</strong>（2022年8月）— 上場企業の有報開示で参照される項目群</li>
-      </ul>
-    </div>
-
-  </div>
-
-  <style>
-    @media (max-width: 720px) {
-      .factor-grid { grid-template-columns: 1fr !important; }
-      .jdr-uwes-grid { grid-template-columns: 1fr !important; }
-      .jdr-uwes-grid > div:nth-child(2), .jdr-uwes-grid > div:nth-child(4) { transform: rotate(90deg); padding: 4px 0; }
-    }
-  </style>
-</section>
-
-<!-- 3 OUTPUTS -->
-<section class="section" style="background:#fff;">
-  <div class="section-inner">
-    <div class="section-tag" style="text-align:center;">3 OUTPUTS</div>
-    <h2 class="section-title" style="text-align:center;margin-bottom:16px;">AI診断で得られる<br>3つのアウトプット</h2>
-    <p style="text-align:center;font-size:15px;color:var(--text-muted);line-height:1.9;margin-bottom:48px;">
-      本人・管理者・組織の3つの視点で、<strong style="color:var(--navy);">誰が何をすべきか</strong>が具体的に見えるレポートを提供します。
-    </p>
-
-    <div class="outputs-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
-
-      <!-- ① 本人AIレポート -->
-      <div style="background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 6px 20px rgba(45,45,107,0.10);border-top:4px solid var(--purple);display:flex;flex-direction:column;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-          <div style="width:32px;height:32px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;">①</div>
-          <div>
-            <div style="font-size:16px;font-weight:800;color:var(--navy);">本人AIレポート</div>
-            <div style="font-size:11px;color:var(--text-muted);">スマホで受け取り</div>
-          </div>
-        </div>
-        <div style="background:linear-gradient(135deg,#f8f7fc,#f0e8f8);border-radius:10px;padding:20px;margin-bottom:16px;text-align:center;">
-          <div style="font-size:36px;margin-bottom:6px;">📱</div>
-          <div style="font-size:11px;color:var(--purple);font-weight:700;letter-spacing:1px;">MOBILE REPORT</div>
-        </div>
-        <div style="font-size:13px;color:var(--navy);font-weight:700;margin-bottom:10px;">自己理解を深め、行動変容を促す</div>
-        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--purple);border-radius:50%;"></span>6因子の状態をわかりやすく可視化</li>
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--purple);border-radius:50%;"></span>強み・伸ばすポイントを具体的に提示</li>
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--purple);border-radius:50%;"></span>行動のヒントで前向きな一歩につなげる</li>
-        </ul>
-      </div>
-
-      <!-- ② 管理者AIレポート -->
-      <div style="background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 6px 20px rgba(45,45,107,0.10);border-top:4px solid var(--navy);display:flex;flex-direction:column;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-          <div style="width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;">②</div>
-          <div>
-            <div style="font-size:16px;font-weight:800;color:var(--navy);">管理者AIレポート</div>
-            <div style="font-size:11px;color:var(--text-muted);">PCで確認</div>
-          </div>
-        </div>
-        <div style="background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-radius:10px;padding:20px;margin-bottom:16px;text-align:center;">
-          <div style="font-size:36px;margin-bottom:6px;">💻</div>
-          <div style="font-size:11px;color:var(--navy);font-weight:700;letter-spacing:1px;">MANAGER REPORT</div>
-        </div>
-        <div style="font-size:13px;color:var(--navy);font-weight:700;margin-bottom:10px;">1on1・施策立案を支援</div>
-        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy);border-radius:50%;"></span>部下の状態と変化を可視化</li>
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy);border-radius:50%;"></span>課題リスクや背景を早期に把握</li>
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy);border-radius:50%;"></span>1on1での対話やフォロー施策を提案</li>
-        </ul>
-      </div>
-
-      <!-- ③ 組織ダッシュボード -->
-      <div style="background:#fff;border-radius:16px;padding:28px 24px;box-shadow:0 6px 20px rgba(45,45,107,0.10);border-top:4px solid var(--navy-light);display:flex;flex-direction:column;">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-          <div style="width:32px;height:32px;border-radius:50%;background:var(--navy-light);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;">③</div>
-          <div>
-            <div style="font-size:16px;font-weight:800;color:var(--navy);">組織ダッシュボード</div>
-            <div style="font-size:11px;color:var(--text-muted);">経営・人事向け</div>
-          </div>
-        </div>
-        <div style="background:linear-gradient(135deg,#f0e8f8,#e8e4f5);border-radius:10px;padding:20px;margin-bottom:16px;text-align:center;">
-          <div style="font-size:36px;margin-bottom:6px;">📊</div>
-          <div style="font-size:11px;color:var(--navy-light);font-weight:700;letter-spacing:1px;">ORG DASHBOARD</div>
-        </div>
-        <div style="font-size:13px;color:var(--navy);font-weight:700;margin-bottom:10px;">組織の状態をリアルタイムに把握</div>
-        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy-light);border-radius:50%;"></span>組織全体のエンゲージメント推移</li>
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy-light);border-radius:50%;"></span>部門・属性別の比較・分析</li>
-          <li style="font-size:12px;color:var(--text-muted);line-height:1.7;padding-left:14px;position:relative;"><span style="position:absolute;left:0;top:6px;width:6px;height:6px;background:var(--navy-light);border-radius:50%;"></span>施策の効果検証と改善サイクルを加速</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-  <style>
-    @media (max-width:900px){ .outputs-grid{grid-template-columns:1fr !important;} }
-  </style>
-</section>
-
-<!-- ESG KPI SUPPORT -->
-<section class="section">
-  <div class="section-inner">
-    <div class="section-tag">ESG / 人的資本経営</div>
-    <h2 class="section-title">有価証券報告書への開示に必要なKPIを、<br>リミーが一緒に設計します。</h2>
-    <p style="font-size:15px; color:var(--text-muted); line-height:1.9; margin-bottom:48px;">2023年3月期より、上場企業には人的資本に関する情報開示が義務化されました。しかし「何をKPIにすべきか」「どうデータを取るか」で多くの企業が手をこまねいています。リミーは、開示に必要な指標を設計する段階からサポートします。</p>
-
-    <div class="kpi-table">
-      <div class="kpi-header">
-        <div class="kpi-col-need">有報の人的資本開示で<br>求められること</div>
-        <div class="kpi-col-arrow"></div>
-        <div class="kpi-col-support">リミーが提供するサポート</div>
-      </div>
-      <div class="kpi-row reveal">
-        <div class="kpi-col-need">
-          <div class="kpi-tag">KPI①</div>
-          <strong>エンゲージメントスコア推移</strong>
-          <p>自己調整感・継続定着意思などインプット6因子＋アウトカムの月次変化を定量的に示す必要があります。</p>
-        </div>
-        <div class="kpi-col-arrow">→</div>
-        <div class="kpi-col-support">
-          <strong>月次スコアを5段階で自動集計</strong>
-          <p>6因子＋継続定着意思の変化を月次で自動集計し、全社平均・部門別で可視化。有報にそのまま掲載できる形式で出力します。</p>
-        </div>
-      </div>
-      <div class="kpi-row reveal">
-        <div class="kpi-col-need">
-          <div class="kpi-tag">KPI②</div>
-          <strong>定着率</strong>
-          <p>90日後・180日後の在籍率を数値で示すことで、採用投資が機能しているかを証明する必要があります。</p>
-        </div>
-        <div class="kpi-col-arrow">→</div>
-        <div class="kpi-col-support">
-          <strong>在籍率を自動算出・業界平均と比較</strong>
-          <p>90日後・180日後の在籍率を自動算出。業界平均との比較レポート付きで、採用コスト対効果の可視化もできます。</p>
-        </div>
-      </div>
-      <div class="kpi-row reveal">
-        <div class="kpi-col-need">
-          <div class="kpi-tag">KPI③</div>
-          <strong>マネジメントアクション実施率</strong>
-          <p>「研修実施率」だけでなく、現場での具体的な育成行動が行われているかを示すことが求められています。</p>
-        </div>
-        <div class="kpi-col-arrow">→</div>
-        <div class="kpi-col-support">
-          <strong>推奨アクションの実施率を月次追跡</strong>
-          <p>管理者が推奨アクションを実施したかを月次で記録。行動変容を定量化する唯一の指標として、有報に記載できるエビデンスを生成します。</p>
-        </div>
-      </div>
-      <div class="kpi-row reveal">
-        <div class="kpi-col-need">
-          <div class="kpi-tag">KPI④</div>
-          <strong>早期離職リスク検知率</strong>
-          <p>離職リスクの早期把握と介入効果を数値で示すことで、「予防的な人材管理」が機能していることを証明する必要があります。</p>
-        </div>
-        <div class="kpi-col-arrow">→</div>
-        <div class="kpi-col-support">
-          <strong>アラート精度・介入成功率を自動集計</strong>
-          <p>要注意アラートの精度と介入成功率を、リスク検知から定着改善まで一貫して追跡。有報への記載データとして活用できます。</p>
-        </div>
-      </div>
-      <div class="kpi-row reveal">
-        <div class="kpi-col-need">
-          <div class="kpi-tag">KPI⑤</div>
-          <strong>関係性スコア</strong>
-          <p>ESGの「S（社会）」として、関係性の共有度・関係性の心理的安全性を数値で示すことが投資家から求められています。</p>
-        </div>
-        <div class="kpi-col-arrow">→</div>
-        <div class="kpi-col-support">
-          <strong>職場関係性の質を定量化・ESGの"S"を可視化</strong>
-          <p>関係性の共有度・関係性の心理的安全性を定期測定し、職場レベルでESGの"S"を可視化。IRや統合報告書への記載データとして活用できます。</p>
-        </div>
-      </div>
-    </div>
-
-    <div style="background:var(--purple-pale); border-radius:12px; padding:28px 32px; margin-top:40px; border-left:4px solid var(--purple);">
-      <p style="font-size:15px; color:var(--navy); font-weight:700; margin-bottom:8px;">上記①〜⑤のKPIは、AI診断に標準搭載。</p>
-      <p style="font-size:14px; color:var(--text-muted); line-height:1.9;">別途ツールや設定は不要です。リミーを導入した初日から計測が始まり、有価証券報告書に使えるデータが自動で揃います。</p>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Cycle</div>
+    <h2>測ったあとを、仕組みにする。</h2>
+    <p class="lead">計測 → 本人・管理者へのレポート → 1on1・改善施策 → 90日後の再計測。PDCAの「C」から始めます。</p>
+    <figure><img class="frame" src="assets/fig_pdca.png" alt="Check → Act → Plan → Do"></figure>
+    <div class="grid g3" style="margin-top:28px;">
+      <div class="card"><h3>スターター</h3><p>診断1回＋90日間の改善フォロー＋結果報告会。「気づいたが、まだ何も変わっていない」状態まで進めて、本契約を判断します。</p></div>
+      <div class="card"><h3>本契約（年4回計測）</h3><p>四半期ごとの計測とレポート、ダッシュボード、指標定義書。従業員規模別の定額。スターター分は本契約の初回に充当します。</p></div>
+      <div class="card"><h3>やらないこと</h3><p>評価制度の設計、監査・財務・J-SOX対応、貴社システム内での作業には立ち入りません。「人と組織の計測と定着」に専念します。</p></div>
     </div>
   </div>
 </section>
-
-<!-- EFFECTS -->
-<section class="section" style="background:var(--off-white);">
-  <div class="section-inner">
-    <div style="margin-bottom:40px;border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(45,45,107,0.15);position:relative;aspect-ratio:16/6;">
-      <img src="img-team-collab.jpg" alt="チームでデータを見ながら未来を描く" style="width:100%;height:100%;object-fit:cover;display:block;">
-      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,26,69,0.25) 0%,transparent 50%,rgba(155,111,190,0.2) 100%);"></div>
-    </div>
-    <div class="section-tag">RESULTS</div>
-    <h2 class="section-title">リミーで実現できる、<br>6つの価値。</h2>
-    <p style="font-size:15px;color:var(--text-muted);line-height:1.9;margin-bottom:40px;text-align:center;">
-      個人・チーム・組織・経営の各レイヤーで、<strong style="color:var(--navy);">数字と行動</strong>の両方が動き始めます。
-    </p>
-
-    <div class="results6-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
-
-      <div style="background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 4px 14px rgba(45,45,107,0.08);border-top:3px solid var(--purple);">
-        <div style="font-size:32px;margin-bottom:12px;">💗</div>
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.4;">定着率・活躍の向上</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0;">入社後の変化に寄り添い、定着と活躍を支援。</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 4px 14px rgba(45,45,107,0.08);border-top:3px solid var(--purple);">
-        <div style="font-size:32px;margin-bottom:12px;">🔍</div>
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.4;">離職リスクの早期発見</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0;">リスクを早期検出し、適切なフォローを提案。</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 4px 14px rgba(45,45,107,0.08);border-top:3px solid var(--purple);">
-        <div style="font-size:32px;margin-bottom:12px;">💬</div>
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.4;">1 on 1の質を向上</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0;">データを元に対話。信頼関係と成長を促進。</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 4px 14px rgba(45,45,107,0.08);border-top:3px solid var(--navy);">
-        <div style="font-size:32px;margin-bottom:12px;">📈</div>
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.4;">マネジメントの改善</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0;">組織課題を可視化し、マネジメント精度を向上。</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 4px 14px rgba(45,45,107,0.08);border-top:3px solid var(--navy);">
-        <div style="font-size:32px;margin-bottom:12px;">✅</div>
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.4;">人的資本KPIを支援</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0;">ISO30414に準拠。KPIを自動計算・可視化。</p>
-      </div>
-
-      <div style="background:#fff;border-radius:14px;padding:26px 22px;box-shadow:0 4px 14px rgba(45,45,107,0.08);border-top:3px solid var(--navy);">
-        <div style="font-size:32px;margin-bottom:12px;">🏢</div>
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin:0 0 10px;line-height:1.4;">企業価値の向上</h3>
-        <p style="font-size:13px;color:var(--text-muted);line-height:1.8;margin:0;">人的資本経営の実践で、継続的な成長へ導く。</p>
-      </div>
-
-    </div>
-    <style>
-      @media (max-width:900px){ .results6-grid{grid-template-columns:repeat(2,1fr) !important;} }
-      @media (max-width:540px){ .results6-grid{grid-template-columns:1fr !important;} }
-    </style>
-
-    <div class="cta-bar reveal">
-      <h2>まず、資料から見てみませんか？</h2>
-      <p>導入費用・事例・詳細機能をまとめた資料を無料でご覧いただけます。</p>
-      <div class="cta-buttons">
-        <a href="https://gamma.app/docs/-11dhzmrsrjapm3l" class="btn-white" target="_blank" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">資料を見る →</a>
-        <a href="https://reme-risk-diagnosis.pages.dev/" class="btn-purple" target="_blank" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">無料でリスク診断 →</a>
-        <a href="contact.html" class="btn-white" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">お問い合わせ →</a>
-      </div>
+<section class="soft">
+  <div class="wrap">
+    <div class="eyebrow">Data</div>
+    <h2>安心して、ありのままを測るために。</h2>
+    <ul class="plain" style="font-size:15px;max-width:720px;">
+      <li>診断データは人事評価・解雇・懲戒の判断に使いません</li>
+      <li>個人の結果は本人と直属の管理者のみ。経営には集計値のみ</li>
+      <li>回答者5名未満の区分は集計しません</li>
+      <li>レポート生成に使うAIへ氏名・メールは送らず、学習にも使われません</li>
+      <li>販売パートナーは診断データを受領しません</li>
+    </ul>
+    <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="contact.html#book">30分で、御社の先行指標を1枚にする</a>
+      <a class="btn btn-secondary" href="faq.html">よくある質問</a>
     </div>
   </div>
 </section>
-
-
-<footer>
-  <div class="footer-links">
-    <a href="privacy.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">プライバシーポリシー</a>
-    <span style="color:rgba(255,255,255,0.3); margin:0 4px">｜</span>
-    <a href="terms.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">利用規約</a>
-    <span style="color:rgba(255,255,255,0.3); margin:0 4px">｜</span>
-    <a href="tokushoho.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">特商法</a>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+      <div>人的資本の先行指標｜開示の前に、計測を。</div>
+      <div style="margin-top:6px;">株式会社リミー　〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</div>
+      <div>代表取締役 四戸美穂　miho.shinohe@remenow.com</div>
+    </div>
+    <ul>
+      <li><a href="service.html">サービス内容</a></li>
+      <li><a href="news.html">最新情報</a></li>
+      <li><a href="works.html">実績</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="representative.html">代表あいさつ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="contact.html">お問い合わせ</a></li>
+      <li><a href="privacy.html">プライバシーポリシー</a></li>
+      <li><a href="terms.html">利用規約</a></li>
+      <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+    </ul>
+    <div>© 2026 株式会社リミー</div>
   </div>
-  <p>リミーは人的資本経営PDCAプラットフォームです</p>
-  <p style="margin-top:8px">© 2026 リミー All rights reserved.</p>
 </footer>
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
 </body>
 </html>

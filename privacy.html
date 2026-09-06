@@ -11,196 +11,77 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>プライバシーポリシー | リミー</title>
+<title>プライバシーポリシー｜株式会社リミー</title>
+<meta name="description" content="株式会社リミーのプライバシーポリシー。">
+<link rel="canonical" href="https://remenow.tokyo/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remenow.tokyo/privacy.html">
+<meta property="og:title" content="プライバシーポリシー｜株式会社リミー">
+<meta property="og:description" content="株式会社リミーのプライバシーポリシー。">
+<meta property="og:image" content="https://remenow.tokyo/ogp.jpg">
+<meta property="og:site_name" content="リミー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-
-  :root {
-    --navy: #2D2D6B;
-    --navy-dark: #1a1a45;
-    --navy-light: #3d3d8a;
-    --purple: #7B4F9E;
-    --purple-light: #9B6FBE;
-    --purple-pale: #f0e8f8;
-    --white: #ffffff;
-    --off-white: #f8f7fc;
-    --text-muted: #6b6b8a;
-    --border: #e0ddf0;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Noto Sans JP', sans-serif; color: var(--navy); background: var(--white); overflow-x: hidden; }
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 48px; height: 64px;
-    background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo { font-size: 22px; font-weight: 900; color: var(--navy); letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; text-decoration: none; }
-  .nav-logo-mark { width: 32px; height: 32px; }
-  nav ul { list-style: none; display: flex; gap: 28px; }
-  nav ul a { text-decoration: none; font-size: 14px; color: var(--navy); font-weight: 500; opacity: 0.7; transition: opacity 0.2s; }
-  nav ul a:hover { opacity: 1; }
-  .nav-cta { background: var(--navy); color: var(--white) !important; opacity: 1 !important; padding: 8px 20px; border-radius: 4px; font-size: 13px !important; font-weight: 700 !important; }
-  .nav-cta:hover { background: var(--navy-light) !important; }
-
-  .nav-hamburger {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-  }
-  .nav-hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--navy);
-    border-radius: 2px;
-    transition: transform 0.25s, opacity 0.25s;
-  }
-  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .page-hero { padding: 120px 48px 64px; background: linear-gradient(135deg, #f0e8f8 0%, #e8e4f5 50%, #f5f0fc 100%); text-align: center; }
-  .page-hero-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--purple); text-transform: uppercase; margin-bottom: 16px; }
-  .page-hero h1 { font-size: clamp(24px, 3.5vw, 40px); font-weight: 900; color: var(--navy); line-height: 1.3; }
-  .section { padding: 80px 48px; }
-  .section-inner { max-width: 800px; margin: 0 auto; }
-  footer { background: var(--navy-dark); color: rgba(255,255,255,0.5); padding: 40px 48px; text-align: center; font-size: 13px; line-height: 1.8; }
-  footer a { color: rgba(255,255,255,0.6); text-decoration: none; margin: 0 12px; }
-  footer a:hover { color: var(--white); }
-  .footer-links { margin-bottom: 12px; }
-  @media (max-width: 768px) { nav { padding: 0 20px; }     .nav-hamburger { display: flex; }
-    nav ul {
-      display: none;
-      position: fixed;
-      top: 64px;
-      left: 0; right: 0;
-      background: rgba(255,255,255,0.98);
-      backdrop-filter: blur(8px);
-      flex-direction: column;
-      gap: 0;
-      padding: 8px 0 16px;
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      z-index: 99;
-    }
-    nav ul.open { display: flex; }
-    nav ul li { width: 100%; }
-    nav ul a { display: block; padding: 14px 24px; font-size: 16px; opacity: 0.85; }
-    nav ul a:hover { opacity: 1; background: rgba(45,45,107,0.05); }
-    .nav-cta { margin: 8px 24px; padding: 12px 20px; text-align: center; border-radius: 6px; } .page-hero { padding: 100px 24px 48px; } .section { padding: 56px 24px; } footer { padding: 32px 24px; } }
-
-
-  .legal-body { line-height: 2; color: var(--text-muted); font-size: 15px; }
-  .legal-body h2 { font-size: 18px; font-weight: 700; color: var(--navy); margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
-  .legal-body h2:first-child { margin-top: 0; }
-  .legal-body p { margin-bottom: 16px; }
-  .legal-body ul { padding-left: 24px; margin-bottom: 16px; }
-  .legal-body ul li { margin-bottom: 8px; }
-  .legal-body .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
-  .legal-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px; }
-  .legal-table th, .legal-table td { padding: 16px 20px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; line-height: 1.8; }
-  .legal-table th { width: 180px; font-weight: 700; color: var(--navy); background: var(--off-white); white-space: nowrap; }
-  .legal-table td { color: var(--text-muted); }
-
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')"><img src="limee_logo.jpg" alt="リミー" style="height:40px; width:auto; display:block;"></a>
-  <button class="nav-hamburger" id="navHamburger" aria-label="メニューを開く" onclick="(function(){var btn=document.getElementById('navHamburger');var ul=document.getElementById('navMenu');btn.classList.toggle('open');ul.classList.toggle('open');})()"><span></span><span></span><span></span></button>
-  <ul id="navMenu">
-    <li><a href="index.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">ホーム</a></li>
-    <li><a href="service.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">サービス内容</a></li>
-    <li><a href="faq.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">よくある質問</a></li>
-    <li><a href="representative.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">代表あいさつ</a></li>
-    <li><a href="company.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">会社概要</a></li>
-    <li><a href="contact.html" class="nav-cta" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">お問い合わせ</a></li>
-  </ul>
+<nav class="site">
+  <div class="wrap">
+    <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+    <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <ul id="navMenu">
+      <li><a href="service.html">サービス内容</a></li>
+      <li><a href="news.html">最新情報</a></li>
+      <li><a href="works.html">実績</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="representative.html">代表あいさつ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="contact.html#book" class="btn btn-primary">30分個別相談</a></li>
+    </ul>
+  </div>
 </nav>
+<div class="page-hero"><div class="wrap"><div class="eyebrow">PRIVACY POLICY</div><h1>プライバシーポリシー</h1><p>制定日：2025年1月1日　最終更新日：2026年9月6日</p></div></div>
 
-<div class="page-hero">
-  <div class="page-hero-tag">PRIVACY POLICY</div>
-  <h1>プライバシーポリシー</h1>
-</div>
-
-<section class="section">
-  <div class="section-inner">
-    <div class="legal-body">
-
-      <p class="updated">制定日：2025年1月1日　最終更新日：2026年5月1日</p>
-
-      <h2>1. 個人情報の取得について</h2>
-      <p>リミー（以下「当サービス」）は、お問い合わせフォームの利用、サービスのお申し込み、および診断サービスのご利用にあたり、以下の個人情報を取得する場合があります。</p>
-      <ul>
-        <li>氏名・会社名</li>
-        <li>メールアドレス</li>
-        <li>電話番号（任意）</li>
-        <li>お問い合わせ・ご相談内容</li>
-        <li>診断サービスご利用に伴うアンケート回答データ</li>
-      </ul>
-
-      <h2>2. 利用目的</h2>
-      <p>取得した個人情報は、以下の目的のために利用します。</p>
-      <ul>
-        <li>お問い合わせへの回答・ご連絡</li>
-        <li>サービスの提供・運営・改善</li>
-        <li>サービスに関するご案内・情報提供</li>
-        <li>利用規約違反等への対応</li>
-      </ul>
-
-      <h2>3. 第三者への提供</h2>
-      <p>当サービスは、以下のいずれかに該当する場合を除き、取得した個人情報を第三者に提供しません。</p>
-      <ul>
-        <li>ご本人の同意がある場合</li>
-        <li>法令に基づく場合</li>
-        <li>人の生命・身体・財産の保護のために必要な場合</li>
-      </ul>
-
-      <h2>4. 安全管理措置</h2>
-      <p>当サービスは、個人情報の漏洩・滅失・毀損を防ぐため、適切な安全管理措置を講じます。個人情報を取り扱う業務を外部委託する場合は、委託先に対して適切な監督を行います。</p>
-
-      <h2>5. アンケートデータの取り扱いについて</h2>
-      <p>診断サービスにおいて取得するアンケート回答データは、個人が特定されない形で集計・分析します。従業員個人の回答内容をそのまま企業担当者へ開示することはありません。</p>
-
-      <h2>6. 個人情報の開示・訂正・削除</h2>
-      <p>ご本人から個人情報の開示・訂正・削除をご要望の場合は、下記お問い合わせ窓口よりご連絡ください。ご本人確認のうえ、合理的な期間内に対応いたします。</p>
-
-      <h2>7. Cookieの使用について</h2>
-      <p>当サイトはGoogle Analytics等のアクセス解析ツールを使用することがあります。これらのツールはCookieを使用してデータを収集しますが、個人を特定する情報は含まれません。ブラウザの設定によりCookieを無効にすることができます。</p>
-
-      <h2>8. プライバシーポリシーの変更</h2>
-      <p>当サービスは、必要に応じて本ポリシーを変更することがあります。変更後のポリシーは本ページに掲載した時点で効力を生じます。</p>
-
-      <h2>9. お問い合わせ窓口</h2>
-      <p>個人情報の取り扱いに関するお問い合わせは、下記までご連絡ください。</p>
-      <ul>
-        <li>屋号：リミー</li>
-        <li>代表者：四戸 美穂</li>
-        <li>お問い合わせ：<a href="contact.html" style="color:var(--purple);" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">お問い合わせフォーム</a></li>
-      </ul>
-
+<section><div class="narrow legal">
+  <h2>1. 事業者</h2><p>株式会社リミー（以下「当社」）　代表取締役 四戸美穂　〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</p>
+  <h2>2. 取得する個人情報</h2><p>当社は、お問い合わせフォームの利用、サービスのお申し込み、および状態計測サービスのご利用にあたり、以下の個人情報を取得する場合があります。</p>
+  <ul><li>氏名・会社名・部署名</li><li>メールアドレス</li><li>お問い合わせ・ご相談内容</li><li>状態計測サービスご利用に伴う回答データ（性別・年齢・職種・入社形態・30問への回答）と、生成されたレポート</li><li>管理者・人事担当者の氏名とメールアドレス</li></ul>
+  <h2>3. 利用目的</h2><ul><li>お問い合わせへの回答・ご連絡</li><li>状態計測レポートの生成・配信、管理者へのフィードバック、ダッシュボードの表示、月次レポートの配信</li><li>サービスの提供・運営・改善（個人を特定しない統計的分析）</li><li>サービスに関するご案内・情報提供</li></ul>
+  <p><strong>状態計測の回答データは、人事評価・解雇・懲戒の判断には使用しません。</strong></p>
+  <h2>4. AI処理と外部サービスへのデータ送信</h2><p>レポートの生成に大規模言語モデル（Anthropic, Inc. の Claude）を利用しています。送信するのは回答スコアと属性（性別・年齢・職種・入社形態）で、氏名・メールアドレスは送信しません。送信データはモデルの訓練には利用されません。</p>
+  <h2>5. 保管と安全管理</h2><p>データは暗号化されたクラウド上（Google LLC 提供）に保管し、アクセス権は当社の運営者に限定します。企業管理画面はパスワード認証、全通信はHTTPSです。保管期間は契約終了後6か月以内に削除、診断結果ページは発行から30日で失効します。</p>
+  <h2>6. 第三者への提供</h2><p>ご本人の同意がある場合、法令に基づく場合、人の生命・身体・財産の保護のために必要な場合を除き、第三者に提供しません。販売パートナー（株式会社オルタナ）には回答データを提供しません。</p>
+  <h2>7. 回答データの取り扱い</h2><p>個人の結果は本人と直属の管理者のみが閲覧できます。企業・経営には集計値のみを提供し、回答者5名未満の区分は集計しません。管理者に共有されるのは6因子と継続定着意思のスコアのみで、設問ごとの回答は共有されません。</p>
+  <h2>8. 開示・訂正・利用停止・削除</h2><p>ご本人からの請求には、本人確認のうえ、受領から30日以内に対応または進捗をご連絡します。請求は miho.shinohe@remenow.com まで。</p>
+  <h2>9. Cookie・アクセス解析</h2><p>当サイトは Google Analytics を使用しています。Cookieにより収集されるデータに個人を特定する情報は含まれません。ブラウザの設定でCookieを無効にできます。</p>
+  <h2>10. 本ポリシーの変更</h2><p>必要に応じて本ポリシーを変更することがあります。変更後のポリシーは本ページに掲載した時点で効力を生じます。</p>
+  <h2>11. お問い合わせ窓口</h2><p>株式会社リミー　個人情報保護管理者：四戸美穂　miho.shinohe@remenow.com／<a href="contact.html">お問い合わせフォーム</a></p>
+</div></section>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+      <div>人的資本の先行指標｜開示の前に、計測を。</div>
+      <div style="margin-top:6px;">株式会社リミー　〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</div>
+      <div>代表取締役 四戸美穂　miho.shinohe@remenow.com</div>
     </div>
+    <ul>
+      <li><a href="service.html">サービス内容</a></li>
+      <li><a href="news.html">最新情報</a></li>
+      <li><a href="works.html">実績</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="representative.html">代表あいさつ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+      <li><a href="contact.html">お問い合わせ</a></li>
+      <li><a href="privacy.html">プライバシーポリシー</a></li>
+      <li><a href="terms.html">利用規約</a></li>
+      <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+    </ul>
+    <div>© 2026 株式会社リミー</div>
   </div>
-</section>
-
-<footer>
-  <div class="footer-links">
-    <a href="privacy.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">プライバシーポリシー</a>
-    <span style="color:rgba(255,255,255,0.3); margin:0 4px">｜</span>
-    <a href="terms.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">利用規約</a>
-    <span style="color:rgba(255,255,255,0.3); margin:0 4px">｜</span>
-    <a href="tokushoho.html" onclick="document.getElementById('navMenu').classList.remove('open');document.getElementById('navHamburger').classList.remove('open')">特商法</a>
-  </div>
-  <p>リミーは人的資本経営PDCAプラットフォームです</p>
-  <p style="margin-top:8px">© 2026 リミー All rights reserved.</p>
 </footer>
 </body>
 </html>

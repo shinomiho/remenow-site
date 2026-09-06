@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" width="420" height="520" font-family="'Noto Sans JP','Hiragino Sans','IPAPGothic',sans-serif">
+  <title>診断画面のイメージ（スマホ・30問・5段階）</title>
+  <rect x="0" y="0" width="420" height="520" fill="#F5F4FA"/>
+  <!-- phone -->
+  <rect x="95" y="20" width="230" height="480" rx="28" fill="#1E1E4A"/>
+  <rect x="104" y="30" width="212" height="460" rx="22" fill="#FFFFFF"/>
+  <rect x="170" y="36" width="80" height="8" rx="4" fill="#E0DDF0"/>
+  <!-- header -->
+  <text x="120" y="76" font-size="11" fill="#6B6B8A">90日ごとの状態計測</text>
+  <text x="120" y="96" font-size="14" font-weight="700" fill="#2D2D6B">Q12 / 30</text>
+  <rect x="120" y="106" width="180" height="6" rx="3" fill="#E0DDF0"/>
+  <rect x="120" y="106" width="72" height="6" rx="3" fill="#C4841D"/>
+  <!-- question 1 -->
+  <text x="120" y="140" font-size="12" fill="#1F2340">業務量は自分にとって</text>
+  <text x="120" y="158" font-size="12" fill="#1F2340">適切だと感じる</text>
+  <g>
+    <circle cx="132" cy="186" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="170" cy="186" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="208" cy="186" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="246" cy="186" r="9" fill="#2D2D6B"/>
+    <circle cx="284" cy="186" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <text x="118" y="210" font-size="8" fill="#6B6B8A">全く当てはまらない</text>
+    <text x="252" y="210" font-size="8" fill="#6B6B8A">非常に当てはまる</text>
+  </g>
+  <!-- question 2 -->
+  <text x="120" y="248" font-size="12" fill="#1F2340">上司に気軽に質問できる</text>
+  <g>
+    <circle cx="132" cy="276" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="170" cy="276" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="208" cy="276" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="246" cy="276" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="284" cy="276" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+  </g>
+  <!-- question 3 -->
+  <text x="120" y="318" font-size="12" fill="#1F2340">以前より報告・連絡の頻度が</text>
+  <text x="120" y="336" font-size="12" fill="#1F2340">減ったと感じる</text>
+  <g>
+    <circle cx="132" cy="364" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="170" cy="364" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="208" cy="364" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="246" cy="364" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+    <circle cx="284" cy="364" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
+  </g>
+  <!-- footer note -->
+  <rect x="120" y="400" width="180" height="40" rx="6" fill="#FBF3E4"/>
+  <text x="130" y="417" font-size="9" fill="#8A5A0E">回答は人事評価に使われません。</text>
+  <text x="130" y="431" font-size="9" fill="#8A5A0E">結果はあなたにも届きます。</text>
+  <rect x="120" y="452" width="180" height="26" rx="4" fill="#2D2D6B"/>
+  <text x="210" y="469" font-size="11" fill="#FFFFFF" text-anchor="middle">次へ</text>
+  <text x="210" y="512" font-size="9" fill="#6B6B8A" text-anchor="middle">画面イメージ</text>
+</svg>
