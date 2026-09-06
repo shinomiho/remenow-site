@@ -51,8 +51,14 @@ python3 -m http.server 8901
 
 ## 公開
 
-Cloudflare Pages。`business-design/` ごとコミットして push すれば
-`https://remenow.tokyo/business-design/` に反映されます（URLは v1 と同じ。QRコードもそのまま使えます）。
+Cloudflare Pages（wrangler で直接アップロード）。push だけでは公開は変わりません。
+
+```bash
+cd ~/remenow-site
+npx wrangler pages deploy . --project-name=remenow-site
+```
+
+1分ほどで `https://remenow.tokyo/business-design/` に反映されます（URLは v1 と同じ。QRコードもそのまま使えます）。
 
 ## 結果の保存
 
