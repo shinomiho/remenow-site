@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, '_build', 'index.src.html'), encoding='utf-8').read()
 s = src
 LEGAL = '"legalName": "株式会社リミー", ' if INCORPORATED else ''
-ADDR_EXTRA = ', "postalCode": "170-0013", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206"' if INCORPORATED else ''
+ADDR_EXTRA = ', "postalCode": "170-0013", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206"'
 JOB = '代表取締役' if INCORPORATED else '代表'
 
 TITLE = 'リミー（RE:Me）｜人的資本経営、開示の前に計測を。'
