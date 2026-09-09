@@ -406,24 +406,41 @@ pages['contact.html'] = (
 ''')
 
 # ───────────────────────── news（KV画像・動画を埋め込んだカード）
-def news_card(date, tag, title, body, meta, img, link, link_label, video=None, img_pos='center'):
+def news_card(date, tag, title, body, meta, img, link, link_label, video=None, img_pos='center', extra='', link2=None, link2_label=None, link2_primary=False):
     media = (f'<video controls preload="none" poster="{img}" style="width:100%;display:block;border-radius:6px;background:#000;"><source src="{video}" type="video/mp4">お使いのブラウザは動画に対応していません。</video>' if video
              else f'<a href="{link}" target="_blank" rel="noopener"><img src="{img}" alt="{title}" style="width:100%;display:block;border-radius:6px;object-fit:cover;object-position:{img_pos};aspect-ratio:16/9;"></a>')
+    btns = f'<a class="btn btn-secondary" href="{link}" target="_blank" rel="noopener">{link_label}</a>'
+    if link2:
+        ext = ' target="_blank" rel="noopener"' if link2.startswith('http') else ''
+        cls = 'btn-primary' if link2_primary else 'btn-secondary'
+        btns += f'<a class="btn {cls}" href="{link2}"{ext}>{link2_label}</a>'
+    btns = f'<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;">{btns}</div>'
     return f'''<article class="news">
     <div class="news-media">{media}</div>
     <div class="news-body">
       <div class="eyebrow">{date}　{tag}</div>
       <h3>{title}</h3>
       <p style="font-size:15px;">{body}</p>
-      <p style="font-size:13px;color:var(--muted);margin-top:8px;">{meta}</p>
-      <p style="margin-top:12px;"><a class="btn btn-secondary" href="{link}" target="_blank" rel="noopener">{link_label}</a></p>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px;">{meta}</p>{extra}
+      {btns}
     </div>
   </article>'''
 
+TRIAL_BOX = '''
+      <div style="margin-top:14px;padding:16px 18px;border-radius:6px;background:var(--soft);border:1px solid var(--line);">
+        <div style="font-weight:700;color:var(--navy);">お試し企業さま 5社募集中｜システム使用料が半額</div>
+        <p style="font-size:15px;margin-top:6px;">立ち上げの時期に実際に使っていただき、ご意見をいただける企業さまを5社募集します。全従業員が対象でなくても、一部門だけのサーベイでも構いません。ご関心があれば、まずはお声がけください。</p>
+      </div>'''
+
 pages['news.html'] = (
- '最新情報｜リミー（オルタナ業務提携／be-long説明会／登壇・出展）',
- 'リミーの登壇・出展・提携などの最新情報。',
+ '最新情報｜リミー（be-long発売開始／オルタナ業務提携／登壇・出展）',
+ 'リミーの最新情報。人的資本可視化サーベイ「be-long」の発売開始、お試し企業5社の募集、登壇・出展など。',
  hero('NEWS', '最新情報') + '<section><div class="wrap">' +
+ news_card('2026.09.09', 'Release', '人的資本可視化サーベイ「be-long」発売開始',
+  '人的資本は、開示の前に計測を──株式会社オルタナ監修・販売、株式会社リミー開発・運営による人的資本可視化サーベイ「be-long」の販売を、2026年9月9日より開始しました。全従業員を対象に30問（所要10分）で組織の状態を6つの因子で計測し、個人向け・管理職向けのレポートと組織ダッシュボードをお返しします。90日ごとに再計測することで、打ち手の効果を数字で追えます。',
+  '監修・販売：株式会社オルタナ　開発・運営：株式会社リミー　発売：2026年9月9日（水）',
+  'belong-release-2026-kv.png', 'https://www.alterna.co.jp/175382/', 'オルタナの記事を見る',
+  extra=TRIAL_BOX, link2='contact.html#book', link2_label='お試し企業について相談する', link2_primary=True) +
  news_card('2026.09.09', 'Seminar', '株式会社オルタナと業務提携／be-long オンライン説明会を開催',
   'サステナビリティ専門メディア「オルタナ」を発行する株式会社オルタナと業務提携しました。リミーが開発・運営する人的資本経営支援プラットフォーム「be-long」を、オルタナが販売パートナーとして提供する体制です。be-long は、全従業員を対象に組織の状態を6つの因子で計測し、90日ごとの再計測で施策の効果を追うプラットフォームです。',
   '開催日：2026年9月9日（水）12:00〜12:45　会場：オンライン（参加無料）　登壇：森摂（株式会社オルタナ 代表取締役社長）／四戸美穂（リミー 代表）',
