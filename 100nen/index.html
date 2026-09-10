@@ -844,6 +844,27 @@ footer .links a{margin-left:18px}
       ln.forEach(function(p){ p.textContent = '公式LINEは準備中です。それまでは、下の個別相談からご連絡ください。'; });
     }
   })();
+
+  // シェア会（2026-09-24 21:00〜22:30）が終わったら、開催前の表示を自動で切り替える。
+  // 本人承認 2026-09-10。テスト: ?after=1 を付けると今すぐ切り替え後の表示になる。
+  (function(){
+    var after = (new Date() >= new Date('2026-09-24T22:30:00+09:00')) || /[?&]after=1(&|$)/.test(location.search);
+    if (!after) return;
+    var hero = document.querySelector('.hero-event'); if (hero) hero.remove();
+    var sec = document.getElementById('event'); if (!sec) return;
+    var k = sec.querySelector('.kicker'); if (k) k.textContent = 'シェア会';
+    var box = sec.querySelector('.event-box'); if (!box) return;
+    box.innerHTML =
+      '<img src="kv_after.jpg" alt="足さない、を始める。" width="1200" height="1200" loading="lazy">' +
+      '<div>' +
+        '<p class="ename">足さない、を始める。</p>' +
+        '<p class="esub">── 人生100年時代、事業を長く続ける人の「引き算」の余白づくりシェア会</p>' +
+        '<p class="ewhen"><b>2026年9月24日（木）に開催しました。</b><br>次回のご案内は、公式LINEでお送りします。</p>' +
+        '<p class="edesc">7問、選ぶだけのセルフチェックで、自分の事業の「減らす・整える・渡す候補」を出し、次の90日の一手をひとつ決める会です。</p>' +
+        '<a class="btn" href="' + (LINE_URL || '#line') + '" target="_blank" rel="noopener">公式LINEで次回の案内を受け取る<span class="arrow">→</span></a>' +
+        '<p class="btn-note">登録だけで大丈夫です。</p>' +
+      '</div>';
+  })();
 </script>
 
 </body>
