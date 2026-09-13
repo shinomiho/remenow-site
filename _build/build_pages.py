@@ -272,7 +272,7 @@ pages['representative.html'] = (
 <section>
   <div class="wrap">
     <div class="grid" style="grid-template-columns:200px 1fr;gap:40px;align-items:start;">
-      <div><img src="assets/portrait_miho.png" alt="四戸美穂" style="width:200px;height:200px;object-fit:cover;object-position:top;border-radius:50%;border:1px solid var(--line);"><p style="margin-top:12px;font-size:14px;"><strong>四戸 美穂</strong><br>リミー 代表<br>株式会社オルタナ 人材・教育部門担当</p></div>
+      <div><img src="assets/portrait_miho.jpg" alt="四戸美穂" style="width:200px;height:200px;object-fit:cover;object-position:top;border-radius:50%;border:1px solid var(--line);"><p style="margin-top:12px;font-size:14px;"><strong>四戸 美穂</strong><br>リミー 代表<br>株式会社オルタナ 総研フェロー / 人材・教育部門担当</p></div>
       <div>
         <p>私はこれまで25年以上、大手外資系企業で働いてきました。いわゆる「即戦力」として成果を求められる環境で、事業・組織・プロジェクトに携わってきました。</p>
         <p style="margin-top:14px;">しかし51歳のとき、正社員としてのキャリアを終え、再び採用市場に立ったことで、別の現実を知ることになります。経験が広すぎること、即戦力として100％一致しないこと、離職期間があること。こうした理由から、能力や実績とは関係なく、多くの選考で前に進むことができませんでした。</p>
@@ -289,7 +289,7 @@ pages['representative.html'] = (
     <h2>キャリア概要</h2>
     <p class="lead">Hewlett-Packard・Crocs・西友（Walmart Japan）・Delivery Hero・Uber Eats など、グローバル外資系企業にて約25年間、事業マネジメント・商品開発・サプライチェーン・プロジェクト推進に従事。P/L管理から海外本社連携まで、バリューチェーン全体を横断した実務経験を持つ。</p>
     <div class="tablewrap"><table>
-      <tr><th>2026.5 —</th><td>株式会社オルタナ／一般社団法人サステナ経営協会　人材・教育部門担当。ESG経営・人的資本領域の事業推進、be-long の設計・開発</td></tr>
+      <tr><th>2026.5 —</th><td>株式会社オルタナ 総研フェロー / 人材・教育部門担当。一般社団法人サステナ経営協会も兼務。ESG経営・人的資本領域の事業推進、be-long の設計・開発</td></tr>
       <tr><th>2025.1 —</th><td>リミー 代表。90日ごとの状態計測と人的資本の先行指標を提供。6因子（3Ps＋WAT）モデルを設計</td></tr>
       <tr><th>2022 — 2023</th><td>Uber Eats Japan　Procurement Manager。グロッサリー配送の新規事業立ち上げ。1,000SKUのアソート最適化、海外本社との折衝</td></tr>
       <tr><th>2021 — 2022</th><td>Delivery Hero Japan　カテゴリーマネージャー。Qコマース事業立ち上げ支援、物流SOP構築、業務標準化</td></tr>
