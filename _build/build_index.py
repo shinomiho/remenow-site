@@ -44,7 +44,7 @@ head_extra = f'''{GA}
      "description": "全社員を90日ごとに6因子で測り、経営判断と人的資本開示に同じ数字を渡す「人的資本の先行指標」。",
      "address": {{"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP"{ADDR_EXTRA}}},
      "founder": {{"@id": "https://remenow.tokyo/representative.html#person"}}, "areaServed": "JP"}},
-    {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.png", "jobTitle": "{JOB}", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
+    {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.jpg", "jobTitle": "{JOB}", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
     {{"@type": "WebSite", "url": "https://remenow.tokyo/", "name": "リミー", "inLanguage": "ja"}}
   ]
 }}
