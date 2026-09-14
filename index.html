@@ -125,7 +125,14 @@
   nav ul a { text-decoration: none; font-size: 14px; color: var(--ink); opacity: 0.8; }
   nav ul a:hover { opacity: 1; }
   nav .btn { padding: 9px 16px; font-size: 13px; }
-  @media (max-width: 860px) { nav ul li:not(:last-child) { display: none; } }
+  nav .burger { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; }
+  nav .burger span { display: block; height: 2px; background: var(--navy); margin: 6px 8px; }
+  @media (max-width: 900px) {
+    nav .burger { display: block; }
+    nav ul { display: none; position: absolute; left: 0; right: 0; top: 64px; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; gap: 0; padding: 8px 0 16px; }
+    nav ul.open { display: flex; }
+    nav ul li { padding: 10px 24px; }
+  }
 
   /* HERO */
   .hero { padding: 96px 0 80px; }
@@ -199,7 +206,8 @@
 <nav>
   <div class="wrap">
     <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）" style="height:34px;width:auto;display:block;"></a>
-    <ul>
+    <button class="burger" aria-label="メニュー" aria-expanded="false" aria-controls="navMenu" onclick="var m=document.getElementById('navMenu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))"><span></span><span></span><span></span></button>
+    <ul id="navMenu" onclick="if(event.target.tagName==='A'){this.classList.remove('open');}">
       <li><a href="#how">仕組み</a></li>
       <li><a href="#factors">6因子</a></li>
       <li><a href="#management">経営での使い方</a></li>
