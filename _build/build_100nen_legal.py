@@ -1,0 +1,289 @@
+# -*- coding: utf-8 -*-
+"""100nen の申込ページと約款ページを生成する。
+
+  python3 _build/build_100nen_legal.py      （リポジトリ直下で）
+
+約款の原本は ~/remenow-docs/hatarakikata-consul/04_約款_申込書.md の「第1部」と「第3部」。
+約款を直すときは原本の md を直してから、これを実行する（HTML を直接直さない）。
+申込の送り先は shinomiho-line Worker の /apply（~/belong-diagnosis/reme-brand-2026-09/line-worker/src/apply.js）。
+"""
+import html
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書.md')
+API = 'https://shinomiho-line.remeops.workers.dev'
+TERMS_VERSION = '2026-09-24'
+
+
+def section(src, title):
+    m = re.search(r'^## ' + re.escape(title) + r'.*?$(.*?)(?=^## |\Z)', src, re.S | re.M)
+    if not m:
+        sys.exit(f'原本に「{title}」がありません')
+    return m.group(1)
+
+
+def inline(s):
+    s = html.escape(s)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'(https://[^\s）)<]+)', r'<a href="\1">\1</a>', s)
+    return s
+
+
+def md_to_html(md):
+    """この約款に出てくる書き方（### 見出し、1. 番号、- 箇条、表、段落）だけを扱う。"""
+    out, lines, i = [], md.strip('\n').split('\n'), 0
+    while i < len(lines):
+        l = lines[i]
+        if not l.strip() or l.strip() == '---':
+            i += 1
+            continue
+        if l.startswith('### '):
+            out.append(f'<h2>{inline(l[4:])}</h2>')
+            i += 1
+        elif l.startswith('|'):
+            rows = []
+            while i < len(lines) and lines[i].startswith('|'):
+                rows.append([c.strip() for c in lines[i].strip('|').split('|')])
+                i += 1
+            head, body = rows[0], [r for r in rows[2:]]
+            t = '<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head) + '</tr></thead><tbody>'
+            t += ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in body)
+            out.append(t + '</tbody></table></div>')
+        elif re.match(r'^\d+\. ', l):
+            items = []
+            while i < len(lines) and (re.match(r'^\d+\. ', lines[i]) or lines[i].startswith('   ')):
+                cur = lines[i]
+                if re.match(r'^\d+\. ', cur):
+                    items.append([re.sub(r'^\d+\. ', '', cur), []])
+                elif cur.strip().startswith('- '):
+                    items[-1][1].append(cur.strip()[2:])
+                else:
+                    items[-1][0] += '<br>' + cur.strip()
+                i += 1
+            li = ''
+            for text, subs in items:
+                sub = '<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in subs) + '</ul>' if subs else ''
+                li += f'<li>{inline(text).replace("&lt;br&gt;", "<br>")}{sub}</li>'
+            out.append(f'<ol>{li}</ol>')
+        elif l.startswith('- '):
+            items = []
+            while i < len(lines) and lines[i].startswith('- '):
+                items.append(lines[i][2:])
+                i += 1
+            out.append('<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in items) + '</ul>')
+        else:
+            out.append(f'<p>{inline(l)}</p>')
+            i += 1
+    return '\n'.join(out)
+
+
+STYLE = '''
+:root{--paper:#F6F1E8;--paper-deep:#EFE8DA;--navy:#1F3A6D;--navy-deep:#14284F;--gold:#C4A15A;--ink:#2B3140;--ink-soft:#4E556A;--ink-mute:#7C8393;--line:#DCD4C4;--white:#FFFDF9;--err:#A3261E;
+--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;letter-spacing:.03em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+a{color:var(--navy)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{padding:40px 0 8px}
+.eyebrow{font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:var(--gold);margin:0}
+h1{font-family:var(--serif);font-size:26px;line-height:1.6;color:var(--navy);margin:6px 0 10px;font-weight:600}
+.lead{color:var(--ink-soft);margin:0 0 8px}
+main{padding:8px 0 64px}
+h2{font-family:var(--serif);font-size:18px;color:var(--navy);margin:34px 0 10px;font-weight:600;line-height:1.6}
+p{margin:0 0 12px}
+ol,ul{margin:0 0 12px;padding-left:1.4em}
+li{margin:0 0 6px}
+.tbl{overflow-x:auto;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--white);font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--paper-deep);font-weight:500}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--ink-mute)}
+footer .links a{margin-right:14px}
+'''
+
+FOOT = '''<footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">リミー</a>（代表 四戸美穂）</p>
+<p class="links"><a href="../">事業の続け方</a><a href="../terms/">ご利用約款</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../apply/#tokusho">特定商取引法に基づく表記</a></p></div></footer>'''
+
+
+def page(title, desc, body, extra_style='', script=''):
+    return f'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>{STYLE}{extra_style}</style>
+</head>
+<body>
+{body}
+{FOOT}
+{script}
+</body>
+</html>
+'''
+
+
+def build_terms(src):
+    body_md = section(src, '第1部')
+    body = md_to_html(body_md)
+    return page('ご利用約款｜人生100年時代の、事業の続け方',
+                '個別コンサルティング「人生100年時代の、事業の続け方」のご利用約款。',
+                f'''<header class="top"><div class="wrap"><p class="eyebrow">TERMS</p>
+<h1>ご利用約款</h1><p class="lead">個別コンサルティング「人生100年時代の、事業の続け方」（リミー）</p></div></header>
+<main><div class="wrap legal">{body}</div></main>''')
+
+
+APPLY_STYLE = '''
+form .row{margin:0 0 18px}
+label.lb{display:block;font-weight:500;margin:0 0 6px}
+.req{font-size:11px;color:var(--white);background:var(--navy);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.opt{font-size:11px;color:var(--ink-mute);margin-left:6px}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{font-size:13px;color:var(--ink-mute);margin:4px 0 0}
+.choices{display:grid;gap:10px}
+.choice{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 14px;cursor:pointer}
+.choice input{margin-top:6px;flex:none;width:18px;height:18px;accent-color:var(--navy)}
+.choice .t{font-family:var(--serif);font-weight:600;color:var(--navy)}
+.choice .d{font-size:14px;color:var(--ink-soft);line-height:1.7}
+.choice .p{font-size:15px;margin-top:2px}
+.choice.off{opacity:.5;cursor:not-allowed}
+.agree{display:flex;gap:10px;align-items:flex-start;background:var(--paper-deep);border-radius:12px;padding:14px}
+.agree input{margin-top:6px;width:18px;height:18px;accent-color:var(--navy);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button.go{display:block;width:100%;font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.1em;color:var(--white);background:var(--navy);border:0;border-radius:999px;padding:16px;cursor:pointer}
+button.go:disabled{opacity:.5;cursor:default}
+.msg{margin:12px 0 0;color:var(--err);font-weight:500}
+.done h2{margin-top:0}
+.sum{font-size:15px}
+.sum dt{color:var(--ink-mute);font-size:13px;margin-top:8px}
+.sum dd{margin:0}
+.flow li{margin-bottom:8px}
+'''
+
+
+def build_apply(src):
+    tok = md_to_html(section(src, '第3部'))
+    body = f'''<header class="top"><div class="wrap"><p class="eyebrow">APPLICATION</p>
+<h1>お申込み</h1><p class="lead">個別コンサルティング「人生100年時代の、事業の続け方」</p></div></header>
+<main><div class="wrap">
+
+<div id="formbox">
+<div class="card">
+<p style="margin:0">お申込みのあと、内容を確認して、<strong>請求書を電子メールでお送りします</strong>（通常2営業日以内）。請求書からクレジットカードでお支払いいただけます（カード会社の分割払いもご利用いただけます）。お支払いを確認してから、初回の面談の日程を調整します。</p>
+</div>
+
+<form id="f" novalidate>
+<div class="row"><span class="lb">コース<span class="req">必須</span></span>
+<div class="choices">
+<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">減らす</span><span class="d"><br>3ヶ月・月1回90分（全3回）。減らすものを、一緒に決めます。</span><span class="p js-price" data-r="99,000" data-m="49,500"><br>99,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">減らす＆整える</span><span class="d"><br>3ヶ月・月2回90分（全6回）。減らして、残した仕事を型にします。SoloCast 使い放題（音声代は自己負担）。</span><span class="p js-price" data-r="198,000" data-m="99,000"><br>198,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">止まらない</span><span class="d"><br>6ヶ月・月2回90分（全12回）。減らして、整えて、人とAIに渡します。SoloCast＋私のAIエージェントを使えます。</span><span class="p js-price" data-r="396,000" data-m="198,000"><br>396,000円（税込）</span></span></label>
+</div>
+<p class="hint">どのコースにも、LINEでのご質問（回数の制限なし）、毎回のトリセツ、手順書・トリセツAI、受講生用グループチャットが付きます。</p>
+</div>
+
+<div class="row"><span class="lb">料金の種類<span class="req">必須</span></span>
+<div class="choices">
+<label class="choice"><input type="radio" name="price_type" value="regular" checked><span><span class="t">通常料金</span></span></label>
+<label class="choice" id="monitorChoice"><input type="radio" name="price_type" value="monitor"><span><span class="t">モニター料金（通常の半額）</span><span class="d"><br>先着3名さま。アンケートにご協力いただくことがあります。<span id="slots"></span></span></span></label>
+</div></div>
+
+<div class="row"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
+<div class="row"><label class="lb" for="kana">ふりがな<span class="req">必須</span></label><input type="text" id="kana" name="kana"></div>
+<div class="row"><label class="lb" for="biz">屋号・事業の内容<span class="opt">任意</span></label><input type="text" id="biz" name="biz" placeholder="例：〇〇サロン（エステ）"></div>
+<div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email"><p class="hint">請求書と領収書をお送りします。</p></div>
+<div class="row"><label class="lb" for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+<div class="row"><label class="lb" for="zip">郵便番号<span class="req">必須</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="例：170-0013"></div>
+<div class="row"><label class="lb" for="address">ご住所<span class="req">必須</span></label><input type="text" id="address" name="address" autocomplete="street-address"></div>
+<div class="row"><label class="lb" for="line">LINE の表示名<span class="opt">任意</span></label><input type="text" id="line" name="line"><p class="hint">公式LINE「しのみほ」でのやりとりと、お申込みを結びつけるために使います。</p></div>
+<div class="row"><label class="lb" for="start">開始のご希望<span class="opt">任意</span></label><input type="text" id="start" name="start" placeholder="例：11月から"></div>
+<div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
+<div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用約款</a>（日程の変更は3日前まで、途中解約はまだ実施していない回数分をご返金）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+
+<button class="go" type="submit" id="go">この内容で申し込む</button>
+<p class="msg" id="msg" role="alert"></p>
+</form>
+</div>
+
+<div id="done" class="card done" hidden>
+<h2>お申込みを受け付けました</h2>
+<p>ありがとうございます。内容を確認して、<strong>請求書を電子メールでお送りします</strong>（通常2営業日以内）。請求書をお送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）。</p>
+<dl class="sum" id="sum"></dl>
+<p class="hint">このページを保存しておくと、申込内容の控えになります。ご質問は公式LINE「しのみほ」か、miho.shinohe@remenow.com まで。</p>
+</div>
+
+<section id="tokusho" style="padding:40px 0 0">
+<h2>特定商取引法に基づく表記</h2>
+{tok}
+</section>
+
+</div></main>'''
+    script = f'''<script>
+(function(){{
+  var API = new URLSearchParams(location.search).get("api") || "{API}";
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var mc = document.getElementById('monitorChoice'), slots = document.getElementById('slots');
+  function prices(){{
+    var m = f.price_type.value === 'monitor';
+    document.querySelectorAll('.js-price').forEach(function(p){{ p.innerHTML = '<br>' + (m ? p.dataset.m : p.dataset.r) + '円（税込）' + (m ? '　通常 ' + p.dataset.r + '円' : ''); }});
+  }}
+  f.addEventListener('change', prices);
+  fetch(API + '/apply/slots').then(function(r){{ return r.json(); }}).then(function(j){{
+    if (j.monitorLeft > 0) {{ slots.textContent = '（残り ' + j.monitorLeft + ' 名）'; }}
+    else {{ slots.textContent = '（受付を終了しました）'; mc.classList.add('off'); mc.querySelector('input').disabled = true; f.price_type.value = 'regular'; prices(); }}
+  }}).catch(function(){{}});
+  var LABEL = {{course:'コース', name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'}};
+  f.addEventListener('submit', function(e){{
+    e.preventDefault(); msg.textContent = '';
+    var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }});
+    d.course = f.course.value; d.price_type = f.price_type.value; d.agree = document.getElementById('agree').checked;
+    for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を入力してください。'; return; }} }}
+    if (!d.agree) {{ msg.textContent = 'ご利用約款とプライバシーポリシーへの同意にチェックを入れてください。'; return; }}
+    go.disabled = true; go.textContent = '送信しています…';
+    fetch(API + '/apply', {{ method:'POST', headers:{{'Content-Type':'application/json'}}, body: JSON.stringify(d) }})
+      .then(function(r){{ return r.json().then(function(j){{ return {{ok:r.ok, j:j}}; }}); }})
+      .then(function(x){{
+        if (!x.ok || !x.j.ok) throw new Error(x.j.error || '送信できませんでした');
+        var c = f.querySelector('input[name=course]:checked').closest('label').querySelector('.t').textContent;
+        var price = f.querySelector('input[name=course]:checked').closest('label').querySelector('.js-price').textContent.trim();
+        var rows = [['受付番号', x.j.id], ['コース', c + (d.price_type === 'monitor' ? '（モニター料金）' : '')], ['料金', price], ['お名前', d.name], ['メールアドレス', d.email]];
+        document.getElementById('sum').innerHTML = rows.map(function(r){{ return '<dt>' + r[0] + '</dt><dd>' + r[1].replace(/[&<>"]/g, function(ch){{ return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[ch]; }}) + '</dd>'; }}).join('');
+        document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
+      }})
+      .catch(function(err){{ msg.textContent = err.message + '　うまくいかないときは、公式LINE「しのみほ」でお知らせください。'; go.disabled = false; go.textContent = 'この内容で申し込む'; }});
+  }});
+}})();
+</script>'''
+    return page('お申込み｜人生100年時代の、事業の続け方',
+                '個別コンサルティング「人生100年時代の、事業の続け方」のお申込みページ。',
+                body, APPLY_STYLE, script)
+
+
+def main():
+    src = open(SRC, encoding='utf-8').read()
+    for sub, content in (('terms', build_terms(src)), ('apply', build_apply(src))):
+        d = os.path.join(ROOT, '100nen', sub)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
+            fh.write(content)
+        print('生成:', f'100nen/{sub}/index.html')
+
+
+if __name__ == '__main__':
+    main()
