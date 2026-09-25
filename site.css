@@ -12,6 +12,8 @@ h1, h2, h3 { font-family: 'Noto Serif JP','Hiragino Mincho ProN',serif; line-hei
 h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; }
 h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 700; margin-bottom: 16px; }
 h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+section h2 { border-left: 5px solid var(--accent); padding-left: 16px; }   /* 見出しの左の縦線（フライヤーと同じ） */
+.legal h2 { border-left: 0; padding-left: 0; }
 p { max-width: 40em; }
 a { color: var(--navy); }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
@@ -31,8 +33,9 @@ section.soft { background: var(--soft); }
 .g3 { grid-template-columns: repeat(3, 1fr); }
 .g4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 860px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } section { padding: 56px 0; } }
-.card { background: var(--ground); border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
-.card h3 { font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+.card { background: var(--accent-soft); border: 1px solid transparent; border-radius: 10px; padding: 22px; }
+.card h3 { font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700; color: var(--accent); }
+section.soft .card { background: var(--ground); }
 .card p { font-size: 14px; color: var(--muted); }
 table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--ground); }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }

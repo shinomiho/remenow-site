@@ -72,6 +72,8 @@
   h1, h2, h3 { font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif; line-height: 1.35; text-wrap: balance; color: var(--navy); }
   h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; margin-bottom: 18px; }
   h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+  section h2 { border-left: 5px solid var(--accent); padding-left: 16px; }   /* 見出しの左の縦線（フライヤーと同じ） */
+  section.deep h2 { border-left-color: #F0C8EC; }
   p { max-width: 38em; }
   a { color: var(--navy); }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
@@ -88,8 +90,9 @@
   .g3 { grid-template-columns: repeat(3, 1fr); }
   .g4 { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 860px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } section { padding: 64px 0; } }
-  .card { background: var(--ground); border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
-  .card h3 { font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+  .card { background: var(--accent-soft); border: 1px solid transparent; border-radius: 10px; padding: 24px; }
+  .card h3 { font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700; color: var(--accent); }
+  section.soft .card, section.soft .factor { background: var(--ground); }
   .card p { font-size: 14px; color: var(--muted); }
   .num { font-family: 'Noto Serif JP', serif; font-size: 48px; font-weight: 700; color: var(--navy); line-height: 1.1; }
   .num small { font-size: 18px; font-weight: 600; margin-left: 4px; }
@@ -136,14 +139,22 @@
   }
 
   /* HERO */
-  .hero { padding: 96px 0 80px; }
-  .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
-  .hero h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 22px; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero .lead { font-size: 17px; color: var(--ink); }
-  .hero .lead strong { font-weight: 700; }
-  .tagline { display: inline-block; font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 4px 12px; border-radius: 99px; margin-bottom: 26px; letter-spacing: 0.04em; }
+  /* 写真入りのファーストビュー（フライヤーと同じ写真・同じ配色） */
+  .hero { position: relative; padding: 112px 0 104px; color: #FFFFFF; background: #151443 url('assets/hero_office.jpg') right center / cover no-repeat; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,20,67,0.92) 0%, rgba(21,20,67,0.72) 42%, rgba(21,20,67,0.08) 78%); }
+  .hero .wrap { position: relative; }
+  .hero .wrap > div { max-width: 620px; }
+  @media (max-width: 860px) { .hero { padding: 80px 0 72px; background-position: 70% center; } .hero::before { background: rgba(21,20,67,0.8); } }
+  .hero h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 22px; color: #FFFFFF; }
+  .hero h1 em { font-style: normal; color: #F0C8EC; }
+  .hero .lead { font-size: 17px; color: #EDEBF7; }
+  .hero .lead strong { font-weight: 700; color: #FFFFFF; }
+  .tagline { display: inline-block; font-size: 13px; font-weight: 700; color: var(--navy); background: #FFFFFF; padding: 5px 14px; border-radius: 99px; margin-bottom: 26px; letter-spacing: 0.04em; }
+  .hero .btn-primary { background: var(--accent); }
+  .hero .btn-primary:hover { background: #5E2F5C; }
+  .hero .btn-secondary { color: #FFFFFF; border-color: #FFFFFF; }
+  .hero .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+  .lag-figure { margin: 8px 0 36px; max-width: 620px; }
 
   /* compare list */
   .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
@@ -169,9 +180,9 @@
   /* factors */
   .factors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 860px) { .factors { grid-template-columns: 1fr; } }
-  .factor { border: 1px solid var(--line); border-radius: 6px; padding: 20px; background: var(--ground); }
+  .factor { border: 1px solid transparent; border-radius: 10px; padding: 20px; background: var(--accent-soft); }
   .factor .en { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-  .factor h3 { font-family: 'Noto Sans JP', sans-serif; font-size: 17px; margin: 4px 0 6px; color: var(--ink); }
+  .factor h3 { font-family: 'Noto Sans JP', sans-serif; font-size: 17px; margin: 4px 0 6px; color: var(--accent); }
   .factor p { font-size: 14px; color: var(--muted); }
   .outcome { margin-top: 16px; border: 1px dashed var(--navy); border-radius: 6px; padding: 16px 20px; font-size: 14px; }
 
@@ -233,7 +244,16 @@
         <a href="#whitepaper" class="btn btn-secondary">指標定義書を見る</a>
       </div>
     </div>
-    <figure aria-label="先行指標と結果指標の時間差">
+  </div>
+</header>
+
+<!-- 02 問題 -->
+<section id="problem" class="soft">
+  <div class="wrap">
+    <div class="eyebrow">Problem</div>
+    <h2>離職率は、辞めた後の数字です。</h2>
+    <p class="lead">採用費・離職率・生産性。経営が見ている人の数字は、すべて結果が出た後に分かる指標です。P/Lに出た時点で、打てる手は翌年になります。</p>
+    <figure class="lag-figure" aria-label="先行指標と結果指標の時間差">
       <svg viewBox="0 0 520 300" width="100%" role="img" aria-labelledby="heroTitle">
         <title id="heroTitle">人の数字は、業績の半年先に出る</title>
         <!-- 時間軸 -->
@@ -258,15 +278,6 @@
       </svg>
       <figcaption>人の数字は、業績より先に動く。RE:Meはその差の期間に手を打つための計測です。</figcaption>
     </figure>
-  </div>
-</header>
-
-<!-- 02 問題 -->
-<section id="problem" class="soft">
-  <div class="wrap">
-    <div class="eyebrow">Problem</div>
-    <h2>離職率は、辞めた後の数字です。</h2>
-    <p class="lead">採用費・離職率・生産性。経営が見ている人の数字は、すべて結果が出た後に分かる指標です。P/Lに出た時点で、打てる手は翌年になります。</p>
     <div class="vs">
       <div class="late">
         <h3>今、経営が見ている数字</h3>
