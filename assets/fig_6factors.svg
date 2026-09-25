@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 580" width="790" height="580" font-family="'Noto Sans JP','Hiragino Sans','IPAPGothic',sans-serif">
+  <title>RE:Meの6因子：❶自己調整感 ❷業務負荷 ❸業務適応力 ❹心理的安全性 ❺組織との共有度 ❻行動変容</title>
+  <rect x="0" y="0" width="790" height="580" fill="#F5F4FA"/>
+  <text x="395" y="68" font-size="34" font-weight="700" fill="#1F2340" text-anchor="middle">6因子とは</text>
+
+  <!-- 六角形 -->
+  <polygon points="395,170 525,245 525,395 395,470 265,395 265,245" fill="#FFFFFF" stroke="#2D2D6B" stroke-width="2"/>
+  <polygon points="395,188 509,254 509,386 395,452 281,386 281,254" fill="#E4E2EE"/>
+  <!-- 状態のイメージ（例） -->
+  <polygon points="395,205 492,264 482,376 395,430 300,375 316,272" fill="none" stroke="#C4841D" stroke-width="2"/>
+  <text x="395" y="312" font-size="32" font-weight="700" fill="#1F2340" text-anchor="middle">6因子</text>
+  <text x="395" y="356" font-size="32" font-weight="700" fill="#1F2340" text-anchor="middle">モデル</text>
+
+  <g font-size="26" fill="#1F2340">
+    <!-- ❶ 上 -->
+    <circle cx="316" cy="131" r="15" fill="#2D2D6B"/>
+    <text x="316" y="138" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="341" y="140">自己調整感</text>
+    <!-- ❷ 右上 -->
+    <circle cx="563" cy="237" r="15" fill="#2D2D6B"/>
+    <text x="563" y="244" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="588" y="246">業務負荷</text>
+    <!-- ❸ 右下 -->
+    <circle cx="563" cy="403" r="15" fill="#2D2D6B"/>
+    <text x="563" y="410" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="588" y="412">業務適応力</text>
+    <!-- ❹ 下 -->
+    <circle cx="303" cy="513" r="15" fill="#2D2D6B"/>
+    <text x="303" y="520" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="328" y="522">心理的安全性</text>
+    <!-- ❺ 左下 -->
+    <circle cx="36" cy="403" r="15" fill="#2D2D6B"/>
+    <text x="36" y="410" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="61" y="412">組織との共有度</text>
+    <!-- ❻ 左上 -->
+    <circle cx="114" cy="237" r="15" fill="#2D2D6B"/>
+    <text x="114" y="244" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+    <text x="139" y="246">行動変容</text>
+  </g>
+</svg>
