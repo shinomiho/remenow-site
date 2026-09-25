@@ -9,7 +9,7 @@
   <text x="120" y="76" font-size="11" fill="#6B6B8A">90日ごとの状態計測</text>
   <text x="120" y="96" font-size="14" font-weight="700" fill="#2D2D6B">Q12 / 30</text>
   <rect x="120" y="106" width="180" height="6" rx="3" fill="#E0DDF0"/>
-  <rect x="120" y="106" width="72" height="6" rx="3" fill="#C4841D"/>
+  <rect x="120" y="106" width="72" height="6" rx="3" fill="#7B3F78"/>
   <!-- question 1 -->
   <text x="120" y="140" font-size="12" fill="#1F2340">業務量は自分にとって</text>
   <text x="120" y="158" font-size="12" fill="#1F2340">適切だと感じる</text>
@@ -42,9 +42,9 @@
     <circle cx="284" cy="364" r="9" fill="#FFFFFF" stroke="#E0DDF0" stroke-width="1.5"/>
   </g>
   <!-- footer note -->
-  <rect x="120" y="400" width="180" height="40" rx="6" fill="#FBF3E4"/>
-  <text x="130" y="417" font-size="9" fill="#8A5A0E">回答は人事評価に使われません。</text>
-  <text x="130" y="431" font-size="9" fill="#8A5A0E">結果はあなたにも届きます。</text>
+  <rect x="120" y="400" width="180" height="40" rx="6" fill="#F3EEF5"/>
+  <text x="130" y="417" font-size="9" fill="#5E2F5C">回答は人事評価に使われません。</text>
+  <text x="130" y="431" font-size="9" fill="#5E2F5C">結果はあなたにも届きます。</text>
   <rect x="120" y="452" width="180" height="26" rx="4" fill="#2D2D6B"/>
   <text x="210" y="469" font-size="11" fill="#FFFFFF" text-anchor="middle">次へ</text>
   <text x="210" y="512" font-size="9" fill="#6B6B8A" text-anchor="middle">画面イメージ</text>

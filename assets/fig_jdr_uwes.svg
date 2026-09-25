@@ -8,9 +8,9 @@
   <text x="36" y="56" font-size="15" font-weight="700" fill="#FFFFFF">JD-Rモデル</text>
   <text x="384" y="56" font-size="11" fill="#FFFFFF" text-anchor="end">負担と支えの理論</text>
   <!-- badge -->
-  <rect x="36" y="86" width="348" height="44" rx="6" fill="#FBF3E4" stroke="#C4841D"/>
-  <text x="48" y="104" font-size="11" font-weight="700" fill="#8A5A0E">厚生労働省『令和元年版 労働経済の分析』でも紹介</text>
-  <text x="48" y="121" font-size="10" fill="#8A5A0E">働きがいを考える枠組みとして説明されている考え方</text>
+  <rect x="36" y="86" width="348" height="44" rx="6" fill="#F3EEF5" stroke="#7B3F78"/>
+  <text x="48" y="104" font-size="11" font-weight="700" fill="#5E2F5C">厚生労働省『令和元年版 労働経済の分析』でも紹介</text>
+  <text x="48" y="121" font-size="10" fill="#5E2F5C">働きがいを考える枠組みとして説明されている考え方</text>
   <!-- two paths -->
   <g font-size="11">
     <rect x="36" y="150" width="120" height="34" rx="4" fill="#FFFFFF" stroke="#E0DDF0"/><text x="96" y="171" text-anchor="middle" fill="#1F2340">仕事の負荷</text>
@@ -24,7 +24,7 @@
   <text x="36" y="277" font-size="10" fill="#6B6B8A">「負荷」を分けて見る。→ ❷業務負荷／❹心理的安全性／❺組織との共有度</text>
   <text x="36" y="304" font-size="10" fill="#6B6B8A">経営への効果：離職リスクの早期発見／職場環境の改善</text>
   <!-- × -->
-  <text x="450" y="205" font-size="40" font-weight="700" fill="#C4841D" text-anchor="middle">×</text>
+  <text x="450" y="205" font-size="40" font-weight="700" fill="#7B3F78" text-anchor="middle">×</text>
   <!-- UWES -->
   <rect x="500" y="70" width="380" height="250" rx="8" fill="#F5F4FA" stroke="#E0DDF0"/>
   <rect x="500" y="30" width="380" height="40" rx="8" fill="#2D2D6B"/>

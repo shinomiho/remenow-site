@@ -51,8 +51,8 @@
     --line: #E0DDF0;
     --soft: #F5F4FA;
     --ground: #FFFFFF;
-    --accent: #C4841D;        /* 先行指標を示す1色。ここ以外に使わない */
-    --accent-soft: #FBF3E4;
+    --accent: #7B3F78;        /* 差し色（ロゴ・フライヤーの紫）。ここ以外に使わない */
+    --accent-soft: #F3EEF5;
     --good: #1F7A57;
     --warn: #B5452B;
     --max: 1080px;
@@ -80,6 +80,7 @@
   section.deep { background: var(--navy-deep); color: #EDEBF7; }
   section.deep h2, section.deep h3 { color: #FFFFFF; }
   section.deep p { color: #D9D6EE; }
+  section.deep .eyebrow { color: #F0C8EC; }  /* 暗い帯の上は淡いピンク（フライヤーと同じ） */
   .eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 14px; }
   .lead { font-size: 18px; color: var(--muted); margin-bottom: 28px; }
   .grid { display: grid; gap: var(--gap); }
@@ -242,9 +243,9 @@
         <text x="250" y="185" font-size="12" fill="#6B6B8A">90日</text>
         <text x="440" y="185" font-size="12" fill="#6B6B8A">半年後</text>
         <!-- 先行指標（上） -->
-        <text x="40" y="52" font-size="12" fill="#C4841D" font-weight="700" letter-spacing="1">先行指標｜人の状態</text>
-        <polyline points="60,110 130,104 200,96 270,84 340,72 410,60 470,54" fill="none" stroke="#C4841D" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="60" cy="110" r="6" fill="#C4841D"/>
+        <text x="40" y="52" font-size="12" fill="#7B3F78" font-weight="700" letter-spacing="1">先行指標｜人の状態</text>
+        <polyline points="60,110 130,104 200,96 270,84 340,72 410,60 470,54" fill="none" stroke="#7B3F78" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="60" cy="110" r="6" fill="#7B3F78"/>
         <text x="72" y="128" font-size="12" fill="#1F2340">90日ごとに測る</text>
         <!-- 結果指標（下） -->
         <text x="40" y="228" font-size="12" fill="#6B6B8A" font-weight="700" letter-spacing="1">結果指標｜P/L・離職率</text>
@@ -252,8 +253,8 @@
         <circle cx="470" cy="236" r="6" fill="#2D2D6B"/>
         <text x="330" y="288" font-size="12" fill="#1F2340">出た時には、手遅れ</text>
         <!-- 差分 -->
-        <line x1="270" y1="84" x2="270" y2="258" stroke="#C4841D" stroke-width="1" stroke-dasharray="3 4"/>
-        <text x="278" y="200" font-size="12" fill="#C4841D">この差が、打てる手の数</text>
+        <line x1="270" y1="84" x2="270" y2="258" stroke="#7B3F78" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="278" y="200" font-size="12" fill="#7B3F78">この差が、打てる手の数</text>
       </svg>
       <figcaption>人の数字は、業績より先に動く。RE:Meはその差の期間に手を打つための計測です。</figcaption>
     </figure>
@@ -339,9 +340,9 @@
       <svg viewBox="0 0 720 150" width="100%" role="img" aria-labelledby="cycleTitle">
         <title id="cycleTitle">計測、レポート、1on1と施策、再計測の循環</title>
         <g font-size="13" fill="#FFFFFF" text-anchor="middle">
-          <rect x="10" y="45" width="150" height="60" rx="4" fill="#C4841D"/>
+          <rect x="10" y="45" width="150" height="60" rx="4" fill="#7B3F78"/>
           <text x="85" y="72">計測（30問）</text>
-          <text x="85" y="92" font-size="11" fill="#FBF3E4">90日ごと・全社員</text>
+          <text x="85" y="92" font-size="11" fill="#F3EEF5">90日ごと・全社員</text>
           <rect x="195" y="45" width="150" height="60" rx="4" fill="rgba(255,255,255,0.10)" stroke="#FFFFFF" stroke-opacity="0.5"/>
           <text x="270" y="72">レポート自動配信</text>
           <text x="270" y="92" font-size="11" fill="#D9D6EE">本人向け／管理者向け</text>

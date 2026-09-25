@@ -7,8 +7,8 @@
   <rect x="40" y="56" width="480" height="14" fill="#2D2D6B"/>
   <text x="60" y="53" font-size="13" font-weight="700" fill="#FFFFFF">管理者向けレポート ── 2回目（入社90日）</text>
   <!-- status pill -->
-  <rect x="60" y="86" width="72" height="22" rx="11" fill="#FBF3E4"/>
-  <text x="96" y="101" font-size="11" font-weight="700" fill="#8A5A0E" text-anchor="middle">要注視</text>
+  <rect x="60" y="86" width="72" height="22" rx="11" fill="#F3EEF5"/>
+  <text x="96" y="101" font-size="11" font-weight="700" fill="#5E2F5C" text-anchor="middle">要注視</text>
   <text x="142" y="101" font-size="11" fill="#6B6B8A">Workload と Team Sharing が前回比で低下</text>
   <!-- hexagon radar -->
   <g transform="translate(140,230)">
@@ -18,7 +18,7 @@
     <!-- previous -->
     <polygon points="0,-60 52,-30 50,29 0,58 -48,28 -46,-26" fill="none" stroke="#B8B4D6" stroke-width="1.5" stroke-dasharray="4 3"/>
     <!-- current -->
-    <polygon points="0,-58 30,-18 46,27 0,56 -52,30 -22,-13" fill="#C4841D" fill-opacity="0.18" stroke="#C4841D" stroke-width="2"/>
+    <polygon points="0,-58 30,-18 46,27 0,56 -52,30 -22,-13" fill="#7B3F78" fill-opacity="0.18" stroke="#7B3F78" stroke-width="2"/>
     <g font-size="9" fill="#6B6B8A" text-anchor="middle">
       <text x="0" y="-86">Purpose</text>
       <text x="82" y="-40">Workload</text>

@@ -2,7 +2,7 @@
 :root {
   --navy: #2D2D6B; --navy-deep: #1E1E4A; --ink: #1F2340; --muted: #6B6B8A;
   --line: #E0DDF0; --soft: #F5F4FA; --ground: #FFFFFF;
-  --accent: #C4841D; --accent-soft: #FBF3E4; --good: #1F7A57; --warn: #B5452B;
+  --accent: #7B3F78; --accent-soft: #F3EEF5; --good: #1F7A57; --warn: #B5452B;
   --max: 1080px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }

@@ -7,7 +7,7 @@
   <polygon points="395,170 525,245 525,395 395,470 265,395 265,245" fill="#FFFFFF" stroke="#2D2D6B" stroke-width="2"/>
   <polygon points="395,188 509,254 509,386 395,452 281,386 281,254" fill="#E4E2EE"/>
   <!-- 状態のイメージ（例） -->
-  <polygon points="395,205 492,264 482,376 395,430 300,375 316,272" fill="none" stroke="#C4841D" stroke-width="2"/>
+  <polygon points="395,205 492,264 482,376 395,430 300,375 316,272" fill="none" stroke="#7B3F78" stroke-width="2"/>
   <text x="395" y="312" font-size="32" font-weight="700" fill="#1F2340" text-anchor="middle">6因子</text>
   <text x="395" y="356" font-size="32" font-weight="700" fill="#1F2340" text-anchor="middle">モデル</text>
 

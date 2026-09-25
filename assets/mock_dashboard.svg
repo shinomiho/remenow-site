@@ -28,9 +28,9 @@
       <text x="12" y="74" fill="#6B6B8A">― 横ばい</text>
     </g>
     <g transform="translate(550,80)">
-      <rect width="160" height="86" rx="6" fill="#FFFFFF" stroke="#C4841D"/>
+      <rect width="160" height="86" rx="6" fill="#FFFFFF" stroke="#7B3F78"/>
       <text x="12" y="20" fill="#6B6B8A">④ 早期離職リスク検知率</text>
-      <text x="12" y="54" font-size="26" font-weight="700" fill="#C4841D">23%</text>
+      <text x="12" y="54" font-size="26" font-weight="700" fill="#7B3F78">23%</text>
       <text x="12" y="74" fill="#B5452B">▲ 5pt　要確認</text>
     </g>
     <g transform="translate(720,80)">
@@ -51,9 +51,9 @@
     <g font-size="9" fill="#6B6B8A" text-anchor="end">
       <text x="34" y="74">4.0</text><text x="34" y="114">3.5</text><text x="34" y="154">3.0</text><text x="34" y="194">2.5</text>
     </g>
-    <line x1="40" y1="86" x2="380" y2="86" stroke="#C4841D" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="40" y1="86" x2="380" y2="86" stroke="#7B3F78" stroke-width="1" stroke-dasharray="4 4"/>
     <polyline points="70,150 150,142 230,122 310,110 370,102" fill="none" stroke="#2D2D6B" stroke-width="2.5"/>
-    <g fill="#2D2D6B"><circle cx="70" cy="150" r="3.5"/><circle cx="150" cy="142" r="3.5"/><circle cx="230" cy="122" r="3.5"/><circle cx="310" cy="110" r="3.5"/><circle cx="370" cy="102" r="3.5" fill="#C4841D"/></g>
+    <g fill="#2D2D6B"><circle cx="70" cy="150" r="3.5"/><circle cx="150" cy="142" r="3.5"/><circle cx="230" cy="122" r="3.5"/><circle cx="310" cy="110" r="3.5"/><circle cx="370" cy="102" r="3.5" fill="#7B3F78"/></g>
     <g font-size="9" fill="#6B6B8A" text-anchor="middle">
       <text x="70" y="212">25Q2</text><text x="150" y="212">25Q3</text><text x="230" y="212">25Q4</text><text x="310" y="212">26Q1</text><text x="370" y="212">26Q2</text>
     </g>
@@ -64,10 +64,10 @@
     <text x="14" y="22" font-size="11" font-weight="700" fill="#1F2340">部署別　要注視の人数と職場環境スコア</text>
     <text x="14" y="38" font-size="9" fill="#6B6B8A">回答者5名未満の部署は表示しません</text>
     <g font-size="10" fill="#1F2340">
-      <text x="14" y="70">営業1部（n=18）</text><rect x="120" y="60" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="60" width="96" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="70" fill="#6B6B8A">3.5</text><text x="330" y="70" fill="#C4841D" font-weight="700">要注視 2名</text>
-      <text x="14" y="100">営業2部（n=15）</text><rect x="120" y="90" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="90" width="66" height="12" rx="2" fill="#C4841D"/><text x="280" y="100" fill="#6B6B8A">2.9</text><text x="330" y="100" fill="#C4841D" font-weight="700">要注視 5名</text>
+      <text x="14" y="70">営業1部（n=18）</text><rect x="120" y="60" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="60" width="96" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="70" fill="#6B6B8A">3.5</text><text x="330" y="70" fill="#7B3F78" font-weight="700">要注視 2名</text>
+      <text x="14" y="100">営業2部（n=15）</text><rect x="120" y="90" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="90" width="66" height="12" rx="2" fill="#7B3F78"/><text x="280" y="100" fill="#6B6B8A">2.9</text><text x="330" y="100" fill="#7B3F78" font-weight="700">要注視 5名</text>
       <text x="14" y="130">開発部（n=22）</text><rect x="120" y="120" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="120" width="108" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="130" fill="#6B6B8A">3.8</text><text x="330" y="130" fill="#6B6B8A">要注視 1名</text>
-      <text x="14" y="160">CS部（n=11）</text><rect x="120" y="150" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="150" width="84" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="160" fill="#6B6B8A">3.3</text><text x="330" y="160" fill="#C4841D" font-weight="700">要注視 3名</text>
+      <text x="14" y="160">CS部（n=11）</text><rect x="120" y="150" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="150" width="84" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="160" fill="#6B6B8A">3.3</text><text x="330" y="160" fill="#7B3F78" font-weight="700">要注視 3名</text>
       <text x="14" y="190">管理部（n=9）</text><rect x="120" y="180" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="180" width="114" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="190" fill="#6B6B8A">3.9</text><text x="330" y="190" fill="#6B6B8A">要注視 0名</text>
     </g>
     <text x="14" y="222" font-size="9" fill="#6B6B8A">営業2部：Workload と Team Sharing が同時に低下 → 増員より先に配置を見直す対象</text>
