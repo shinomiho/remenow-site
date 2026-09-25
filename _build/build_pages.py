@@ -76,7 +76,7 @@ FOOTER = f'''<footer class="site">
   <div class="wrap">
     <div>
       <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
-      <div>人的資本の先行指標｜開示の前に、計測を。</div>
+      <div>採用しても、辞めない会社へ。｜90日ごとの人の先行指標</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
       <div>{REP}　{EMAIL}</div>
     </div>
@@ -108,8 +108,8 @@ pages = {}
 # ───────────────────────── service
 pages['service.html'] = (
  'サービス内容｜リミー（90日ごとの状態計測と人的資本の先行指標）',
- '全社員を90日ごとに6因子で測り、経営判断と有価証券報告書に同じ数字を渡す。仕組み・6因子の根拠・レポート・5指標の定義。',
- hero('SERVICE', '先に測る。本人に返す。90日で確かめる。', '全社員を90日ごとに6因子で測り、辞める予兆と活躍の度合いを、経営判断にも有価証券報告書にも同じ数字で使える形にします。') + f'''
+ '全社員を90日ごとに6つの因子で測り、本人・上司・経営者に返す。仕組み・6因子の根拠・レポート・5指標の定義。',
+ hero('SERVICE', '先に測る。本人に返す。90日で確かめる。', '全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを、本人・上司・経営者に返します。測った結果は、人的資本経営の指標としても使えます。') + f'''
 <section>
   <div class="wrap">
     <div class="eyebrow">How it works</div>
@@ -139,35 +139,35 @@ pages['service.html'] = (
   <div class="wrap">
     <div class="eyebrow">Six factors</div>
     <h2>辞めないか、だけでは足りない。</h2>
-    <p class="lead">負担（JD-Rモデル）と働きがい（UWES）を重ねて、初めて「無理なく活躍できているか」が分かります。</p>
+    <p class="lead">負担と支えの両方を見て、初めて「無理なく活躍できているか」が分かります。30問は、厚生労働省『令和元年版 労働経済の分析』でも働きがいを考える枠組みとして紹介されている「仕事の要求度-資源モデル（JD-Rモデル）」に基づき、ワーク・エンゲイジメントの測定で国際的に最も広く使われている尺度（UWES）の知見を踏まえて、独自に設計しています。</p>
     <div class="grid g2" style="align-items:center;">
-      <figure><img class="frame" src="assets/fig_6factors.png" alt="6因子モデル（3Ps＋WAT）"></figure>
+      <figure><img class="frame" src="assets/fig_6factors.svg" alt="RE:Meの6因子の図（❶自己調整感・❷業務負荷・❸業務適応力・❹心理的安全性・❺組織との共有度・❻行動変容）"></figure>
       <div style="border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:20px 22px;">
-        <div class="eyebrow" style="margin-bottom:8px;">厚生労働省が採用した枠組み</div>
-        <p style="font-size:15px;"><strong>厚生労働省『令和元年版 労働経済の分析』</strong>が働き方を論じる枠組みとして採用したJD-Rモデルを土台にしています。国のストレスチェック（新職業性ストレス簡易調査票）と同じ考え方です。そこに、30か国以上で妥当性が検証された働きがいの尺度 UWES を重ねました。</p>
+        <div class="eyebrow" style="margin-bottom:8px;">厚生労働省の白書でも紹介されている枠組み</div>
+        <p style="font-size:15px;"><strong>厚生労働省『令和元年版 労働経済の分析』</strong>は、働きがいを考える前提として「仕事の要求度-資源モデル（JD-Rモデル）」を説明し、その考え方を参考に分析を進めています。RE:Meの30問も、この考え方に基づいています。そこに、ワーク・エンゲイジメント（働きがい）の測定で広く使われている UWES の知見を踏まえ、「辞めないか」だけでなく「活躍できているか」まで見られる6因子にしました。</p>
       </div>
     </div>
     <div class="tablewrap" style="margin-top:32px;">
       <table>
         <tr><th>因子</th><th>測っていること</th><th>主な理論的根拠</th></tr>
-        <tr><td><strong>Purpose</strong>（パーパスの理解度）</td><td>組織が何を目指しているかを理解しているか</td><td>自己決定理論（Deci &amp; Ryan, 2000）／UWES</td></tr>
-        <tr><td><strong>Workload</strong>（業務負荷）</td><td>業務の量と負荷が、続けられる範囲に収まっているか</td><td>JD-Rモデル（Demerouti, Bakker, Nachreiner &amp; Schaufeli, 2001）</td></tr>
-        <tr><td><strong>Adaptability</strong>（業務適応力）</td><td>自らの業務に適応しているか</td><td>組織社会化理論（Bauer et al., 2007）</td></tr>
-        <tr><td><strong>Psychological Safety</strong>（心理的安全性）</td><td>安心して意見を出せる関係性にあるか</td><td>Edmondson (1999)</td></tr>
-        <tr><td><strong>Team Sharing</strong>（組織との共有度）</td><td>組織と自らのミッションを同軸化できているか</td><td>Gallup Q12／社会的サポート理論（Cohen &amp; Wills, 1985）</td></tr>
-        <tr><td><strong>Personal Transformation</strong>（行動変容）</td><td>自己変革に向けての意識と行動は伴っているか</td><td>離脱行動モデル（Hanisch &amp; Hulin, 1990）＋リミー独自設計</td></tr>
+        <tr><td><strong>❶自己調整感</strong></td><td>自分の気持ちや仕事の進め方を、自分で整えられているか</td><td>自己決定理論（Deci &amp; Ryan, 2000）／UWES</td></tr>
+        <tr><td><strong>❷業務負荷</strong></td><td>業務の量と負荷が、続けられる範囲に収まっているか</td><td>JD-Rモデル（Demerouti, Bakker, Nachreiner &amp; Schaufeli, 2001）</td></tr>
+        <tr><td><strong>❸業務適応力</strong></td><td>自らの業務に適応しているか</td><td>組織社会化理論（Bauer et al., 2007）</td></tr>
+        <tr><td><strong>❹心理的安全性</strong></td><td>安心して意見を出せる関係性にあるか</td><td>Edmondson (1999)</td></tr>
+        <tr><td><strong>❺組織との共有度</strong></td><td>組織と自らのミッションを同軸化できているか</td><td>Gallup Q12／社会的サポート理論（Cohen &amp; Wills, 1985）</td></tr>
+        <tr><td><strong>❻行動変容</strong></td><td>自己変革に向けての意識と行動は伴っているか</td><td>離脱行動モデル（Hanisch &amp; Hulin, 1990）＋リミー独自設計</td></tr>
         <tr><td><strong>継続定着意思</strong>（アウトカム）</td><td>「ここで続けたい」という意思。6因子の結果として現れる</td><td>離職意図モデル（Mobley, 1977／Tett &amp; Meyer, 1993）</td></tr>
       </table>
     </div>
-    <figure style="margin-top:28px;"><img class="frame" src="assets/fig_jdr_uwes.svg" alt="JD-Rモデル × UWES"><figcaption>負荷と資源を分けて見るJD-Rモデルと、働きがいを測るUWES。2つを重ねて6因子にしています。</figcaption></figure>
-    <p class="src">出所：厚生労働省『令和元年版 労働経済の分析』第2-(3)-8図／Schaufeli et al., Work Engagement: A meta-Analysis Using the JD-R Model／UWES-9 validation, Scientific Reports 2025</p>
+    <figure style="margin-top:28px;"><img class="frame" src="assets/fig_jdr_uwes.svg" alt="JD-Rモデル（厚生労働省の白書でも紹介）とUWESの知見を踏まえて設計した6因子"><figcaption>負荷と資源を分けて見るJD-Rモデルと、働きがいを測るUWES。この2つの考え方を踏まえて、6因子を独自に設計しています。</figcaption></figure>
+    <p class="src">出所：厚生労働省『令和元年版 労働経済の分析』第2-(3)-8図／Schaufeli et al., Work Engagement: A meta-Analysis Using the JD-R Model</p>
   </div>
 </section>
 <section class="soft" id="kpi">
   <div class="wrap">
     <div class="eyebrow">Disclosure</div>
-    <h2>同じ数字が、有価証券報告書に載る。</h2>
-    <p class="lead">5つの指標には、定義・算定方法・限界・仮定を付けた「指標定義書」が付きます。人的資本可視化指針（改訂版）が独自指標に求める要件に、最初から合わせてあります。</p>
+    <h2>人的資本の5つの指標も、そのまま出せる。</h2>
+    <p class="lead">5つの指標には、定義・算定方法・限界・仮定を付けた「指標定義書」が付きます。人的資本可視化指針（改訂版）が独自指標の開示で求めている「定義・算定方法」の明示を踏まえて作っています。開示に使う数値は、貴社の開示方針に沿ってご確認のうえ確定してください。</p>
     <div class="tablewrap">
       <table>
         <tr><th>指標</th><th>定義</th><th>対応する開示領域（ISO 30414 など）</th></tr>
@@ -290,7 +290,7 @@ pages['representative.html'] = (
     <p class="lead">Hewlett-Packard・Crocs・西友（Walmart Japan）・Delivery Hero・Uber Eats など、グローバル外資系企業にて約25年間、事業マネジメント・商品開発・サプライチェーン・プロジェクト推進に従事。P/L管理から海外本社連携まで、バリューチェーン全体を横断した実務経験を持つ。</p>
     <div class="tablewrap"><table>
       <tr><th>2026.5 —</th><td>株式会社オルタナ 総研フェロー / 人材・教育部門担当。一般社団法人サステナ経営協会も兼務。ESG経営・人的資本領域の事業推進、be-long の設計・開発</td></tr>
-      <tr><th>2025.1 —</th><td>リミー 代表。90日ごとの状態計測と人的資本の先行指標を提供。6因子（3Ps＋WAT）モデルを設計</td></tr>
+      <tr><th>2025.1 —</th><td>リミー 代表。90日ごとの状態計測と人的資本の先行指標を提供。6因子モデルを設計</td></tr>
       <tr><th>2022 — 2023</th><td>Uber Eats Japan　Procurement Manager。グロッサリー配送の新規事業立ち上げ。1,000SKUのアソート最適化、海外本社との折衝</td></tr>
       <tr><th>2021 — 2022</th><td>Delivery Hero Japan　カテゴリーマネージャー。Qコマース事業立ち上げ支援、物流SOP構築、業務標準化</td></tr>
       <tr><th>2016 — 2021</th><td>西友（Walmart Japan）　PB「みなさまのお墨付き」酒類・飲料部門 開発統括／FP&amp;A。約500SKUを管理し、データ分析に基づく商品開発で1SKUの利益を年間3億円改善</td></tr>
@@ -317,7 +317,7 @@ pages['representative.html'] = (
 # ───────────────────────── company
 pages['company.html'] = (
  f'会社概要｜{COMPANY}',
- f'{COMPANY}の会社概要。人的資本の先行指標「REME（リミー）」の開発・運営。株式会社オルタナと業務提携（be-long）。',
+ f'{COMPANY}の会社概要。人的資本の先行指標「RE:Me（リミー）」の開発・運営。株式会社オルタナと業務提携（be-long）。',
  hero('COMPANY', '会社概要') + f'''
 <section><div class="narrow legal">
   <dl>
@@ -325,7 +325,7 @@ pages['company.html'] = (
     <dt>代表者</dt><dd>{REP_TITLE}</dd>
     <dt>所在地</dt><dd>{ADDRESS}</dd>
     <dt>設立・開始</dt><dd>{FOUNDED}</dd>
-    <dt>事業内容</dt><dd>・人的資本の先行指標「REME（リミー）」の開発・運営（全社員を90日ごとに6因子で計測し、経営判断と人的資本開示に使える指標を提供）<br>・人的資本の指標設計・開示記載の支援<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応は行いません（専門家・監査法人と連携）</dd>
+    <dt>事業内容</dt><dd>・人的資本の先行指標「RE:Me（リミー）」の開発・運営（全社員を90日ごとに6因子で計測し、経営判断と人的資本開示に使える指標を提供）<br>・人的資本の指標設計・開示記載の支援<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応は行いません（専門家・監査法人と連携）</dd>
     <dt>連絡先</dt><dd><a href="contact.html">お問い合わせフォーム</a>／{EMAIL}</dd>
     <dt>業務提携先</dt><dd>・<a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>（be-long の販売パートナー。開発・運営はリミー）<br>・一般社団法人サステナ経営協会</dd>
     <dt>主な対象企業</dt><dd>上場・IPO準備の中堅企業（従業員100〜1,000名）、人的資本の記載に取り組む企業</dd>
