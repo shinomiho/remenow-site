@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="'Noto Sans JP','Hiragino Sans','IPAPGothic',sans-serif">
-  <title>JD-Rモデル（厚生労働省が採用）× UWES（世界標準）で6因子を設計</title>
+  <title>JD-Rモデル（厚生労働省の白書でも紹介）とUWESの知見を踏まえて設計した6因子</title>
   <rect x="0" y="0" width="900" height="360" fill="#FFFFFF"/>
   <!-- JD-R -->
   <rect x="20" y="70" width="380" height="250" rx="8" fill="#F5F4FA" stroke="#E0DDF0"/>
@@ -9,8 +9,8 @@
   <text x="384" y="56" font-size="11" fill="#FFFFFF" text-anchor="end">負担と支えの理論</text>
   <!-- badge -->
   <rect x="36" y="86" width="348" height="44" rx="6" fill="#FBF3E4" stroke="#C4841D"/>
-  <text x="48" y="104" font-size="11" font-weight="700" fill="#8A5A0E">厚生労働省『令和元年版 労働経済の分析』が採用した枠組み</text>
-  <text x="48" y="121" font-size="10" fill="#8A5A0E">国のストレスチェック（新職業性ストレス簡易調査票）と同じ土台</text>
+  <text x="48" y="104" font-size="11" font-weight="700" fill="#8A5A0E">厚生労働省『令和元年版 労働経済の分析』でも紹介</text>
+  <text x="48" y="121" font-size="10" fill="#8A5A0E">働きがいを考える枠組みとして説明されている考え方</text>
   <!-- two paths -->
   <g font-size="11">
     <rect x="36" y="150" width="120" height="34" rx="4" fill="#FFFFFF" stroke="#E0DDF0"/><text x="96" y="171" text-anchor="middle" fill="#1F2340">仕事の負荷</text>
@@ -21,7 +21,7 @@
     <rect x="218" y="200" width="150" height="34" rx="4" fill="#FFFFFF" stroke="#1F7A57"/><text x="293" y="221" text-anchor="middle" fill="#1F7A57">活躍へ</text>
   </g>
   <text x="36" y="262" font-size="10" fill="#6B6B8A">上司支援・裁量・環境などの「資源」と、業務量などの</text>
-  <text x="36" y="277" font-size="10" fill="#6B6B8A">「負荷」を分けて見る。→ Workload／Psychological Safety／Team Sharing</text>
+  <text x="36" y="277" font-size="10" fill="#6B6B8A">「負荷」を分けて見る。→ ❷業務負荷／❹心理的安全性／❺組織との共有度</text>
   <text x="36" y="304" font-size="10" fill="#6B6B8A">経営への効果：離職リスクの早期発見／職場環境の改善</text>
   <!-- × -->
   <text x="450" y="205" font-size="40" font-weight="700" fill="#C4841D" text-anchor="middle">×</text>
@@ -32,8 +32,8 @@
   <text x="516" y="56" font-size="15" font-weight="700" fill="#FFFFFF">UWES</text>
   <text x="864" y="56" font-size="11" fill="#FFFFFF" text-anchor="end">働きがいの国際的なものさし</text>
   <rect x="516" y="86" width="348" height="44" rx="6" fill="#FFFFFF" stroke="#E0DDF0"/>
-  <text x="528" y="104" font-size="11" font-weight="700" fill="#2D2D6B">30以上の言語・30か国以上で妥当性を検証</text>
-  <text x="528" y="121" font-size="10" fill="#6B6B8A">日本語版も2008年に日本の労働者で検証済み</text>
+  <text x="528" y="104" font-size="11" font-weight="700" fill="#2D2D6B">ワーク・エンゲイジメントの測定で最も広く活用</text>
+  <text x="528" y="121" font-size="10" fill="#6B6B8A">（厚生労働省の同白書より）</text>
   <g font-size="11" text-anchor="middle">
     <rect x="516" y="150" width="104" height="34" rx="4" fill="#FFFFFF" stroke="#E0DDF0"/><text x="568" y="171" fill="#1F2340">活力</text>
     <rect x="638" y="150" width="104" height="34" rx="4" fill="#FFFFFF" stroke="#E0DDF0"/><text x="690" y="171" fill="#1F2340">熱意</text>
@@ -42,7 +42,7 @@
     <rect x="596" y="206" width="188" height="30" rx="4" fill="#FFFFFF" stroke="#1F7A57"/><text x="690" y="226" fill="#1F7A57">仕事への前向きな関わり</text>
   </g>
   <text x="516" y="262" font-size="10" fill="#6B6B8A">意欲・強みの発揮・活躍につながるエネルギーを測る。</text>
-  <text x="516" y="277" font-size="10" fill="#6B6B8A">→ Purpose／Adaptability／Personal Transformation</text>
+  <text x="516" y="277" font-size="10" fill="#6B6B8A">→ ❶自己調整感／❸業務適応力／❻行動変容</text>
   <text x="516" y="304" font-size="10" fill="#6B6B8A">経営への効果：活躍人材の可視化／定着・企業価値向上</text>
   <!-- bottom line -->
   <text x="450" y="348" font-size="12" font-weight="700" fill="#2D2D6B" text-anchor="middle">2つを重ねて初めて、「無理なく活躍できているか」が分かる。</text>

@@ -13,8 +13,8 @@ LEGAL = '"legalName": "株式会社リミー", ' if INCORPORATED else ''
 ADDR_EXTRA = ', "postalCode": "170-0013", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206"'
 JOB = '代表取締役' if INCORPORATED else '代表'
 
-TITLE = 'リミー（RE:Me）｜人的資本経営、開示の前に計測を。'
-DESC = '人的資本経営、開示の前に計測を。REME（リミー）は全社員を90日ごとに6因子で測り、辞める予兆と活躍の度合いを、経営判断と有価証券報告書に同じ数字で渡す「人的資本の先行指標」です。P/Lに出る前に、人で分かる。'
+TITLE = 'リミー（RE:Me）｜採用しても、辞めない会社へ。'
+DESC = '採用しても、辞めない会社へ。RE:Me（リミー）は全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを、本人・上司・経営者に返します。測った結果は、人的資本経営の指標としても使えます。'
 
 # ── head
 head_extra = f'''{GA}
@@ -41,7 +41,7 @@ head_extra = f'''{GA}
   "@context": "https://schema.org",
   "@graph": [
     {{"@type": "Organization", "@id": "https://remenow.tokyo/#organization", "name": "リミー", {LEGAL} "alternateName": ["RE:Me", "Remenow"], "url": "https://remenow.tokyo/", "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
-     "description": "全社員を90日ごとに6因子で測り、経営判断と人的資本開示に同じ数字を渡す「人的資本の先行指標」。",
+     "description": "全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを本人・上司・経営者に返す、人の先行指標。",
      "address": {{"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP"{ADDR_EXTRA}}},
      "founder": {{"@id": "https://remenow.tokyo/representative.html#person"}}, "areaServed": "JP"}},
     {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.jpg", "jobTitle": "{JOB}", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
@@ -176,7 +176,7 @@ footer_new = f'''<footer>
   <div class="wrap">
     <div>
       <img src="assets/logo_reme.png" alt="リミー（RE:Me）" style="height:30px;width:auto;display:block;margin-bottom:8px;">
-      <div>人的資本の先行指標｜開示の前に、計測を。</div>
+      <div>採用しても、辞めない会社へ。｜90日ごとの人の先行指標</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
       <div>{REP}　{EMAIL}</div>
     </div>
