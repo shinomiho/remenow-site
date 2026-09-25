@@ -5,11 +5,11 @@
   <rect x="40" y="24" width="480" height="372" rx="10" fill="#FFFFFF" stroke="#E0DDF0"/>
   <rect x="40" y="24" width="480" height="46" rx="10" fill="#2D2D6B"/>
   <rect x="40" y="56" width="480" height="14" fill="#2D2D6B"/>
-  <text x="60" y="53" font-size="13" font-weight="700" fill="#FFFFFF">管理者向けレポート ── 2回目（入社90日）</text>
+  <text x="60" y="53" font-size="13" font-weight="700" fill="#FFFFFF">管理者向けレポート ── 2回目（前回から90日）</text>
   <!-- status pill -->
   <rect x="60" y="86" width="72" height="22" rx="11" fill="#F3EEF5"/>
   <text x="96" y="101" font-size="11" font-weight="700" fill="#5E2F5C" text-anchor="middle">要注視</text>
-  <text x="142" y="101" font-size="11" fill="#6B6B8A">Workload と Team Sharing が前回比で低下</text>
+  <text x="142" y="101" font-size="11" fill="#6B6B8A">業務負荷と組織との共有度が前回比で低下</text>
   <!-- hexagon radar -->
   <g transform="translate(140,230)">
     <polygon points="0,-78 68,-39 68,39 0,78 -68,39 -68,-39" fill="none" stroke="#E0DDF0"/>
@@ -18,14 +18,14 @@
     <!-- previous -->
     <polygon points="0,-60 52,-30 50,29 0,58 -48,28 -46,-26" fill="none" stroke="#B8B4D6" stroke-width="1.5" stroke-dasharray="4 3"/>
     <!-- current -->
-    <polygon points="0,-58 30,-18 46,27 0,56 -52,30 -22,-13" fill="#7B3F78" fill-opacity="0.18" stroke="#7B3F78" stroke-width="2"/>
+    <polygon points="0,-58 30,-18 46,27 0,56 -26,15 -44,-25" fill="#7B3F78" fill-opacity="0.18" stroke="#7B3F78" stroke-width="2"/>
     <g font-size="9" fill="#6B6B8A" text-anchor="middle">
-      <text x="0" y="-86">Purpose</text>
-      <text x="82" y="-40">Workload</text>
-      <text x="86" y="48">Adaptability</text>
-      <text x="0" y="96">Psych. Safety</text>
-      <text x="-88" y="48">Team Sharing</text>
-      <text x="-80" y="-40">Transform.</text>
+      <text x="0" y="-86">自己調整感</text>
+      <text x="82" y="-40">業務負荷</text>
+      <text x="86" y="48">業務適応力</text>
+      <text x="0" y="96">心理的安全性</text>
+      <text x="-88" y="48">組織との共有度</text>
+      <text x="-80" y="-40">行動変容</text>
     </g>
   </g>
   <text x="70" y="352" font-size="9" fill="#6B6B8A">― 今回　- - 前回</text>
@@ -39,7 +39,8 @@
   <text x="282" y="254" font-size="10.5" fill="#1F2340">　一つ手放すとしたら、どれ？」</text>
   <text x="282" y="270" font-size="9" fill="#6B6B8A">15分。業務の話だけでよい。</text>
   <text x="270" y="310" font-size="12" font-weight="700" fill="#2D2D6B">90日後に見る数字</text>
-  <text x="270" y="328" font-size="10.5" fill="#1F2340">Workload 2.6 → 3.2 以上　Team Sharing 3.0 → 3.5</text>
-  <text x="270" y="352" font-size="9" fill="#6B6B8A">個人の設問ごとの回答は共有されません。</text>
+  <text x="270" y="328" font-size="10.5" fill="#1F2340">業務負荷 2.6 → 3.2 以上</text>
+  <text x="270" y="344" font-size="10.5" fill="#1F2340">組織との共有度 3.0 → 3.5</text>
+  <text x="270" y="366" font-size="9" fill="#6B6B8A">個人の設問ごとの回答は共有されません。</text>
   <text x="280" y="410" font-size="9" fill="#6B6B8A" text-anchor="middle">画面イメージ（数値は表示例）</text>
 </svg>

@@ -70,7 +70,7 @@
       <text x="14" y="160">CS部（n=11）</text><rect x="120" y="150" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="150" width="84" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="160" fill="#6B6B8A">3.3</text><text x="330" y="160" fill="#7B3F78" font-weight="700">要注視 3名</text>
       <text x="14" y="190">管理部（n=9）</text><rect x="120" y="180" width="150" height="12" rx="2" fill="#E0DDF0"/><rect x="120" y="180" width="114" height="12" rx="2" fill="#2D2D6B"/><text x="280" y="190" fill="#6B6B8A">3.9</text><text x="330" y="190" fill="#6B6B8A">要注視 0名</text>
     </g>
-    <text x="14" y="222" font-size="9" fill="#6B6B8A">営業2部：Workload と Team Sharing が同時に低下 → 増員より先に配置を見直す対象</text>
+    <text x="14" y="222" font-size="9" fill="#6B6B8A">営業2部：業務負荷と組織との共有度が同時に低下 → 増員より先に配置を見直す対象</text>
   </g>
   <text x="450" y="452" font-size="9" fill="#6B6B8A" text-anchor="middle">画面イメージ（数値は表示例。個人名は表示しません）</text>
 </svg>
