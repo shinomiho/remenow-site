@@ -510,7 +510,7 @@
           <li>診断データは評価・解雇・懲戒の判断に使いません</li>
           <li>個人の結果は本人と直属の管理者のみ。経営には集計値のみ</li>
           <li>人数が5名未満の区分は集計しません</li>
-          <li>レポート生成に使うAIへ氏名・メールは送らず、学習にも使われません</li>
+          <li>レポート生成に使うAIへメールアドレスは送らず、送ったデータは学習にも使われません</li>
           <li>販売パートナーは診断データを受領しません</li>
         </ul>
         <div style="margin-top:16px;border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:13px;background:#fff;">
@@ -518,7 +518,8 @@
           <div><strong>配信</strong>　診断画面・管理画面は Cloudflare Pages（全通信HTTPS）</div>
           <div><strong>処理</strong>　フォーム・集計APIは Cloudflare Workers</div>
           <div><strong>保管</strong>　回答データは Google Workspace 上で暗号化保管。アクセスは運営者のみ</div>
-          <div><strong>生成</strong>　レポート文面は Anthropic の Claude API。氏名・メールは送らず、学習に使われません</div>
+          <div><strong>生成</strong>　レポート文面は Anthropic の Claude API。メールアドレスは送らず、学習に使われません</div>
+          <div><strong>メール</strong>　レポート・通知メールは Resend で配信（Google・Cloudflare・Anthropic・Resend はいずれも米国の事業者）</div>
         </div>
       </div>
     </div>
@@ -569,7 +570,7 @@
       <details><summary>回答内容は評価や査定に使われますか</summary><p>使いません。目的は評価ではなく、早めに手を打つことです。管理者に共有されるのは6因子と継続定着意思のスコアのみで、設問ごとの回答は共有されません。</p></details>
       <details><summary>既存のエンゲージメントサーベイと併用できますか</summary><p>できます。年1回のサーベイは残したまま、RE:Meを四半期の先行指標として使う企業が多いです。</p></details>
       <details><summary>上場していなくても意味がありますか</summary><p>あります。開示義務がなくても、辞める半年前に気づける価値は同じです。</p></details>
-      <details><summary>データはどこに、どのくらい保管されますか</summary><p>暗号化されたクラウド上に保管し、契約終了後は所定の期間内に削除します。詳細はプライバシーポリシーと、契約時のデータ取扱説明でご確認いただけます。</p></details>
+      <details><summary>データはどこに、どのくらい保管されますか</summary><p>米国の事業者4社（Google・Cloudflare・Anthropic・Resend）のサービスで暗号化して保管・処理し、診断実施日から3年で削除、ご契約終了後は6か月以内に削除します。詳細はプライバシーポリシーと、契約時のデータ取扱説明でご確認いただけます。</p></details>
     </div>
   </div>
 </section>

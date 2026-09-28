@@ -143,14 +143,15 @@
       <li>診断データは人事評価・解雇・懲戒の判断に使いません</li>
       <li>個人の結果は本人と直属の管理者のみ。経営には集計値のみ</li>
       <li>回答者5名未満の区分は集計しません</li>
-      <li>レポート生成に使うAIへ氏名・メールは送らず、学習にも使われません</li>
+      <li>レポート生成に使うAIへメールアドレスは送らず、送ったデータは学習にも使われません</li>
       <li>販売パートナーは診断データを受領しません</li>
     </ul>
     <div class="tablewrap" style="margin-top:20px;max-width:760px;"><table>
       <tr><th>配信</th><td>診断画面・管理画面は Cloudflare Pages で配信。全通信HTTPS</td></tr>
       <tr><th>処理</th><td>お問い合わせフォーム・集計APIは Cloudflare Workers</td></tr>
       <tr><th>保管</th><td>回答データは Google Workspace 上で暗号化保管（保管時AES-256／通信時TLS1.2以上）。アクセスは運営者のみ、企業管理画面はパスワード認証</td></tr>
-      <tr><th>生成</th><td>レポート文面は Anthropic の Claude API で生成。氏名・メールは送らず、送信データはモデルの学習に使われません</td></tr>
+      <tr><th>生成</th><td>レポート文面は Anthropic の Claude API で生成。メールアドレスは送らず、送信データはモデルの学習に使われません</td></tr>
+      <tr><th>メール</th><td>レポート・通知メールは Resend で配信。Google・Cloudflare・Anthropic・Resend はいずれも米国の事業者です</td></tr>
     </table></div>
     <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;">
       <a class="btn btn-primary" href="contact.html#book">30分で、御社の先行指標を1枚にする</a>
