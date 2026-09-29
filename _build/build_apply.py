@@ -4,7 +4,7 @@
   python3 _build/build_apply.py      （リポジトリ直下で）
 
 - 出力：apply/index.html（noindex。sitemap に載せない。面談のあとに URL を渡す）
-- 契約の形：利用規約（terms.html）＋この申込ページ＝約款方式。個別契約書は先方の法務が求めたときだけ
+- 契約の形：申込ページ → サービス利用契約書に電子署名（GMOサイン）→ 請求書。契約書に無い事項は利用規約（terms.html）
 - 送り先：belong-workers の /public/apply（リミー本体 remee テナント）。受付→控えメール→本人が管理画面で「契約を確定」→
   freee 請求書＋契約成立メール→招待メール。設計は ~/remenow-docs/limee-ai-diagnosis/13_設計_申込から入金まで.md
 - 料金表は belong-workers/src/gas/lib/plans.ts と同じ値にする（金額を変えるときは両方）
@@ -106,8 +106,8 @@ def build():
 
 <h2>お申込みから開始までの流れ</h2>
 <div class="step"><b>1</b><div>このページで、プランと会社情報を入力して送信します。受付の控えがメールで届きます（この時点では契約は成立していません）。</div></div>
-<div class="step"><b>2</b><div>当方が内容を確認し、2営業日以内に「契約成立のご案内」をお送りします。<strong>このメールをお送りした時点で契約成立</strong>です（<a href="../terms.html" target="_blank" rel="noopener">利用規約</a> 第4条）。</div></div>
-<div class="step"><b>3</b><div>同じころ、freee 請求書から請求書のメールが届きます。お支払期限は請求書発行月の翌月末日、銀行振込です。</div></div>
+<div class="step"><b>2</b><div>当方が内容を確認し、2営業日以内に、電子契約サービス（GMOサイン）から「サービス利用契約書」の署名依頼メールをお送りします。内容をご確認のうえ、画面で署名してください。印刷・押印は不要です。<strong>双方の署名が完了した時点で契約成立</strong>です。</div></div>
+<div class="step"><b>3</b><div>契約成立後、「ご契約成立のご案内」と、freee 請求書から請求書のメールが届きます。お支払期限は請求書発行月の翌月末日、銀行振込です。</div></div>
 <div class="step"><b>4</b><div>続けて、企業登録のURLが入った「リミーを始める前に」のメールが届きます。登録は担当者1名・5分。最短2週間で計測が始まります。</div></div>
 
 <h2>料金（税抜）</h2>
@@ -156,7 +156,7 @@ def build():
 <label class="agree"><input type="checkbox" id="declare" name="declare"><span>当社および当社の役員は、暴力団等の反社会的勢力に該当せず、今後も関与しないことを表明します。</span></label></div>
 
 <p><button type="submit" class="btn btn-primary" id="submitBtn">この内容で申し込む</button></p>
-<p class="hint">送信すると受付の控えがメールで届きます。契約が成立するのは、当方から「契約成立のご案内」をお送りした時点です。</p>
+<p class="hint">送信すると受付の控えがメールで届きます。契約が成立するのは、電子契約サービスで双方の署名が完了した時点です。</p>
 </form>
 </div>
 
@@ -164,7 +164,7 @@ def build():
 <h2>お申込みを受け付けました</h2>
 <p>ありがとうございます。受付の控えを <span id="doneEmail"></span> にお送りしました。</p>
 <dl><dt>受付番号</dt><dd id="doneId"></dd><dt>プラン</dt><dd id="donePlan"></dd><dt>料金（税抜）</dt><dd id="donePrice"></dd></dl>
-<p>2営業日以内に、四戸から「契約成立のご案内」と、freee 請求書から請求書のメールをお送りします。届かないときは <a href="mailto:miho.shinohe@remenow.com">miho.shinohe@remenow.com</a> までご連絡ください。</p>
+<p>2営業日以内に、電子契約サービス（GMOサイン）からサービス利用契約書の署名依頼をお送りします。届かないときは <a href="mailto:miho.shinohe@remenow.com">miho.shinohe@remenow.com</a> までご連絡ください。</p>
 </div>
 
 </div></section>
