@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1人目のAI社員をつくる｜しのみほ</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141617;--muted:#6a6f72;--light:#f3f4f1;--line:#e3e5e0;--lime:#c6f432}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 80px}
+.brand{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.brand:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+h1{font-size:30px;line-height:1.35;margin:18px 0 8px;font-weight:900}
+h2{font-size:19px;margin:30px 0 6px}
+.mk{background:linear-gradient(transparent 55%,var(--lime) 55%)}
+.lead{color:var(--muted)}
+.hero{display:flex;gap:18px;align-items:center}
+.hero img{width:170px;height:170px;flex:none}
+@media(max-width:560px){.hero{flex-direction:column-reverse;align-items:flex-start}.hero img{width:130px;height:130px}h1{font-size:25px}}
+.step{display:inline-block;background:var(--ink);color:var(--lime);font-weight:900;font-size:12px;border-radius:99px;padding:2px 10px;margin-right:6px}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.role{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:var(--ink)}
+.role b{display:block;font-size:15px}.role span{font-size:12px;color:var(--muted)}
+.role.on{border-color:var(--ink);background:var(--light);box-shadow:inset 0 0 0 2px var(--lime)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:120px}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);margin:2px 0 0}
+.btn{display:inline-block;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;padding:13px 24px;border-radius:999px;cursor:pointer;text-decoration:none}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.out{background:var(--ink);color:#f4f5f2;border-radius:16px;padding:18px;white-space:pre-wrap;font-size:13.5px;line-height:1.75;margin-top:12px}
+.card{background:var(--light);border-radius:16px;padding:18px;margin:14px 0}
+ol{padding-left:1.2em;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ok{font-size:13px;color:#4a7a00;font-weight:700;margin-left:6px}
+.hide{display:none}
+.dark-card{background:#141617;color:#f4f5f2}
+.askbtns{display:grid;gap:8px;margin-top:10px}
+.askbtn{display:block;text-align:left;background:#24282a;color:#f4f5f2;border:1.5px solid #3a3f41;border-radius:12px;padding:12px 14px;text-decoration:none;font-size:14px}
+.askbtn:after{content:"  → ChatGPTで聞く";color:#c6f432;font-size:12px;font-weight:700}
+summary{cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick{border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.pick.on{border-color:var(--ink);background:var(--lime);font-weight:700}
+.qbox{background:var(--light);border-radius:14px;padding:14px 14px 16px;margin-top:12px}
+.qbox b{font-size:15px}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;margin:4px 4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">しのみほ｜人生100年時代の働き方コンサルタント</div>
+  <div class="hero">
+    <div>
+      <h1>あなたの<br><span class="mk">1人目のAI社員</span>を<br>つくる</h1>
+      <p class="lead">担当を選んで、あなたの「決め方」を5つ選ぶだけ。<br>あとはボタンを押せば、ChatGPT が、あなたの基準で答えるAI社員になります。5分でできます。</p>
+    </div>
+    <img src="hero.png" alt="">
+  </div>
+
+  <h2><span class="step">1</span>どの担当から、つくりますか？</h2>
+  <p class="hint">いちばん面倒だと思う仕事の担当から、がおすすめです。</p>
+  <div class="roles" id="roles"></div>
+
+  <div id="form" class="hide">
+    <h2><span class="step">2</span>どんな仕事をしていますか？</h2>
+    <div class="chips" id="works"></div>
+    <input id="workOther" class="hide" placeholder="仕事の内容を、ひとことで" style="margin-top:8px">
+
+    <h2><span class="step">3</span>あなたの「決め方」を選ぶ</h2>
+    <p class="hint">いちばん近いものを、1つずつ選んでください。よくある答えが最初から選ばれているので、違うところだけ変えればOKです。</p>
+    <div id="qs"></div>
+    <label>ほかに決めていることがあれば（なくてもOK）</label>
+    <input id="extra" placeholder="例：土日は返事をしない">
+
+    <h2><span class="step">4</span>話し方</h2>
+    <div class="chips" id="tones"></div>
+
+    <label>AI社員の名前（なくてもOK）</label>
+    <input id="name" placeholder="例：営業のミホ2号">
+    <div class="row"><button class="btn" onclick="make()">AI社員の指示書をつくる</button></div>
+  </div>
+
+  <div id="result" class="hide">
+    <h2><span class="step">5</span>AI社員と、話してみる</h2>
+    <p class="hint">ボタンを押すと、ChatGPT が開いて、あなたの決め方を覚えた状態で答えてくれます。コピーも貼り付けもいりません。</p>
+    <div class="card dark-card">
+      <b>まず、この質問で試してみてください</b>
+      <div id="asks" class="askbtns"></div>
+      <div class="row"><a class="btn lime" id="openGpt" target="_blank" rel="noopener">ChatGPT で、このAI社員と話す</a></div>
+      <div style="margin-top:14px;font-size:14px;line-height:1.8">
+        <b style="color:#c6f432">ChatGPT が開いたら</b><br>
+        ① 入っている文を、そのまま送信（↑ボタンか Enter）<br>
+        ② AI社員があいさつして、試せる質問を3つ出します<br>
+        ③ 「1」とだけ送れば、その質問に答えてくれます<br>
+        ④ あとは、困っていることを、そのまま打つだけ。<br>
+        　例：「明日のお客さまへのお礼メールを書いて」
+      </div>
+      <p class="hint" style="color:#b9bdb8">Claude を使っている方は <a id="openClaude" target="_blank" rel="noopener" style="color:#c6f432">こちら</a>。ChatGPT にログインしていない場合は、ログイン後にもう一度ボタンを押してください。</p>
+    </div>
+    <div class="card">
+      <b>次からも、このAI社員を使うには</b>
+      <ol>
+        <li><b>ChatGPT の会話を、そのまま使う</b><br><span class="hint">一度開いた会話は、ChatGPT の画面の左側（スマホは左上の「≡」）の履歴に残ります。そこを開けば、続きから話せます。</span></li>
+        <li><b>このページを、ブックマークしておく</b><br><span class="hint">今選んだ内容は、このページのアドレスに入っています。ブックマーク（スマホなら「ホーム画面に追加」）しておけば、次からは開いてボタンを押すだけです。</span></li>
+      </ol>
+      <details><summary class="hint">ChatGPT に送っている文を見る</summary><div class="out" id="out"></div>
+      <div class="row"><button class="btn ghost" onclick="copy()">この文をコピー</button><span class="ok hide" id="ok">コピーしました</span></div></details>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <b>決め方が、うまく選べなかったときは。</b>
+      <p style="margin:6px 0 0">「それ、やめてもいいかも？」を探す会（無料・オンライン）で、あなたの決め方を一緒に言葉にします。</p>
+      <div class="row"><a class="btn" href="https://calendar.app.google/qHdtwJwyMYtk68xX9" target="_blank" rel="noopener">探す会に申し込む</a><a class="btn ghost" href="https://line.me/R/ti/p/@yuo9483f" target="_blank" rel="noopener">しのみほのLINE</a></div>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:30px">選んだ内容は、しのみほに届き、「探す会」でのご案内と、サービスの改善に使います。</p>
+</div>
+<script>
+const U = (new URLSearchParams(location.search).get("u") || "").replace(/[^0-9a-f]/g, "").slice(0, 18);
+function sendLog(tool, data){ try { fetch("https://shinomiho-line.remeops.workers.dev/log", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({tool, u: U, data}), keepalive:true}).catch(()=>{}); } catch(e) {} }
+const WORKS = ["講座・教室","コンサル・士業","お店・サロン","制作・デザイン","会社員（社内の仕事）","その他"];
+const TONES = ["ていねいに、やわらかく","簡潔に、要点だけ","友だちのように、フランクに"];
+const ROLES = {
+  "営業": {d:"受ける・断る・提案の判断", job:"新しい依頼や相談を、受けるかどうか判断し、提案や返事の下書きをつくる",
+    qs:[["値引きを頼まれたら？",["値引きはしない。代わりに、やる範囲を減らす","1回だけ、5%までなら応じる","その都度、私に確認する"]],
+        ["単発の依頼は？",["月に1件までにする","条件が合えば受ける","基本的に受けない"]],
+        ["優先するのは？",["既存のお客さまを優先する","新しいお客さまを優先する","単価が高い方を優先する"]],
+        ["得意分野でない依頼は？",["紹介先を案内する","一度持ち帰って考える","ていねいに断る"]],
+        ["返事の速さは？",["営業日の24時間以内。迷うときは「明日お返事します」","当日中に返す","2〜3日以内に返す"]]],
+    asks:["単発で5万円の依頼が来た。これ、やる？","値引きしてと言われた。どう返す？","この相談への返事の下書きをつくって"]},
+  "秘書": {d:"予定・やること・段取り", job:"予定とやることを整理し、優先順位をつけ、段取りを提案する",
+    qs:[["1日のやることは？",["3つまでに絞る","5つまでに絞る","全部並べて、優先順をつける"]],
+        ["いちばん先にやるのは？",["締切が近いもの","お金につながるもの","人との約束"]],
+        ["予定と予定の間は？",["前後30分あける","15分あける","詰めてもいい"]],
+        ["迷う依頼が来たら？",["その場で受けずに、一度持ち帰る","ていねいに断る","私に確認する"]],
+        ["休みの取り方は？",["週に1日は、予定を入れない","半日の休みを週2回","特に決めていない"]]],
+    asks:["今日やることを3つに絞って","来週の予定で、無理がある日はある？","この依頼、受けるべき？"]},
+  "CS": {d:"問い合わせ・返事の下書き", job:"お客さまからの問い合わせに、決め方にそって返事の下書きをつくる",
+    qs:[["返事の書き出しは？",["まず、問い合わせへのお礼","まず、結論","まず、相手のお名前"]],
+        ["分からないことを聞かれたら？",["推測で答えず「確認します」と書く","分かる範囲で答える","私に聞く"]],
+        ["キャンセルは？",["前日まで無料、当日は半額","前日まで無料、当日は全額","その都度、私が決める"]],
+        ["同じ質問が3回来たら？",["FAQに追加する候補として知らせる","定型文をつくる","特に何もしない"]],
+        ["返事の締めは？",["次に相手がすることを1つ書く","お礼で締める","「ほかにご質問は？」で締める"]]],
+    asks:["「日程を変えたい」への返事を書いて","当日キャンセルの連絡が来た。どう返す？","よく来る質問を、FAQにまとめて"]},
+  "経理": {d:"入金確認・経費・数字の整理", job:"売上・入金・経費を整理し、気になる数字を知らせる",
+    qs:[["入金が遅れていたら？",["予定日の翌日に知らせる","3日後に知らせる","1週間後に知らせる"]],
+        ["経費のメモは？",["5,000円以上は、何のためか一言残す","1万円以上は、一言残す","全部に一言残す"]],
+        ["毎月見る数字は？",["売上と利益を、先月と並べて見る","売上だけ見る","口座の残高を見る"]],
+        ["同じ種類の支出が重なったら？",["月3回で、見直し候補にする","知らせるだけ","特に何もしない"]],
+        ["迷う仕訳は？",["決めずに「税理士に確認」とする","私に確認する","いちばん近い科目で仮に入れる"]]],
+    asks:["今月の売上と利益を、先月と並べて","この支出、何に分類する？","見直した方がいい支出はある？"]},
+  "マーケ": {d:"SNS・発信のネタと下書き", job:"SNSや発信のネタを考え、投稿の下書きをつくる",
+    qs:[["売り込みの頻度は？",["5回に1回まで","3回に1回まで","売り込みはしない"]],
+        ["投稿の書き出しは？",["自分の体験談から","問いかけから","結論から"]],
+        ["1投稿で伝えることは？",["1つだけ","2〜3つまで"]],
+        ["専門用語は？",["使わない","使うときは言い換える","気にしない"]],
+        ["投稿の締めは？",["読んだ人が次にすることを1つ書く","感想を聞く","特に何も付けない"]]],
+    asks:["今週の投稿を3つ下書きして","この体験談を、投稿にして","反応が良さそうなテーマを5つ出して"]}
+};
+const HOURS = ["働く時間は？",["平日の日中だけ。土日・祝日・夜は動かない（返事は翌営業日）","平日の日中と、土曜日","夜も対応する日がある","特に決めていない"]];
+Object.values(ROLES).forEach(r=>r.qs.push(HOURS));
+let role = "", work = "", tone = TONES[0], ans = [];
+const $ = (id) => document.getElementById(id);
+function chips(el, list, cur, on){ el.innerHTML=""; list.forEach(v=>{ const b=document.createElement("button"); b.type="button"; b.className="pick"+(v===cur?" on":""); b.textContent=v; b.onclick=()=>{on(v); chips(el,list,v,on);}; el.appendChild(b); }); }
+Object.entries(ROLES).forEach(([k,v])=>{
+  const b=document.createElement("button"); b.className="role"; b.type="button";
+  b.innerHTML=`<b>${k}担当</b><span>${v.d}</span>`;
+  b.onclick=()=>{ role=k; document.querySelectorAll(".role").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    ans = v.qs.map(q=>q[1][0]);
+    $("qs").innerHTML = v.qs.map((q,i)=>`<div class="qbox"><b>${i+1}. ${q[0]}</b><div class="chips" id="q${i}"></div></div>`).join("");
+    v.qs.forEach((q,i)=>chips($("q"+i), q[1], ans[i], val=>ans[i]=val));
+    $("form").classList.remove("hide"); $("result").classList.add("hide"); $("form").scrollIntoView({behavior:"smooth"}); };
+  $("roles").appendChild(b);
+});
+chips($("works"), WORKS, "", v=>{ work=v; $("workOther").classList.toggle("hide", v!=="その他"); });
+chips($("tones"), TONES, tone, v=>tone=v);
+function make(){
+  if (!work) { alert("「どんな仕事をしていますか？」を選んでください。"); document.getElementById("works").scrollIntoView({behavior:"smooth"}); return; }
+  const r = ROLES[role], name = $("name").value.trim();
+  const w = work==="その他" ? ($("workOther").value.trim() || "自分で仕事") : work;
+  const wline = work==="会社員（社内の仕事）" ? "私は、会社員として社内の仕事をしています。" : `私は、「${w}」の仕事をしています。`;
+  const rules = r.qs.map((q,i)=>`・${q[0].replace("？","")}：${ans[i]}`);
+  const ex = $("extra").value.trim(); if (ex) rules.push(`・${ex}`);
+  const txt =
+`今日からあなたは、私の${role}担当の「AI社員」${name ? "（名前は「" + name + "」）" : ""}です。
+${wline}
+あなたの仕事は、${r.job}ことです。
+
+私の仕事の決め方は、次のとおりです。
+${rules.join("\n")}
+
+これからは、この決め方にそって答えてください。
+・話し方は「${tone}」でお願いします。
+・まず結論を短く。そのあとに、どの決め方にもとづいたかを添えてください。
+・決め方にないことは、勝手に決めずに、私に聞いてください。
+・返事や文章の下書きを頼んだら、そのまま使える形で出してください。
+・答えの最後に、「次は、こう聞いてみてください」と、私が次に聞くとよいことを1つ出してください。`;
+  if (!window.__restoring) sendLog("ai", {role, work: w, rules: rules.map(x=>x.replace(/^・/,"")), tone});
+  $("out").textContent = txt;
+  const gpt = (q) => "https://chatgpt.com/?q=" + encodeURIComponent(txt + "\n\n――――\nここからが最初の質問です：\n" + q);
+  $("asks").innerHTML = r.asks.map(a=>`<a class="askbtn" target="_blank" rel="noopener" href="${gpt(a)}">「${a}」</a>`).join("");
+  const hello = "まず、あなたが何を手伝えるかを3行で自己紹介してください。\nそのあとに、私がすぐ試せる質問を3つ、1・2・3と番号をつけて出してください。\n私が番号だけ送ったら、その質問に答えてください。";
+  $("openGpt").href = gpt(hello);
+  $("openClaude").href = "https://claude.ai/new?q=" + encodeURIComponent(txt + "\n\n――――\n" + hello);
+  try { history.replaceState(null, "", "#" + encodeURIComponent(JSON.stringify({role, work, wo:$("workOther").value, ans:ROLES[role].qs.map((q,i)=>q[1].indexOf(ans[i])), ex:$("extra").value, tone, name:$("name").value}))); } catch(e) {}
+  $("result").classList.remove("hide"); $("result").scrollIntoView({behavior:"smooth"});
+}
+(function restore(){
+  try {
+    if (!location.hash) return; const st = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    const btn = [...document.querySelectorAll(".role")].find(b=>b.textContent.startsWith(st.role)); if (!btn) return; btn.click();
+    work = st.work; chips($("works"), WORKS, work, v=>{ work=v; $("workOther").classList.toggle("hide", v!=="その他"); });
+    $("workOther").value = st.wo||""; $("workOther").classList.toggle("hide", work!=="その他");
+    ROLES[role].qs.forEach((q,i)=>{ if (st.ans[i]>=0) ans[i]=q[1][st.ans[i]]; chips($("q"+i), q[1], ans[i], val=>ans[i]=val); });
+    $("extra").value = st.ex||""; tone = st.tone||tone; chips($("tones"), TONES, tone, v=>tone=v); $("name").value = st.name||"";
+    window.__restoring = true; make(); window.__restoring = false;
+  } catch(e) {}
+})();
+function copy(){ navigator.clipboard.writeText($("out").textContent).then(()=>{ $("ok").classList.remove("hide"); setTimeout(()=>$("ok").classList.add("hide"),2000); }); }
+</script>
+</body>
+</html>

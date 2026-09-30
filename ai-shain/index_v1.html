@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1人目のAI社員をつくる｜しのみほ</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141617;--muted:#6a6f72;--light:#f3f4f1;--line:#e3e5e0;--lime:#c6f432}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 80px}
+.brand{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.brand:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+h1{font-size:30px;line-height:1.35;margin:18px 0 8px;font-weight:900}
+h2{font-size:19px;margin:30px 0 6px}
+.mk{background:linear-gradient(transparent 55%,var(--lime) 55%)}
+.lead{color:var(--muted)}
+.hero{display:flex;gap:18px;align-items:center}
+.hero img{width:170px;height:170px;flex:none}
+@media(max-width:560px){.hero{flex-direction:column-reverse;align-items:flex-start}.hero img{width:130px;height:130px}h1{font-size:25px}}
+.step{display:inline-block;background:var(--ink);color:var(--lime);font-weight:900;font-size:12px;border-radius:99px;padding:2px 10px;margin-right:6px}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.role{border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:var(--ink)}
+.role b{display:block;font-size:15px}.role span{font-size:12px;color:var(--muted)}
+.role.on{border-color:var(--ink);background:var(--light);box-shadow:inset 0 0 0 2px var(--lime)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:120px}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);margin:2px 0 0}
+.btn{display:inline-block;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;padding:13px 24px;border-radius:999px;cursor:pointer;text-decoration:none}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.out{background:var(--ink);color:#f4f5f2;border-radius:16px;padding:18px;white-space:pre-wrap;font-size:13.5px;line-height:1.75;margin-top:12px}
+.card{background:var(--light);border-radius:16px;padding:18px;margin:14px 0}
+ol{padding-left:1.2em;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ok{font-size:13px;color:#4a7a00;font-weight:700;margin-left:6px}
+.hide{display:none}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;margin:4px 4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">しのみほ｜人生100年時代の働き方コンサルタント</div>
+  <div class="hero">
+    <div>
+      <h1>あなたの<br><span class="mk">1人目のAI社員</span>を<br>つくる</h1>
+      <p class="lead">担当を選んで、あなたの「決め方」を5つ書くだけ。<br>ChatGPT や Claude に貼れば、あなたの基準で答えるAI社員になります。10分でできます。</p>
+    </div>
+    <img src="hero.png" alt="">
+  </div>
+
+  <h2><span class="step">1</span>どの担当から、つくりますか？</h2>
+  <p class="hint">いちばん面倒だと思う仕事の担当から、がおすすめです。</p>
+  <div class="roles" id="roles"></div>
+
+  <div id="form" class="hide">
+    <h2><span class="step">2</span>あなたの仕事と、決め方</h2>
+    <label>AI社員の名前（なくてもOK）</label>
+    <input id="name" placeholder="例：秘書のミホ2号">
+    <label>あなたの仕事を、ひとことで</label>
+    <input id="work" placeholder="例：40〜50代向けに、オンラインで整理収納の講座をしている">
+    <label>あなたの「決め方」を5つ（1行に1つ）</label>
+    <textarea id="rules"></textarea>
+    <p class="hint">「こういうときは、こうする」の形で。うまく書けなくても大丈夫。例が入っているので、自分の言葉に直してください。</p>
+    <label>話し方</label>
+    <select id="tone"><option>ていねいに、やわらかく</option><option>簡潔に、要点だけ</option><option>友だちのように、フランクに</option></select>
+    <div class="row"><button class="btn" onclick="make()">AI社員の指示書をつくる</button></div>
+  </div>
+
+  <div id="result" class="hide">
+    <h2><span class="step">3</span>できた指示書を、AIに貼る</h2>
+    <div class="out" id="out"></div>
+    <div class="row"><button class="btn lime" onclick="copy()">指示書をコピー</button><span class="ok hide" id="ok">コピーしました</span></div>
+    <div class="card">
+      <b>ChatGPT の場合</b>
+      <ol><li>左のメニューから「プロジェクト」→「新しいプロジェクト」</li><li>「指示」を開いて、コピーした指示書を貼って保存</li><li>そのプロジェクトの中で話しかける</li></ol>
+      <b>Claude の場合</b>
+      <ol><li>「プロジェクト」→「新しいプロジェクト」</li><li>「プロジェクトの指示」に、コピーした指示書を貼って保存</li><li>そのプロジェクトの中で話しかける</li></ol>
+      <p class="hint">無料プランでも、毎回の会話の最初に指示書を貼れば使えます。</p>
+    </div>
+    <b>まず、こう聞いてみてください</b>
+    <div id="asks"></div>
+    <div class="card" style="margin-top:22px">
+      <b>決め方が、うまく言葉にならないときは。</b>
+      <p style="margin:6px 0 0">「それ、やめてもいいかも」を探す会（無料・オンライン）で、あなたの決め方を一緒に言葉にします。</p>
+      <div class="row"><a class="btn" href="https://calendar.app.google/qHdtwJwyMYtk68xX9" target="_blank" rel="noopener">探す会に申し込む</a><a class="btn ghost" href="https://line.me/R/ti/p/@yuo9483f" target="_blank" rel="noopener">しのみほのLINE</a></div>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:30px">入力した内容は、この画面の中だけで使い、どこにも送られません。</p>
+</div>
+<script>
+const ROLES = {
+  "秘書": {d:"予定・やること・段取り", job:"予定とやることを整理し、優先順位をつけ、段取りを提案する", rules:["朝いちばんに、今日やることを3つまでに絞る","締切が3日以内のものを、いちばん上に出す","移動がある日は、前後30分に予定を入れない","迷う依頼は、その場で受けずに一度持ち帰る","週に1日は、予定を入れない日をつくる"], asks:["今日やることを3つに絞って","来週の予定で、無理がある日はある？","この依頼、受けるべき？"]},
+  "営業": {d:"受ける・断る・提案の判断", job:"新しい依頼や相談を、受けるかどうか判断し、提案や返事の下書きをつくる", rules:["値引きはしない。代わりに、やる範囲を減らす","単発の依頼は、月に1件まで","既存のお客さまを、新規より優先する","得意分野でない依頼は、紹介先を案内する","返事は24時間以内。迷うときは「確認して明日お返事します」"], asks:["単発で5万円の依頼が来た。これ、やる？","値引きしてと言われた。どう返す？","この相談への返事の下書きをつくって"]},
+  "CS": {d:"問い合わせ・返事の下書き", job:"お客さまからの問い合わせに、基準にそって返事の下書きをつくる","rules":["最初に、問い合わせへのお礼を書く","分からないことは、推測で答えず「確認します」と書く","キャンセルは前日まで無料、当日は半額","同じ質問が3回来たら、FAQに追加する候補として知らせる","最後に、次に相手がすることを1つ書く"], asks:["「日程を変えたい」への返事を書いて","当日キャンセルの連絡が来た。どう返す？","よく来る質問を、FAQにまとめて"]},
+  "経理": {d:"入金確認・経費・数字の整理", job:"売上・入金・経費を整理し、気になる数字を知らせる", rules:["入金予定日を過ぎたものは、翌日に知らせる","5,000円以上の経費は、何のためか一言メモを残す","先月と今月の売上と利益を、必ず並べて見る","同じ月に同じ種類の支出が3回あったら、見直し候補にする","判断に迷う仕訳は、決めずに「税理士に確認」とする"], asks:["今月の売上と利益を、先月と並べて","この支出、何に分類する？","見直した方がいい支出はある？"]},
+  "マーケ": {d:"SNS・発信のネタと下書き", job:"SNSや発信のネタを考え、投稿の下書きをつくる", rules:["売り込みは、5回に1回まで","体験談から書きはじめる","1投稿で伝えることは、1つだけ","専門用語は使わない。使うときは言い換える","最後に、読んだ人が次にすることを1つ書く"], asks:["今週の投稿を3つ下書きして","この体験談を、投稿にして","反応が良さそうなテーマを5つ出して"]}
+};
+let role = "";
+const $ = (id) => document.getElementById(id);
+Object.entries(ROLES).forEach(([k,v])=>{
+  const b=document.createElement("button"); b.className="role"; b.type="button";
+  b.innerHTML=`<b>${k}担当</b><span>${v.d}</span>`;
+  b.onclick=()=>{ role=k; document.querySelectorAll(".role").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    $("rules").value=v.rules.join("\n"); $("form").classList.remove("hide"); $("result").classList.add("hide"); $("form").scrollIntoView({behavior:"smooth"}); };
+  $("roles").appendChild(b);
+});
+function make(){
+  const r = ROLES[role], name = $("name").value.trim() || `${role}担当のAI社員`;
+  const rules = $("rules").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const work = $("work").value.trim() || "（仕事の内容を、ここに書き足してください）";
+  const txt =
+`あなたは、私の「${name}」です。私の${role}担当として、${r.job}のが仕事です。
+
+【私の仕事】
+${work}
+
+【私の決め方】（必ずこの基準にそって考えてください）
+${rules.map((x,k)=>`${k+1}. ${x}`).join("\n")}
+
+【答え方】
+・話し方は「${$("tone").value}」。
+・まず結論を1〜2行で。そのあとに理由を、上の「決め方」の何番にもとづくかを示して書く。
+・決め方に書いていないことは、推測で決めずに「これは決め方にありません。どうしますか？」と私に聞く。
+・返事や文章の下書きを頼まれたら、そのまま使える形で出す。
+・私が新しい決め方を伝えたら、「決め方に追加しますか？」と確認する。`;
+  $("out").textContent = txt;
+  $("asks").innerHTML = r.asks.map(a=>`<span class="chip">「${a}」</span>`).join("");
+  $("result").classList.remove("hide"); $("result").scrollIntoView({behavior:"smooth"});
+}
+function copy(){ navigator.clipboard.writeText($("out").textContent).then(()=>{ $("ok").classList.remove("hide"); setTimeout(()=>$("ok").classList.add("hide"),2000); }); }
+</script>
+</body>
+</html>

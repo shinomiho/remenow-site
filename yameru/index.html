@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「やめてもいいかも」レポート｜しのみほ</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141617;--muted:#6a6f72;--light:#f3f4f1;--line:#e3e5e0;--lime:#c6f432;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 80px}
+.brand{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.brand:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+h1{font-size:30px;line-height:1.35;margin:18px 0 8px;font-weight:900}
+.mk{background:linear-gradient(transparent 55%,var(--lime) 55%)}
+.lead{color:var(--muted);margin:0 0 20px}
+.hero{display:flex;gap:18px;align-items:center}
+.hero img{width:180px;height:180px;flex:none}
+@media(max-width:560px){.hero{flex-direction:column-reverse;align-items:flex-start}.hero img{width:140px;height:140px}h1{font-size:25px}}
+.btn{display:inline-block;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;padding:14px 26px;border-radius:999px;cursor:pointer}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.note{font-size:12px;color:var(--muted)}
+.bar{height:6px;background:var(--light);border-radius:99px;overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--lime);width:0;transition:width .3s}
+.qnum{font-size:13px;font-weight:700;color:var(--muted)}
+.q{font-size:21px;font-weight:700;line-height:1.5;margin:4px 0 6px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;font-size:15px;text-align:left;font-family:inherit;color:var(--ink)}
+.opt .box{width:20px;height:20px;border-radius:6px;border:1.5px solid #b9bdb8;flex:none;display:grid;place-items:center;font-size:13px;font-weight:900}
+.opt.on{border-color:var(--ink);background:var(--light)}
+.opt.on .box{background:var(--lime);border-color:var(--ink)}
+.opt.on .box:after{content:"✓"}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.hide{display:none}
+.card{background:var(--light);border-radius:16px;padding:20px;margin:14px 0}
+.dark{background:var(--ink);color:#f4f5f2}
+.dark .muted{color:#b9bdb8}
+.type{font-size:28px;font-weight:900;margin:2px 0}
+.label{font-size:12px;font-weight:700;letter-spacing:.04em}
+.meter{height:14px;background:#2a2d2e;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;background:var(--lime)}
+.score{font-size:44px;font-weight:900;line-height:1}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:620px){.cols{grid-template-columns:1fr}}
+.col h3{margin:0 0 2px;font-size:17px}
+.col .how{font-size:12px;color:var(--muted);margin:0 0 10px}
+.col ul{margin:0;padding:0;list-style:none}
+.col li{background:#fff;border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:14px;font-weight:500}
+.col li small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.col .none{font-size:13px;color:var(--muted)}
+.one{font-size:20px;font-weight:900;line-height:1.5}
+.cta{border:2px solid var(--ink);border-radius:16px;padding:20px;margin-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media print{.noprint{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}.card,.cta{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">しのみほ｜人生100年時代の働き方コンサルタント</div>
+
+  <!-- はじめ -->
+  <section id="start">
+    <div class="hero">
+      <div>
+        <h1>あなたの<br><span class="mk">「やめてもいいかも」</span><br>レポート</h1>
+        <p class="lead">9問、ぜんぶ選ぶだけ。5分くらい。<br>いまの仕事の中から、<b>減らす・整える・渡す</b>候補と、次の90日の一手が、1枚のレポートになります。</p>
+      </div>
+      <img src="hero.png" alt="">
+    </div>
+    <div class="card">
+      <b>選ぶときのコツはひとつだけ。</b><br>
+      「必要かどうか」ではなく、<b>「負担に思うかどうか」</b>で選んでください。必要かと聞かれると、たいてい全部「必要」になってしまうので。
+    </div>
+    <button class="btn" onclick="go(0)">はじめる</button>
+    <p class="note">名前やメールアドレスの入力はいりません。結果は、しのみほに届き、「探す会」でのご案内と、サービスの改善に使います。</p>
+  </section>
+
+  <!-- 質問 -->
+  <section id="quiz" class="hide">
+    <div class="qnum" id="qnum"></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="q" id="qtext"></div>
+    <p class="sub" id="qsub"></p>
+    <div class="opts" id="opts"></div>
+    <div class="nav noprint">
+      <button class="btn ghost" id="back" onclick="back()">もどる</button>
+      <button class="btn" id="next" onclick="next()">つぎへ</button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="hide"></section>
+</div>
+
+<script>
+const U = (new URLSearchParams(location.search).get("u") || "").replace(/[^0-9a-f]/g, "").slice(0, 18);
+function sendLog(tool, data){ try { fetch("https://shinomiho-line.remeops.workers.dev/log", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({tool, u: U, data}), keepalive:true}).catch(()=>{}); } catch(e) {} }
+const BOOK = "https://calendar.app.google/qHdtwJwyMYtk68xX9";
+const LINE = "https://line.me/R/ti/p/@yuo9483f";
+const TASKS = {
+  "会社員": ["定例の会議・打ち合わせ","報告書・資料づくり","メールやチャットの返信","同じ質問への対応","エクセル・管理表の更新","承認待ち・確認の往復","議事録・メモの整理","人に頼めず自分で抱える作業","毎月同じ集計・レポート","社内の調整・根回し","新人や後輩への説明","ツールへの二重入力"],
+  "副業": ["お客さまへの返信・連絡","予約・日程の調整","SNSの投稿","見積・請求・入金確認","作品・サービスの準備","売れていないメニューの維持","単発の安い依頼","経費・帳簿の入力","毎回ゼロからの提案文","無料相談・お試し","本業との時間のやりくり","発信のネタ探し"],
+  "事業者": ["問い合わせの返事","予約・日程調整","SNS投稿","見積・請求・納品書","無料相談・体験","売れていないメニューの維持","複数のエクセル・管理表","値引き・キャンセル対応","リマインド・お礼の連絡","講座・資料づくり","経理・入力","仕入れ・在庫"]
+};
+const HINT = {reduce:"→ やめる／回数を減らす", tidy:"→ 定型文・手順書に", pass:"→ 人・AIに渡す"};
+const Q = [
+  {k:"style", t:"いまの働き方に、いちばん近いのは？", s:"あとの質問の中身が、働き方に合わせて変わります。", type:"one", opts:()=>["会社員","副業","事業者"], lab:{"会社員":"会社員（組織で働いている）","副業":"副業（本業＋自分の仕事）","事業者":"事業者（一人・少人数で事業をしている）"}},
+  {k:"burden", t:"当たり前のようにやっているけれど、負担に思う仕事は？", s:"いくつでも。「必要か」ではなく「負担か」で。", type:"many", opts:()=>TASKS[A.style]},
+  {k:"zero", t:"その中で、繰り返しなのに、毎回ゼロから考えているのは？", s:"いくつでも。なければ、そのまま次へ。", type:"many", opts:()=>A.burden, empty:true},
+  {k:"head", t:"その中で、やり方を人に説明したことがないのは？", s:"自分の頭の中にしか、やり方がないもの。", type:"many", opts:()=>A.burden, empty:true},
+  {k:"stop", t:"明日から1か月、あなたが休んだら、止まるのは？", s:"負担かどうかは関係なく、止まるものを全部。", type:"many", opts:()=>TASKS[A.style], empty:true},
+  {k:"future", t:"3年後、どう働いていたいですか？", s:"いちばん近いものを1つ。", type:"one", opts:()=>["いまのまま、でも楽に","同じ収入で、時間を半分に","好きな仕事だけを残したい","自分がいなくても回る形に","まだ分からない"]},
+  {k:"ask", t:"「それ、やめていいかな？」と相談できる相手はいますか？", s:"", type:"one", opts:()=>["いる","たまにいる","いない"]},
+  {k:"time", t:"今週、自分のために使える時間は？", s:"仕事以外で、自分のことに使える時間。", type:"one", opts:()=>["ほとんどない","1〜2時間","それ以上ある"]},
+  {k:"first", t:"最初に手をつけるなら、どれがいい？", s:"次の90日で、1つだけ。", type:"one", opts:()=>["やめる・減らす","型にする・整える","人やAIに渡す","おまかせ（レポートに決めてもらう）"]}
+];
+let A = {style:"", burden:[], zero:[], head:[], stop:[], future:"", ask:"", time:"", first:""}, i = 0;
+const $ = (id) => document.getElementById(id);
+function show(id){ ["start","quiz","result"].forEach(s=>$(s).classList.toggle("hide", s!==id)); window.scrollTo(0,0); }
+function go(n){ i=n; show("quiz"); render(); }
+function render(){
+  const q = Q[i]; let opts = q.opts();
+  if (q.k==="zero"||q.k==="head") A[q.k] = A[q.k].filter(x=>A.burden.includes(x));
+  $("qnum").textContent = `質問 ${i+1} / ${Q.length}`;
+  $("prog").style.width = (i/Q.length*100)+"%";
+  $("qtext").textContent = q.t; $("qsub").textContent = q.s;
+  $("opts").innerHTML = opts.length ? "" : '<p class="note">前の質問で選んだものがないので、このまま次へ進んでください。</p>';
+  opts.forEach(o=>{
+    const b=document.createElement("button"); b.className="opt"; b.type="button";
+    const on = q.type==="one" ? A[q.k]===o : A[q.k].includes(o);
+    if(on) b.classList.add("on");
+    b.innerHTML = `<span class="box"></span><span>${(q.lab&&q.lab[o])||o}</span>`;
+    b.onclick=()=>{ if(q.type==="one"){A[q.k]=o;} else { A[q.k]=on?A[q.k].filter(x=>x!==o):[...A[q.k],o]; } render(); };
+    $("opts").appendChild(b);
+  });
+  $("back").style.visibility = i===0?"hidden":"visible";
+  const ok = q.type==="one" ? !!A[q.k] : (q.empty || A[q.k].length>0);
+  $("next").disabled = !ok; $("next").textContent = i===Q.length-1 ? "レポートを見る" : "つぎへ";
+}
+function next(){ if(i<Q.length-1){ if(i===0){A.burden=[];A.zero=[];A.head=[];A.stop=[];} i++; render(); window.scrollTo(0,0);} else report(); }
+function back(){ if(i>0){i--; render();} }
+function li(arr,h){ return arr.length ? "<ul>"+arr.map(x=>`<li>${x}<small>${h}</small></li>`).join("")+"</ul>" : '<p class="none">いまは、ありません。</p>'; }
+function report(){
+  const tidy = A.zero.slice();
+  const pass = [...new Set([...A.head.filter(x=>!tidy.includes(x)), ...A.stop.filter(x=>!A.burden.includes(x)||A.head.includes(x))])].filter(x=>!tidy.includes(x));
+  const reduce = A.burden.filter(x=>!tidy.includes(x)&&!pass.includes(x));
+  const n = TASKS[A.style].length;
+  let score = Math.round(A.stop.length/n*80 + ({"いない":20,"たまにいる":10}[A.ask]||0));
+  score = Math.max(5, Math.min(100, score));
+  const counts = {reduce:reduce.length, tidy:tidy.length, pass:pass.length};
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const TYPES = {
+    reduce:["背負い込み型","やらなくてもいい仕事まで、全部ひとりで抱えています。まず「やめる」だけで、時間がいちばん戻るタイプです。"],
+    tidy:["毎回ゼロから型","同じような仕事を、そのたびに組み立て直しています。一度「型」にすると、ぐっと楽になるタイプです。"],
+    pass:["手放せない型","やり方が頭の中にしかないので、人にもAIにも渡せない状態です。「見える化」すると、止まらなくなるタイプです。"]
+  };
+  const [tname,tdesc] = TYPES[top];
+  const pick = {"やめる・減らす":"reduce","型にする・整える":"tidy","人やAIに渡す":"pass"}[A.first] || top;
+  const pool = {reduce, tidy, pass}; const cand = (pool[pick][0]) || reduce[0] || tidy[0] || pass[0];
+  const verb = {reduce:"を、やめてみる（または回数を半分にする）", tidy:"を、定型文か手順書1枚にする", pass:"のやり方を書き出して、人かAIに渡す"}[pool[pick][0]?pick:(reduce[0]?"reduce":tidy[0]?"tidy":"pass")];
+  const one = cand ? `「${cand}」${verb}` : "今の仕事を、全部書き出してみる";
+  const d = new Date(); const ds = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+  const msg = score>=60 ? "1か月休むと、かなりの仕事が止まる状態です。" : score>=30 ? "一部の仕事が、あなた一人にかかっています。" : "比較的、あなたがいなくても回る状態です。";
+  $("result").innerHTML = `
+        <h1>あなたの<span class="mk">「やめてもいいかも」</span>レポート</h1>
+    <p class="lead">${ds}／${A.style}としての、いまの仕事の見直しの入口です。正解ではありません。</p>
+    <div class="card dark">
+      <div class="label muted">あなたのタイプ</div>
+      <div class="type">${tname}</div>
+      <p style="margin:6px 0 0">${tdesc}</p>
+    </div>
+    <div class="card dark">
+      <div class="label muted">自分への依存度</div>
+      <div class="score">${score}<span style="font-size:18px">／100</span></div>
+      <div class="meter"><i style="width:${score}%"></i></div>
+      <p class="muted" style="margin:6px 0 0;font-size:14px">${msg} 数字が高いほど、「あなたが止まると、仕事も止まる」状態です。</p>
+    </div>
+    <div class="cols">
+      <div class="card col"><h3>減らす候補</h3><p class="how">負担なのに、型にも渡すにも向かないもの</p>${li(reduce,HINT.reduce)}</div>
+      <div class="card col"><h3>整える候補</h3><p class="how">繰り返しなのに、毎回ゼロから</p>${li(tidy,HINT.tidy)}</div>
+      <div class="card col"><h3>渡す候補</h3><p class="how">やり方が、あなたの頭の中にしかない</p>${li(pass,HINT.pass)}</div>
+    </div>
+    <div class="card">
+      <div class="label">次の90日の一手</div>
+      <div class="one"><span class="mk">${one}</span></div>
+      <p class="note" style="margin:8px 0 0">全部ではなく、ひとつだけ。3年後の「${A.future}」に近づくための一歩です。${A.time==="ほとんどない"?"いまは自分の時間がほとんどない、とのこと。だからこそ、足すより先に減らしましょう。":""}</p>
+    </div>
+    <div class="cta">
+      <b>どれを本当にやめていいか、迷ったら。</b>
+      <p style="margin:6px 0 0">「それ、やめてもいいかも？」を探す会（無料・オンライン）で、このレポートを一緒に見ながら、あなたの「減らせるもの」を見つけます。</p>
+      <div class="row noprint">
+        <a class="btn lime" href="${BOOK}" target="_blank" rel="noopener">探す会に申し込む</a>
+        <a class="btn ghost" href="${LINE}" target="_blank" rel="noopener">しのみほのLINE</a>
+      </div>
+    </div>
+    <div class="row noprint" style="margin-top:22px">
+      <button class="btn" onclick="window.print()">PDFで保存する</button>
+      <button class="btn ghost" onclick="location.reload()">最初からやり直す</button>
+    </div>
+    <p class="note noprint">「PDFで保存する」を押して、保存先に「PDF」を選んでください。この画面を閉じると、画面の結果は消えます。</p>`;
+  sendLog("yameru", {style:A.style, type:tname, score, reduce, tidy, pass, one, future:A.future, ask:A.ask, time:A.time});
+  show("result");
+}
+</script>
+</body>
+</html>
