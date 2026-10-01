@@ -7,13 +7,13 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 法人登記（2026年10月1日目標）が完了したら INCORPORATED = True にして再生成する
-INCORPORATED = False
+INCORPORATED = True
 COMPANY = '株式会社リミー' if INCORPORATED else 'リミー'
 ADDRESS = '〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206'  # 契約済み（登記前から使用可）
 REP = '代表取締役 四戸美穂' if INCORPORATED else '代表 四戸美穂'
 REP_TITLE = '代表取締役　四戸 美穂（Miho Shinohe）' if INCORPORATED else '四戸 美穂（Miho Shinohe）'
 ENTITY_ROW = ('<dt>会社名</dt><dd>株式会社リミー（英文表記：Rimee Inc.）</dd>' if INCORPORATED else '<dt>屋号（サービス名）</dt><dd>リミー（RE:Me）</dd><dt>事業形態</dt><dd>個人事業（2026年10月に法人化予定）</dd>')
-FOUNDED = '2026年（2025年1月より個人事業として開始）' if INCORPORATED else '2025年1月'
+FOUNDED = '2026年10月1日（2025年1月より個人事業として開始）' if INCORPORATED else '2025年1月'
 EMAIL = 'miho.shinohe@remenow.com'
 BOOK_EMBED = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ21DyAxGPOSS3sPLHISz009PLnUrcQ2YzNVMiIFjUfTHGEY7bieWelZd-o8N5877HGsuvsEPLQc?gv=true'
 BOOK_LINK = 'https://calendar.app.google/fSD6ZbRYG7FcXkXo7'
@@ -408,9 +408,11 @@ pages['contact.html'] = (
 
 # ───────────────────────── news（KV画像・動画を埋め込んだカード）
 def news_card(date, tag, title, body, meta, img, link, link_label, video=None, img_pos='center', extra='', link2=None, link2_label=None, link2_primary=False):
+    _ext = ' target="_blank" rel="noopener"' if link.startswith('http') else ''
     media = (f'<video controls preload="none" poster="{img}" style="width:100%;display:block;border-radius:6px;background:#000;"><source src="{video}" type="video/mp4">お使いのブラウザは動画に対応していません。</video>' if video
-             else f'<a href="{link}" target="_blank" rel="noopener"><img src="{img}" alt="{title}" style="width:100%;display:block;border-radius:6px;object-fit:cover;object-position:{img_pos};aspect-ratio:16/9;"></a>')
-    btns = f'<a class="btn btn-secondary" href="{link}" target="_blank" rel="noopener">{link_label}</a>'
+             else f'<a href="{link}"{_ext}><img src="{img}" alt="{title}" style="width:100%;display:block;border-radius:6px;object-fit:cover;object-position:{img_pos};aspect-ratio:16/9;"></a>')
+    ext1 = ' target="_blank" rel="noopener"' if link.startswith('http') else ''
+    btns = f'<a class="btn btn-secondary" href="{link}"{ext1}>{link_label}</a>'
     if link2:
         ext = ' target="_blank" rel="noopener"' if link2.startswith('http') else ''
         cls = 'btn-primary' if link2_primary else 'btn-secondary'
@@ -434,9 +436,13 @@ TRIAL_BOX = '''
       </div>'''
 
 pages['news.html'] = (
- '最新情報｜リミー（be-long発売開始／オルタナ業務提携／登壇・出展）',
- 'リミーの最新情報。人的資本可視化サーベイ「be-long」の発売開始、お試し企業5社の募集、登壇・出展など。',
+ '最新情報｜リミー（株式会社リミー設立／be-long発売開始／オルタナ業務提携／登壇・出展）',
+ 'リミーの最新情報。株式会社リミーの設立、人的資本可視化サーベイ「be-long」の発売開始、お試し企業5社の募集、登壇・出展など。',
  hero('NEWS', '最新情報') + '<section><div class="wrap">' +
+ news_card('2026.10.01', 'Company', '株式会社リミーを設立しました',
+  '2025年1月から個人事業として運営してきたリミーは、2026年10月1日、株式会社リミーとして法人化しました。「採用しても、辞めない会社へ。」をかかげ、全従業員の状態を90日ごとに計測し、会社が自分で回せる定着の仕組みづくりを支援していきます。今後ともどうぞよろしくお願いいたします。',
+  '商号：株式会社リミー　代表取締役：四戸美穂　設立：2026年10月1日　所在地：東京都豊島区東池袋',
+  'company-2026-kv.png', 'company.html', '会社概要を見る') +
  news_card('2026.09.09', 'Release', '人的資本可視化サーベイ「be-long」発売開始',
   '人的資本は、開示の前に計測を──株式会社オルタナ監修・販売、リミー開発・運営による人的資本可視化サーベイ「be-long」の販売を、2026年9月9日より開始しました。全従業員を対象に30問（所要10分）で組織の状態を6つの因子で計測し、個人向け・管理職向けのレポートと組織ダッシュボードをお返しします。90日ごとに再計測することで、打ち手の効果を数字で追えます。',
   '監修・販売：株式会社オルタナ　開発・運営：リミー　発売：2026年9月9日（水）',
