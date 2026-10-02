@@ -132,3 +132,5 @@ footer.site .foot-cols { display: flex; gap: 40px; flex-wrap: wrap; }
 footer.site .foot-cols ul { flex-direction: column; gap: 6px; }
 footer.site .foot-cols li.h { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
 @media (max-width: 860px) { .biz { grid-template-columns: minmax(0, 1fr); } .top-hero { padding: 56px 0 44px; } }
+.rep-row h2.rep-name { font-size: 22px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.rep-row h2.rep-name .role { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
