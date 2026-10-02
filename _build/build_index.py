@@ -192,7 +192,7 @@ footer_new = f'''<section style="padding:48px 0;border-top:1px solid var(--line)
       <img src="assets/logo_reme.png" alt="リミー（RE:Me）" style="height:30px;width:auto;display:block;margin-bottom:8px;">
       <div>採用しても、辞めない会社へ。｜90日ごとの人の先行指標</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
-      <div>{REP}　{EMAIL}</div>
+      <div>CEO &amp; Founder　四戸美穂　{EMAIL}</div>
     </div>
     <ul>
       <li><a href="service.html">サービス内容</a></li>

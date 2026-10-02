@@ -79,20 +79,23 @@ FOOTER = f'''<footer class="site">
       <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
       <div>人が辞めない。話が進む。事業が続く。</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
-      <div>{REP}　{EMAIL}</div>
+      <div>CEO &amp; Founder　四戸美穂　{EMAIL}</div>
     </div>
     <div class="foot-cols">
       <ul>
-        <li class="h">事業</li>
-        <li><a href="reme/">定着診断 リミー</a></li>
-        <li><a href="mei/">ESG経営支援ツール メイ</a></li>
-        <li><a href="100nen/">人生100年時代の、事業の続け方</a></li>
-      </ul>
-      <ul>
-        <li class="h">定着診断 リミー</li>
+        <li class="h"><a href="reme/">定着診断 リミー</a></li>
         <li><a href="service.html">サービス内容</a></li>
         <li><a href="works.html">実績</a></li>
         <li><a href="faq.html">よくある質問</a></li>
+      </ul>
+      <ul>
+        <li class="h"><a href="mei/">ESG経営支援ツール メイ</a></li>
+        <li><a href="mei/">メイの紹介</a></li>
+        <li><a href="https://mei-8aw.pages.dev/" target="_blank" rel="noopener">お試し版</a></li>
+      </ul>
+      <ul>
+        <li class="h"><a href="100nen/">人生100年時代の、<br>事業の続け方</a></li>
+        <li><a href="100nen/">コンサルティングの紹介</a></li>
       </ul>
       <ul>
         <li class="h">会社</li>
@@ -100,12 +103,9 @@ FOOTER = f'''<footer class="site">
         <li><a href="representative.html">代表あいさつ</a></li>
         <li><a href="company.html">会社概要</a></li>
         <li><a href="contact.html">お問い合わせ</a></li>
-        <li><a href="privacy.html">プライバシーポリシー</a></li>
-        <li><a href="terms.html">利用規約</a></li>
-        <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
       </ul>
     </div>
-    <div>© 2026 {COMPANY}</div>
+    <div class="foot-legal"><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><a href="tokushoho.html">特定商取引法に基づく表記</a><span>© 2026 {COMPANY}</span></div>
   </div>
 </footer>
 </body>

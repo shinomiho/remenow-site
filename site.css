@@ -134,3 +134,7 @@ footer.site .foot-cols li.h { font-weight: 700; color: var(--ink); margin-bottom
 @media (max-width: 860px) { .biz { grid-template-columns: minmax(0, 1fr); } .top-hero { padding: 56px 0 44px; } }
 .rep-row h2.rep-name { font-size: 22px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .rep-row h2.rep-name .role { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+footer.site .foot-cols li.h a { color: var(--ink); }
+footer.site .foot-legal { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
+footer.site .foot-legal span { margin-left: auto; }
+@media (max-width: 600px) { footer.site .foot-cols { gap: 24px 32px; } footer.site .foot-legal span { margin-left: 0; width: 100%; } }
