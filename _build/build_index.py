@@ -62,9 +62,10 @@ s = s.replace('<a href="/" class="logo">', '<a href="index.html" class="logo">')
 # ── 動画（YouTube にアップしたら VIDEO_ID を入れる。空なら静止画のまま）
 VIDEO_ID = ''
 LOCAL_VIDEO = 'assets/reme_shikumi.mp4'   # サイト内に置いたMP4（BGM入り・65秒）
+VIDEO_VER = '20261001'   # 動画・サムネを差し替えたら上げる（ブラウザに残った旧版を出さない）
 if os.path.exists(os.path.join(ROOT, LOCAL_VIDEO)):
     s = re.sub(r'<!-- VIDEO_SLOT -->.*?</figure>',
-               f'<figure><video controls playsinline preload="metadata" poster="assets/video_poster.png" style="width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#000;"><source src="{LOCAL_VIDEO}" type="video/mp4">お使いのブラウザは動画に対応していません。</video><figcaption>1分でわかる、リミーの仕組み（音声解説つき・約75秒）</figcaption></figure>',
+               f'<figure><video controls playsinline preload="metadata" poster="assets/video_poster.png?v={VIDEO_VER}" style="width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#000;"><source src="{LOCAL_VIDEO}?v={VIDEO_VER}" type="video/mp4">お使いのブラウザは動画に対応していません。</video><figcaption>1分でわかる、リミーの仕組み（音声解説つき・約75秒）</figcaption></figure>',
                s, count=1, flags=re.S)
 elif VIDEO_ID:
     s = re.sub(r'<!-- VIDEO_SLOT -->.*?</figure>',
