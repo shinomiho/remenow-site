@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""index.html 生成：_build/index.src.html（LPの設計原本）にサイト固有の要素を差し込む。
+"""定着診断リミーのLP（reme/index.html）生成：_build/index.src.html（LPの設計原本）にサイト固有の要素を差し込む。
+2026-10-02 まではトップ（index.html）だった。トップは会社の入口になり、build_pages.py が作る。
+原本の相対パス（assets/… service.html など）は、最後に reme/ から見た ../ 付きに書き換える。
 実行: python3 _build/build_index.py
 """
 import os, re
@@ -23,9 +25,9 @@ head_extra = f'''{GA}
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
 <meta name="keywords" content="リミー,RE:Me,Remenow,四戸美穂,人的資本,先行指標,人的資本開示,有価証券報告書,エンゲージメント,90日,6因子,離職">
-<link rel="canonical" href="https://remenow.tokyo/">
+<link rel="canonical" href="https://remenow.tokyo/reme/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://remenow.tokyo/">
+<meta property="og:url" content="https://remenow.tokyo/reme/">
 <meta property="og:title" content="{TITLE}">
 <meta property="og:description" content="{DESC}">
 <meta property="og:image" content="https://remenow.tokyo/ogp.jpg">
@@ -192,6 +194,8 @@ footer_new = f'''<footer>
       <li><a href="privacy.html">プライバシーポリシー</a></li>
       <li><a href="terms.html">利用規約</a></li>
       <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+      <li><a href="mei/">ESG経営支援ツール メイ</a></li>
+      <li><a href="100nen/">人生100年時代の、事業の続け方</a></li>
     </ul>
     <div>© 2026 {COMPANY}</div>
   </div>
@@ -204,5 +208,10 @@ s = s.replace('<!-- TODO(CEO判断): 法人名（株式会社リミー）の表�
 
 
 assert '#contact' in s and 'id="whitepaper"' in s and BOOK_EMBED in s
-open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(s)
-print('wrote index.html', len(s))
+
+# ── reme/ に置くので、サイト内の相対パスを ../ 付きに（外部URL・ページ内の # は触らない）
+s = re.sub(r'\b(href|src|poster)="(?!https?:|#|/|mailto:|tel:|data:|javascript:|\.\./)([^"]+)"', r'\1="../\2"', s)
+s = re.sub(r"url\('(?!https?:|/|data:|\.\./)([^']+)'\)", r"url('../\1')", s)
+os.makedirs(os.path.join(ROOT, 'reme'), exist_ok=True)
+open(os.path.join(ROOT, 'reme', 'index.html'), 'w', encoding='utf-8').write(s)
+print('wrote reme/index.html', len(s))

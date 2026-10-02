@@ -105,3 +105,30 @@ details p { margin-top: 10px; font-size: 15px; color: var(--muted); }
 .news:last-child { border-bottom: 0; }
 .news-media { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--soft); }
 @media (max-width: 860px) { .news { grid-template-columns: 1fr; } }
+
+/* ── 会社のトップ（3つの事業の入口）2026-10-02 ── */
+.top-hero { padding: 88px 0 64px; background: linear-gradient(180deg, var(--soft), #fff); border-bottom: 1px solid var(--line); }
+.top-hero h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.35; color: var(--navy); margin: 6px 0 22px; }
+.top-hero .lead { max-width: 46em; }
+.biz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 8px; }
+.biz-card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--navy); border-radius: 10px; padding: 26px 24px 24px; transition: box-shadow .2s, transform .2s; }
+.biz-card:hover { box-shadow: 0 10px 28px rgba(31,35,64,.10); transform: translateY(-2px); }
+.biz-card .for { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.biz-card .name { font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+.biz-card .copy { font-size: 15.5px; font-weight: 700; line-height: 1.6; }
+.biz-card .desc { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.biz-card .note { font-size: 12.5px; color: var(--muted); background: var(--soft); border-radius: 6px; padding: 8px 10px; line-height: 1.7; }
+.biz-card .go { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 700; color: var(--navy); }
+.biz-card.mei { border-top-color: #111214; }
+.biz-card.mei .name { color: #111214; }
+.biz-card.mei .copy { background: linear-gradient(transparent 60%, #c9f24a 60%); align-self: flex-start; }
+.biz-card.mei .go { color: #111214; }
+.biz-card.nen { border-top-color: #C4A15A; }
+.biz-card.nen .name, .biz-card.nen .go { color: #1F3A6D; }
+.rep-row { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+.rep-row img { width: 160px; height: 160px; object-fit: cover; object-position: top; border-radius: 50%; border: 1px solid var(--line); }
+.rep-row h2 { margin-bottom: 8px; }
+footer.site .foot-cols { display: flex; gap: 40px; flex-wrap: wrap; }
+footer.site .foot-cols ul { flex-direction: column; gap: 6px; }
+footer.site .foot-cols li.h { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+@media (max-width: 860px) { .biz { grid-template-columns: minmax(0, 1fr); } .top-hero { padding: 56px 0 44px; } }

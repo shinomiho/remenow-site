@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""サブページ生成（service / faq / representative / company / contact / news / works / privacy / terms / tokushoho）
+"""ページ生成（会社のトップ index ／ service / faq / representative / company / contact / news / works / privacy / terms / tokushoho）
+2026-10-02〜 トップは会社の入口（3事業：定着診断リミー /reme/・メイ /mei/・人生100年時代の、事業の続け方 /100nen/）。
+定着診断のLPは _build/build_index.py が reme/index.html に出す。メイと100nenは手書きのページ（ここでは作らない）。
 実行: python3 _build/build_pages.py   （リポジトリ直下で）
 共通のnav・footer・head を1か所で管理する。index.html は _build/build_index.py。
 """
@@ -60,13 +62,12 @@ NAV = '''<nav class="site">
     <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
     <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
     <ul id="navMenu">
-      <li><a href="service.html">サービス内容</a></li>
+      <li><a href="reme/">定着診断 リミー</a></li>
+      <li><a href="mei/">ESG経営支援 メイ</a></li>
+      <li><a href="100nen/">事業の続け方</a></li>
       <li><a href="news.html">最新情報</a></li>
-      <li><a href="works.html">実績</a></li>
-      <li><a href="faq.html">よくある質問</a></li>
-      <li><a href="representative.html">代表あいさつ</a></li>
       <li><a href="company.html">会社概要</a></li>
-      <li><a href="contact.html#book" class="btn btn-primary">30分個別相談</a></li>
+      <li><a href="contact.html" class="btn btn-primary">お問い合わせ</a></li>
     </ul>
   </div>
 </nav>
@@ -76,22 +77,34 @@ FOOTER = f'''<footer class="site">
   <div class="wrap">
     <div>
       <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
-      <div>採用しても、辞めない会社へ。｜90日ごとの人の先行指標</div>
+      <div>人が辞めない。話が進む。事業が続く。</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
       <div>{REP}　{EMAIL}</div>
     </div>
-    <ul>
-      <li><a href="service.html">サービス内容</a></li>
-      <li><a href="news.html">最新情報</a></li>
-      <li><a href="works.html">実績</a></li>
-      <li><a href="faq.html">よくある質問</a></li>
-      <li><a href="representative.html">代表あいさつ</a></li>
-      <li><a href="company.html">会社概要</a></li>
-      <li><a href="contact.html">お問い合わせ</a></li>
-      <li><a href="privacy.html">プライバシーポリシー</a></li>
-      <li><a href="terms.html">利用規約</a></li>
-      <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
-    </ul>
+    <div class="foot-cols">
+      <ul>
+        <li class="h">事業</li>
+        <li><a href="reme/">定着診断 リミー</a></li>
+        <li><a href="mei/">ESG経営支援ツール メイ</a></li>
+        <li><a href="100nen/">人生100年時代の、事業の続け方</a></li>
+      </ul>
+      <ul>
+        <li class="h">定着診断 リミー</li>
+        <li><a href="service.html">サービス内容</a></li>
+        <li><a href="works.html">実績</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+      </ul>
+      <ul>
+        <li class="h">会社</li>
+        <li><a href="news.html">最新情報</a></li>
+        <li><a href="representative.html">代表あいさつ</a></li>
+        <li><a href="company.html">会社概要</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+        <li><a href="terms.html">利用規約</a></li>
+        <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+      </ul>
+    </div>
     <div>© 2026 {COMPANY}</div>
   </div>
 </footer>
@@ -182,7 +195,7 @@ pages['service.html'] = (
       <figure><img class="frame" src="assets/mock_document.svg" alt="有価証券報告書の記載イメージ"><figcaption>「記載用テキストをコピー」で、表示中の期間の数値がこの形の文章になります。数値は表示例。</figcaption></figure>
       <div>
         <p style="font-size:15px;">ISO 30414 は各指標の対応領域を定義書に記載します（「準拠」の認証を主張するものではありません）。「SSBJ基準に準拠」とも書きません。書けるのは開示要素へのマッピングまでです。</p>
-        <p style="margin-top:14px;"><a class="btn btn-secondary" href="index.html#whitepaper">指標定義書（PDF）を受け取る</a></p>
+        <p style="margin-top:14px;"><a class="btn btn-secondary" href="reme/#whitepaper">指標定義書（PDF）を受け取る</a></p>
       </div>
     </div>
   </div>
@@ -340,14 +353,14 @@ pages['company.html'] = (
 
 # ───────────────────────── contact
 pages['contact.html'] = (
- 'お問い合わせ・30分個別相談｜リミー',
- '30分の個別相談（無料）で、御社の先行指標を1枚にまとめてお渡しします。フォームでのお問い合わせも受け付けています。',
- hero('CONTACT', 'まず、御社の先行指標を1枚に。', '30分の個別相談で、測る対象と導入方法・90日サイクルの運用イメージ・費用感とスケジュール・データの取り扱い範囲・補助金の候補を1枚にまとめてお渡しします。') + f'''
+ 'お問い合わせ｜株式会社リミー',
+ '株式会社リミーへのお問い合わせ。定着診断リミー・ESG経営支援ツール メイ・人生100年時代の事業の続け方について、フォームまたは30分の個別相談で受け付けています。',
+ hero('CONTACT', 'お問い合わせ', '定着診断 リミー・ESG経営支援ツール メイ・人生100年時代の、事業の続け方。どの事業についても、こちらで受け付けています。') + f'''
 <section id="book">
   <div class="wrap">
     <div class="eyebrow">Book a meeting</div>
     <h2>30分個別相談（無料・オンライン）</h2>
-    <p class="lead">代表 四戸美穂が直接お話しします。ご都合の良い日時をお選びください。</p>
+    <p class="lead">代表 四戸美穂が直接お話しします。ご都合の良い日時をお選びください。定着診断 リミーの場合は、測る対象と導入方法・90日サイクルの運用イメージ・費用感を1枚にまとめてお渡しします。</p>
     <div style="max-width:900px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;">
       <iframe src="{BOOK_EMBED}" style="border:0;width:100%;height:720px;display:block;border-radius:6px;" title="30分個別相談の予約カレンダー" loading="lazy"></iframe>
     </div>
@@ -361,11 +374,12 @@ pages['contact.html'] = (
         <div class="eyebrow">Inquiry</div>
         <h2>フォームでのお問い合わせ</h2>
         <p class="lead">資料のご請求、導入のご相談、登壇・取材のご依頼など。通常2〜3営業日以内にご返答いたします。</p>
-        <p style="font-size:14px;"><a href="index.html#whitepaper">指標定義書（PDF）はこちらから受け取れます</a></p>
+        <p style="font-size:14px;"><a href="reme/#whitepaper">指標定義書（PDF）はこちらから受け取れます</a></p>
         <p style="font-size:14px;margin-top:8px;"><a href="https://reme-risk-diagnosis.pages.dev/" target="_blank" rel="noopener">3分の簡易診断（無料）</a></p>
       </div>
       <div class="form" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;">
         <form id="inquiryForm">
+          <label>どの事業について</label><select name="topic" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;font-size:15px;background:#fff;"><option value="">選んでください</option><option>定着診断 リミー（be-long を含む）</option><option>ESG経営支援ツール メイ</option><option>人生100年時代の、事業の続け方</option><option>その他（登壇・取材など）</option></select>
           <label>会社名</label><input type="text" name="company" placeholder="株式会社〇〇">
           <label>お名前<span class="req">必須</span></label><input type="text" name="name" required maxlength="200">
           <label>メールアドレス<span class="req">必須</span></label><input type="email" name="email" required maxlength="300">
@@ -389,7 +403,7 @@ pages['contact.html'] = (
   var btn = document.getElementById('inquirySubmit'), errEl = document.getElementById('inquiryError'), successEl = document.getElementById('inquirySuccess');
   form.addEventListener('submit', async function(e) {{
     e.preventDefault(); errEl.style.display = 'none'; btn.disabled = true; var originalLabel = btn.textContent; btn.textContent = '送信中...';
-    var data = {{ company: form.company.value.trim(), name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim(), source: 'remenow.tokyo/contact' }};
+    var data = {{ company: form.company.value.trim(), name: form.name.value.trim(), email: form.email.value.trim(), message: (form.topic.value ? '【' + form.topic.value + '】\n' : '') + form.message.value.trim(), source: 'remenow.tokyo/contact' }};
     try {{
       var controller = new AbortController(); var timer = setTimeout(function(){{ controller.abort(); }}, 20000);
       var res = await fetch(INQUIRY_ENDPOINT, {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify(data), signal: controller.signal }});
@@ -554,9 +568,74 @@ pages['tokushoho.html'] = (
 </div></section>
 ''')
 
+# ───────────────────────── 会社のトップ（3つの事業の入口）
+pages['index.html'] = (
+ '株式会社リミー｜人が辞めない。話が進む。事業が続く。',
+ '株式会社リミーは、定着診断リミー（採用しても辞めない会社へ）、ESG経営支援ツール メイ（ESGの予算を、来期から今期へ）、人生100年時代の、事業の続け方（休んでも止まらない事業に）の3つの事業で、会社の「止まる」を減らしています。',
+ f'''<header class="top-hero">
+  <div class="wrap">
+    <div class="eyebrow">{COMPANY}</div>
+    <h1>人が辞めない。<br>話が進む。<br>事業が続く。</h1>
+    <p class="lead">人が辞めて、仕事が止まる。ESGの話が、社内で止まる。社長が休むと、事業が止まる。<br>株式会社リミーは、会社の「止まる」を減らすための道具とコンサルティングを、3つの事業で提供しています。</p>
+  </div>
+</header>
+<section id="business">
+  <div class="wrap">
+    <div class="eyebrow">Business</div>
+    <h2>3つの事業</h2>
+    <div class="biz">
+      <a class="biz-card reme" href="reme/">
+        <span class="for">経営者・人事の方へ</span>
+        <span class="name">定着診断 リミー</span>
+        <span class="copy">採用しても、辞めない会社へ。</span>
+        <span class="desc">全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを、本人・上司・経営者に返します。測った結果は、人的資本の指標としても使えます。</span>
+        <span class="note">株式会社オルタナのネットワーク向けには「be-long」の名称で提供しています（販売：株式会社オルタナ／開発・運営：リミー）。</span>
+        <span class="go">定着診断 リミーを見る →</span>
+      </a>
+      <a class="biz-card mei" href="mei/">
+        <span class="for">サステナビリティ推進部・ESG担当の方へ</span>
+        <span class="name">ESG経営支援ツール メイ</span>
+        <span class="copy">ESGの予算を、「来期」から「今期」へ。</span>
+        <span class="desc">「まだ先の話だろう」で先送りされてきたESGの話を、役員会と稟議でそのまま使える一言と根拠にして、1枚にまとめます。根拠は法律と国の統計だけです。</span>
+        <span class="go">メイを見る →</span>
+      </a>
+      <a class="biz-card nen" href="100nen/">
+        <span class="for">個人事業主・経営者の方へ</span>
+        <span class="name">人生100年時代の、事業の続け方</span>
+        <span class="copy">休んでも止まらない事業に整える。</span>
+        <span class="desc">足し算ではなく、引き算で。続けたい事業を、自分が休んでも回る形に整えるコンサルティングです。</span>
+        <span class="go">事業の続け方を見る →</span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="soft">
+  <div class="wrap">
+    <div class="rep-row">
+      <img src="assets/portrait_miho.jpg" alt="代表取締役 四戸美穂" width="160" height="160">
+      <div>
+        <div class="eyebrow">Representative</div>
+        <h2>{REP}</h2>
+        <p class="lead" style="margin-bottom:12px;">3つの事業はどれも、代表の四戸が直接お話を伺うところから始まります。</p>
+        <a class="btn btn-secondary" href="representative.html">代表あいさつ</a>
+        <a class="btn btn-primary" href="contact.html" style="margin-left:8px;">お問い合わせ</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+/* 以前のトップ（定着診断のLP）の見出しへのリンク（remenow.tokyo/#pricing など）は、移転先の /reme/ へ送る */
+(function () {{
+  var h = location.hash.replace('#', '');
+  var old = ['approach','contact','disclosure','factors','faq','how','limit','management','outcomes','pricing','problem','scenes','trust','video','whitepaper'];  // 旧LPの id 一覧
+  if (h && old.indexOf(h) !== -1) location.replace('reme/#' + h);
+}})();
+</script>
+''')
+
 if __name__ == '__main__':
     for fname, (title, desc, body) in pages.items():
-        html = head(title, desc, fname) + NAV + body + FOOTER
+        html = head(title, desc, '' if fname == 'index.html' else fname) + NAV + body + FOOTER
         with open(os.path.join(ROOT, fname), 'w', encoding='utf-8') as f:
             f.write(html)
         print('wrote', fname, len(html))
