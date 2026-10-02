@@ -138,3 +138,19 @@ footer.site .foot-cols li.h a { color: var(--ink); }
 footer.site .foot-legal { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
 footer.site .foot-legal span { margin-left: auto; }
 @media (max-width: 600px) { footer.site .foot-cols { gap: 24px 32px; } footer.site .foot-legal span { margin-left: 0; width: 100%; } }
+
+/* ── メニュー：「事業」と「会社」をまとまりに分ける（2026-10-02）── */
+nav.site .nav-biz, nav.site .nav-co { display: flex; align-items: center; gap: 18px; }
+nav.site .nav-biz { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 12px; }
+nav.site .nav-co { padding-left: 20px; border-left: 1px solid var(--line); }
+nav.site .nav-lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+nav.site .nav-biz .nav-lbl { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+nav.site .nav-co .nav-lbl { display: none; }
+@media (max-width: 900px) {
+  nav.site .nav-biz, nav.site .nav-co { flex-direction: column; align-items: flex-start; gap: 12px; background: none; border: 0; border-radius: 0; padding: 12px 24px; }
+  nav.site .nav-co { border-top: 1px solid var(--line); }
+  nav.site .nav-co .nav-lbl, nav.site .nav-biz .nav-lbl { display: block; background: none; border: 0; padding: 0; }
+  nav.site ul li.nav-biz, nav.site ul li.nav-co { padding: 12px 24px; }
+  nav.site ul { align-items: stretch; }
+  nav.site ul li { width: 100%; }
+}

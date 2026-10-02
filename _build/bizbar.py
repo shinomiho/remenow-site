@@ -21,7 +21,7 @@ def bar(current):
         for key, href, label, short in ITEMS)
     return f'''<!-- bizbar:start -->
 <div class="bizbar" role="navigation" aria-label="株式会社リミーの事業">
-  <div class="bizbar-in"><a href="../" class="home"><span class="l">株式会社リミー</span><span class="s">トップ</span></a>{links}</div>
+  <div class="bizbar-in"><a href="../" class="home"><span class="l">株式会社リミー</span><span class="s">トップ</span></a><span class="lbl">事業</span>{links}</div>
 </div>
 <style>
 .bizbar{{position:sticky;top:0;z-index:200;height:{HEIGHT}px;background:#1F2340;font:500 12.5px/{HEIGHT}px "Noto Sans JP","Hiragino Sans",sans-serif}}
@@ -32,7 +32,8 @@ def bar(current):
 .bizbar a.home{{color:#fff;font-weight:700;padding-left:0;margin-right:10px}}
 .bizbar a[aria-current="page"]{{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #fff}}
 .bizbar .s{{display:none}}
-@media (max-width:600px){{.bizbar .l{{display:none}}.bizbar .s{{display:inline}}.bizbar a{{padding:0 10px}}.bizbar a.home{{margin-right:4px}}}}
+.bizbar .lbl{{color:#8E92B5;font-size:11px;font-weight:700;letter-spacing:.08em;padding:0 4px 0 12px;border-left:1px solid #3A3F63}}
+@media (max-width:600px){{.bizbar .l{{display:none}}.bizbar .s{{display:inline}}.bizbar a{{padding:0 10px}}.bizbar a.home{{margin-right:4px}}.bizbar .lbl{{display:none}}}}
 </style>
 <!-- bizbar:end -->'''
 
