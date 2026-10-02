@@ -31,6 +31,10 @@ GA = '''<!-- Google tag (gtag.js) -->
   gtag('config', 'G-EQ9HFMXHJV');
 </script>'''
 
+# site.css の中身から版番号を作る。中身が変わると番号も変わり、ブラウザに残った古い見た目を使わせない
+import hashlib
+CSS_VER = hashlib.md5(open(os.path.join(ROOT, 'site.css'), 'rb').read()).hexdigest()[:8]
+
 def head(title, desc, path):
     return f'''<!DOCTYPE html>
 <html lang="ja">
@@ -52,7 +56,7 @@ def head(title, desc, path):
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v={CSS_VER}">
 </head>
 <body>
 '''
