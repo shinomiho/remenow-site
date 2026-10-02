@@ -6,6 +6,7 @@
 """
 import os, re
 from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS, WP_PDF, REP, INCORPORATED
+import bizbar
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INQUIRY = 'https://belong-workers.remeops.workers.dev/public/inquiry'   # 問い合わせ台帳（Cloudflare Workers）
 RISK = 'https://reme-risk-diagnosis.pages.dev/'                          # 3分の簡易リスク診断（無料）
@@ -219,9 +220,15 @@ s = s.replace('<!-- TODO(CEO判断): 法人名（株式会社リミー）の表�
 
 assert '#contact' in s and 'id="whitepaper"' in s and BOOK_EMBED in s
 
+# ── 事業の切り替えバー（一番上に固定）。nav はその下に固定する
+s = s.replace('nav { position: sticky; top: 0;', f'nav {{ position: sticky; top: {bizbar.HEIGHT}px;', 1)
+s = s.replace('<body>', '<body>\n__BIZBAR__', 1)
+s = s.replace('</head>', f'<style>html{{scroll-padding-top:{bizbar.HEIGHT + 72}px}}</style>\n</head>', 1)
+
 # ── reme/ に置くので、サイト内の相対パスを ../ 付きに（外部URL・ページ内の # は触らない）
 s = re.sub(r'\b(href|src|poster)="(?!https?:|#|/|mailto:|tel:|data:|javascript:|\.\./)([^"]+)"', r'\1="../\2"', s)
 s = re.sub(r"url\('(?!https?:|/|data:|\.\./)([^']+)'\)", r"url('../\1')", s)
+s = s.replace('__BIZBAR__', bizbar.bar('reme'), 1)   # ../ 書き換えの後に入れる（バーのリンクは最初から ../ 付き）
 os.makedirs(os.path.join(ROOT, 'reme'), exist_ok=True)
 open(os.path.join(ROOT, 'reme', 'index.html'), 'w', encoding='utf-8').write(s)
 print('wrote reme/index.html', len(s))

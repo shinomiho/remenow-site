@@ -460,6 +460,22 @@ footer .links a{margin-left:18px}
 </style>
 </head>
 <body>
+<!-- bizbar:start -->
+<div class="bizbar" role="navigation" aria-label="株式会社リミーの事業">
+  <div class="bizbar-in"><a href="../" class="home"><span class="l">株式会社リミー</span><span class="s">トップ</span></a><a href="../reme/"><span class="l">定着診断 リミー</span><span class="s">定着診断</span></a><a href="../mei/"><span class="l">ESG経営支援 メイ</span><span class="s">メイ</span></a><a href="../100nen/" aria-current="page"><span class="l">事業の続け方</span><span class="s">事業の続け方</span></a></div>
+</div>
+<style>
+.bizbar{position:sticky;top:0;z-index:200;height:36px;background:#1F2340;font:500 12.5px/36px "Noto Sans JP","Hiragino Sans",sans-serif}
+.bizbar-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.bizbar-in::-webkit-scrollbar{display:none}
+.bizbar a{color:#C9CCE3;text-decoration:none;padding:0 12px}
+.bizbar a:hover{color:#fff}
+.bizbar a.home{color:#fff;font-weight:700;padding-left:0;margin-right:10px}
+.bizbar a[aria-current="page"]{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #fff}
+.bizbar .s{display:none}
+@media (max-width:600px){.bizbar .l{display:none}.bizbar .s{display:inline}.bizbar a{padding:0 10px}.bizbar a.home{margin-right:4px}}
+</style>
+<!-- bizbar:end -->
 
 <!-- ===== ヒーロー ===== -->
 <header class="hero">
