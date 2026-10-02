@@ -339,10 +339,10 @@ pages['company.html'] = (
     <dt>代表者</dt><dd>{REP_TITLE}</dd>
     <dt>所在地</dt><dd>{ADDRESS}</dd>
     <dt>設立・開始</dt><dd>{FOUNDED}</dd>{'<dt>資本金</dt><dd>100万円</dd>' if INCORPORATED else ''}
-    <dt>事業内容</dt><dd>・人的資本の先行指標「RE:Me（リミー）」の開発・運営（全社員を90日ごとに6因子で計測し、経営判断と人的資本開示に使える指標を提供）<br>・人的資本の指標設計・開示記載の支援<br>・経営者が抜けても回る事業の形づくり（事業戦略の整理と、AIエージェントへの業務の置き換え）<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応は行いません（専門家・監査法人と連携）</dd>
+    <dt>事業内容</dt><dd>・<a href="reme/">定着診断「リミー」</a>の開発・運営（全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを本人・上司・経営者に返す。測った結果は人的資本の指標としても使える。株式会社オルタナのネットワーク向けには「be-long」の名称で提供）<br>・<a href="mei/">ESG経営支援ツール「メイ」</a>の開発・運営（サステナビリティ推進部・ESG担当者が、役員会と稟議でそのまま使える一言と根拠を1枚にまとめるためのツール。根拠は法令と官公庁の統計）<br>・<a href="100nen/">人生100年時代の、事業の続け方</a>（個人事業主・経営者向けに、休んでも止まらない、経営者が抜けても回る事業の形に整えるコンサルティング。事業戦略の整理と、AIエージェントへの業務の置き換え）<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応、開示文書の代筆は行いません（専門家・監査法人と連携）</dd>
     <dt>連絡先</dt><dd><a href="contact.html">お問い合わせフォーム</a>／{EMAIL}</dd>
     <dt>業務提携先</dt><dd>・<a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>（be-long の販売パートナー。開発・運営はリミー）<br>・一般社団法人サステナ経営協会</dd>
-    <dt>主な対象企業</dt><dd>人材の採用・定着に悩む中小企業、上場・IPO準備の中堅企業、人的資本の記載に取り組む企業</dd>
+    <dt>主な対象</dt><dd>定着診断 リミー：採用・定着に悩む中小〜中堅企業<br>ESG経営支援ツール メイ：サステナビリティ推進部・ESG担当のいる中堅企業<br>人生100年時代の、事業の続け方：個人事業主・経営者</dd>
   </dl>
   <div style="margin-top:36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:20px 24px;background:var(--soft);">
     <img src="assets/logo_alterna.png" alt="alterna" style="height:24px;"><span style="color:var(--accent);font-weight:700;">×</span><img src="assets/logo_reme.png" alt="リミー" style="height:32px;"><span style="color:var(--muted);">＝</span><img src="assets/logo_belong.png" alt="be-long" style="height:24px;">
