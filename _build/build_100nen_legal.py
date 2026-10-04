@@ -15,7 +15,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
-TERMS_VERSION = '2026-09-24'
+TERMS_VERSION = '2026-10-04'
 
 
 def section(src, title):
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color
 footer .links a{margin-right:14px}
 '''
 
-FOOT = '''<footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">リミー</a>（代表 四戸美穂）</p>
+FOOT = '''<footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">株式会社リミー</a>（代表取締役 四戸美穂）</p>
 <p class="links"><a href="../">事業の続け方</a><a href="../terms/">ご利用約款</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../apply/#tokusho">特定商取引法に基づく表記</a></p></div></footer>'''
 
 
@@ -141,7 +141,7 @@ def build_terms(src):
     return page('ご利用約款｜人生100年時代の、事業の続け方',
                 '個別コンサルティング「人生100年時代の、事業の続け方」のご利用約款。',
                 f'''<header class="top"><div class="wrap"><p class="eyebrow">TERMS</p>
-<h1>ご利用約款</h1><p class="lead">個別コンサルティング「人生100年時代の、事業の続け方」（リミー）</p></div></header>
+<h1>ご利用約款</h1><p class="lead">個別コンサルティング「人生100年時代の、事業の続け方」（株式会社リミー）</p></div></header>
 <main><div class="wrap legal">{body}</div></main>''')
 
 
