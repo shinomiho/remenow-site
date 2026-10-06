@@ -1,0 +1,104 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>セミナー資料の作り方 ── AI に貼る指示文</title>
+<style>
+:root{--paper:#F6F0E4;--card:#FFFDF8;--ink:#23263A;--navy:#0A215B;--gold:#B89150;--line:#E6DDCB}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;line-height:1.8}
+main{max-width:760px;margin:0 auto;padding:32px 16px 80px}
+h1{font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;color:var(--navy);font-size:26px;line-height:1.4;margin:0 0 6px}
+h2{color:var(--navy);font-size:19px;margin:30px 0 8px;border-bottom:2px solid var(--gold);padding-bottom:4px}
+h3,h4{color:var(--navy);margin:18px 0 6px}
+p{margin:8px 0} ul,ol{padding-left:1.4em} li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--card)} th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;font-size:14px}
+code{background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.92em}
+.cut{margin:28px 0 10px;padding:10px 14px;background:var(--navy);color:#fff;border-radius:8px;font-weight:700;letter-spacing:.05em}
+.byline{color:#6b6f80;font-size:14px;margin-bottom:18px}
+.copy{display:inline-block;margin:6px 0 0;padding:10px 18px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;border:0;cursor:pointer;font:inherit}
+footer{margin-top:40px;color:#6b6f80;font-size:12px}
+.video{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;margin:14px 0 6px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style></head><body><main>
+<h1>セミナー資料の作り方 ── AI に貼る指示文（プレゼント）</h1>
+<p class="byline">しのみほ｜よは活（余白）コンサルタント</p>
+<div class="video"><iframe src="https://www.youtube.com/embed/tj1jQ62fzuU" title="セミナー資料を、AIに指示するだけで作る" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<p class="byline">動画（5分半）で使い方をお話ししています。指示文は、この下にあります。</p>
+<p><strong>対象 AI：Claude Code／Codex（どちらでも動きます）。</strong> ファイルを作って動かせる AI であれば使えます。チャット画面だけの AI（ブラウザの ChatGPT・Claude の会話）では動きません。</p>
+<p>下の「ここから貼る」より下を全部コピーして、AI に貼ってください。＿＿＿＿ の所は、自分の言葉で埋めます（空欄のままでも進みます）。</p>
+<p>1回で完成品は出ません。構成 → 文言 → 見た目の順に AI が止まるので、そこで見て、OK か直しを返してください。</p>
+<div class="cut">---- ここから貼る ----</div>
+<p>セミナー資料を作ります。以下の進め方を守ってください。</p>
+<h2>前提（最初に確認）</h2>
+<ul>
+<li>この指示文は、ファイルを作ってコードを実行できる AI（Claude Code・Cowork・Codex など）で使う。チャット画面だけの AI では動かない。Node.js が入っていること。</li>
+<li>初回の生成はこの資料と別の顔になる。承認で止まる手順があるので、2〜3往復で寄せていく。1回で完成品は出ない。</li>
+</ul>
+<h2>入力（渡す側が埋める）</h2>
+<ul>
+<li>テーマ：＿＿＿＿</li>
+<li>聞く人：（年代・立場・何に困っている人か）＿＿＿＿</li>
+<li>時間：＿＿分（1枚≒22秒で枚数の目安が出る）</li>
+<li>元ネタ：（話の原稿・箇条書き・過去資料。あるものを全部貼る）</li>
+<li>言ってほしい結論：（最後の1枚に書く一文）＿＿＿＿</li>
+<li>使わない言葉：（自分の業界で避けたい言い回し。なければ「なし」）＿＿＿＿</li>
+<li>導線の先：（終わったあとに来てほしい所。無料相談・公式LINE・申込ページなど。URL か QR 画像）＿＿＿＿</li>
+<li>「◯◯さん風」の参照：画像があれば添付、なければ下の補足(b)を埋める</li>
+</ul>
+<h2>作り方の原則</h2>
+<ol>
+<li><strong>文言と見た目を別ファイルに分ける。</strong> 文言は content.js、見た目は build.js。スライドは build.js を実行して pptx を生成する（pptxgenjs）。人が1枚ずつ手で触ることはしない。直すときは content.js か build.js の1か所を直して再生成する。</li>
+<li><strong>最初に「型」を決める。</strong> 表紙／章扉／本文（見出し＋本文）／カード3列／引用／データ（出典付き）の6種類。型は build.js に書き、全ページはこの6種類のどれかに当てはめる。型に入らないページは作らない。再現性はセンスではなくこの手順から出る。</li>
+<li><strong>デザインの指定は具体で。数値は build.js に固定する。</strong></li>
+</ol>
+<ul>
+<li>配色：背景・文字・アクセントの3色を HEX で（アクセントは1色だけ）</li>
+<li>フォント：見出しと本文の2種類まで。見出し40pt以上、本文24pt以上、1枚7行まで</li>
+<li>余白：上下左右とも幅の6%以上、カード内の行間1.38</li>
+<li>挿絵：自分で用意した画像を assets/ に置き、1枚1点まで</li>
+</ul>
+<ol>
+<li><strong>導線のスライドを必ず3か所に入れる。</strong> 冒頭（今日の終わりに何があるか）、中盤（仕組みの話のあとに1枚）、最後（申込・相談の具体の手順と QR・URL）。導線の文言は「入力」のものを使い、新しく売り文句を作らない。</li>
+<li><strong>数字は1枚に1つ、出典付き。</strong> 次の1枚で「だから何か」を言い切る。出典のない数字は使わない。</li>
+<li><strong>ワーク（参加者が手を動かす時間）があるなら、そのページだけ背景の色を変える。</strong> 聞く時間から動かす時間に切り替わったことが伝わる。</li>
+</ol>
+<h2>補足：「◯◯さん風」の扱い</h2>
+<p>「◯◯さん風」のような指定は、AI にはそのままでは通じない。AI はその人を知らない。次の順で渡す。</p>
+<p><strong>(a) 画像のサンプルがあるなら、それを渡す。これが一番確実。</strong></p>
+<ul>
+<li>pptx・PDF・スクリーンショットのどれでもよい。「これが一番らしい」と思う2〜3枚で足りる。</li>
+<li>渡すときはこう頼む：「この画像の配色・フォント・余白・挿絵の使い方の4点を言葉にして。数値（HEX・pt・余白%）まで出して。私が確認したら build.js の値にする」</li>
+<li>AI が出した4点を本人が見て「それで合っている」と言ってから固定する。</li>
+</ul>
+<p><strong>(b) 画像がないなら、次の4点を自分で言葉にして渡す。</strong></p>
+<ul>
+<li>配色：（例：白地に濃紺の文字、アクセントは山吹色1色）→ ＿＿＿＿</li>
+<li>フォント：（例：ゴシック1種、見出しは太字、本文は細字）→ ＿＿＿＿</li>
+<li>余白と文字量：（例：余白を広く取り、1枚に1文だけ）→ ＿＿＿＿</li>
+<li>挿絵・写真：（例：写真は使わず線画の挿絵、左下に小さく）→ ＿＿＿＿</li>
+</ul>
+<p>(a)(b) どちらでも、4点が決まったら以後は「◯◯さん風」という言葉を使わず、この4点の値で指示する。</p>
+<h2>文言の決まり</h2>
+<ul>
+<li>参加者が今日やっている作業の名前で書く。抽象語（属人性・再現性・効率化・最適化）は使わない</li>
+<li>1枚1メッセージ。見出しだけ読んでも話が通るようにする</li>
+<li>「入力」の使わない言葉は出さない</li>
+<li>本人の体験談・失敗談・実績の数字は、元ネタにあるものだけ使う。新しく作らない。本人しか書けない所は「＿＿＿＿」のまま残す</li>
+</ul>
+<h2>進め方（承認で止まる）</h2>
+<p>AI に一気に作らせない。構成→文言→見た目の順に止めて人が見る。ズレないのはこのため。</p>
+<ol>
+<li>まず構成案（枚数・各枚の見出し・型の種類・導線の位置）を表で出す。ここで止まる</li>
+<li>承認後に content.js を書き、生成する</li>
+<li>生成したら PDF にして全ページを画像で確認する。はみ出し・行間・色の崩れを自分で直してから見せる</li>
+<li>修正は「◯枚目の△を□に」で受ける。1点直したらその1枚の画像を見せる</li>
+<li>短縮版が必要なときは、フル版から抜く番号を指定する別ファイル（content30.js）で同じ型から作る。別に作らない。フル版を直したら短縮版も作り直す</li>
+<li>発表者メモは content.js の note 欄に入れ、pptx のノートに流し込む。進行の間（「ここで10秒待つ」）もメモに書く</li>
+</ol>
+<h2>最後に必ず</h2>
+<ul>
+<li>変更点を3行で。枚数と所要時間（1枚≒22秒）</li>
+<li>ファイルの保存場所と、次回どう呼び出すか（「content.js の◯枚目を直して再生成」と言えば続く、など）</li>
+<li>旧版は消さない。作り直すときは同じフォルダに _v2</li>
+</ul>
+<footer>© しのみほ（株式会社リミー）。この指示文は、受け取った方ご自身の事業のためにお使いください。</footer>
+</main>
+<script>
+document.querySelectorAll('.cut').forEach(c=>{const b=document.createElement('button');b.className='copy';b.textContent='ここから下を全部コピー';b.onclick=()=>{let t='';let n=c.nextElementSibling;while(n){t+=n.innerText+'\n';n=n.nextElementSibling};navigator.clipboard.writeText(t.replace(/\n+$/,''));b.textContent='コピーしました'};c.after(b)});
+</script></body></html>
