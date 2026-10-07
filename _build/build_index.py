@@ -5,16 +5,42 @@
 実行: python3 _build/build_index.py
 """
 import os, re
-from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS, WP_PDF, REP, INCORPORATED
+from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS, WP_PDF, REP, INCORPORATED, ORG, PERSON, WEBSITE, ldjson
 import bizbar
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INQUIRY = 'https://belong-workers.remeops.workers.dev/public/inquiry'   # 問い合わせ台帳（Cloudflare Workers）
 RISK = 'https://reme-risk-diagnosis.pages.dev/'                          # 3分の簡易リスク診断（無料）
 src = open(os.path.join(ROOT, '_build', 'index.src.html'), encoding='utf-8').read()
 s = src
-LEGAL = '"legalName": "株式会社リミー", ' if INCORPORATED else ''
-ADDR_EXTRA = ', "postalCode": "170-0013", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206"'
-JOB = '代表取締役' if INCORPORATED else '代表'
+
+# ── 「RE:Meとは」Q&A（2026-10-07）。本文は company.html・faq.html・このLP・要件定義書 limee-ai-diagnosis/01 の記述に合わせる。
+#    HTML の節（#about）と FAQPage の JSON-LD を同じ文から作る。料金の金額は書かない（社則）。
+ABOUT_QA = [
+  ("RE:Me（リミー）は何をするサービスですか",
+   "全社員を90日ごとに30問（約10分）で6つの因子で測り、辞める予兆と活躍の度合いを、本人・上司・経営者に返す定着診断です。本人向けと管理者向けの2種類のレポートが回答直後に届き、測った結果は人的資本の5指標（指標定義書付き）としても使えます。"),
+  ("対象はだれですか",
+   "対象は従業員全員です。新入社員だけではありません。導入先は、採用・定着に悩む中小〜中堅企業、IPO準備で人的資本の記載が初めて必要になった企業、事業部ごとの離職率のばらつきを説明できない企業などで、会社の規模や上場の有無は問いません。"),
+  ("なぜ90日ごとに測るのですか",
+   "人の状態は、業績より先に動くからです。年1回の計測では、打った手が効いたかが分かるのは1年後になります。90日ごとなら、計測、本人・上司へのレポート、1on1と改善施策、再計測のひとまわりが四半期に収まり、効果が次の四半期に数字で出ます。周期は3か月を推奨していますが、回数と間隔は会社が決められます。"),
+  ("無料で使える期間はありますか",
+   "無償のお試し期間はありません。最初はスターター（診断1回＋90日間の改善フォロー＋結果報告会）から始め、その分は本契約の初回に充当します。無料で使えるのは、30分の個別相談（オンライン）、3分の離職リスク簡易診断、指標定義書（PDF）です。"),
+  ("運営会社はどこですか",
+   "株式会社リミー（英文表記 ReMe Inc.、東京都豊島区東池袋、2026年10月1日設立・2025年1月より個人事業として開始、代表取締役 四戸美穂）が開発・運営しています。株式会社オルタナのネットワーク向けには、同じ6因子・同じ仕組みを「be-long」の名称で提供しています（販売：株式会社オルタナ／開発・運営：リミー）。"),
+]
+FAQPAGE = {"@type": "FAQPage", "@id": "https://remenow.tokyo/reme/#about",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ABOUT_QA]}
+about_html = '''<!-- 12b RE:Meとは -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2>RE:Meとは</h2>
+    <div style="max-width:760px;margin-top:8px;">
+''' + ''.join(f'      <details><summary>{q}</summary><p>{a}</p></details>\n' for q, a in ABOUT_QA) + '''      <p class="src" style="margin-top:14px;">会社の詳細は <a href="company.html">会社概要</a>、そのほかの質問は <a href="faq.html">よくある質問</a> をご覧ください。</p>
+    </div>
+  </div>
+</section>
+
+'''
 
 TITLE = 'リミー（RE:Me）｜採用しても、辞めない会社へ。'
 DESC = '採用しても、辞めない会社へ。RE:Me（リミー）は全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを、本人・上司・経営者に返します。測った結果は、人的資本経営の指標としても使えます。'
@@ -39,19 +65,7 @@ head_extra = f'''{GA}
 <meta name="twitter:description" content="{DESC}">
 <meta name="twitter:image" content="https://remenow.tokyo/ogp.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
-<script type="application/ld+json">
-{{
-  "@context": "https://schema.org",
-  "@graph": [
-    {{"@type": "Organization", "@id": "https://remenow.tokyo/#organization", "name": "リミー", {LEGAL} "alternateName": ["RE:Me", "Remenow"], "url": "https://remenow.tokyo/", "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
-     "description": "全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを本人・上司・経営者に返す、人の先行指標。",
-     "address": {{"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP"{ADDR_EXTRA}}},
-     "founder": {{"@id": "https://remenow.tokyo/representative.html#person"}}, "areaServed": "JP"}},
-    {{"@type": "Person", "@id": "https://remenow.tokyo/representative.html#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative.html", "image": "https://remenow.tokyo/assets/portrait_miho.jpg", "jobTitle": "{JOB}", "worksFor": {{"@id": "https://remenow.tokyo/#organization"}}}},
-    {{"@type": "WebSite", "url": "https://remenow.tokyo/", "name": "リミー", "inLanguage": "ja"}}
-  ]
-}}
-</script>'''
+{ldjson(ORG, PERSON, WEBSITE, FAQPAGE)}'''
 s = re.sub(r'<head>.*?<link rel="preconnect"', '<head>\n' + head_extra + '\n<link rel="preconnect"', s, count=1, flags=re.S)
 
 # ── nav：ページリンクを追加
@@ -135,6 +149,7 @@ function submitWhitepaper(e) {{
 </script>
 '''
 s = s.replace('<!-- 09 導入で変わること -->', whitepaper + '\n<!-- 09 導入で変わること -->')
+s = s.replace('<!-- 13 FAQ -->', about_html + '<!-- 13 FAQ -->')   # 「RE:Meとは」を FAQ の直前に
 
 # ── 最終CTA：予約カレンダーを埋め込む
 contact_new = f'''<!-- 14 最終CTA -->

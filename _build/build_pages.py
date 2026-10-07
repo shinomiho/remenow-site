@@ -35,7 +35,44 @@ GA = '''<!-- Google tag (gtag.js) -->
 import hashlib
 CSS_VER = hashlib.md5(open(os.path.join(ROOT, 'site.css'), 'rb').read()).hexdigest()[:8]
 
-def head(title, desc, path):
+# 会社の構造化データ（Organization）。トップの head に入れる。/reme/ の build_index.py も同じ値を使う（2か所で食い違わせない）
+# sameAs はリミー名義の媒体だけ（note・stand.fm・WORK, HUMAN.）。Instagram・Threads・X・@shinomiho100 は to-C「よは活」の媒体なので載せない（2026-10-07）
+# LinkedIn の会社ページ URL は 2026-10-07 時点で確認できなかったため未記載。分かったら sameAs に足す
+import json
+ORG = {
+  "@type": "Organization", "@id": "https://remenow.tokyo/#organization",
+  "name": "株式会社リミー", "legalName": "株式会社リミー",
+  "alternateName": ["RE:Me", "リミー", "ReMe Inc.", "Remenow"],
+  "url": "https://remenow.tokyo/",
+  "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
+  "description": "採用しても、辞めない会社へ。全社員を90日ごとに6つの因子で測る定着診断リミー（RE:Me）の開発・運営。ESG経営支援ツール メイ、人生100年時代の事業の続け方も提供。",
+  "foundingDate": "2026-10-01",
+  "founder": {"@id": "https://remenow.tokyo/representative#person"},
+  "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP",
+              "postalCode": "170-0013", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206"},
+  "areaServed": "JP",
+  "sameAs": ["https://note.com/femtech_career",
+             "https://stand.fm/channels/66d6959706dbc95aee6f7a46",
+             "https://www.youtube.com/@reme_humancapital"],
+}
+PERSON = {
+  "@type": "Person", "@id": "https://remenow.tokyo/representative#person",
+  "name": "四戸美穂", "alternateName": ["Miho Shinohe"],
+  "url": "https://remenow.tokyo/representative", "image": "https://remenow.tokyo/assets/portrait_miho.jpg",
+  "jobTitle": "代表取締役", "worksFor": {"@id": "https://remenow.tokyo/#organization"},
+  "sameAs": ["https://www.linkedin.com/in/miho-shinohe"],
+}
+WEBSITE = {"@type": "WebSite", "url": "https://remenow.tokyo/", "name": "株式会社リミー", "inLanguage": "ja"}
+
+def ldjson(*nodes):
+    """@graph 形式の JSON-LD を <script> ごと返す"""
+    return '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": list(nodes)}, ensure_ascii=False, indent=1) + '\n</script>'
+
+def canon(path):
+    """正規URL。Cloudflare Pages は /x.html を /x へ 308 で送るため、canonical と sitemap は拡張子なしで書く（2026-10-07）"""
+    return 'https://remenow.tokyo/' + (path[:-5] if path.endswith('.html') else path)
+
+def head(title, desc, path, extra=''):
     return f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -44,16 +81,16 @@ def head(title, desc, path):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="https://remenow.tokyo/{path}">
+<link rel="canonical" href="{canon(path)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://remenow.tokyo/{path}">
+<meta property="og:url" content="{canon(path)}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://remenow.tokyo/ogp.jpg">
 <meta property="og:site_name" content="リミー">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">{extra}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
 <link rel="stylesheet" href="site.css?v={CSS_VER}">
@@ -571,8 +608,8 @@ pages['tokushoho.html'] = (
 
 # ───────────────────────── 会社のトップ（3つの事業の入口）
 pages['index.html'] = (
- '株式会社リミー｜人が辞めない。話が進む。事業が続く。',
- '株式会社リミーは、定着診断リミー（採用しても辞めない会社へ）、ESG経営支援ツール メイ（ESGの予算を、来期から今期へ）、人生100年時代の、事業の続け方（休んでも止まらない事業に）の3つの事業で、会社の「止まる」を減らしています。',
+ '株式会社リミー｜採用しても、辞めない会社へ。',
+ '採用しても、辞めない会社へ。株式会社リミーは、全社員を90日ごとに6つの因子で測る定着診断リミー（RE:Me）を開発・運営しています。ESG経営支援ツール メイ、人生100年時代の事業の続け方も提供しています。',
  f'''<header class="top-hero">
   <div class="wrap">
     <div class="eyebrow">{COMPANY}</div>
@@ -636,7 +673,8 @@ pages['index.html'] = (
 
 if __name__ == '__main__':
     for fname, (title, desc, body) in pages.items():
-        html = head(title, desc, '' if fname == 'index.html' else fname) + NAV + body + FOOTER
+        extra = ('\n' + ldjson(ORG, PERSON, WEBSITE)) if fname == 'index.html' else ''
+        html = head(title, desc, '' if fname == 'index.html' else fname, extra) + NAV + body + FOOTER
         with open(os.path.join(ROOT, fname), 'w', encoding='utf-8') as f:
             f.write(html)
         print('wrote', fname, len(html))
