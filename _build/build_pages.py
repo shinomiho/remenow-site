@@ -60,7 +60,7 @@ PERSON = {
   "name": "四戸美穂", "alternateName": ["Miho Shinohe"],
   "url": "https://remenow.tokyo/representative", "image": "https://remenow.tokyo/assets/portrait_miho.jpg",
   "jobTitle": "代表取締役", "worksFor": {"@id": "https://remenow.tokyo/#organization"},
-  "sameAs": ["https://www.linkedin.com/in/miho-shinohe"],
+  "sameAs": ["https://www.linkedin.com/in/miho-shinohe-aab2188b"],   # 公開プロフィールURL（2026-10-07 LinkedIn の「公開プロフィールとURL」で確認。/in/miho-shinohe は存在しない）
 }
 WEBSITE = {"@type": "WebSite", "url": "https://remenow.tokyo/", "name": "株式会社リミー", "inLanguage": "ja"}
 
