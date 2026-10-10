@@ -320,14 +320,15 @@ def build_apply_monthly(src):
 <div class="card">
 <p class="eyebrow" style="margin:0 0 4px">PLAN</p>
 <p style="margin:0 0 6px"><strong style="font-family:var(--serif);color:var(--navy);font-size:18px">3か月モニター（減らす＆整える）</strong></p>
-<p style="margin:0 0 10px"><strong style="font-size:20px;color:var(--navy)">9,900円</strong><span style="color:var(--ink-soft)">（税込）　一括、または月々 3,300円×3回</span></p>
+<p style="margin:0 0 10px"><strong style="font-size:20px;color:var(--navy)">9,900円</strong><span style="color:var(--ink-soft)">（税込）　銀行振込で、一括か 3,300円×3回</span></p>
 <ul style="margin:0 0 10px">
 <li>面談はオンライン（Zoom 等）で、<strong>月2回×3か月＝全6回</strong>・1回90分。減らすものを一緒に決め、残した仕事を型にします。</li>
 <li>LINE でのご質問（回数の制限なし）、毎回のトリセツ、手順書・トリセツAI が付きます。</li>
-<li>お支払いはクレジットカード。このあと表示されるカード入力画面で最初のお支払い（一括なら全額、分割なら1か月目の分）が済むと、ご契約が成り立ちます。分割の2か月目・3か月目の分は、1か月後・2か月後の同じ日に自動で決済され、<strong>3回で止まります</strong>。領収書は決済のたびにメールで届きます。</li>
+<li>お支払いは銀行振込（振込手数料はご負担ください）。お申込みのあと、申込内容の控え・お振込先・ご利用約款の PDF がメールで届きます。<strong>お申込みから7日以内</strong>に最初のお振込み（一括なら全額、分割なら1回目）をお願いします。入金を確認した時点でご契約が成り立ち、その旨をメールでお知らせします。</li>
+<li>分割の2回目・3回目は、開始日の1か月後・2か月後が期限です。期限の7日前までにメールでご案内します。</li>
 <li>3か月で6回を終えられなかったときは、ご相談のうえ、そのあとに残りの回を行えます（追加の料金なし）。ただし<strong>6回を行う期限は、開始日から6か月</strong>です。</li>
 <li>3か月のご契約です。<strong>ご契約の日から8日以内</strong>なら、理由を問わず解約でき、全額お返しします（LINE かメールでひと言）。それを過ぎると、途中での解約・返金はできません。</li>
-<li>ご契約が成り立つと、ご利用約款の写し（PDF）と申込内容の控えを、ご登録のメールにお送りします。</li>
+
 </ul>
 <p class="hint" style="margin:0">このページは、ご案内した方だけにお渡ししています。</p>
 </div>
@@ -335,13 +336,13 @@ def build_apply_monthly(src):
 <form id="f" novalidate>
 <div class="row"><span class="lb">お支払い方法<span class="req">必須</span></span>
 <div class="choices">
-<label class="choice"><input type="radio" name="pay" value="once"><span><span class="t">一括</span><span class="d"><br>お申込みのときに 9,900円（税込）をお支払い。</span></span></label>
-<label class="choice"><input type="radio" name="pay" value="monthly"><span><span class="t">分割（月々）</span><span class="d"><br>3,300円（税込）× 3回。お申込みのときに1回目、1か月後・2か月後に同じカードで自動決済。3回で止まります。</span></span></label>
+<label class="choice"><input type="radio" name="pay" value="once"><span><span class="t">一括</span><span class="d"><br>9,900円（税込）を、お申込みから7日以内にお振込み。</span></span></label>
+<label class="choice"><input type="radio" name="pay" value="monthly"><span><span class="t">分割（3回）</span><span class="d"><br>3,300円（税込）× 3回。1回目はお申込みから7日以内、2回目・3回目は開始日の1か月後・2か月後まで（メールでご案内します）。</span></span></label>
 </div></div>
 <div class="row"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
 <div class="row"><label class="lb" for="kana">ふりがな<span class="req">必須</span></label><input type="text" id="kana" name="kana"></div>
 <div class="row"><label class="lb" for="biz">屋号・事業の内容<span class="opt">任意</span></label><input type="text" id="biz" name="biz" placeholder="例：〇〇サロン（エステ）"></div>
-<div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email"><p class="hint">ご契約の控え（約款の PDF 付き）と、決済のたびの領収書をお送りします。カード入力画面でも使います。</p></div>
+<div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email"><p class="hint">申込内容の控え・お振込先・約款の PDF をお送りします。</p></div>
 <div class="row"><label class="lb" for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
 <div class="row"><label class="lb" for="zip">郵便番号<span class="req">必須</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="例：170-0013"></div>
 <div class="row"><label class="lb" for="address">ご住所<span class="req">必須</span></label><input type="text" id="address" name="address" autocomplete="street-address"></div>
@@ -350,18 +351,18 @@ def build_apply_monthly(src):
 <div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../../terms/{MONTHLY_SLUG}/" target="_blank" rel="noopener">3か月モニター ご利用約款</a>（合計9,900円税込・一括か月々3,300円×3回・6回の期限は開始から6か月・解約は契約の日から8日以内のみ全額返金・面談の日程変更は3日前まで）と<a href="../../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../../terms/{MONTHLY_SLUG}/" target="_blank" rel="noopener">3か月モニター ご利用約款</a>（合計9,900円税込・銀行振込で一括か3,300円×3回・6回の期限は開始から6か月・解約は契約の日から8日以内のみ全額返金・面談の日程変更は3日前まで）と<a href="../../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 
-<button class="go" type="submit" id="go">同意して、お支払いに進む</button>
+<button class="go" type="submit" id="go">同意して申し込む</button>
 <p class="msg" id="msg" role="alert"></p>
-<p class="hint" style="margin-top:10px">ボタンを押すと、Stripe のカード入力画面に移ります。カード情報は当方には届きません。</p>
+<p class="hint" style="margin-top:10px">ボタンを押すと、申込内容の控えとお振込先がメールで届きます。</p>
 </form>
 </div>
 
 <div id="done" class="card done" hidden>
-<h2>お申込みとお支払いが完了しました</h2>
-<p>ありがとうございます。これでご契約が成り立ちました（<a href="../../terms/{MONTHLY_SLUG}/">3か月モニター ご利用約款</a> 第4条）。領収書は Stripe から電子メールで届きます。分割の場合、2回目・3回目は1か月後・2か月後の同じ日に自動で決済され、3回で止まります。</p>
-<p>ご利用約款の写し（PDF）と申込内容の控えを、ご登録のメールにお送りしました（届いていなければ迷惑メールもご確認ください）。初回の面談の日程は、公式LINE「しのみほ」か電子メールでご相談します。2営業日以内にこちらからご連絡します。</p>
+<h2>お申込みを受け付けました</h2>
+<p>ありがとうございます。申込内容の控え・お振込先・ご利用約款の PDF を、ご登録のメールにお送りしました（届いていなければ迷惑メールもご確認ください）。</p>
+<p><strong>お申込みから7日以内</strong>に、最初のお振込みをお願いします。入金を確認した時点でご契約が成り立ち（<a href="../../terms/{MONTHLY_SLUG}/">3か月モニター ご利用約款</a> 第4条）、その旨をメールでお知らせします。初回の面談の日程は、そのあと公式LINE「しのみほ」か電子メールでご相談します。</p>
 <dl class="sum" id="sum"></dl>
 <p class="hint">このページを保存しておくと、申込内容の控えになります。ご質問は公式LINE「しのみほ」か、miho.shinohe@remenow.com まで。</p>
 </div>
@@ -377,12 +378,7 @@ def build_apply_monthly(src):
   var q = new URLSearchParams(location.search);
   var API = q.get("api") || "{API}";
   var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
-  if (q.get('paid')) {{
-    document.getElementById('sum').innerHTML = '<dt>受付番号</dt><dd>' + q.get('paid').replace(/[^0-9a-zA-Z-]/g, '') + '</dd><dt>プラン</dt><dd>3か月モニター（減らす＆整える）月2回×3か月＝全6回　合計 9,900円（税込）</dd>';
-    document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false;
-    return;
-  }}
-  if (q.get('canceled')) {{ msg.textContent = 'お支払いが完了していません。もう一度お申込みいただくか、公式LINE「しのみほ」でお知らせください。'; }}
+  function esc(x){{ return String(x).replace(/[&<>"]/g, function(ch){{ return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[ch]; }}); }}
   var LABEL = {{pay:'お支払い方法', name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'}};
   f.addEventListener('submit', function(e){{
     e.preventDefault(); msg.textContent = '';
@@ -390,14 +386,16 @@ def build_apply_monthly(src):
     d.pay = f.pay.value; d.agree = document.getElementById('agree').checked;
     for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を' + (k === 'pay' ? '選んで' : '入力して') + 'ください。'; return; }} }}
     if (!d.agree) {{ msg.textContent = 'ご利用約款・特約とプライバシーポリシーへの同意にチェックを入れてください。'; return; }}
-    go.disabled = true; go.textContent = 'お支払い画面を用意しています…';
+    go.disabled = true; go.textContent = '送信しています…';
     fetch(API + '/apply/monthly', {{ method:'POST', headers:{{'Content-Type':'application/json'}}, body: JSON.stringify(d) }})
       .then(function(r){{ return r.json().then(function(j){{ return {{ok:r.ok, j:j}}; }}); }})
       .then(function(x){{
-        if (!x.ok || !x.j.ok || !x.j.url) throw new Error(x.j.error || '送信できませんでした');
-        location.href = x.j.url;
+        if (!x.ok || !x.j.ok) throw new Error(x.j.error || '送信できませんでした');
+        var rows = [['受付番号', x.j.id], ['プラン', '3か月モニター（減らす＆整える）月2回×3か月＝全6回　合計 9,900円（税込）'], ['お支払い', d.pay === 'once' ? '一括 9,900円（お申込みから7日以内）' : '分割 3,300円×3回（1回目はお申込みから7日以内）'], ['お名前', d.name], ['メールアドレス', d.email]];
+        document.getElementById('sum').innerHTML = rows.map(function(r){{ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }}).join('');
+        document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
       }})
-      .catch(function(err){{ msg.textContent = err.message + '　うまくいかないときは、公式LINE「しのみほ」でお知らせください。'; go.disabled = false; go.textContent = '同意して、お支払いに進む'; }});
+      .catch(function(err){{ msg.textContent = err.message + '　うまくいかないときは、公式LINE「しのみほ」でお知らせください。'; go.disabled = false; go.textContent = '同意して申し込む'; }});
   }});
 }})();
 </script>'''
