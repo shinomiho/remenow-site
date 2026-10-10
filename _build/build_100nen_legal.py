@@ -7,10 +7,12 @@
 約款を直すときは原本の md を直してから、これを実行する（HTML を直接直さない）。
 申込の送り先は shinomiho-line Worker の /apply（~/belong-diagnosis/reme-brand-2026-09/line-worker/src/apply.js）。
 
-3か月モニター（2026-10-10 追加。減らす＆整える 全6回・月額3,300円税込×3か月。原本の「第4部」特約と「第5部」特商法表記）：
-  100nen/apply/monthly/  … 申込（約款＋特約に同意 → Worker の /apply/monthly → Stripe のカード入力画面へ）
-  100nen/terms/monthly/  … 約款（第1部）＋特約（第4部）
-  どちらも noindex。どこからもリンクしない。URL を本人に直接渡す。
+3か月モニター（2026-10-10 追加。知人1名向けの特別条件。減らす＆整える 月2回×3か月＝全6回・合計9,900円税込。
+原本の「第4部」＝モニター専用の独立した約款、「第5部」＝その特商法表記）：
+  100nen/apply/<MONTHLY_SLUG>/  … 申込（約款に同意 → Worker の /apply/monthly → Stripe のカード入力画面へ）
+  100nen/terms/<MONTHLY_SLUG>/  … 3か月モニター ご利用約款（第4部だけ。第1部は載せない）＋ PDF
+  どちらも noindex。どこからもリンクしない。URL は推測できない名前にし、本人にだけ直接渡す。
+  名前を変えたら Worker（apply.js の MONTHLY.page / termsUrl / pdf）も合わせる。
 """
 import html
 import os
@@ -23,8 +25,9 @@ SRC = os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書
 API = 'https://shinomiho-line.remeops.workers.dev'
 TERMS_VERSION = '2026-10-04'
 MONTHLY_TERMS_VERSION = '2026-10-10'
-# 契約成立のときに Worker がメールに添付する PDF（約款＋特約）。名前に版を入れる。Worker の MONTHLY.pdf と合わせる
-MONTHLY_PDF = f'100nen/terms/monthly/yakkan_3month_{MONTHLY_TERMS_VERSION}.pdf'
+MONTHLY_SLUG = 'm3-7hx2q'  # 他の人に見せない専用ページの名前（apply/ と terms/ の下）
+# 契約成立のときに Worker がメールに添付する PDF（3か月モニター ご利用約款）。名前に版を入れる。Worker の MONTHLY.pdf と合わせる
+MONTHLY_PDF = f'100nen/terms/{MONTHLY_SLUG}/yakkan_3month_{MONTHLY_TERMS_VERSION}.pdf'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 
@@ -293,16 +296,17 @@ def build_apply(src):
 
 
 MONTHLY_SEC = '../..'
-MONTHLY_FOOT = foot(MONTHLY_SEC, 'terms/monthly/', 'apply/monthly/')
+MONTHLY_FOOT = foot(MONTHLY_SEC, f'terms/{MONTHLY_SLUG}/', f'apply/{MONTHLY_SLUG}/')
 
 
 def build_terms_monthly(src):
-    body = md_to_html(section(src, '第4部')) + '<hr style="border:0;border-top:1px solid var(--line);margin:40px 0">' \
-        + '<p class="eyebrow" style="margin-top:0">本約款（第1部）</p>' + md_to_html(section(src, '第1部'))
-    return page('ご利用約款（3か月モニター）｜人生100年時代の、事業の続け方',
-                '個別コンサルティング「人生100年時代の、事業の続け方」3か月モニターのご利用約款と特約。',
+    # 第4部だけ。先頭の「※」の注記（運用メモ）はページに出さない
+    md = '\n'.join(l for l in section(src, '第4部').split('\n') if not l.startswith('※'))
+    body = md_to_html(md)
+    return page('3か月モニター ご利用約款｜人生100年時代の、事業の続け方',
+                '個別コンサルティング「人生100年時代の、事業の続け方」3か月モニター（減らす＆整える）のご利用約款。',
                 f'''<header class="top"><div class="wrap"><p class="eyebrow">TERMS</p>
-<h1>ご利用約款（3か月モニター）</h1><p class="lead">個別コンサルティング「人生100年時代の、事業の続け方」（株式会社リミー）。先に「3か月モニター特約」、そのあとに本約款を載せています。特約と本約款で違うところは、特約が優先します。</p></div></header>
+<h1>3か月モニター ご利用約款</h1><p class="lead">個別コンサルティング「人生100年時代の、事業の続け方」　減らす＆整える／月2回×3か月＝全6回（株式会社リミー）</p></div></header>
 <main><div class="wrap legal">{body}</div></main>''', sec=MONTHLY_SEC, footer=MONTHLY_FOOT)
 
 
@@ -323,7 +327,7 @@ def build_apply_monthly(src):
 <li>お支払いはクレジットカード。このあと表示されるカード入力画面で最初のお支払い（一括なら全額、分割なら1か月目の分）が済むと、ご契約が成り立ちます。分割の2か月目・3か月目の分は、1か月後・2か月後の同じ日に自動で決済され、<strong>3回で止まります</strong>。領収書は決済のたびにメールで届きます。</li>
 <li>3か月で6回を終えられなかったときは、ご相談のうえ、そのあとに残りの回を行えます（追加の料金なし）。ただし<strong>6回を行う期限は、開始日から6か月</strong>です。</li>
 <li>3か月のご契約です。<strong>ご契約の日から8日以内</strong>なら、理由を問わず解約でき、全額お返しします（LINE かメールでひと言）。それを過ぎると、途中での解約・返金はできません。</li>
-<li>ご契約が成り立つと、約款と特約の写し（PDF）と申込内容の控えを、ご登録のメールにお送りします。</li>
+<li>ご契約が成り立つと、ご利用約款の写し（PDF）と申込内容の控えを、ご登録のメールにお送りします。</li>
 </ul>
 <p class="hint" style="margin:0">このページは、ご案内した方だけにお渡ししています。</p>
 </div>
@@ -346,7 +350,7 @@ def build_apply_monthly(src):
 <div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../../terms/monthly/" target="_blank" rel="noopener">ご利用約款と3か月モニター特約</a>（合計9,900円税込・一括か月々3,300円×3回・6回の期限は開始から6か月・解約は契約の日から8日以内のみ全額返金・面談の日程変更は3日前まで）と<a href="../../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../../terms/{MONTHLY_SLUG}/" target="_blank" rel="noopener">3か月モニター ご利用約款</a>（合計9,900円税込・一括か月々3,300円×3回・6回の期限は開始から6か月・解約は契約の日から8日以内のみ全額返金・面談の日程変更は3日前まで）と<a href="../../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 
 <button class="go" type="submit" id="go">同意して、お支払いに進む</button>
 <p class="msg" id="msg" role="alert"></p>
@@ -356,8 +360,8 @@ def build_apply_monthly(src):
 
 <div id="done" class="card done" hidden>
 <h2>お申込みとお支払いが完了しました</h2>
-<p>ありがとうございます。これでご契約が成り立ちました（<a href="../../terms/monthly/">ご利用約款 第4部</a> 第4条）。領収書は Stripe から電子メールで届きます。分割の場合、2回目・3回目は1か月後・2か月後の同じ日に自動で決済され、3回で止まります。</p>
-<p>約款と特約の写し（PDF）と申込内容の控えを、ご登録のメールにお送りしました（届いていなければ迷惑メールもご確認ください）。初回の面談の日程は、公式LINE「しのみほ」か電子メールでご相談します。2営業日以内にこちらからご連絡します。</p>
+<p>ありがとうございます。これでご契約が成り立ちました（<a href="../../terms/{MONTHLY_SLUG}/">3か月モニター ご利用約款</a> 第4条）。領収書は Stripe から電子メールで届きます。分割の場合、2回目・3回目は1か月後・2か月後の同じ日に自動で決済され、3回で止まります。</p>
+<p>ご利用約款の写し（PDF）と申込内容の控えを、ご登録のメールにお送りしました（届いていなければ迷惑メールもご確認ください）。初回の面談の日程は、公式LINE「しのみほ」か電子メールでご相談します。2営業日以内にこちらからご連絡します。</p>
 <dl class="sum" id="sum"></dl>
 <p class="hint">このページを保存しておくと、申込内容の控えになります。ご質問は公式LINE「しのみほ」か、miho.shinohe@remenow.com まで。</p>
 </div>
@@ -405,14 +409,14 @@ def build_apply_monthly(src):
 def main():
     src = open(SRC, encoding='utf-8').read()
     for sub, content in (('terms', build_terms(src)), ('apply', build_apply(src)),
-                         ('terms/monthly', build_terms_monthly(src)), ('apply/monthly', build_apply_monthly(src))):
+                         (f'terms/{MONTHLY_SLUG}', build_terms_monthly(src)), (f'apply/{MONTHLY_SLUG}', build_apply_monthly(src))):
         d = os.path.join(ROOT, '100nen', sub)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(content)
         print('生成:', f'100nen/{sub}/index.html')
     # 約款（3か月モニター）の PDF。Chrome で印刷する（フォント込みで 1MB ほど）
-    src_html = os.path.join(ROOT, '100nen', 'terms', 'monthly', 'index.html')
+    src_html = os.path.join(ROOT, '100nen', 'terms', MONTHLY_SLUG, 'index.html')
     pdf = os.path.join(ROOT, MONTHLY_PDF)
     if os.path.exists(CHROME):
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
