@@ -244,7 +244,7 @@ def build_apply(src):
 <div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用約款</a>（契約から8日以内は理由を問わず全額返金で解約できます。日程の変更は3日前まで、8日を過ぎてからの途中解約はまだ実施していない回数分をご返金）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用約款</a>（8日間のクーリングオフ：契約から8日以内は理由を問わず全額返金で解約できます。日程の変更は3日前まで、8日を過ぎてからの途中解約はまだ実施していない回数分をご返金）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 
 <button class="go" type="submit" id="go">この内容で申し込む</button>
 <p class="msg" id="msg" role="alert"></p>
