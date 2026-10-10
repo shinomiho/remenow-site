@@ -243,7 +243,16 @@ def build_apply(src):
 
 <div id="done" class="card done" hidden>
 <h2>お申込みを受け付けました</h2>
-<p>ありがとうございます。内容を確認して、<strong>請求書を電子メールでお送りします</strong>（通常2営業日以内）。請求書をお送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）。</p>
+<p>ありがとうございます。</p>
+<h3>これからの流れ</h3>
+<ol>
+<li><strong>請求書</strong>：内容を確認して、請求書を電子メールでお送りします（通常2営業日以内）。お送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）</li>
+<li><strong>お支払い</strong>：請求書に記載の期限までにお支払いください</li>
+<li><strong>日程の予約</strong>：お支払いを確認したら、予約ページ（Googleカレンダー）のリンクをお送りします。ご都合のよい枠を選んでください</li>
+<li><strong>面談</strong>：お申込みのコースの回数で進めます（1回90分・オンライン）</li>
+</ol>
+<p style="margin:14px 0 4px"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
+<p class="hint">当日のご連絡やご質問は公式LINEで行います。いまのうちに友だち追加をお願いします。</p>
 <dl class="sum" id="sum"></dl>
 <p class="hint">このページを保存しておくと、申込内容の控えになります。ご質問は公式LINE「しのみほ」か、miho.shinohe@remenow.com まで。</p>
 </div>
@@ -362,7 +371,15 @@ def build_apply_monthly(src):
 <div id="done" class="card done" hidden>
 <h2>お申込みを受け付けました</h2>
 <p>ありがとうございます。申込内容の控え・お振込先・ご利用約款の PDF を、ご登録のメールにお送りしました（届いていなければ迷惑メールもご確認ください）。</p>
-<p><strong>お申込みから7日以内</strong>に、最初のお振込みをお願いします。入金を確認した時点でご契約が成り立ち（<a href="../../terms/{MONTHLY_SLUG}/">3か月モニター ご利用約款</a> 第4条）、その旨をメールでお知らせします。初回の面談の日程は、そのあと公式LINE「しのみほ」か電子メールでご相談します。</p>
+<h3>これからの流れ</h3>
+<ol>
+<li><strong>お振込み</strong>：お申込みから7日以内に、最初のお振込みをお願いします（振込先はメールに記載）</li>
+<li><strong>ご契約成立</strong>：入金を確認した時点でご契約が成り立ち（<a href="../../terms/{MONTHLY_SLUG}/">3か月モニター ご利用約款</a> 第4条）、メールでお知らせします</li>
+<li><strong>日程の予約</strong>：ご契約成立のメールに予約ページ（Googleカレンダー）のリンクをお送りします。ご都合のよい枠を選んでください</li>
+<li><strong>面談</strong>：月2回×3か月＝全6回（1回90分・オンライン）。6回の期限は開始から6か月</li>
+</ol>
+<p style="margin:14px 0 4px"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
+<p class="hint">当日のご連絡やご質問は公式LINEで行います。いまのうちに友だち追加をお願いします。</p>
 <dl class="sum" id="sum"></dl>
 <p class="hint">このページを保存しておくと、申込内容の控えになります。ご質問は公式LINE「しのみほ」か、miho.shinohe@remenow.com まで。</p>
 </div>

@@ -35,6 +35,7 @@ th{background:var(--paper-deep);font-weight:500}
 .card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:0 0 18px}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--ink-mute)}
 footer .links a{margin-right:14px}
+@media print{body{background:#fff;font-size:12px;line-height:1.7}.wrap{max-width:none;padding:0}header.top{padding:0 0 4px}h1{font-size:20px}h2{font-size:14px;margin:18px 0 6px;break-after:avoid}a{color:inherit;text-decoration:none}footer{margin-top:20px}table{min-width:0;font-size:11px}}
 
 form .row{margin:0 0 18px}
 label.lb{display:block;font-weight:500;margin:0 0 6px}
@@ -111,7 +112,16 @@ button.go:disabled{opacity:.5;cursor:default}
 
 <div id="done" class="card done" hidden>
 <h2>お申込みを受け付けました</h2>
-<p>ありがとうございます。内容を確認して、<strong>請求書を電子メールでお送りします</strong>（通常2営業日以内）。請求書をお送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）。</p>
+<p>ありがとうございます。</p>
+<h3>これからの流れ</h3>
+<ol>
+<li><strong>請求書</strong>：内容を確認して、請求書を電子メールでお送りします（通常2営業日以内）。お送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）</li>
+<li><strong>お支払い</strong>：請求書に記載の期限までにお支払いください</li>
+<li><strong>日程の予約</strong>：お支払いを確認したら、予約ページ（Googleカレンダー）のリンクをお送りします。ご都合のよい枠を選んでください</li>
+<li><strong>面談</strong>：お申込みのコースの回数で進めます（1回90分・オンライン）</li>
+</ol>
+<p style="margin:14px 0 4px"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
+<p class="hint">当日のご連絡やご質問は公式LINEで行います。いまのうちに友だち追加をお願いします。</p>
 <dl class="sum" id="sum"></dl>
 <p class="hint">このページを保存しておくと、申込内容の控えになります。ご質問は公式LINE「しのみほ」か、miho.shinohe@remenow.com まで。</p>
 </div>
