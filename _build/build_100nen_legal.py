@@ -237,7 +237,7 @@ def build_apply(src):
 <div class="row"><label class="lb" for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
 <div class="row"><label class="lb" for="zip">郵便番号<span class="req">必須</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="例：170-0013"></div>
 <div class="row"><label class="lb" for="address">ご住所<span class="req">必須</span></label><input type="text" id="address" name="address" autocomplete="street-address"></div>
-<div class="row"><label class="lb" for="line">LINE の表示名<span class="opt">任意</span></label><input type="text" id="line" name="line"><p class="hint">公式LINE「しのみほ」でのやりとりと、お申込みを結びつけるために使います。</p></div>
+<div class="row"><label class="lb" for="line">LINE の表示名<span class="req">必須</span></label><input type="text" id="line" name="line" placeholder="例：ちずこ"><p class="hint">公式LINE「しのみほ」でのやりとりと、お申込みをつなぐために使います。LINE アプリの「ホーム」でいちばん上に出ている名前です。</p><label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:14px;line-height:1.6"><input type="checkbox" id="noLine" name="noLine" style="width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--navy)"> まだ公式LINE「しのみほ」に登録していない（申込のあとに登録します）</label></div>
 <div class="row"><label class="lb" for="start">開始のご希望<span class="opt">任意</span></label><input type="text" id="start" name="start" placeholder="例：11月から"></div>
 <div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -259,7 +259,7 @@ def build_apply(src):
 <li class="pay-bank" hidden><strong>お振込みのご案内</strong>：内容を確認して、お振込先・金額・期限を電子メールでお送りします（通常2営業日以内）。お送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）</li>
 <li class="pay-bank" hidden><strong>お振込み</strong>：ご案内から7日以内に<span class="pay-split" hidden>1回目を（2回目・3回目は1か月後・2か月後。期限の7日前にメールでご案内します）</span><span class="pay-once">全額を</span>お振込みください。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義で振り込む場合は、先にメールでお知らせください</li>
 <li><strong>初回面談の予約</strong>：お支払いを確認したらメールでお送りする予約ページ（Googleカレンダー）から、ご予約をお入れください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
-<li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします</li>
+<li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします。<strong>友だち追加のあと、この画面の受付番号をトークで1回送ってください</strong>（お申込みと LINE がつながります）</li>
 <li><strong>面談</strong>：お申込みのコースの回数で進めます（1回90分・オンライン）</li>
 </ol>
 <p style="margin:14px 0 4px"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
@@ -291,9 +291,10 @@ def build_apply(src):
   var LABEL = {{course:'コース', name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'}};
   f.addEventListener('submit', function(e){{
     e.preventDefault(); msg.textContent = '';
-    var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }});
+    var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }}); d.noLine = document.getElementById('noLine').checked;
     d.course = f.course.value; d.price_type = f.price_type.value; d.pay = f.pay.value; d.agree = document.getElementById('agree').checked;
     for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を入力してください。'; return; }} }}
+    if (!d.line && !d.noLine) {{ msg.textContent = '「LINE の表示名」を入れてください。まだ公式LINEに登録していない方は「まだ登録していない」にチェックを入れてください。'; return; }}
     if (!d.agree) {{ msg.textContent = 'ご利用約款とプライバシーポリシーへの同意にチェックを入れてください。'; return; }}
     go.disabled = true; go.textContent = '送信しています…';
     fetch(API + '/apply', {{ method:'POST', headers:{{'Content-Type':'application/json'}}, body: JSON.stringify(d) }})
@@ -371,7 +372,7 @@ def build_apply_monthly(src):
 <div class="row"><label class="lb" for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
 <div class="row"><label class="lb" for="zip">郵便番号<span class="req">必須</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="例：170-0013"></div>
 <div class="row"><label class="lb" for="address">ご住所<span class="req">必須</span></label><input type="text" id="address" name="address" autocomplete="street-address"></div>
-<div class="row"><label class="lb" for="line">LINE の表示名<span class="opt">任意</span></label><input type="text" id="line" name="line"><p class="hint">公式LINE「しのみほ」でのやりとりと、お申込みを結びつけるために使います。</p></div>
+<div class="row"><label class="lb" for="line">LINE の表示名<span class="req">必須</span></label><input type="text" id="line" name="line" placeholder="例：ちずこ"><p class="hint">公式LINE「しのみほ」でのやりとりと、お申込みをつなぐために使います。LINE アプリの「ホーム」でいちばん上に出ている名前です。</p><label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:14px;line-height:1.6"><input type="checkbox" id="noLine" name="noLine" style="width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--navy)"> まだ公式LINE「しのみほ」に登録していない（申込のあとに登録します）</label></div>
 <div class="row"><label class="lb" for="start">初回のご希望<span class="opt">任意</span></label><input type="text" id="start" name="start" placeholder="例：10月の後半、平日の午前"></div>
 <div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -392,7 +393,7 @@ def build_apply_monthly(src):
 <li><strong>お振込み</strong>：お申込みから7日以内に、最初のお振込みをお願いします（振込先はメールに記載）。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義（ご家族・屋号・会社名など）で振り込む場合は、先にメールでお知らせください</li>
 <li><strong>ご契約成立</strong>：入金を確認した時点でご契約が成り立ち（<a href="../../terms/{MONTHLY_SLUG}/">3か月モニター ご利用約款</a> 第4条）、メールでお知らせします</li>
 <li><strong>初回面談の予約</strong>：ご契約成立のメールに届く予約ページ（Googleカレンダー）から、ご予約をお入れください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
-<li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします</li>
+<li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします。<strong>友だち追加のあと、この画面の受付番号をトークで1回送ってください</strong>（お申込みと LINE がつながります）</li>
 <li><strong>面談</strong>：月2回×3か月＝全6回（1回90分・オンライン）。6回の期限は開始から6か月</li>
 </ol>
 <p style="margin:14px 0 4px"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
@@ -416,9 +417,10 @@ def build_apply_monthly(src):
   var LABEL = {{pay:'お支払い方法', name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'}};
   f.addEventListener('submit', function(e){{
     e.preventDefault(); msg.textContent = '';
-    var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }});
+    var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }}); d.noLine = document.getElementById('noLine').checked;
     d.pay = f.pay.value; d.agree = document.getElementById('agree').checked;
     for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を' + (k === 'pay' ? '選んで' : '入力して') + 'ください。'; return; }} }}
+    if (!d.line && !d.noLine) {{ msg.textContent = '「LINE の表示名」を入れてください。まだ公式LINEに登録していない方は「まだ登録していない」にチェックを入れてください。'; return; }}
     if (!d.agree) {{ msg.textContent = 'ご利用約款・特約とプライバシーポリシーへの同意にチェックを入れてください。'; return; }}
     go.disabled = true; go.textContent = '送信しています…';
     fetch(API + '/apply/monthly', {{ method:'POST', headers:{{'Content-Type':'application/json'}}, body: JSON.stringify(d) }})
