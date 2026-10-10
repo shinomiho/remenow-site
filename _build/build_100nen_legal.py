@@ -205,7 +205,7 @@ def build_apply(src):
 
 <div id="formbox">
 <div class="card">
-<p style="margin:0">お申込みのあと、内容を確認して、<strong>請求書（銀行振込の場合は「お振込みのご案内」）を電子メールでお送りします</strong>（通常2営業日以内）。お支払いは、クレジットカード（カード会社の分割払いも可）か、銀行振込（一括または3回の分割）から選べます。お支払いを確認してから、初回の面談のご予約をご案内します。</p>
+<p style="margin:0">お支払いは、クレジットカード（カード会社の分割払いも可）か、銀行振込（一括または3回の分割）から選べます。<strong>カードは、申し込むとそのままお支払い画面に進みます。銀行振込は、振込先・金額・期限を控えのメールでお送りします。</strong>最初のお支払いを確認した時点でご契約が成り立ち、スターターキット（公式LINE・初回面談の予約・プロンプトライブラリー）をメールでお送りします。</p>
 </div>
 
 <form id="f" novalidate>
@@ -256,11 +256,12 @@ def build_apply(src):
 <p>ありがとうございます。</p>
 <h3>これからの流れ</h3>
 <ol>
-<li class="pay-card"><strong>請求書</strong>：内容を確認して、請求書を電子メールでお送りします（通常2営業日以内）。お送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）</li>
-<li class="pay-card"><strong>お支払い</strong>：請求書に記載の期限までにお支払いください</li>
-<li class="pay-bank" hidden><strong>お振込みのご案内</strong>：内容を確認して、お振込先・金額・期限を電子メールでお送りします（通常2営業日以内）。お送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）</li>
-<li class="pay-bank" hidden><strong>お振込み</strong>：ご案内から7日以内に<span class="pay-split" hidden>1回目を（2回目・3回目は1か月後・2か月後。期限の7日前にメールでご案内します）</span><span class="pay-once">全額を</span>お振込みください。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義で振り込む場合は、先にメールでお知らせください</li>
-<li><strong>初回面談の予約</strong>：お支払いを確認したらメールでお送りする予約ページ（Googleカレンダー）から、ご予約をお入れください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
+<li class="pay-card"><strong>お支払い</strong>：カードのお支払いが済み、ご契約が成り立ちました（<a href="../terms/">ご利用約款</a> 第4条）。Stripe から領収書のメールが届きます</li>
+<li class="pay-card"><strong>スターターキット</strong>：件名「【重要】スターターキット」のメールをお送りしました。公式LINE・初回面談の予約・プロンプトライブラリーの3つを、順番に進めてください（届いていなければ迷惑メールもご確認ください）</li>
+<li class="pay-bank" hidden><strong>控えとお振込先</strong>：お振込先・金額・期限を、控えのメールでお送りしました（届いていなければ迷惑メールもご確認ください）</li>
+<li class="pay-bank" hidden><strong>お振込み</strong>：お申込みから7日以内に<span class="pay-split" hidden>1回目を（2回目・3回目は1か月後・2か月後。期限の7日前にメールでご案内します）</span><span class="pay-once">全額を</span>お振込みください。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義で振り込む場合は、先にメールでお知らせください</li>
+<li class="pay-bank" hidden><strong>ご契約成立とスターターキット</strong>：最初のご入金を確認した時点でご契約が成り立ち（<a href="../terms/">ご利用約款</a> 第4条）、スターターキット（公式LINE・初回面談の予約・プロンプトライブラリー）をメールでお送りします</li>
+<li><strong>初回面談の予約</strong>：スターターキットの予約ページ（Googleカレンダー）から、まず1回目だけご予約ください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
 <li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします。<strong>友だち追加のあと、この画面の受付番号をトークで1回送ってください</strong>（お申込みと LINE がつながります）</li>
 <li><strong>面談</strong>：お申込みのコースの回数で進めます（1回90分・オンライン）</li>
 </ol>
@@ -280,6 +281,15 @@ def build_apply(src):
 (function(){{
   var API = new URLSearchParams(location.search).get("api") || "{API}";
   var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  // カードのお支払いから戻ったとき（?paid=受付番号）・やめたとき（?canceled=1）
+  var qs = new URLSearchParams(location.search);
+  if (qs.get('paid') !== null) {{
+    document.querySelectorAll('.pay-bank').forEach(function(el){{ el.hidden = true; }});
+    document.getElementById('sum').innerHTML = qs.get('paid') ? '<dt>受付番号</dt><dd>' + qs.get('paid').replace(/[^0-9a-z-]/g, '') + '</dd>' : '';
+    document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false;
+  }} else if (qs.get('canceled')) {{
+    msg.textContent = 'カードのお支払いは終わっていません。お手数ですが、もう一度お申し込みください。';
+  }}
   var mc = document.getElementById('monitorChoice'), slots = document.getElementById('slots');
   function prices(){{
     var m = f.price_type.value === 'monitor';
@@ -303,6 +313,7 @@ def build_apply(src):
       .then(function(r){{ return r.json().then(function(j){{ return {{ok:r.ok, j:j}}; }}); }})
       .then(function(x){{
         if (!x.ok || !x.j.ok) throw new Error(x.j.error || '送信できませんでした');
+        if (x.j.checkoutUrl) {{ go.textContent = 'お支払い画面に移ります…'; location.href = x.j.checkoutUrl; return; }}
         var c = f.querySelector('input[name=course]:checked').closest('label').querySelector('.t').textContent;
         var price = f.querySelector('input[name=course]:checked').closest('label').querySelector('.js-price').textContent.trim();
         var rows = [['受付番号', x.j.id], ['コース', c + (d.price_type === 'monitor' ? '（モニター料金）' : '')], ['料金', price], ['お支払い方法', {{card:'クレジットカード', once:'銀行振込（一括）', split:'銀行振込（3回の分割）'}}[d.pay]], ['お名前', d.name], ['メールアドレス', d.email]];
