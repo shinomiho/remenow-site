@@ -6,6 +6,11 @@
 約款の原本は ~/remenow-docs/hatarakikata-consul/04_約款_申込書.md の「第1部」と「第3部」。
 約款を直すときは原本の md を直してから、これを実行する（HTML を直接直さない）。
 申込の送り先は shinomiho-line Worker の /apply（~/belong-diagnosis/reme-brand-2026-09/line-worker/src/apply.js）。
+
+月額モニター（2026-10-10 追加。原本の「第4部」特約と「第5部」特商法表記）：
+  100nen/apply/monthly/  … 申込（約款＋特約に同意 → Worker の /apply/monthly → Stripe のカード入力画面へ）
+  100nen/terms/monthly/  … 約款（第1部）＋特約（第4部）
+  どちらも noindex。どこからもリンクしない。URL を本人に直接渡す。
 """
 import html
 import os
@@ -16,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
 TERMS_VERSION = '2026-10-04'
+MONTHLY_TERMS_VERSION = '2026-10-10'
 
 
 def section(src, title):
@@ -106,11 +112,17 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color
 footer .links a{margin-right:14px}
 '''
 
-FOOT = '''<footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">株式会社リミー</a>（代表取締役 四戸美穂）</p>
-<p class="links"><a href="../">事業の続け方</a><a href="../terms/">ご利用約款</a><a href="../../privacy.html">プライバシーポリシー</a><a href="../apply/#tokusho">特定商取引法に基づく表記</a></p></div></footer>'''
+def foot(sec='..', terms='terms/', apply='apply/'):
+    """sec は 100nen/ への相対パス。月額モニターのページは約款・特商法の先も月額用にする。"""
+    return f'''<footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">株式会社リミー</a>（代表取締役 四戸美穂）</p>
+<p class="links"><a href="{sec}/">事業の続け方</a><a href="{sec}/{terms}">ご利用約款</a><a href="{sec}/../privacy.html">プライバシーポリシー</a><a href="{sec}/{apply}#tokusho">特定商取引法に基づく表記</a></p></div></footer>'''
 
 
-def page(title, desc, body, extra_style='', script=''):
+FOOT = foot()
+
+
+def page(title, desc, body, extra_style='', script='', sec='..', footer=None):
+    FOOT = footer or foot(sec)
     return f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -120,7 +132,7 @@ def page(title, desc, body, extra_style='', script=''):
 <meta name="robots" content="noindex">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="icon" type="image/png" href="{sec}/../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -275,9 +287,113 @@ def build_apply(src):
                 body, APPLY_STYLE, script)
 
 
+MONTHLY_SEC = '../..'
+MONTHLY_FOOT = foot(MONTHLY_SEC, 'terms/monthly/', 'apply/monthly/')
+
+
+def build_terms_monthly(src):
+    body = md_to_html(section(src, '第4部')) + '<hr style="border:0;border-top:1px solid var(--line);margin:40px 0">' \
+        + '<p class="eyebrow" style="margin-top:0">本約款（第1部）</p>' + md_to_html(section(src, '第1部'))
+    return page('ご利用約款（月額モニター）｜人生100年時代の、事業の続け方',
+                '個別コンサルティング「人生100年時代の、事業の続け方」月額モニターのご利用約款と特約。',
+                f'''<header class="top"><div class="wrap"><p class="eyebrow">TERMS</p>
+<h1>ご利用約款（月額モニター）</h1><p class="lead">個別コンサルティング「人生100年時代の、事業の続け方」（株式会社リミー）。先に「月額モニター特約」、そのあとに本約款を載せています。特約と本約款で違うところは、特約が優先します。</p></div></header>
+<main><div class="wrap legal">{body}</div></main>''', sec=MONTHLY_SEC, footer=MONTHLY_FOOT)
+
+
+def build_apply_monthly(src):
+    tok = md_to_html(section(src, '第5部'))
+    body = f'''<header class="top"><div class="wrap"><p class="eyebrow">APPLICATION</p>
+<h1>お申込み（月額モニター）</h1><p class="lead">個別コンサルティング「人生100年時代の、事業の続け方」　減らす・整える／月1回</p></div></header>
+<main><div class="wrap">
+
+<div id="formbox">
+<div class="card">
+<p class="eyebrow" style="margin:0 0 4px">PLAN</p>
+<p style="margin:0 0 6px"><strong style="font-family:var(--serif);color:var(--navy);font-size:18px">月額モニター（減らす・整える）</strong></p>
+<p style="margin:0 0 10px"><strong style="font-size:20px;color:var(--navy)">3,000円</strong><span style="color:var(--ink-soft)">／月（税込）・1か月ごとの自動更新</span></p>
+<ul style="margin:0 0 10px">
+<li>面談はオンライン（Zoom 等）で、<strong>月1回・90分</strong>。減らすものを一緒に決め、残した仕事を型にします。</li>
+<li>LINE でのご質問（回数の制限なし）、毎回のトリセツ、手順書・トリセツAI が付きます。</li>
+<li>お支払いはクレジットカード。このあと表示されるカード入力画面で初月分をお支払いいただくと、ご契約が成り立ちます。以降は毎月同じ日に自動で決済され、領収書は毎回メールで届きます。</li>
+<li>解約はいつでも（LINE かメールでひと言）。次の決済日から止まります。</li>
+</ul>
+<p class="hint" style="margin:0">このページは、ご案内した方だけにお渡ししています。</p>
+</div>
+
+<form id="f" novalidate>
+<div class="row"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
+<div class="row"><label class="lb" for="kana">ふりがな<span class="req">必須</span></label><input type="text" id="kana" name="kana"></div>
+<div class="row"><label class="lb" for="biz">屋号・事業の内容<span class="opt">任意</span></label><input type="text" id="biz" name="biz" placeholder="例：〇〇サロン（エステ）"></div>
+<div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email"><p class="hint">毎月の領収書をお送りします。カード入力画面でも使います。</p></div>
+<div class="row"><label class="lb" for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+<div class="row"><label class="lb" for="zip">郵便番号<span class="req">必須</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="例：170-0013"></div>
+<div class="row"><label class="lb" for="address">ご住所<span class="req">必須</span></label><input type="text" id="address" name="address" autocomplete="street-address"></div>
+<div class="row"><label class="lb" for="line">LINE の表示名<span class="opt">任意</span></label><input type="text" id="line" name="line"><p class="hint">公式LINE「しのみほ」でのやりとりと、お申込みを結びつけるために使います。</p></div>
+<div class="row"><label class="lb" for="start">初回のご希望<span class="opt">任意</span></label><input type="text" id="start" name="start" placeholder="例：10月の後半、平日の午前"></div>
+<div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
+<div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../../terms/monthly/" target="_blank" rel="noopener">ご利用約款と月額モニター特約</a>（月額3,000円税込・1か月ごとの自動更新・解約は次の決済日から・面談の日程変更は3日前まで）と<a href="../../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+
+<button class="go" type="submit" id="go">同意して、お支払いに進む</button>
+<p class="msg" id="msg" role="alert"></p>
+<p class="hint" style="margin-top:10px">ボタンを押すと、Stripe のカード入力画面に移ります。カード情報は当方には届きません。</p>
+</form>
+</div>
+
+<div id="done" class="card done" hidden>
+<h2>お申込みとお支払いが完了しました</h2>
+<p>ありがとうございます。これでご契約が成り立ちました（<a href="../../terms/monthly/">ご利用約款 第4部</a> 第4条）。領収書は Stripe から電子メールで届きます。</p>
+<p>初回の面談の日程は、公式LINE「しのみほ」か電子メールでご相談します。2営業日以内にこちらからご連絡します。</p>
+<dl class="sum" id="sum"></dl>
+<p class="hint">このページを保存しておくと、申込内容の控えになります。ご質問は公式LINE「しのみほ」か、miho.shinohe@remenow.com まで。</p>
+</div>
+
+<section id="tokusho" style="padding:40px 0 0">
+<h2>特定商取引法に基づく表記</h2>
+{tok}
+</section>
+
+</div></main>'''
+    script = f'''<script>
+(function(){{
+  var q = new URLSearchParams(location.search);
+  var API = q.get("api") || "{API}";
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  if (q.get('paid')) {{
+    document.getElementById('sum').innerHTML = '<dt>受付番号</dt><dd>' + q.get('paid').replace(/[^0-9a-zA-Z-]/g, '') + '</dd><dt>プラン</dt><dd>月額モニター（減らす・整える）　3,000円／月（税込）</dd>';
+    document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false;
+    return;
+  }}
+  if (q.get('canceled')) {{ msg.textContent = 'お支払いが完了していません。もう一度お申込みいただくか、公式LINE「しのみほ」でお知らせください。'; }}
+  var LABEL = {{name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'}};
+  f.addEventListener('submit', function(e){{
+    e.preventDefault(); msg.textContent = '';
+    var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }});
+    d.agree = document.getElementById('agree').checked;
+    for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を入力してください。'; return; }} }}
+    if (!d.agree) {{ msg.textContent = 'ご利用約款・特約とプライバシーポリシーへの同意にチェックを入れてください。'; return; }}
+    go.disabled = true; go.textContent = 'お支払い画面を用意しています…';
+    fetch(API + '/apply/monthly', {{ method:'POST', headers:{{'Content-Type':'application/json'}}, body: JSON.stringify(d) }})
+      .then(function(r){{ return r.json().then(function(j){{ return {{ok:r.ok, j:j}}; }}); }})
+      .then(function(x){{
+        if (!x.ok || !x.j.ok || !x.j.url) throw new Error(x.j.error || '送信できませんでした');
+        location.href = x.j.url;
+      }})
+      .catch(function(err){{ msg.textContent = err.message + '　うまくいかないときは、公式LINE「しのみほ」でお知らせください。'; go.disabled = false; go.textContent = '同意して、お支払いに進む'; }});
+  }});
+}})();
+</script>'''
+    return page('お申込み（月額モニター）｜人生100年時代の、事業の続け方',
+                '個別コンサルティング「人生100年時代の、事業の続け方」月額モニターのお申込みページ。',
+                body, APPLY_STYLE, script, sec=MONTHLY_SEC, footer=MONTHLY_FOOT)
+
+
 def main():
     src = open(SRC, encoding='utf-8').read()
-    for sub, content in (('terms', build_terms(src)), ('apply', build_apply(src))):
+    for sub, content in (('terms', build_terms(src)), ('apply', build_apply(src)),
+                         ('terms/monthly', build_terms_monthly(src)), ('apply/monthly', build_apply_monthly(src))):
         d = os.path.join(ROOT, '100nen', sub)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
