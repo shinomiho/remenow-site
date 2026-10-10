@@ -15,6 +15,7 @@
 import html
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +23,9 @@ SRC = os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書
 API = 'https://shinomiho-line.remeops.workers.dev'
 TERMS_VERSION = '2026-10-04'
 MONTHLY_TERMS_VERSION = '2026-10-10'
+# 契約成立のときに Worker がメールに添付する PDF（約款＋特約）。名前に版を入れる。Worker の MONTHLY.pdf と合わせる
+MONTHLY_PDF = f'100nen/terms/monthly/yakkan_3month_{MONTHLY_TERMS_VERSION}.pdf'
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 
 def section(src, title):
@@ -110,6 +114,7 @@ th{background:var(--paper-deep);font-weight:500}
 .card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:0 0 18px}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--ink-mute)}
 footer .links a{margin-right:14px}
+@media print{body{background:#fff;font-size:12px;line-height:1.7}.wrap{max-width:none;padding:0}header.top{padding:0 0 4px}h1{font-size:20px}h2{font-size:14px;margin:18px 0 6px;break-after:avoid}a{color:inherit;text-decoration:none}footer{margin-top:20px}table{min-width:0;font-size:11px}}
 '''
 
 def foot(sec='..', terms='terms/', apply='apply/'):
@@ -311,22 +316,28 @@ def build_apply_monthly(src):
 <div class="card">
 <p class="eyebrow" style="margin:0 0 4px">PLAN</p>
 <p style="margin:0 0 6px"><strong style="font-family:var(--serif);color:var(--navy);font-size:18px">3か月モニター（減らす＆整える）</strong></p>
-<p style="margin:0 0 10px"><strong style="font-size:20px;color:var(--navy)">3,300円</strong><span style="color:var(--ink-soft)">／月（税込）× 3か月　合計 9,900円（税込）</span></p>
+<p style="margin:0 0 10px"><strong style="font-size:20px;color:var(--navy)">9,900円</strong><span style="color:var(--ink-soft)">（税込）　一括、または月々 3,300円×3回</span></p>
 <ul style="margin:0 0 10px">
-<li>面談はオンライン（Zoom 等）で、<strong>1回90分・全6回</strong>（目安は月2回）。減らすものを一緒に決め、残した仕事を型にします。</li>
+<li>面談はオンライン（Zoom 等）で、<strong>月2回×3か月＝全6回</strong>・1回90分。減らすものを一緒に決め、残した仕事を型にします。</li>
 <li>LINE でのご質問（回数の制限なし）、毎回のトリセツ、手順書・トリセツAI が付きます。</li>
-<li>お支払いはクレジットカード。このあと表示されるカード入力画面で1か月目の分をお支払いいただくと、ご契約が成り立ちます。2か月目・3か月目の分は、1か月後・2か月後の同じ日に自動で決済され、<strong>3回で止まります</strong>。領収書は毎回メールで届きます。</li>
+<li>お支払いはクレジットカード。このあと表示されるカード入力画面で最初のお支払い（一括なら全額、分割なら1か月目の分）が済むと、ご契約が成り立ちます。分割の2か月目・3か月目の分は、1か月後・2か月後の同じ日に自動で決済され、<strong>3回で止まります</strong>。領収書は決済のたびにメールで届きます。</li>
 <li>3か月で6回を終えられなかったときは、ご相談のうえ、そのあとに残りの回を行えます（追加の料金なし）。ただし<strong>6回を行う期限は、開始日から6か月</strong>です。</li>
-<li>途中の解約はいつでも（LINE かメールでひと言）。まだ決済していない月の分は止まり、お支払い済みの月の未実施分（1回 1,650円）はお返しします。</li>
+<li>3か月のご契約です。<strong>ご契約の日から8日以内</strong>なら、理由を問わず解約でき、全額お返しします（LINE かメールでひと言）。それを過ぎると、途中での解約・返金はできません。</li>
+<li>ご契約が成り立つと、約款と特約の写し（PDF）と申込内容の控えを、ご登録のメールにお送りします。</li>
 </ul>
 <p class="hint" style="margin:0">このページは、ご案内した方だけにお渡ししています。</p>
 </div>
 
 <form id="f" novalidate>
+<div class="row"><span class="lb">お支払い方法<span class="req">必須</span></span>
+<div class="choices">
+<label class="choice"><input type="radio" name="pay" value="once"><span><span class="t">一括</span><span class="d"><br>お申込みのときに 9,900円（税込）をお支払い。</span></span></label>
+<label class="choice"><input type="radio" name="pay" value="monthly"><span><span class="t">分割（月々）</span><span class="d"><br>3,300円（税込）× 3回。お申込みのときに1回目、1か月後・2か月後に同じカードで自動決済。3回で止まります。</span></span></label>
+</div></div>
 <div class="row"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
 <div class="row"><label class="lb" for="kana">ふりがな<span class="req">必須</span></label><input type="text" id="kana" name="kana"></div>
 <div class="row"><label class="lb" for="biz">屋号・事業の内容<span class="opt">任意</span></label><input type="text" id="biz" name="biz" placeholder="例：〇〇サロン（エステ）"></div>
-<div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email"><p class="hint">決済のたびに領収書をお送りします。カード入力画面でも使います。</p></div>
+<div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email"><p class="hint">ご契約の控え（約款の PDF 付き）と、決済のたびの領収書をお送りします。カード入力画面でも使います。</p></div>
 <div class="row"><label class="lb" for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
 <div class="row"><label class="lb" for="zip">郵便番号<span class="req">必須</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="例：170-0013"></div>
 <div class="row"><label class="lb" for="address">ご住所<span class="req">必須</span></label><input type="text" id="address" name="address" autocomplete="street-address"></div>
@@ -335,7 +346,7 @@ def build_apply_monthly(src):
 <div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../../terms/monthly/" target="_blank" rel="noopener">ご利用約款と3か月モニター特約</a>（月額3,300円税込×3か月・自動決済は3回で終了・6回の期限は開始から6か月・途中解約は未実施分を返金・面談の日程変更は3日前まで）と<a href="../../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../../terms/monthly/" target="_blank" rel="noopener">ご利用約款と3か月モニター特約</a>（合計9,900円税込・一括か月々3,300円×3回・6回の期限は開始から6か月・解約は契約の日から8日以内のみ全額返金・面談の日程変更は3日前まで）と<a href="../../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 
 <button class="go" type="submit" id="go">同意して、お支払いに進む</button>
 <p class="msg" id="msg" role="alert"></p>
@@ -345,8 +356,8 @@ def build_apply_monthly(src):
 
 <div id="done" class="card done" hidden>
 <h2>お申込みとお支払いが完了しました</h2>
-<p>ありがとうございます。これでご契約が成り立ちました（<a href="../../terms/monthly/">ご利用約款 第4部</a> 第4条）。領収書は Stripe から電子メールで届きます。2か月目・3か月目の分は、1か月後・2か月後の同じ日に自動で決済され、3回で止まります。</p>
-<p>初回の面談の日程は、公式LINE「しのみほ」か電子メールでご相談します。2営業日以内にこちらからご連絡します。</p>
+<p>ありがとうございます。これでご契約が成り立ちました（<a href="../../terms/monthly/">ご利用約款 第4部</a> 第4条）。領収書は Stripe から電子メールで届きます。分割の場合、2回目・3回目は1か月後・2か月後の同じ日に自動で決済され、3回で止まります。</p>
+<p>約款と特約の写し（PDF）と申込内容の控えを、ご登録のメールにお送りしました（届いていなければ迷惑メールもご確認ください）。初回の面談の日程は、公式LINE「しのみほ」か電子メールでご相談します。2営業日以内にこちらからご連絡します。</p>
 <dl class="sum" id="sum"></dl>
 <p class="hint">このページを保存しておくと、申込内容の控えになります。ご質問は公式LINE「しのみほ」か、miho.shinohe@remenow.com まで。</p>
 </div>
@@ -363,17 +374,17 @@ def build_apply_monthly(src):
   var API = q.get("api") || "{API}";
   var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
   if (q.get('paid')) {{
-    document.getElementById('sum').innerHTML = '<dt>受付番号</dt><dd>' + q.get('paid').replace(/[^0-9a-zA-Z-]/g, '') + '</dd><dt>プラン</dt><dd>3か月モニター（減らす＆整える）全6回　3,300円／月（税込）× 3か月</dd>';
+    document.getElementById('sum').innerHTML = '<dt>受付番号</dt><dd>' + q.get('paid').replace(/[^0-9a-zA-Z-]/g, '') + '</dd><dt>プラン</dt><dd>3か月モニター（減らす＆整える）月2回×3か月＝全6回　合計 9,900円（税込）</dd>';
     document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false;
     return;
   }}
   if (q.get('canceled')) {{ msg.textContent = 'お支払いが完了していません。もう一度お申込みいただくか、公式LINE「しのみほ」でお知らせください。'; }}
-  var LABEL = {{name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'}};
+  var LABEL = {{pay:'お支払い方法', name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'}};
   f.addEventListener('submit', function(e){{
     e.preventDefault(); msg.textContent = '';
     var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }});
-    d.agree = document.getElementById('agree').checked;
-    for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を入力してください。'; return; }} }}
+    d.pay = f.pay.value; d.agree = document.getElementById('agree').checked;
+    for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を' + (k === 'pay' ? '選んで' : '入力して') + 'ください。'; return; }} }}
     if (!d.agree) {{ msg.textContent = 'ご利用約款・特約とプライバシーポリシーへの同意にチェックを入れてください。'; return; }}
     go.disabled = true; go.textContent = 'お支払い画面を用意しています…';
     fetch(API + '/apply/monthly', {{ method:'POST', headers:{{'Content-Type':'application/json'}}, body: JSON.stringify(d) }})
@@ -400,6 +411,15 @@ def main():
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(content)
         print('生成:', f'100nen/{sub}/index.html')
+    # 約款（3か月モニター）の PDF。Chrome で印刷する（フォント込みで 1MB ほど）
+    src_html = os.path.join(ROOT, '100nen', 'terms', 'monthly', 'index.html')
+    pdf = os.path.join(ROOT, MONTHLY_PDF)
+    if os.path.exists(CHROME):
+        subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
+                        f'--print-to-pdf={pdf}', f'file://{src_html}'], check=True, capture_output=True)
+        print('生成:', MONTHLY_PDF, os.path.getsize(pdf), 'bytes')
+    else:
+        print('Chrome が無いので PDF は作りません:', MONTHLY_PDF)
 
 
 if __name__ == '__main__':
