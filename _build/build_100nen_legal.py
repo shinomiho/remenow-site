@@ -211,11 +211,11 @@ def build_apply(src):
 <form id="f" novalidate>
 <div class="row"><span class="lb">コース<span class="req">必須</span></span>
 <div class="choices">
-<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">減らす</span><span class="d"><br>3ヶ月・月1回90分（全3回）。減らすものを、一緒に決めます。</span><span class="p js-price" data-r="99,000" data-m="49,500"><br>99,000円（税込）</span></span></label>
-<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">減らす＆整える</span><span class="d"><br>3ヶ月・月2回90分（全6回）。減らして、残した仕事を型にします。SoloCast 使い放題（音声代は自己負担）。</span><span class="p js-price" data-r="198,000" data-m="99,000"><br>198,000円（税込）</span></span></label>
-<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">止まらない</span><span class="d"><br>6ヶ月・月2回90分（全12回）。減らして、整えて、人とAIに渡します。SoloCast＋私のAIエージェントを使えます。</span><span class="p js-price" data-r="396,000" data-m="198,000"><br>396,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">減らす</span><span class="d"><br>3ヶ月・月1回90分（全3回）。減らすものを、一緒に決めます。決めたことは、判断基準の1枚にします。</span><span class="p js-price" data-r="99,000" data-m="49,500"><br>99,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">減らす＆整える</span><span class="d"><br>3ヶ月・月2回90分（全6回）。減らして、残した仕事を型（手順書・定型文・マニュアル）にします。</span><span class="p js-price" data-r="198,000" data-m="99,000"><br>198,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">止まらない</span><span class="d"><br>6ヶ月・月2回90分（全12回）。減らして、整えて、人とAIに渡します。トリセツAI（あなたの基準で答える AI）・SoloCast・私のAIエージェントを使えます。</span><span class="p js-price" data-r="396,000" data-m="198,000"><br>396,000円（税込）</span></span></label>
 </div>
-<p class="hint">どのコースにも、LINEでのご質問（回数の制限なし）、毎回のトリセツ、手順書・トリセツAI、受講生用グループチャットが付きます。</p>
+<p class="hint">どのコースにも、LINEでのご質問（回数の制限なし）、毎回の議事録（宿題・次回つき）、プロンプトライブラリー（コースに合わせたページ）、受講生用グループチャットが付きます。AI に仕事を渡すところは「止まらない」の内容です。</p>
 </div>
 
 <div class="row"><span class="lb">料金の種類<span class="req">必須</span></span>
