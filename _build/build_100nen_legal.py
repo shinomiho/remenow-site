@@ -23,7 +23,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
-TERMS_VERSION = '2026-10-04'
+TERMS_VERSION = '2026-10-10'  # 2026-10-10 銀行振込（一括・3回分割）を追加
 MONTHLY_TERMS_VERSION = '2026-10-10'
 MONTHLY_SLUG = 'm3-7hx2q'  # 他の人に見せない専用ページの名前（apply/ と terms/ の下）
 # 契約成立のときに Worker がメールに添付する PDF（3か月モニター ご利用約款）。名前に版を入れる。Worker の MONTHLY.pdf と合わせる
@@ -203,7 +203,7 @@ def build_apply(src):
 
 <div id="formbox">
 <div class="card">
-<p style="margin:0">お申込みのあと、内容を確認して、<strong>請求書を電子メールでお送りします</strong>（通常2営業日以内）。請求書からクレジットカードでお支払いいただけます（カード会社の分割払いもご利用いただけます）。お支払いを確認してから、初回の面談の日程を調整します。</p>
+<p style="margin:0">お申込みのあと、内容を確認して、<strong>請求書（銀行振込の場合は「お振込みのご案内」）を電子メールでお送りします</strong>（通常2営業日以内）。お支払いは、クレジットカード（カード会社の分割払いも可）か、銀行振込（一括または3回の分割）から選べます。お支払いを確認してから、初回の面談のご予約をご案内します。</p>
 </div>
 
 <form id="f" novalidate>
@@ -222,10 +222,18 @@ def build_apply(src):
 <label class="choice" id="monitorChoice"><input type="radio" name="price_type" value="monitor"><span><span class="t">モニター料金（通常の半額）</span><span class="d"><br>先着3名さま。アンケートにご協力いただくことがあります。<span id="slots"></span></span></span></label>
 </div></div>
 
+<div class="row"><span class="lb">お支払い方法<span class="req">必須</span></span>
+<div class="choices">
+<label class="choice"><input type="radio" name="pay" value="card" checked><span><span class="t">クレジットカード</span><span class="d"><br>請求書のメールからお支払い。カード会社の分割払いもご利用いただけます。</span></span></label>
+<label class="choice"><input type="radio" name="pay" value="once"><span><span class="t">銀行振込（一括）</span><span class="d"><br>「お振込みのご案内」から7日以内に全額。振込手数料はご負担ください。</span></span></label>
+<label class="choice"><input type="radio" name="pay" value="split"><span><span class="t">銀行振込（3回の分割）</span><span class="d"><br>料金の3分の1ずつ。1回目は「お振込みのご案内」から7日以内、2回目・3回目はその1か月後・2か月後。振込手数料はご負担ください。</span></span></label>
+</div>
+<p class="hint">銀行振込の振込名義は、お申込みのお名前（カタカナ）と同じにしてください。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。</p></div>
+
 <div class="row"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
 <div class="row"><label class="lb" for="kana">ふりがな<span class="req">必須</span></label><input type="text" id="kana" name="kana"></div>
 <div class="row"><label class="lb" for="biz">屋号・事業の内容<span class="opt">任意</span></label><input type="text" id="biz" name="biz" placeholder="例：〇〇サロン（エステ）"></div>
-<div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email"><p class="hint">請求書と領収書をお送りします。</p></div>
+<div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email"><p class="hint">請求書（またはお振込みのご案内）と領収書をお送りします。</p></div>
 <div class="row"><label class="lb" for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
 <div class="row"><label class="lb" for="zip">郵便番号<span class="req">必須</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="例：170-0013"></div>
 <div class="row"><label class="lb" for="address">ご住所<span class="req">必須</span></label><input type="text" id="address" name="address" autocomplete="street-address"></div>
@@ -246,8 +254,10 @@ def build_apply(src):
 <p>ありがとうございます。</p>
 <h3>これからの流れ</h3>
 <ol>
-<li><strong>請求書</strong>：内容を確認して、請求書を電子メールでお送りします（通常2営業日以内）。お送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）</li>
-<li><strong>お支払い</strong>：請求書に記載の期限までにお支払いください</li>
+<li class="pay-card"><strong>請求書</strong>：内容を確認して、請求書を電子メールでお送りします（通常2営業日以内）。お送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）</li>
+<li class="pay-card"><strong>お支払い</strong>：請求書に記載の期限までにお支払いください</li>
+<li class="pay-bank" hidden><strong>お振込みのご案内</strong>：内容を確認して、お振込先・金額・期限を電子メールでお送りします（通常2営業日以内）。お送りした時点でご契約が成り立ちます（<a href="../terms/">ご利用約款</a> 第4条）</li>
+<li class="pay-bank" hidden><strong>お振込み</strong>：ご案内から7日以内に<span class="pay-split" hidden>1回目を（2回目・3回目は1か月後・2か月後。期限の7日前にメールでご案内します）</span><span class="pay-once">全額を</span>お振込みください。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義で振り込む場合は、先にメールでお知らせください</li>
 <li><strong>初回面談の予約</strong>：お支払いを確認したらメールでお送りする予約ページ（Googleカレンダー）から、ご予約をお入れください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
 <li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします</li>
 <li><strong>面談</strong>：お申込みのコースの回数で進めます（1回90分・オンライン）</li>
@@ -282,7 +292,7 @@ def build_apply(src):
   f.addEventListener('submit', function(e){{
     e.preventDefault(); msg.textContent = '';
     var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }});
-    d.course = f.course.value; d.price_type = f.price_type.value; d.agree = document.getElementById('agree').checked;
+    d.course = f.course.value; d.price_type = f.price_type.value; d.pay = f.pay.value; d.agree = document.getElementById('agree').checked;
     for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を入力してください。'; return; }} }}
     if (!d.agree) {{ msg.textContent = 'ご利用約款とプライバシーポリシーへの同意にチェックを入れてください。'; return; }}
     go.disabled = true; go.textContent = '送信しています…';
@@ -292,8 +302,13 @@ def build_apply(src):
         if (!x.ok || !x.j.ok) throw new Error(x.j.error || '送信できませんでした');
         var c = f.querySelector('input[name=course]:checked').closest('label').querySelector('.t').textContent;
         var price = f.querySelector('input[name=course]:checked').closest('label').querySelector('.js-price').textContent.trim();
-        var rows = [['受付番号', x.j.id], ['コース', c + (d.price_type === 'monitor' ? '（モニター料金）' : '')], ['料金', price], ['お名前', d.name], ['メールアドレス', d.email]];
+        var rows = [['受付番号', x.j.id], ['コース', c + (d.price_type === 'monitor' ? '（モニター料金）' : '')], ['料金', price], ['お支払い方法', {{card:'クレジットカード', once:'銀行振込（一括）', split:'銀行振込（3回の分割）'}}[d.pay]], ['お名前', d.name], ['メールアドレス', d.email]];
         document.getElementById('sum').innerHTML = rows.map(function(r){{ return '<dt>' + r[0] + '</dt><dd>' + r[1].replace(/[&<>"]/g, function(ch){{ return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[ch]; }}) + '</dd>'; }}).join('');
+        var bank = d.pay !== 'card';
+        document.querySelectorAll('.pay-card').forEach(function(el){{ el.hidden = bank; }});
+        document.querySelectorAll('.pay-bank').forEach(function(el){{ el.hidden = !bank; }});
+        document.querySelectorAll('.pay-split').forEach(function(el){{ el.hidden = d.pay !== 'split'; }});
+        document.querySelectorAll('.pay-once').forEach(function(el){{ el.hidden = d.pay === 'split'; }});
         document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
       }})
       .catch(function(err){{ msg.textContent = err.message + '　うまくいかないときは、公式LINE「しのみほ」でお知らせください。'; go.disabled = false; go.textContent = 'この内容で申し込む'; }});
