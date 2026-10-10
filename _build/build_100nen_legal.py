@@ -28,6 +28,8 @@ MONTHLY_TERMS_VERSION = '2026-10-10'
 MONTHLY_SLUG = 'm3-7hx2q'  # 他の人に見せない専用ページの名前（apply/ と terms/ の下）
 # 契約成立のときに Worker がメールに添付する PDF（3か月モニター ご利用約款）。名前に版を入れる。Worker の MONTHLY.pdf と合わせる
 MONTHLY_PDF = f'100nen/terms/{MONTHLY_SLUG}/yakkan_3month_{MONTHLY_TERMS_VERSION}.pdf'
+# 通常コースの約款 PDF（入金確認のメール＝スターターキットに「同意いただいた約款の写し」として添付。2026-10-10 社長）。Worker の REGULAR_TERMS.pdf と合わせる
+REGULAR_PDF = f'100nen/terms/yakkan_{TERMS_VERSION}.pdf'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 
@@ -449,15 +451,18 @@ def main():
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(content)
         print('生成:', f'100nen/{sub}/index.html')
-    # 約款（3か月モニター）の PDF。Chrome で印刷する（フォント込みで 1MB ほど）
-    src_html = os.path.join(ROOT, '100nen', 'terms', MONTHLY_SLUG, 'index.html')
-    pdf = os.path.join(ROOT, MONTHLY_PDF)
-    if os.path.exists(CHROME):
-        subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
-                        f'--print-to-pdf={pdf}', f'file://{src_html}'], check=True, capture_output=True)
-        print('生成:', MONTHLY_PDF, os.path.getsize(pdf), 'bytes')
-    else:
-        print('Chrome が無いので PDF は作りません:', MONTHLY_PDF)
+    # 約款の PDF（3か月モニター・通常コース）。Chrome で印刷する（フォント込みで 1MB ほど）。版が同じなら作り直さない
+    for sub, rel in ((os.path.join('terms', MONTHLY_SLUG), MONTHLY_PDF), ('terms', REGULAR_PDF)):
+        src_html = os.path.join(ROOT, '100nen', sub, 'index.html')
+        pdf = os.path.join(ROOT, rel)
+        if os.path.exists(pdf):
+            print('あり（同じ版なので作り直さない）:', rel)
+        elif os.path.exists(CHROME):
+            subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
+                            f'--print-to-pdf={pdf}', f'file://{src_html}'], check=True, capture_output=True)
+            print('生成:', rel, os.path.getsize(pdf), 'bytes')
+        else:
+            print('Chrome が無いので PDF は作りません:', rel)
 
 
 if __name__ == '__main__':
