@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ9HFMXHJV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EQ9HFMXHJV');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>めんどくさがり屋さんのCS｜申込から入金、そのあとまで。まるっと顧客管理</title>
+<meta name="description" content="契約書、入金チェック、顧客管理、面談の議事録、経理の計上まで。勝手に回る仕組みを、あなたの AI に作らせるキット。講座・コンサル・コーチ・サロンを、ひとりで売っている方へ。月額のツール代なし。経理の計上には freee との API 連携が必要です。">
+<link rel="canonical" href="https://remenow.tokyo/cs/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remenow.tokyo/cs/">
+<meta property="og:title" content="めんどくさがり屋さんのCS｜申込から入金、そのあとまで。まるっと顧客管理">
+<meta property="og:description" content="契約書、入金チェック、顧客管理、経理の計上まで。勝手に回る仕組みを、あなたの AI に作らせるキット。">
+<meta property="og:image" content="https://remenow.tokyo/cs/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="めんどくさがり屋さんのCS">
+<meta name="twitter:image" content="https://remenow.tokyo/cs/ogp.jpg">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8E7;
+  --cream-2:#FFF1CC;
+  --yellow:#FFC93C;
+  --coral:#FF7A59;
+  --ink:#1F2A44;
+  --ink-soft:#4A5470;
+  --white:#FFFFFF;
+  --line:#F0DFAF;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:17px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+@media (max-width:600px){section{padding:52px 0}}
+
+/* マーカー */
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .1em}
+.mk-c{background:linear-gradient(transparent 58%,rgba(255,122,89,.35) 58%,rgba(255,122,89,.35) 92%,transparent 92%)}
+
+.tag{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:900;font-size:13px;letter-spacing:.08em;padding:4px 14px;border-radius:999px;transform:rotate(-2deg)}
+.h2{font-weight:900;font-size:32px;line-height:1.45;margin-top:14px}
+@media (max-width:600px){.h2{font-size:26px}}
+.lead{font-size:17px;line-height:2;color:var(--ink-soft);margin-top:18px}
+.lead b{color:var(--ink);font-weight:900}
+
+/* ---------- ヒーロー ---------- */
+.hero{padding:40px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.name-badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.name-badge .dot{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.hero h1{font-weight:900;font-size:52px;line-height:1.3;margin-top:22px;letter-spacing:.01em}
+@media (max-width:600px){.hero h1{font-size:40px}}
+.hero .sub{font-size:19px;line-height:1.85;margin-top:18px;font-weight:700}
+@media (max-width:600px){.hero .sub{font-size:17px}}
+.hero .sub small{display:block;font-size:14px;color:var(--ink-soft);font-weight:500;margin-top:8px}
+.what{margin-top:26px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px 20px 18px;box-shadow:5px 5px 0 var(--ink)}
+.what-h{display:inline-block;background:var(--coral);color:#fff;font-weight:900;font-size:13px;letter-spacing:.06em;padding:2px 12px;border-radius:999px}
+.what-b{font-weight:900;font-size:19px;line-height:1.6;margin-top:10px}
+@media (max-width:600px){.what-b{font-size:17px}}
+.what-l{margin-top:12px;border-top:2px dashed var(--line);padding-top:8px}
+.what-l li{position:relative;padding:6px 0 6px 28px;font-size:15.5px;line-height:1.6}
+.what-l li::before{content:"✓";position:absolute;left:2px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.what-l b{font-weight:900}
+.what-s{font-size:13.5px;color:var(--ink-soft);margin-top:10px;line-height:1.75}
+.hero-pic{position:relative;margin-top:40px}
+.hero-pic img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 30%;border-radius:28px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.bubble{position:absolute;background:var(--white);border:2.5px solid var(--ink);border-radius:18px;padding:8px 14px;font-weight:900;font-size:15px;line-height:1.5;box-shadow:3px 3px 0 var(--ink)}
+.bubble::after{content:"";position:absolute;width:14px;height:14px;background:var(--white);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.bubble.b1{left:-6px;top:-18px;transform:rotate(-3deg)}
+.bubble.b1::after{left:28px;bottom:-9px;transform:rotate(45deg)}
+.bubble.b2{right:-6px;bottom:-20px;background:var(--yellow);transform:rotate(2deg)}
+.bubble.b2::after{background:var(--yellow);right:30px;top:-9px;transform:rotate(-135deg)}
+@media (max-width:600px){.bubble{font-size:13.5px}}
+
+/* ---------- ボタン ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;margin:0 auto;padding:18px 20px;background:var(--coral);color:#fff;font-weight:900;font-size:18px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.btn small{font-size:13px;font-weight:700;opacity:.95}
+@media (max-width:600px){.btn{font-size:16px}}
+.btn-note{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:12px}
+.btn-note a{color:var(--ink);font-weight:700}
+.cta{margin-top:34px}
+
+/* ---------- あるある ---------- */
+.aru{background:var(--white);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.todo{margin-top:26px;background:var(--cream-2);border:2.5px solid var(--ink);border-radius:20px;padding:18px 22px;transform:rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
+.todo .ttl{font-weight:900;font-size:14px;letter-spacing:.1em;color:var(--ink-soft)}
+.todo li{position:relative;padding:9px 0 9px 34px;font-weight:700;font-size:17px;border-bottom:1.5px dashed var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo li::before{content:"";position:absolute;left:2px;top:50%;margin-top:-10px;width:20px;height:20px;border:2.5px solid var(--ink);border-radius:6px;background:#fff}
+.todo li span{position:relative}
+.todo li span::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:7px;margin-top:-3px;background:var(--coral);border-radius:4px;transform:rotate(-1.5deg);opacity:.85}
+.big-say{font-weight:900;font-size:30px;line-height:1.5;margin-top:34px;text-align:center}
+@media (max-width:600px){.big-say{font-size:25px}}
+
+/* ---------- どう回る ---------- */
+.notes{display:grid;gap:14px;margin-top:28px}
+.notif{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--white);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}
+.notif:nth-child(even){transform:rotate(.8deg)}
+.notif:nth-child(odd){transform:rotate(-.6deg)}
+.notif .ic{width:44px;height:44px;border-radius:12px;background:var(--yellow);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.notif .ic svg{width:24px;height:24px}
+.notif .t{font-weight:900;font-size:16.5px;line-height:1.5}
+.notif .d{font-size:14px;line-height:1.75;color:var(--ink-soft);margin-top:2px}
+.notif .who{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:var(--ink);border-radius:6px;padding:0 8px;margin-bottom:4px;letter-spacing:.06em}
+.notif .who.you{background:var(--coral)}
+
+.you-do{margin-top:36px;background:var(--ink);color:#fff;border-radius:24px;padding:26px 24px;text-align:center}
+.you-do .s{font-size:14px;color:var(--yellow);font-weight:900;letter-spacing:.1em}
+.you-do .b{font-weight:900;font-size:28px;line-height:1.5;margin-top:6px}
+.you-do .b .y{color:var(--yellow)}
+.you-do .d{font-size:14.5px;color:rgba(255,255,255,.82);margin-top:10px;line-height:1.85}
+
+/* ---------- ツール ---------- */
+.tool{background:var(--yellow);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.tool .h2{font-size:34px}
+@media (max-width:600px){.tool .h2{font-size:27px}}
+.chat{margin-top:26px;display:grid;gap:12px}
+.chat p{max-width:86%;padding:12px 16px;border:2.5px solid var(--ink);border-radius:20px;font-weight:700;font-size:16px;line-height:1.7;background:#fff}
+.chat .me{justify-self:end;border-bottom-right-radius:4px}
+.chat .ai{justify-self:start;background:var(--ink);color:#fff;border-bottom-left-radius:4px}
+.chat .lbl{display:block;font-size:11.5px;font-weight:900;opacity:.7;letter-spacing:.08em}
+.tool .lead{color:var(--ink)}
+
+/* ---------- ちゃんとしてる ---------- */
+.solid ul{display:grid;gap:12px;margin-top:24px}
+@media (min-width:640px){.solid ul{grid-template-columns:repeat(3,1fr)}}
+.solid li{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:18px 16px}
+.solid li .t{font-weight:900;font-size:17px;line-height:1.5}
+.solid li .d{font-size:14px;line-height:1.75;color:var(--ink-soft);margin-top:6px}
+
+/* ---------- 私も ---------- */
+.me-sec{background:var(--white);border-top:3px solid var(--ink)}
+.me-box{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;margin-top:22px}
+.me-box img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ink)}
+.me-box .n{font-weight:900;font-size:19px}
+.me-box .r{font-size:13px;color:var(--ink-soft);line-height:1.7}
+.me-box .p{font-size:15.5px;line-height:1.95;margin-top:10px}
+
+/* ---------- 手に入れ方 ---------- */
+.how .cards{display:grid;gap:14px;margin-top:24px}
+@media (min-width:640px){.how .cards{grid-template-columns:1fr 1fr}}
+.how .card{background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:22px 20px;position:relative}
+.how .card.main{background:var(--cream-2);box-shadow:5px 5px 0 var(--ink)}
+.how .card .badge{position:absolute;top:-14px;left:18px;background:var(--coral);color:#fff;font-weight:900;font-size:12.5px;padding:2px 12px;border-radius:999px;border:2px solid var(--ink)}
+.how .card .t{font-weight:900;font-size:21px}
+.how .card .d{font-size:15px;line-height:1.85;margin-top:8px}
+.how .card .s{font-size:12.5px;color:var(--ink-soft);margin-top:12px;line-height:1.7}
+.how .card a{color:var(--ink);font-weight:700}
+
+/* ---------- 向き不向き ---------- */
+.fit{display:grid;gap:12px;margin-top:22px}
+@media (min-width:640px){.fit{grid-template-columns:1fr 1fr}}
+.fit div{border-radius:18px;padding:18px 20px;border:2.5px solid var(--ink)}
+.fit .ok{background:#fff}
+.fit .ng{background:transparent;border-style:dashed}
+.fit .h{font-weight:900;font-size:16px}
+.fit li{font-size:14.5px;line-height:1.8;padding-left:1.2em;text-indent:-1.2em;margin-top:4px}
+.fit .ok li::before{content:"○ ";font-weight:900;color:var(--coral)}
+.fit .ng li::before{content:"× ";font-weight:900;color:var(--ink-soft)}
+
+/* ---------- 最後 ---------- */
+.last{text-align:center}
+.last .h2{font-size:34px}
+@media (max-width:600px){.last .h2{font-size:27px}}
+.last .lead{text-align:center}
+
+footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom));background:var(--ink);color:rgba(255,255,255,.75);font-size:12.5px;line-height:1.9}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:rgba(255,255,255,.9);text-decoration:none;margin-right:14px}
+footer a:hover{text-decoration:underline}
+</style>
+<style>
+.topbar{background:var(--ink);color:#fff;font-size:12.5px;line-height:36px}
+.topbar .wrap{display:flex;justify-content:space-between}
+.topbar a{color:#fff;text-decoration:none;font-weight:700}
+.buy{background:var(--white);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.buy-box{margin-top:24px;background:var(--cream-2);border:3px solid var(--ink);border-radius:24px;padding:24px 22px;box-shadow:6px 6px 0 var(--ink)}
+.price{font-weight:900;font-size:40px;line-height:1.2}
+.price small{font-size:15px;font-weight:700;margin-left:6px}
+.price.tbd{font-size:24px}
+.price .early{display:block;width:max-content;max-width:100%;background:var(--coral);color:#fff;font-size:13px;font-weight:900;padding:2px 12px;border-radius:999px;margin-bottom:8px}
+.price .reg{display:block;font-size:14px;font-weight:700;color:var(--ink-soft);margin-top:4px}
+.inc{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.inc li{position:relative;padding:6px 0 6px 28px;font-size:15.5px;line-height:1.6}
+.inc li::before{content:"✓";position:absolute;left:2px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.need{margin-top:16px;background:#fff;border:2px dashed var(--ink);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.8}
+.need b{font-weight:900}
+.need .cost{margin:6px 0}.need .cost li{position:relative;padding:3px 0 3px 1.1em;font-size:13.5px;line-height:1.7}.need .cost li::before{content:"・";position:absolute;left:0}
+.need .warn{display:block;margin-top:6px;color:#C0392B;font-weight:900}
+.form{margin-top:18px;display:grid;gap:12px}
+.form label{font-weight:900;font-size:14px}
+.form input[type=text],.form input[type=email]{width:100%;margin-top:4px;padding:12px 14px;border:2.5px solid var(--ink);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.form .agree{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:14px;line-height:1.7}
+.form .agree input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--coral)}
+.form .agree a{color:var(--ink)}
+.form button{cursor:pointer;font-family:inherit}
+.form button[disabled]{opacity:.5;cursor:not-allowed}
+.form .err{color:#C0392B;font-weight:700;font-size:14px;min-height:1em}
+.hp{position:absolute;left:-9999px}
+.consul-note{margin-top:18px;font-size:13.5px;color:var(--ink-soft);text-align:center}
+.consul-note a{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a href="../">株式会社リミー</a><span>めんどくさがり屋さんのCS</span></div></div>
+
+<!-- ===== ヒーロー ===== -->
+<header class="hero">
+  <div class="wrap">
+    <span class="name-badge"><span class="dot">✓</span>めんどくさがり屋さんのCS</span>
+    <h1>契約のたびに、<br>ツールを開くの、<br><span class="mk">もうやめません？</span></h1>
+    <p class="sub">契約書も、入金チェックも、顧客管理も、<br>経理の計上も。勝手に回ります。<br>あなたは、<span class="mk-c mk">ボタンを押すだけ。</span>
+      <small>申込から入金、そのあとまで。まるっと顧客管理</small></p>
+    <div class="what">
+      <p class="what-h">これは、こういう商品です</p>
+      <p class="what-b">勝手に回る仕組みを、<br><span class="mk">あなたの AI に作らせるキット</span>です。</p>
+      <ul class="what-l">
+        <li><b>契約書</b>（約款）への同意をその場で記録して、<b>PDFを自動で送付</b></li>
+        <li><b>申込ページ</b>と、控え・振込先・契約成立の<b>自動メール</b></li>
+        <li>入金を<b>口座の明細と自動で照合</b>して、<b>経理の計上</b>まで<span style="font-size:13px">（銀行・Stripe・freee との連携が必要）</span></li>
+        <li>回数と期限が一目でわかる<b>顧客カルテ</b></li>
+        <li>面談の<b>議事録の下書き</b>と、次の予約の<b>自動の声かけ</b></li>
+      </ul>
+      <p class="what-s">中身は、AI に貼るだけの指示書（8ページ）と解説動画。できあがった仕組みは、あなたのアカウントで動く「あなたのもの」。月額のツール代はかかりません（下の「必要なもの・費用」はご自身のご契約です）。</p>
+      <div class="need" style="margin-top:14px">
+        <b>必要なもの・費用（このキット代とは別）</b>
+        <ul class="cost">
+          <li><b>Claude Code の利用料</b>：Claude の有料プラン（Pro 月20ドル〜。2026年10月時点。作る量が多いときは上位プラン）</li>
+          <li><b>銀行口座との連携</b>：会計ソフト（freee）に口座の明細を同期</li>
+          <li><b>Stripe との連携</b>：カード決済（決済ごとに Stripe の手数料）</li>
+          <li><b>freee との連携</b>：経理の計上のための API 連携（freee のご契約）</li>
+          <li>サーバー・メール・予約ページ（小さな規模なら無料の範囲で動くことが多い）</li>
+        </ul>
+        連携の許可は、ご自身で各サービスの画面から行います。
+      </div>
+    </div>
+    <div class="hero-pic">
+      <img src="../100nen/photo/hero.jpg" alt="窓辺でコーヒーを飲みながら笑っている女性" width="1376" height="768">
+      <span class="bubble b1">あれ、契約書<br>もう届いてる？</span>
+      <span class="bubble b2">計上も済んでる〜</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#buy">キットの中身と値段を見る ↓</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== あるある ===== -->
+<section class="aru">
+  <div class="wrap">
+    <span class="tag">あるある</span>
+    <h2 class="h2">申込が入った。<br>うれしい。……で、<span class="mk">めんどくさい。</span></h2>
+    <div class="todo">
+      <p class="ttl">契約のたびに やること</p>
+      <ul>
+        <li><span>契約書を用意して送る</span></li>
+        <li><span>振込先を送る</span></li>
+        <li><span>入金きたか、口座を見に行く</span></li>
+        <li><span>お礼と、はじめ方のメール</span></li>
+        <li><span>お客さまリストに書き足す</span></li>
+        <li><span>経理ソフトに入力する</span></li>
+        <li><span>「次の予約まだですよね？」と言う</span></li>
+      </ul>
+    </div>
+    <p class="big-say">ツールを<span class="mk">あっちこっち</span><br>開くの、終わりにしましょう。</p>
+    <p class="lead" style="text-align:center">1個ずつは5分。でも毎回。<br>しかも、ぜんぶ別のツール。<br><b>同じお名前と金額を、何回も入力していませんか。</b></p>
+  </div>
+</section>
+
+<!-- ===== どう回る ===== -->
+<section class="flow">
+  <div class="wrap">
+    <span class="tag">どう回るの？</span>
+    <h2 class="h2">あなたのスマホに、<br>こう届くだけです。</h2>
+    <div class="notes">
+      <div class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span><div><span class="who you">あなた</span><p class="t">購入が決まったら、契約書のURLを送るだけ</p><p class="d">URLの先で、お客さまが契約書（約款）に同意して申し込みます。同意の日時が記録に残り、契約書のPDFと振込先が自動で届きます。カードなら、そのまま決済画面へ。</p></div></div>
+      <div class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.3 1.3 2 3 2 3-.7 3-2"/></svg></span><div><span class="who">自動</span><p class="t">入金を確認しました。契約成立のメールを送りました</p><p class="d">口座の明細と、振込名義×金額で照合。合わないときだけ、あなたに確認が来ます。</p></div></div>
+      <div class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V8"/></svg></span><div><span class="who">自動</span><p class="t">経理の計上、済ませました</p><p class="d">売上の取引を会計ソフトに登録して、明細と消込まで。<b>銀行口座・Stripe・freee との連携が必要です。</b></p></div></div>
+      <div class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><span class="who">自動</span><p class="t">カルテに載せました。あと5回、期限は◯月◯日です</p><p class="d">何回目か、いつまでか、宿題は何か。覚えておかなくていいです。</p></div></div>
+      <div class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><span class="who">AI</span><p class="t">議事録の下書きができました／次の予約、声かけしておきました</p><p class="d">面談のメモを貼るだけ。読んで「送る」を押せば届きます。宿題のリマインドと前日の案内も自動。</p></div></div>
+    </div>
+    <div class="you-do">
+      <p class="s">あなたがやること</p>
+      <p class="b">見る。<span class="y">押す。</span>以上。</p>
+      <p class="d">お金のことと、お客さまへの言葉だけは、最後に人が見ます。<br>そこだけは、AI に任せきりにしません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ツール ===== -->
+<section class="tool">
+  <div class="wrap">
+    <span class="tag">いちばん大事なこと</span>
+    <h2 class="h2">新しいツール、<br>覚えなくていいです。</h2>
+    <p class="lead">管理画面の使い方を調べて、設定を探して……それがもう、めんどくさい。だから<b>ツールに行かない。AI に言うだけ。</b>指示書を貼れば、AI があなたの事業の形で組み立てます。変えたいときも、言葉で頼むだけです。</p>
+    <div class="chat">
+      <p class="me"><span class="lbl">あなた</span>モニター価格のコース、増やしたい。3回で。</p>
+      <p class="ai"><span class="lbl">AI</span>申込ページとメールに足しました。確認だけお願いします。</p>
+      <p class="me"><span class="lbl">あなた</span>OK〜</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 私も ===== -->
+<section class="me-sec">
+  <div class="wrap">
+    <span class="tag">言い出しっぺ</span>
+    <h2 class="h2">いちばんの<br>めんどくさがりは、私です。</h2>
+    <div class="me-box">
+      <img src="../100nen/miho.jpg" alt="しのみほ" width="96" height="96">
+      <div>
+        <p class="n">しのみほ</p>
+        <p class="r">よは活（余白）コンサルタント／株式会社リミー<br>外資系企業で、週1回30分のPDCAで現場を回し、1年で3億円の利益改善</p>
+        <p class="p">コンサルを一人で売っています。契約のたびにツールをいくつも開くのがめんどくさすぎて、AI に頼んで、自分がラクなように作りました。<b>私のコンサルも、申込から面談のあとまで、いまこれで回っています。</b>その作り方を、そのまま指示書にしたのがこのキットです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 買う ===== -->
+<section class="buy" id="buy">
+  <div class="wrap">
+    <span class="tag">キットの中身と値段</span>
+    <h2 class="h2">指示書と動画で、<br>自分の AI に作らせる。</h2>
+    <div class="buy-box">
+      <p class="price tbd" id="price">ただいま準備中です</p>
+      <ul class="inc">
+        <li>AI に貼るだけの指示書 <b>8ページ</b>（全体像とチェックリスト → 申込から支払い → はじめ方メール → 入金照合 → 経理の計上 → 顧客カルテ → 議事録 → 声かけ）</li>
+        <li>各ページの<b>解説動画</b></li>
+        <li>止まったときの<b>Q&A</b></li>
+        <li>お買い上げから<b>1年間の更新</b>（新しいページ・直しが、同じリンクに届く）</li>
+      </ul>
+      <div class="need" style="margin-top:12px">
+        <b>必要なもの・費用（このキット代とは別）</b>
+        <ul class="cost">
+          <li><b>Claude Code の利用料</b>：Claude の有料プラン（Pro 月20ドル〜。2026年10月時点。作る量が多いときは上位プラン）</li>
+          <li><b>銀行口座との連携</b>：会計ソフト（freee）に口座の明細を同期</li>
+          <li><b>Stripe との連携</b>：カード決済（決済ごとに Stripe の手数料）</li>
+          <li><b>freee との連携</b>：経理の計上のための API 連携（freee のご契約）</li>
+          <li>サーバー・メール・予約ページ（小さな規模なら無料の範囲で動くことが多い）</li>
+        </ul>
+        連携の許可は、ご自身で各サービスの画面から行います。
+      </div>
+      <p style="font-size:13.5px;margin-top:10px">アカウントの作り方は、1ページ目のチェックリストで案内します。個別のサポートは付きません。</p>
+      <form class="form" id="buyForm" novalidate>
+        <div><label for="nm">お名前</label><input type="text" id="nm" name="name" autocomplete="name" required></div>
+        <div><label for="em">メールアドレス（専用リンクをお送りします）</label><input type="email" id="em" name="email" autocomplete="email" required></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="agree"><input type="checkbox" id="ag"><span><a href="terms/" target="_blank" rel="noopener">ご利用規約・特定商取引法に基づく表記</a>を読み、同意します（デジタル商品のため、専用リンクをお送りしたあとの返品・返金はできません）</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit" id="buyBtn" disabled>準備中です</button>
+      </form>
+    </div>
+    <p class="consul-note">自分で作るのは、やっぱりめんどくさい……という方は、<a href="../100nen/">コンサルティング「止まらない」コース</a>の中で一緒に作ることもできます。</p>
+  </div>
+</section>
+
+<!-- ===== 向き不向き ===== -->
+<section>
+  <div class="wrap">
+    <span class="tag">いちおう、確認</span>
+    <h2 class="h2">向いている人、<br>向いていない人。</h2>
+    <div class="fit">
+      <div class="ok">
+        <p class="h">向いています</p>
+        <ul>
+          <li>講座・コンサル・コーチ・サロンを、ひとりで売っている</li>
+          <li>申込は月に数件〜数十件</li>
+          <li>月額のツールは、もう増やしたくない</li>
+          <li>AI に頼むことに、抵抗がない</li>
+        </ul>
+      </div>
+      <div class="ng">
+        <p class="h">向いていません</p>
+        <ul>
+          <li>物販・ネットショップの受注管理</li>
+          <li>アカウントの作成も、全部人にやってほしい</li>
+          <li>記帳・税務の判断を任せたい</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 最後 ===== -->
+<section class="last aru">
+  <div class="wrap">
+    <h2 class="h2">「めんどくさい」は、<br><span class="mk">仕組みにできる合図。</span></h2>
+    <div class="cta">
+      <a class="btn" href="#buy">キットを見る ↑</a>
+      <p class="btn-note">まだ早いかも、という方は <a class="js-line" href="#">公式LINEでつながっておく</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© <a href="https://remenow.tokyo/">株式会社リミー</a></p>
+    <p><a href="terms/">ご利用規約・特定商取引法に基づく表記</a><a href="../privacy.html">プライバシーポリシー</a><a href="../contact.html">お問い合わせ</a></p>
+  </div>
+</footer>
+<script>
+  var LINE_URL = "https://lin.ee/qdIdyeF";
+  document.querySelectorAll('.js-line').forEach(function(a){ a.href = LINE_URL; a.target = '_blank'; a.rel = 'noopener'; });
+  // 販売の口（shinomiho-line Worker）。値段は Worker の KIT_CS_AMOUNT。未設定なら「準備中」
+  var API = "https://shinomiho-line.remeops.workers.dev/kit/cs";
+  var btn = document.getElementById('buyBtn'), err = document.getElementById('err');
+  fetch(API + '/info').then(function(r){ return r.json(); }).then(function(d){
+    if (!d.open || !d.amount) return;
+    var p = document.getElementById('price'); p.classList.remove('tbd');
+    var y = function(n){ return n.toLocaleString('ja-JP') + '円'; };
+    if (d.early && d.earlyUntil) {
+      var u = new Date(d.earlyUntil); var md = (u.getMonth()+1) + '/' + u.getDate();
+      p.innerHTML = '<span class="early">先行価格・' + md + '（' + '日月火水木金土'[u.getDay()] + '）23:59まで</span>' + y(d.early) + '<small>税込・買い切り（1年間の更新込み）</small><span class="reg">定価 <s>' + y(d.regular) + '</s></span>';
+    } else {
+      p.innerHTML = y(d.amount) + '<small>税込・買い切り（1年間の更新込み）</small>';
+    }
+    btn.disabled = false; btn.textContent = 'キットを買う（カード払い）→';
+  }).catch(function(){});
+  document.getElementById('buyForm').addEventListener('submit', function(e){
+    e.preventDefault(); err.textContent = '';
+    var f = e.target;
+    if (!document.getElementById('ag').checked) { err.textContent = 'ご利用規約への同意にチェックを入れてください'; return; }
+    btn.disabled = true; btn.textContent = 'お支払い画面を開いています…';
+    var src = ''; try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch(_) {}
+    fetch(API + '/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, agree: true, website: f.website.value, src: src }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d.checkoutUrl) { location.href = d.checkoutUrl; return; }
+        err.textContent = d.error || 'うまく送れませんでした。もう一度お試しください。';
+        btn.disabled = false; btn.textContent = 'キットを買う（カード払い）→';
+      })
+      .catch(function(){ err.textContent = '通信できませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = 'キットを買う（カード払い）→'; });
+  });
+</script>
+</body>
+</html>

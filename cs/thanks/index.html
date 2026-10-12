@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>お買い上げありがとうございます｜めんどくさがり屋さんのCS キット</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8E7;color:#1F2A44;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700;line-height:1.9}
+.wrap{max-width:560px;margin:0 auto;padding:56px 20px}
+.box{background:#fff;border:3px solid #1F2A44;border-radius:24px;padding:28px 24px;box-shadow:6px 6px 0 #1F2A44}
+h1{font-weight:900;font-size:28px;line-height:1.4;margin:0 0 12px}
+.mk{background:linear-gradient(transparent 58%,#FFC93C 58%,#FFC93C 92%,transparent 92%)}
+p{margin:10px 0;font-size:16px}
+small{display:block;font-size:13px;color:#4A5470;font-weight:500;margin-top:14px}
+a{color:#1F2A44}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box">
+    <h1>お買い上げ、<br><span class="mk">ありがとうございます。</span></h1>
+    <p>ご入力のメールアドレスに、<b>あなた専用のリンク</b>をお送りしました。</p>
+    <p>メールのリンクを開いて、最初のページ「全体像と、あなたがやる8つ」から始めてください。</p>
+    <small>数分たってもメールが届かないときは、迷惑メールのフォルダもご確認ください。それでも見当たらない場合は、<a href="../../contact.html">お問い合わせ</a>から受付番号<span id="rid"></span>を添えてご連絡ください。<br>お支払いを途中でやめた場合は、メールは届きません。<a href="../">購入ページ</a>からもう一度お進みください。</small>
+  </div>
+</div>
+<script>
+try { var id = new URLSearchParams(location.search).get('id'); if (id) document.getElementById('rid').textContent = '（' + id.replace(/[^\w-]/g,'') + '）'; } catch(_) {}
+</script>
+</body>
+</html>
