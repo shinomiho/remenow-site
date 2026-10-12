@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>リミーPost 使い方</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* スマホで上から読む1カラム。手順ごとに「画面の絵」と「押す場所の光る輪」 */
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#1d2532; --muted:#586273; --line:#dbe0e8;
+  --accent:#2c5b88; --soft:#e5edf6; --warm:#c0703f; --warm-soft:#fbefe6; --ok:#2e7a54; --ok-soft:#e4f3ea;
+  --screen:#ffffff; --screen-bar:#eef1f5;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#131820; --card:#1b222d; --ink:#e7ebf1; --muted:#a2acbb; --line:#2c3543;
+  --accent:#8fb9e5; --soft:#213248; --warm:#e7a679; --warm-soft:#3a2a20; --ok:#7fd0a6; --ok-soft:#1e3428;
+  --screen:#232b37; --screen-bar:#2b3442; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.9;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding-inline:16px;padding-block:24px 80px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.45;text-wrap:balance}
+h1{font-size:1.75rem}
+h2{font-size:1.35rem;display:flex;align-items:center;gap:10px}
+h3{font-size:1.08rem}
+p{margin:0}
+a{color:var(--accent)}
+.lead{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
+.when{font-family:var(--body);font-size:.75rem;font-weight:700;letter-spacing:.06em;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.when.warm{background:var(--warm-soft);color:var(--warm)}
+.when.ok{background:var(--ok-soft);color:var(--ok)}
+
+/* 目次 */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.toc b{font-size:.85rem;color:var(--muted);letter-spacing:.06em}
+.toc a{text-decoration:none;display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.toc a:last-child{border-bottom:0}
+.toc span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+
+/* 全体の流れ */
+.flow{display:grid;gap:10px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.flow em{grid-row:span 2;font-style:normal;font-weight:700;font-size:.8rem;color:var(--accent);background:var(--soft);border-radius:8px;padding:4px 8px;align-self:start;white-space:nowrap}
+.flow b{font-size:1.02rem}
+.flow span{color:var(--muted);font-size:.92rem}
+
+/* 用意するもの */
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.need div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.need b{font-size:.98rem}
+.need span{color:var(--muted);font-size:.86rem;line-height:1.7}
+
+/* 手順 */
+.steps{display:flex;flex-direction:column;gap:22px;counter-reset:st}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.step>.n{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.25rem}
+.step>.c{display:flex;flex-direction:column;gap:10px;min-width:0}
+.step .do{font-weight:700;font-size:1.06rem}
+.step .why{color:var(--muted);font-size:.92rem}
+.say{background:var(--warm-soft);border-radius:12px;padding:12px 14px;font-size:.94rem}
+.say b{color:var(--warm)}
+.tip{background:var(--ok-soft);border-radius:12px;padding:12px 14px;font-size:.94rem}
+.tip b{color:var(--ok)}
+
+/* 画面の絵 */
+.screen{background:var(--screen);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.88rem;line-height:1.6;box-shadow:0 1px 0 var(--line)}
+.screen .bar{background:var(--screen-bar);padding:6px 10px;display:flex;gap:6px;align-items:center;color:var(--muted);font-size:.78rem}
+.screen .bar i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.screen .body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.screen.phone{max-width:300px;border-radius:22px;border-width:6px;border-color:var(--screen-bar)}
+.menu{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+.menu .me{color:var(--ink);font-weight:700}
+.drop{border:1px solid var(--line);border-radius:8px;padding:6px 0;max-width:260px;background:var(--screen)}
+.drop div{padding:4px 12px}
+.btn{display:inline-block;border-radius:8px;padding:6px 14px;font-weight:700;font-size:.85rem;background:var(--soft);color:var(--accent)}
+.btn.blue{background:#1a73e8;color:#fff}
+.small{font-size:.75rem;color:var(--muted)}
+.hit{position:relative;outline:3px solid var(--warm);outline-offset:3px;border-radius:8px}
+.hit::after{content:"ここ";position:absolute;right:-6px;top:-22px;background:var(--warm);color:#fff;font-size:.7rem;font-weight:700;padding:0 6px;border-radius:6px;line-height:1.6}
+@media (prefers-reduced-motion:no-preference){.hit{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{0%,100%{outline-color:var(--warm)}50%{outline-color:transparent}}
+.field{border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--muted)}
+.thumbs{display:flex;gap:4px}
+.thumbs span{width:34px;height:42px;border-radius:4px;background:var(--soft);display:grid;place-items:center;font-size:.7rem;color:var(--accent);font-weight:700}
+
+/* こまったとき */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+details+details{margin-top:-6px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--accent)}
+details[open] summary::after{content:"－"}
+details p{margin-top:8px;color:var(--muted);font-size:.95rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:420px){.need{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:12px">
+  <h1>リミーPost 使い方</h1>
+  <p class="lead">月に1回、質問に答えるだけ。その言葉から、インスタのカルーセル投稿（何枚かめくって読む投稿）ができあがって、メールで届きます。</p>
+  <p class="lead">仕組みは全部、あなたの Google の中で動きます。答えた内容や AI の鍵が、だれかに送られることはありません。</p>
+</header>
+
+<nav class="toc" aria-label="もくじ">
+  <b>もくじ</b>
+  <a href="#nagare">全体の流れ<span>1分</span></a>
+  <a href="#junbi">用意するもの<span>1分</span></a>
+  <a href="#hajime">最初の設定（パソコンで）<span>15分</span></a>
+  <a href="#interview">毎月：インタビューに答える<span>10〜15分</span></a>
+  <a href="#yoyaku">届いたら：インスタに予約する<span>1本3分</span></a>
+  <a href="#pro">インスタを「プロアカウント」にする<span>1分</span></a>
+  <a href="#kaeru">変えたい・止めたい</a>
+  <a href="#komatta">こまったとき</a>
+</nav>
+
+<section id="nagare">
+  <h2>全体の流れ</h2>
+  <div class="flow">
+    <div><em>最初だけ</em><b>パソコンで設定する</b><span>リンクを押してコピー → 画面に入力。15分くらい</span></div>
+    <div><em>毎月</em><b>インタビューに答える</b><span>メールが届く → スマホで答える。マイクで話すと文字になります</span></div>
+    <div><em>毎週か毎月</em><b>投稿が届く → 予約する</b><span>画像と文章がメールで届く → インスタの公式アプリで日時を決めて予約</span></div>
+  </div>
+  <p class="lead">届き方は「毎週（日曜の朝に2本）」と「毎月まとめて（8本）」から選べます。あとから変えられます。</p>
+</section>
+
+<section id="junbi">
+  <h2>用意するもの</h2>
+  <div class="need">
+    <div><b>パソコン</b><span>最初の設定のときだけ。あとはスマホだけで大丈夫</span></div>
+    <div><b>Google アカウント</b><span>Gmail のアドレス。いつも使っているもので OK</span></div>
+    <div><b>インスタの「プロアカウント」</b><span>無料・1分で切り替え。<a href="#pro">やり方</a></span></div>
+    <div><b>Meta Business Suite（アプリ）</b><span>インスタの会社の公式アプリ。無料。スマホに入れておく</span></div>
+  </div>
+</section>
+
+<section id="hajime">
+  <h2>最初の設定 <span class="when">パソコンで・15分</span></h2>
+  <div class="steps">
+
+    <div class="step"><div class="n">1</div><div class="c">
+      <p class="do">お申し込みのあとに届いたメールの「コピーを作る」リンクを押す</p>
+      <p class="why">「コピーを作成しますか？」と出たら、青い「コピーを作成」を押します。あなたの Google に、仕組み入りのスプレッドシートができます。</p>
+      <div class="screen"><div class="bar"><i></i><i></i><i></i>docs.google.com</div><div class="body">
+        <b>コピーを作成しますか？</b>
+        <span class="small">「リミーPost（あなた用）」のコピーを作成します。添付されている Apps Script ファイルもコピーされます。</span>
+        <div><span class="btn blue hit">コピーを作成</span></div>
+      </div></div>
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div class="c">
+      <p class="do">上のメニューの「リミーPost」→「はじめる（最初の設定）」を押す</p>
+      <p class="why">「ヘルプ」の右にあります。出てこないときは、ページを再読み込みして10秒ほど待ってください。</p>
+      <div class="screen"><div class="bar"><i></i><i></i><i></i>スプレッドシート</div><div class="body">
+        <div class="menu"><span>ファイル</span><span>編集</span><span>表示</span><span>挿入</span><span>表示形式</span><span>データ</span><span>ツール</span><span>拡張機能</span><span>ヘルプ</span><span class="me hit">リミーPost</span></div>
+        <div class="drop"><div class="hit" style="outline-offset:0">はじめる（最初の設定）</div><div class="small">使い方を見る</div></div>
+      </div></div>
+    </div></div>
+
+    <div class="step"><div class="n">3</div><div class="c">
+      <p class="do">「承認が必要です」→「続行」→ 自分のアカウントを選ぶ</p>
+      <div class="screen"><div class="bar"><i></i><i></i><i></i>スプレッドシート</div><div class="body">
+        <b>承認が必要です</b>
+        <span class="small">このアプリを実行するには、データへのアクセス権限が必要です。</span>
+        <div><span class="btn">キャンセル</span> <span class="btn blue hit">続行</span></div>
+      </div></div>
+    </div></div>
+
+    <div class="step"><div class="n">4</div><div class="c">
+      <p class="do">「このアプリは Google で確認されていません」と出たら、左下の小さな「詳細」→「リミーPost（安全ではないページ）に移動」</p>
+      <div class="screen"><div class="bar"><i></i><i></i><i></i>accounts.google.com</div><div class="body">
+        <b>このアプリは Google で確認されていません</b>
+        <span class="small">アプリは、あなたの Google アカウントへのアクセスをリクエストしています。…</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="small hit" style="padding:2px 4px">詳細</span><span class="btn blue">安全なページに戻る</span></div>
+        <span class="small">↓「詳細」を押すと、下に出てきます</span>
+        <span class="small hit" style="padding:2px 4px;align-self:flex-start">リミーPost（安全ではないページ）に移動</span>
+      </div></div>
+      <div class="say"><b>こわくありません。</b> これは「あなたが自分でコピーした仕組みなので、Google の審査は通していません」という意味です。この仕組みは、あなたの Google の中だけで動きます。</div>
+    </div></div>
+
+    <div class="step"><div class="n">5</div><div class="c">
+      <p class="do">「すべて選択」にチェック →「続行」</p>
+      <p class="why">メールを送る、フォームやスライドを作る、などの許可です。ドライブは「この仕組みが作ったファイルだけ」を触る許可で、ほかのファイルは見えません。</p>
+      <div class="screen"><div class="bar"><i></i><i></i><i></i>accounts.google.com</div><div class="body">
+        <b>リミーPost が Google アカウントへの追加アクセスを求めています</b>
+        <span class="hit" style="padding:2px 6px;align-self:flex-start">☑ すべて選択</span>
+        <span class="small">☑ スプレッドシートの表示・編集 ／ ☑ メールの送信 ／ ☑ フォーム ／ ☑ スライド …</span>
+        <div><span class="btn">キャンセル</span> <span class="btn blue hit">続行</span></div>
+      </div></div>
+    </div></div>
+
+    <div class="step"><div class="n">6</div><div class="c">
+      <p class="do">もう一度「リミーPost」→「はじめる（最初の設定）」を押す</p>
+      <p class="why">許可のあとは、もう一度押すと設定の画面が開きます。</p>
+    </div></div>
+
+    <div class="step"><div class="n">7</div><div class="c">
+      <p class="do">「あなたのこと」を入れる</p>
+      <p class="why">お名前とお仕事の内容だけは必ず。ほかは空でも大丈夫です。ここに書いたことを手がかりに、AI があなたらしい投稿に整えます。</p>
+    </div></div>
+
+    <div class="step" id="kagi"><div class="n">8</div><div class="c">
+      <p class="do">AI の鍵を作って、貼りつける</p>
+      <p class="why">設定の画面の「鍵を作る画面を開く」を押すと、Google の AI Studio が別のタブで開きます。</p>
+      <div class="screen"><div class="bar"><i></i><i></i><i></i>aistudio.google.com</div><div class="body">
+        <b>API キー</b>
+        <div><span class="btn blue hit">API キーを作成</span></div>
+        <span class="small">↓ できた鍵の横のコピーのボタンを押す</span>
+        <div style="display:flex;gap:8px;align-items:center"><span class="field" style="flex:1;min-width:0;overflow:hidden;white-space:nowrap">AIza••••••••••••••••••</span><span class="btn hit">コピー</span></div>
+      </div></div>
+      <p class="why">設定の画面に戻って、鍵の欄に貼りつけ →「確かめる」。「使えます。」と出れば OK です。</p>
+      <div class="tip"><b>お金のこと：</b> 鍵は無料で作れて、この使い方なら無料の範囲でおさまる見込みです。無料の範囲では、AI に渡した文章が Google の改善に使われることがあります。気になる方は AI Studio で有料の設定にできます。</div>
+    </div></div>
+
+    <div class="step"><div class="n">9</div><div class="c">
+      <p class="do">届き方・曜日・時間を選んで「保存してはじめる」</p>
+      <div class="screen"><div class="bar"><i></i><i></i><i></i>はじめる（最初の設定）</div><div class="body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="field"><b style="color:var(--ink)">毎週</b><br><span class="small">日曜の朝に2本</span></div>
+          <div class="field"><b style="color:var(--ink)">毎月まとめて</b><br><span class="small">1か月分の8本</span></div>
+        </div>
+        <span class="small">投稿する曜日：火・金（おすすめ）／ 時間：お昼12時</span>
+        <div><span class="btn blue hit" style="display:block;text-align:center">保存してはじめる</span></div>
+      </div></div>
+      <p class="why">1分ほどで「準備ができました」と出ます。同時に、今月のインタビューのメールが届きます。<b>パソコンでやることはここまで。</b></p>
+    </div></div>
+
+  </div>
+</section>
+
+<section id="interview">
+  <h2>毎月：インタビューに答える <span class="when ok">スマホで OK・10〜15分</span></h2>
+  <p>月のはじめに「【リミーPost】◯月のインタビューです」というメールが届きます。</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div class="c">
+      <p class="do">メールのリンクを押して、質問に答える</p>
+      <p class="why">質問は5つ。1つ目だけ答えれば大丈夫です。思いついたまま、話すように書いてください。</p>
+      <div class="screen phone"><div class="body">
+        <b>この1か月で、いちばん印象に残っている出来事は何ですか？</b>
+        <div class="field">先週のお客さまに「服を選ぶのが楽しくなった」と言われて…</div>
+        <div style="display:flex;justify-content:flex-end"><span class="btn hit">🎤</span></div>
+      </div></div>
+      <div class="tip"><b>マイクが楽です：</b> 答える欄を押すと出てくるキーボードの、マイクのボタンを押して話すと、そのまま文字になります。</div>
+    </div></div>
+    <div class="step"><div class="n">2</div><div class="c">
+      <p class="do">少しあとに「あと少しだけ聞かせてください」のメールが来たら、答える</p>
+      <p class="why">あなたの答えから、もう少しくわしく聞きたいところを2〜3個だけ聞きます。3日たっても答えがなければ、最初の答えだけで投稿を作ります。</p>
+    </div></div>
+  </div>
+  <div class="say"><b>答えないと投稿はお休みになります。</b> 中身のない投稿は出さないためです。答えていないときは、7日と14日にお知らせが届きます。</div>
+</section>
+
+<section id="yoyaku">
+  <h2>届いたら：インスタに予約する <span class="when ok">スマホで・1本3分</span></h2>
+  <p>「【リミーPost】10/14（火） 12時の投稿ができました」のようなメールが届きます。画像が7枚くらいついています。</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div class="c">
+      <p class="do">メールの画像を、上から順に全部保存する</p>
+      <p class="why">Gmail アプリなら、画像を長押し →「保存」（または画像を開いて右上の「︙」→「保存」）。</p>
+      <div class="screen phone"><div class="body">
+        <span class="small">添付ファイル 7件</span>
+        <div class="thumbs"><span class="hit">01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></div>
+      </div></div>
+    </div></div>
+    <div class="step"><div class="n">2</div><div class="c">
+      <p class="do">「Meta Business Suite」アプリを開いて、下の「＋」→「投稿」</p>
+    </div></div>
+    <div class="step"><div class="n">3</div><div class="c">
+      <p class="do">「写真/動画を追加」で、保存した画像を 01 → 07 の順番に選ぶ</p>
+      <p class="why">押した順番が、カルーセルの順番になります。01（表紙）から順に押してください。</p>
+      <div class="screen phone"><div class="body">
+        <div class="thumbs"><span class="hit">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+        <span class="small">押した順に番号がつきます</span>
+      </div></div>
+    </div></div>
+    <div class="step"><div class="n">4</div><div class="c">
+      <p class="do">メールの「説明文」をコピーして、テキストの欄に貼りつける</p>
+      <p class="why">メールの「■ 説明文（ここから）」と「（ここまで）」のあいだを長押しして選び、コピー。ハッシュタグも入っています。</p>
+    </div></div>
+    <div class="step"><div class="n">5</div><div class="c">
+      <p class="do">「日時を指定」で、メールに書いてある日と時間にして「予約」</p>
+      <div class="screen phone"><div class="body">
+        <span class="small">公開のオプション</span>
+        <div class="field">○ 今すぐ公開</div>
+        <div class="field hit" style="color:var(--ink)">● 日時を指定　10月14日 12:00</div>
+        <div><span class="btn blue" style="display:block;text-align:center">予約</span></div>
+      </div></div>
+      <p class="why">あとはインスタが、その日時に出してくれます。</p>
+    </div></div>
+  </div>
+  <div class="tip"><b>毎月まとめての方：</b> 8本ぶんのメールが届きます。1本ずつ同じように予約してください（全部で15分くらい）。画像はドライブの「リミーPost（投稿の画像）」フォルダにも入っています。</div>
+</section>
+
+<section id="pro">
+  <h2>インスタを「プロアカウント」にする <span class="when">無料・1分</span></h2>
+  <p>予約して投稿するには、インスタが「プロアカウント」になっている必要があります。フォロワーや今までの投稿は、そのまま残ります。</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div class="c"><p class="do">インスタのアプリで、自分のプロフィール → 右上の「≡」→「アカウントの種類とツール」</p></div></div>
+    <div class="step"><div class="n">2</div><div class="c"><p class="do">「プロアカウントに切り替える」→ 画面のとおりに進む</p><p class="why">カテゴリ（例：パーソナルコーチ）を選び、「クリエイター」か「ビジネス」を選びます。どちらでも大丈夫です。</p></div></div>
+    <div class="step"><div class="n">3</div><div class="c"><p class="do">Meta Business Suite アプリを入れて、インスタのアカウントでログインする</p></div></div>
+  </div>
+</section>
+
+<section id="kaeru">
+  <h2>変えたい・止めたい</h2>
+  <p class="lead">どれも、パソコンでスプレッドシートを開いて、上のメニュー「リミーPost」から。</p>
+  <div class="flow">
+    <div><em>設定を変える</em><b>届き方・曜日・時間・AI の鍵・あなたのこと</b><span>「設定を変える（届き方・曜日・AIの鍵）」</span></div>
+    <div><em>見た目</em><b>カルーセルの色・文字の形・配置</b><span>「カルーセルの見た目を変える」→ ひな形を開いて自由に変える。{{ }} の文字だけは消さない</span></div>
+    <div><em>お試し</em><b>投稿を1本だけ作ってみる</b><span>「投稿を1本だけ作って届ける（お試し）」</span></div>
+    <div><em>止める</em><b>インタビューと投稿づくりを止める</b><span>「自動で動くのを止める」。また動かすときは「設定を変える」で保存</span></div>
+  </div>
+</section>
+
+<section id="komatta">
+  <h2>こまったとき</h2>
+  <div>
+    <details><summary>メニューに「リミーPost」が出てこない</summary><p>ページを再読み込みして、10秒ほど待ってください。それでも出ないときは、スプレッドシートを一度閉じて開き直してください。スマホのスプレッドシートアプリにはメニューが出ません。最初の設定はパソコンでお願いします。</p></details>
+    <details><summary>「確認されていません」の画面がこわい</summary><p>あなたが自分でコピーした仕組みなので、Google の審査を受けていない、という意味の画面です。仕組みはあなたの Google の中だけで動き、答えた内容や鍵が外に送られることはありません。</p></details>
+    <details><summary>メールが届かない</summary><p>Gmail の「迷惑メール」と「プロモーション」を見てください。件名は【リミーPost】で始まります。届いていたら「迷惑メールではない」を押しておくと、次から受信トレイに入ります。</p></details>
+    <details><summary>「AI の鍵が使えなくなっています」とメールが来た</summary><p>AI Studio でもう一度鍵を作って、メニュー「設定を変える」で貼りつけ直してください。ほかの欄はそのままで大丈夫です。</p></details>
+    <details><summary>「うまく動きませんでした」とメールが来た</summary><p>「何もしなくて大丈夫」と書いてあれば、1時間後に自動でやり直します。続くときは、そのメールをお申し込み先に転送してご相談ください。</p></details>
+    <details><summary>画像の順番をまちがえて予約した</summary><p>Meta Business Suite の「予約済み」から、その投稿を開いて編集できます。</p></details>
+    <details><summary>投稿の文章を直したい</summary><p>予約の前に、貼りつけた文章をそのまま直して大丈夫です。画像の文字を直したいときは、メールの「ドライブ」のリンクからスライドを開いて直し、画像として保存し直してください。</p></details>
+    <details><summary>お金はかかりますか？</summary><p>Google のスプレッドシート・フォーム・スライド・メール、Meta Business Suite は無料です。AI（Gemini）も、この使い方なら無料の範囲でおさまる見込みです。</p></details>
+    <details><summary>答えた内容はどこにありますか？</summary><p>スプレッドシートの「インタビュー」シートと、ドライブの「リミーPost（投稿の画像）」フォルダです。どちらもあなたの Google の中にだけあります。</p></details>
+  </div>
+</section>
+
+<footer>リミーPost ／ 株式会社リミー</footer>
+</div>
+</body>
+</html>
