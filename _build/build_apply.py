@@ -17,7 +17,7 @@ from build_pages import head, NAV, FOOTER, COMPANY  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://belong-workers.remeops.workers.dev'
-TERMS_VERSION = '2026-09-06'
+TERMS_VERSION = '2026-10-13'
 INITIAL_FEE = 150000
 
 BANDS = [('s20', '〜20名'), ('s100', '21〜100名'), ('s300', '101〜300名'), ('s1000', '301〜1,000名'), ('s3000', '1,001〜3,000名'), ('over', '3,001名〜')]
@@ -152,7 +152,7 @@ def build():
 
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../terms.html" target="_blank" rel="noopener">利用規約</a>（最低契約期間1年・解約は30日前まで・支払期限は請求書発行月の翌月末日）と<a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label>
+<div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../terms.html" target="_blank" rel="noopener">利用規約</a>（初年度は中途解約不可・2年目以降は30日前の通知で更新停止〈月払いは解約〉・支払済みの料金は返金なし・支払期限は請求書発行月の翌月末日）と<a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label>
 <label class="agree"><input type="checkbox" id="declare" name="declare"><span>当社および当社の役員は、暴力団等の反社会的勢力に該当せず、今後も関与しないことを表明します。</span></label></div>
 
 <p><button type="submit" class="btn btn-primary" id="submitBtn">この内容で申し込む</button></p>
