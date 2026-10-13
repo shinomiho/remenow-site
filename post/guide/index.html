@@ -57,6 +57,9 @@ section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
 .do li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.75}
 .do li i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:1px}
 .do b{font-weight:900}
+.vid{display:flex;flex-direction:column;gap:6px}
+.vid video{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:14px;background:#1F2A44;display:block}
+.vid span{font-size:13px;font-weight:900;color:var(--ink-soft)}
 .shot{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
 .shot img{display:block;width:100%;height:auto}
 .cap{font-size:13px;color:var(--ink-soft);margin-top:-6px}
@@ -154,6 +157,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="s1"><div class="step">
   <div class="hd"><span class="n">1</span><h3>仕組みを、自分の Google にコピーする</h3></div>
   <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（7秒・音なし）</span><video src="video/s1.mp4" poster="video/s1.jpg" controls playsinline preload="none"></video></div>
+    
     <ol class="do">
       <li><i>1</i><span>下のボタンを押す</span></li>
       <li><i>2</i><span>「ドキュメントのコピー」の画面で、青い<b>「コピーを作成」</b>を押す</span></li>
@@ -167,6 +172,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="s2"><div class="step">
   <div class="hd"><span class="n">2</span><h3>Google に「使っていいよ」と許可する</h3></div>
   <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（42秒・音なし）</span><video src="video/s2.mp4" poster="video/s2.jpg" controls playsinline preload="none"></video></div>
+    
     <p>コピーしたスプレッドシートが開きます。右に「Gemini」の欄が開いていたら、右上の <b>×</b> で閉じてください。</p>
     <div class="shot"><img src="img/02_gemini.jpg" alt="右に開いたGeminiの欄。右上の×で閉じる" loading="lazy"></div>
     <p class="cap"><span class="real">本物の画面</span></p>
@@ -218,6 +225,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="s3"><div class="step">
   <div class="hd"><span class="n">3</span><h3>あなたのことを入れる</h3></div>
   <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（7秒・音なし）</span><video src="video/s3.mp4" poster="video/s3.jpg" controls playsinline preload="none"></video></div>
+    
     <p>設定の画面のいちばん上です。<b>お名前</b>と<b>お仕事の内容</b>だけは必ず入れてください。ほかは空でも大丈夫です。ここに書いたことを手がかりに、AI があなたらしい投稿に整えます。</p>
     <div class="shot"><img src="img/s1_you.jpg" alt="設定の画面。お名前とお仕事の内容の欄" loading="lazy"></div>
     <p class="cap"><span class="real">本物の画面</span>見本の値が入っています。</p>
@@ -227,6 +236,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="s4"><div class="step">
   <div class="hd"><span class="n">4</span><h3>APIキーを作って貼る</h3></div>
   <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（21秒・音なし）</span><video src="video/s4.mp4" poster="video/s4.jpg" controls playsinline preload="none"></video></div>
+    
     <p>「APIキー」は、AI が文章を作るときに使う合鍵です。Google の「AI Studio」で、無料で作れます。</p>
     <ol class="do">
       <li><i>1</i><span>設定の画面の<b>「APIキーを作る画面を開く」</b>を押す（または下のボタン）</span></li>
@@ -253,6 +264,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="s5"><div class="step">
   <div class="hd"><span class="n">5</span><h3>デザインを選ぶ</h3></div>
   <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（14秒・音なし）</span><video src="video/s5.mp4" poster="video/s5.jpg" controls playsinline preload="none"></video></div>
+    
     <p>インスタの投稿の見た目です。8つのデザインが入った「デザイン集」を、あなたの Google にコピーしてから選びます。</p>
     <ol class="do">
       <li><i>1</i><span>設定の画面の<b>「デザイン集をコピーする」</b>を押す（または下のボタン）</span></li>
@@ -274,6 +287,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="s6"><div class="step">
   <div class="hd"><span class="n">6</span><h3>届き方を選んで、保存する</h3></div>
   <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（14秒・音なし）</span><video src="video/s6.mp4" poster="video/s6.jpg" controls playsinline preload="none"></video></div>
+    
     <ol class="do">
       <li><i>1</i><span><b>「毎週」</b>か<b>「毎月まとめて」</b>を選ぶ（迷ったら毎週）</span></li>
       <li><i>2</i><span>投稿する<b>曜日</b>と<b>時間</b>を選ぶ（週2回がおすすめ）</span></li>
@@ -289,6 +304,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="s7"><div class="step">
   <div class="hd"><span class="n">7</span><h3>インスタを Facebook ページとつなぐ</h3></div>
   <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（21秒・音なし）</span><video src="video/s7.mp4" poster="video/s7.jpg" controls playsinline preload="none"></video></div>
+    
     <p>インスタに自動で出すには、インスタが<b>「ビジネスアカウント」</b>で、<b>Facebook ページとつながっている</b>必要があります（インスタの会社 Meta の決まりです）。Facebook ページに投稿する必要はありません。</p>
     <h3>A. インスタをビジネスアカウントにする（スマホのインスタで）</h3>
     <ol class="do">
@@ -310,6 +327,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="s8"><div class="step">
   <div class="hd"><span class="n">8</span><h3>Make で、インスタへの自動投稿をつなぐ</h3></div>
   <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（35秒・音なし）</span><video src="video/s8.mp4" poster="video/s8.jpg" controls playsinline preload="none"></video></div>
+    
     <p>Make（メイク）は、決まった日時にインスタへ投稿してくれる無料のサービスです。リミーPost 用の設定はこちらで作ってあるので、あなたはコピーして、インスタとつなぐだけです。</p>
     <h3>A. Make に登録する（無料）</h3>
     <ol class="do">
@@ -374,6 +393,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
   <div class="step">
     <div class="hd"><span class="n">月</span><h3>インタビューに答える（10〜15分）</h3></div>
     <div class="bd">
+      <div class="vid"><span>▶ 動画で見る（14秒・音なし）</span><video src="video/month.mp4" poster="video/month.jpg" controls playsinline preload="none"></video></div>
+    
       <ol class="do">
         <li><i>1</i><span>月のはじめに「【リミーPost】◯月のインタビューです」というメールが届く</span></li>
         <li><i>2</i><span>リンクを押して、質問に答える。<b>1つ目だけ答えれば大丈夫</b>です</span></li>
