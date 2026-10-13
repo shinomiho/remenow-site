@@ -153,7 +153,7 @@ def build():
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
 <div class="row"><label class="agree"><input type="checkbox" id="agree" name="agree"><span><a href="../terms.html" target="_blank" rel="noopener">利用規約</a>（初年度は中途解約不可・2年目以降は30日前の通知で更新停止〈月払いは解約〉・支払済みの料金は返金なし・支払期限は請求書発行月の翌月末日）と<a href="../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label>
-<label class="agree"><input type="checkbox" id="declare" name="declare"><span>当社および当社の役員は、暴力団等の反社会的勢力に該当せず、今後も関与しないことを表明します。</span></label></div>
+<label class="agree"><input type="checkbox" id="declare" name="declare"><span>当社および当社の役員は、<a href="../terms.html" target="_blank" rel="noopener">利用規約</a>第14条に定める反社会的勢力に該当せず、反社会的勢力と社会的に非難されるべき関係を有しないこと、および将来にわたっても該当しないことを表明し、確約します。</span></label></div>
 
 <p><button type="submit" class="btn btn-primary" id="submitBtn">この内容で申し込む</button></p>
 <p class="hint">送信すると受付の控えがメールで届きます。契約が成立するのは、電子契約サービスで双方の署名が完了した時点です。</p>
