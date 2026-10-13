@@ -196,7 +196,7 @@ footer_new = f'''<section style="padding:48px 0;border-top:1px solid var(--line)
     <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:14px;">株式会社リミーの、ほかの事業</div>
     <div style="display:flex;flex-wrap:wrap;gap:14px 24px;">
       <a href="mei/" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;padding:14px 20px;border:1px solid var(--line);border-radius:10px;min-width:260px;"><b style="font-size:16px;color:var(--navy);">ESG経営支援ツール メイ</b><span style="font-size:13.5px;color:var(--muted);">ESGの予算を、「来期」から「今期」へ。</span></a>
-      <a href="100nen/" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;padding:14px 20px;border:1px solid var(--line);border-radius:10px;min-width:260px;"><b style="font-size:16px;color:var(--navy);">人生100年時代の、事業の続け方</b><span style="font-size:13.5px;color:var(--muted);">休んでも止まらない事業に整える。</span></a>
+      <a href="shien.html" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;padding:14px 20px;border:1px solid var(--line);border-radius:10px;min-width:260px;"><b style="font-size:16px;color:var(--navy);">個人事業のご支援</b><span style="font-size:13.5px;color:var(--muted);">コンサル・仕組み・インスタ投稿から選べます。</span></a>
       <a href="index.html" style="align-self:center;font-size:14px;font-weight:700;color:var(--navy);">株式会社リミーの事業を見る →</a>
     </div>
   </div>
@@ -221,7 +221,7 @@ footer_new = f'''<section style="padding:48px 0;border-top:1px solid var(--line)
       <li><a href="terms.html">利用規約</a></li>
       <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
       <li><a href="mei/">ESG経営支援ツール メイ</a></li>
-      <li><a href="100nen/">人生100年時代の、事業の続け方</a></li>
+      <li><a href="shien.html">個人事業のご支援</a></li>
     </ul>
     <div>© 2026 {COMPANY}</div>
   </div>

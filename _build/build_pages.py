@@ -103,7 +103,7 @@ NAV = '''<nav class="site">
     <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
     <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
     <ul id="navMenu">
-      <li class="nav-biz"><span class="nav-lbl">事業</span><a href="reme/">定着診断 リミー</a><a href="mei/">ESG経営支援 メイ</a><a href="100nen/">事業の続け方</a></li>
+      <li class="nav-biz"><span class="nav-lbl">事業</span><a href="reme/">定着診断 リミー</a><a href="mei/">ESG経営支援 メイ</a><a href="shien.html">個人事業のご支援</a></li>
       <li class="nav-co"><span class="nav-lbl">会社</span><a href="news.html">最新情報</a><a href="company.html">会社概要</a></li>
       <li><a href="contact.html" class="btn btn-primary">お問い合わせ</a></li>
     </ul>
@@ -132,8 +132,10 @@ FOOTER = f'''<footer class="site">
         <li><a href="https://mei-8aw.pages.dev/" target="_blank" rel="noopener">お試し版</a></li>
       </ul>
       <ul>
-        <li class="h"><a href="100nen/">人生100年時代の、<br>事業の続け方</a></li>
-        <li><a href="100nen/">コンサルティングの紹介</a></li>
+        <li class="h"><a href="shien.html">個人事業のご支援</a></li>
+        <li><a href="100nen/">事業の続け方（コンサル）</a></li>
+        <li><a href="cs/">めんどくさがり屋さんのCS</a></li>
+        <li><a href="post/">リミーPost（インスタ）</a></li>
       </ul>
       <ul>
         <li class="h">会社</li>
@@ -377,7 +379,7 @@ pages['company.html'] = (
     <dt>代表者</dt><dd>{REP_TITLE}</dd>
     <dt>所在地</dt><dd>{ADDRESS}</dd>
     <dt>設立・開始</dt><dd>{FOUNDED}</dd>{'<dt>資本金</dt><dd>100万円</dd>' if INCORPORATED else ''}
-    <dt>事業内容</dt><dd>・<a href="reme/">定着診断「リミー」</a>の開発・運営（全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを本人・上司・経営者に返す。測った結果は人的資本の指標としても使える。株式会社オルタナのネットワーク向けには「be-long」の名称で提供）<br>・<a href="mei/">ESG経営支援ツール「メイ」</a>の開発・運営（サステナビリティ推進部・ESG担当者が、役員会と稟議でそのまま使える一言と根拠を1枚にまとめるためのツール。根拠は法令と官公庁の統計）<br>・<a href="100nen/">人生100年時代の、事業の続け方</a>（個人事業主・経営者向けに、休んでも止まらない、経営者が抜けても回る事業の形に整えるコンサルティング。事業戦略の整理と、AIエージェントへの業務の置き換え）<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応、開示文書の代筆は行いません（専門家・監査法人と連携）</dd>
+    <dt>事業内容</dt><dd>・<a href="reme/">定着診断「リミー」</a>の開発・運営（全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを本人・上司・経営者に返す。測った結果は人的資本の指標としても使える。株式会社オルタナのネットワーク向けには「be-long」の名称で提供）<br>・<a href="mei/">ESG経営支援ツール「メイ」</a>の開発・運営（サステナビリティ推進部・ESG担当者が、役員会と稟議でそのまま使える一言と根拠を1枚にまとめるためのツール。根拠は法令と官公庁の統計）<br>・<a href="shien.html">個人事業のご支援</a>（個人事業主・経営者向け。休んでも止まらない、経営者が抜けても回る事業の形に整えるコンサルティング「人生100年時代の、事業の続け方」、顧客管理を AI で回す仕組み「めんどくさがり屋さんのCS」、インスタ投稿の自動化「リミーPost」）<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応、開示文書の代筆は行いません（専門家・監査法人と連携）</dd>
     <dt>連絡先</dt><dd><a href="contact.html">お問い合わせフォーム</a>／{EMAIL}</dd>
     <dt>業務提携先</dt><dd>・<a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>（be-long の販売パートナー。開発・運営はリミー）<br>・一般社団法人サステナ経営協会</dd>
     <dt>主な対象</dt><dd>定着診断 リミー：採用・定着に悩む中小〜中堅企業<br>ESG経営支援ツール メイ：サステナビリティ推進部・ESG担当のいる中堅企業<br>人生100年時代の、事業の続け方：個人事業主・経営者</dd>
@@ -638,12 +640,12 @@ pages['index.html'] = (
         <span class="desc">「まだ先の話だろう」で先送りされてきたESGの話を、役員会と稟議でそのまま使える一言と根拠にして、1枚にまとめます。根拠は法律と国の統計だけです。</span>
         <span class="go">メイを見る →</span>
       </a>
-      <a class="biz-card nen" href="100nen/">
-        <span class="for">個人事業主・経営者の方へ</span>
-        <span class="name">人生100年時代の、事業の続け方</span>
+      <a class="biz-card nen" href="shien.html">
+        <span class="for">個人事業主・小さな会社の方へ</span>
+        <span class="name">個人事業のご支援</span>
         <span class="copy">休んでも止まらない事業に整える。</span>
-        <span class="desc">足し算ではなく、引き算で。続けたい事業を、自分が休んでも回る形に整えるコンサルティングです。</span>
-        <span class="go">事業の続け方を見る →</span>
+        <span class="desc">事業の続け方のコンサルティング、顧客管理を勝手に回す仕組み、インスタ投稿の自動化。いまのお困りごとに合わせて選べます。</span>
+        <span class="go">ご支援の一覧を見る →</span>
       </a>
     </div>
   </div>
@@ -671,6 +673,35 @@ pages['index.html'] = (
 }})();
 </script>
 ''')
+
+# ───────────────────────── 個人事業のご支援（to-C の入口。中の3つのLPを選ぶ）2026-10-13
+SHIEN = [
+ ('100nen/', '#C4A15A', 'コンサルティング', '人生100年時代の、事業の続け方', '休んでも止まらない事業に整える。',
+  '足し算ではなく、引き算で。続けたい事業を、自分が休んでも回る形に、代表の四戸と一緒に整えます。', '事業の続け方を見る →'),
+ ('cs/', '#2E9E6B', '仕組み', 'めんどくさがり屋さんのCS', '申込から入金、そのあとまで。',
+  '契約書、入金チェック、顧客管理、面談の記録まで。勝手に回る仕組みを、あなたの AI に作らせるキットです。', 'めんどくさがり屋さんのCSを見る →'),
+ ('post/', '#FF7A59', 'インスタ', 'リミーPost', '話すだけで、あなたの言葉が毎週インスタに。',
+  '月に1回、質問に答えるだけ。あなたの言葉から縦長のカルーセル投稿ができて、決まった日時にインスタへ出ていきます。', 'リミーPostを見る →'),
+]
+_cards = ''.join(f"""      <a class="biz-card" href="{href}" style="border-top-color:{col};">
+        <span class="for" style="color:{col};">{kind}</span>
+        <span class="name">{name}</span>
+        <span class="copy">{copy}</span>
+        <span class="desc">{desc}</span>
+        <span class="go">{go}</span>
+      </a>
+""" for href, col, kind, name, copy, desc, go in SHIEN)
+pages['shien.html'] = (
+ '個人事業のご支援｜株式会社リミー',
+ '個人事業主・小さな会社のためのご支援。事業の続け方のコンサルティング、顧客管理を勝手に回す仕組み、インスタ投稿の自動化から選べます。',
+ hero('SUPPORT', '個人事業のご支援', '個人事業主・小さな会社の方へ。いまのお困りごとに合わせて、3つから選べます。') + f"""
+<section><div class="wrap">
+    <div class="biz">
+{_cards}    </div>
+    <p class="lead" style="margin-top:28px;">どれが合うか迷ったら、お気軽にご相談ください。</p>
+    <a class="btn btn-primary" href="contact.html">お問い合わせ</a>
+</div></section>
+""")
 
 if __name__ == '__main__':
     for fname, (title, desc, body) in pages.items():
