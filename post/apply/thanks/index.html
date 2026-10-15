@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>お申込みありがとうございます｜リミーPost</title>
+<meta name="description" content="リミーPost のお申込み完了。">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8E7;--cream-2:#FFF1CC;--yellow:#FFC93C;--coral:#FF7A59;--ink:#1F2A44;--ink-soft:#4A5470;--mute:#7A8299;--white:#FFFFFF;--line:#F0DFAF;--err:#B3261E;
+--round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:16px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+a{color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{padding:36px 0 6px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--coral);margin:0}
+h1{font-size:25px;line-height:1.5;margin:6px 0 10px;font-weight:900}
+.lead{color:var(--ink-soft);margin:0 0 8px}
+main{padding:8px 0 56px}
+h2{font-size:18px;margin:30px 0 8px;font-weight:900;line-height:1.6}
+h3{font-size:16px;margin:20px 0 6px}
+p{margin:0 0 12px}
+ol,ul{margin:0 0 12px;padding-left:1.4em}
+li{margin:0 0 6px}
+.tbl{overflow-x:auto;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--white);font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--cream-2);font-weight:700}
+.card{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:20px 18px;margin:0 0 18px}
+.legal{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:6px 18px 10px;max-height:460px;overflow-y:auto;font-size:15px}
+.legal h2{font-size:16px;margin:20px 0 6px}
+.key{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.key li{background:var(--cream-2);border-radius:12px;padding:10px 12px;margin:0}
+.key b{color:var(--coral)}
+form .row{margin:0 0 16px}
+label.lb{display:block;font-weight:700;margin:0 0 6px}
+.req{font-size:11px;color:#fff;background:var(--coral);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.opt{font-size:11px;color:var(--mute);margin-left:6px}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--yellow);outline-offset:0}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+fieldset{border:2px dashed var(--line);border-radius:16px;padding:12px 14px 2px;margin:0 0 16px}
+legend{font-weight:900;padding:0 6px}
+.agree{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:14px;padding:14px}
+.agree input{margin-top:6px;width:20px;height:20px;accent-color:var(--coral);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:16px;cursor:pointer;box-shadow:0 4px 0 #D9573A}
+button.go:disabled{opacity:.5;cursor:default}
+.msg{margin:12px 0 0;color:var(--err);font-weight:700}
+.link{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.link code{flex:1 1 260px;background:var(--cream-2);border-radius:10px;padding:10px 12px;font-size:14px;word-break:break-all}
+.link button{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.price{font-size:15px}.price b{font-size:24px;font-weight:900}
+.refbox{background:var(--cream-2);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700}
+footer{border-top:2px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--mute)}
+footer a{margin-right:12px}
+@media print{body{background:#fff;font-size:12px;line-height:1.7}.wrap{max-width:none;padding:0}header.top{padding:0 0 4px}h1{font-size:19px}h2{font-size:13.5px;margin:14px 0 4px;break-after:avoid}a{color:inherit;text-decoration:none}footer{display:none}table{min-width:0;font-size:11px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><p class="eyebrow">THANK YOU</p>
+<h1>お申込みありがとうございます</h1></div></header>
+<main><div class="wrap"><div class="card">
+<p>お支払いを確認しました。<b>「はじめかた」のご案内とご利用規約の写し（PDF）</b>を、メールでお送りしています（数分たっても届かなければ、迷惑メールもご確認ください）。</p>
+<h3>次にやること</h3>
+<ol>
+<li>パソコンで<a href="../../guide/">はじめかたのマニュアル</a>を開く</li>
+<li>画面のとおりに、仕組みをご自身の Google にコピーして設定する（30分ほど）</li>
+<li>月のはじめに届く質問に答える。あとは決まった日時にインスタへ出ていきます</li>
+</ol>
+<p class="hint">ご質問は miho.shinohe@remenow.com まで。</p>
+</div></div></main>
+<footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">株式会社リミー</a>（代表取締役 四戸美穂）</p>
+<p><a href="../../../post/">リミーPost</a><a href="../../../post/terms/">ご利用規約</a><a href="../../../privacy.html">プライバシーポリシー</a></p></div></footer>
+
+</body>
+</html>
