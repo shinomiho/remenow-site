@@ -329,19 +329,75 @@ def build_feedback(questions=None, title='リミーPost<br>使ってみた感想
     return page('アンケート｜リミーPost', 'リミーPost のアンケート。', body, script, depth=depth)
 
 
+GUIDE_CSS = """
+:root{--cream:#FFF8E7;--cream-2:#FFF1CC;--yellow:#FFC93C;--coral:#FF7A59;--ink:#1F2A44;--ink-soft:#4A5470;--white:#FFFFFF;--line:#F0DFAF;--mint:#2E9D74;--mint-soft:#E3F5EC;
+--round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:17px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+.wrap{max-width:720px;margin:0 auto;padding-inline:18px;padding-block:28px 90px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.4;text-wrap:balance}
+h1{font-size:38px}h3{font-size:19px}p{margin:0}
+a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.lead{color:var(--ink-soft)}
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .1em;color:var(--ink);font-weight:900}
+header{position:relative;display:flex;flex-direction:column;gap:14px}
+header::after{content:"";position:absolute;right:-120px;top:-120px;width:250px;height:250px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:-1}
+.badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
+.ptag{display:inline-block;font-size:14px;font-weight:900;letter-spacing:.06em;padding:5px 14px;border-radius:999px;background:var(--ink);color:var(--yellow);transform:rotate(-2deg)}
+.pband{background:var(--ink);color:var(--yellow);font-weight:900;font-size:13px;text-align:center;padding:8px 16px;letter-spacing:.04em}
+.toc{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:16px 20px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:2px}
+.toc b{font-size:13px;font-weight:900;color:#fff;background:var(--coral);border-radius:999px;padding:2px 12px;justify-self:start;margin-bottom:6px}
+.toc a{text-decoration:none;font-weight:700;display:grid;grid-template-columns:2.2em 1fr;gap:8px;padding:8px 0;border-bottom:2px dashed var(--line);align-items:baseline}
+.toc a:last-of-type{border-bottom:0}
+.toc em{font-style:normal;font-weight:900;color:var(--coral)}
+.step{background:var(--white);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;scroll-margin-top:16px}
+.step>.hd{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:16px 18px;background:var(--cream-2);border-bottom:3px solid var(--ink)}
+.step>.hd .n{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:22px}
+.step>.bd{padding:18px;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.bd ul,.bd ol{margin:0;padding-left:1.3em}.bd li{margin:0 0 6px}
+.bd strong{font-weight:900;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--cream-2);font-weight:900;white-space:nowrap}
+.say{background:var(--white);border:2px solid var(--coral);border-radius:16px;padding:12px 16px;font-size:15px}
+.say b{color:var(--coral);font-weight:900}
+@media (max-width:480px){h1{font-size:32px}}
+"""
+
 MANUAL_SRC = os.path.expanduser('~/remenow-docs/limee-post/07_販売パートナーマニュアル.md')
 
 
 def build_manual():
-    """販売パートナーマニュアル（2026-10-15）。原本は limee-post/07。登録メールにリンクが入る。"""
+    """販売パートナーマニュアル（2026-10-15）。原本は limee-post/07。登録メールにリンクが入る。
+    見た目ははじめかた（post/guide/）と同じ型。ひと目で販売パートナー用と分かるよう、紺の「販売パートナー専用」の札と帯を付ける。"""
+    import re as _re
     md = section(open(MANUAL_SRC, encoding='utf-8').read(), '本文')
-    body_html = md_to_html(md).replace('<p>&gt; ', '<p class="quote">')
-    body = f"""<header class="top"><div class="wrap"><p class="eyebrow">PARTNER MANUAL</p>
-<h1>リミーPost<br>販売パートナーマニュアル</h1>
-<p class="lead">紹介のしかた、お客さま対応の流れ、つまずきやすいところと答え方をまとめました。迷ったらここを見てください。</p></div></header>
-<main><div class="wrap manual">{body_html}
-<p class="hint" style="margin-top:24px">覚書の全文：<a href="../">販売パートナー（モニター）の覚書</a>　はじめかた：<a href="../../../guide/">はじめかたのマニュアル</a></p></div></main>"""
-    return page('販売パートナーマニュアル｜リミーPost', 'リミーPost 販売パートナーマニュアル。', body, depth=4)
+    html_ = md_to_html(md).replace('<p>&gt; ', '<p class="say"><b>紹介文の例</b><br>')
+    parts = _re.split(r'<h2>(.*?)</h2>', html_)[1:]
+    chapters = list(zip(parts[0::2], parts[1::2]))
+    toc = ''.join(f'<a href="#c{i}"><em>{i}</em>{t}</a>' for i, (t, _) in enumerate(chapters, 1))
+    cards = ''.join(f'<section class="step" id="c{i}"><div class="hd"><span class="n">{i}</span><h3>{t}</h3></div><div class="bd">{c}</div></section>' for i, (t, c) in enumerate(chapters, 1))
+    css = GUIDE_CSS
+    return f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
+<title>販売パートナーマニュアル｜リミーPost</title><link rel="icon" type="image/png" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>{css}</style></head><body>
+<div class="pband">販売パートナーの方だけにお渡ししているページです（お客さまには送らないでください）</div>
+<div class="wrap">
+<header>
+<span class="badges"><span class="badge"><i>✎</i>リミーPost</span><span class="ptag">販売パートナー専用</span></span>
+<h1>販売パートナー<br>マニュアル</h1>
+<p><span class="mk">紹介して、設定をお手伝いするだけ。</span></p>
+<p class="lead">紹介のしかた（そのまま使える紹介文つき）、お客さま対応の流れ、つまずきやすいところと答え方をまとめました。迷ったら、このページに戻ってきてください。</p>
+</header>
+<nav class="toc" aria-label="もくじ"><b>もくじ</b>{toc}</nav>
+{cards}
+<p class="lead" style="font-size:14px">覚書の全文：<a href="../">販売パートナー（モニター）の覚書</a>　自分とお客さまの設定：<a href="../../../guide/">はじめかたのマニュアル</a></p>
+</div></body></html>"""
 
 
 def build_memo_only(src):
