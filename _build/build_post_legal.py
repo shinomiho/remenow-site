@@ -80,6 +80,7 @@ button.go:disabled{opacity:.5;cursor:default}
 .link code{flex:1 1 260px;background:var(--cream-2);border-radius:10px;padding:10px 12px;font-size:14px;word-break:break-all}
 .link button{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
 .price{font-size:15px}.price b{font-size:24px;font-weight:900}
+.q{background:var(--white);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}.ql{font-weight:700;margin:0 0 10px}.qn{display:inline-block;background:var(--yellow);border-radius:999px;font-size:12px;font-weight:900;padding:0 9px;margin-right:8px}.opts{display:grid;gap:8px}.opt-l{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:10px;padding:8px 12px;cursor:pointer}.opt-l input{width:18px;height:18px;accent-color:var(--coral);flex:none}.scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nums{display:flex;gap:6px}.nums label{cursor:pointer;position:relative}.nums input{position:absolute;opacity:0}.nums span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font-weight:900}.nums input:checked+span{background:var(--coral);border-color:var(--coral);color:#fff}.nums input:focus-visible+span{outline:3px solid var(--yellow)}
 .refbox{background:var(--cream-2);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700}
 footer{border-top:2px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--mute)}
 footer a{margin-right:12px}
@@ -141,6 +142,8 @@ def build_partner(src):
 <li>お客さまの最初のお支払い（24,780円）の<b>50％＝12,390円</b>を、1人につき1回お支払い</li>
 <li>支払いは、お客さまのお支払いを確認した月の<b>翌月末まで</b>に振込（手数料はリミー）</li>
 <li>紹介したお客さまのサポートをお願いします。難しくないので、1か月ほどでお客さまは使いこなせる想定です</li>
+<li>目標は<b>月3件くらい</b>のご紹介（義務ではなく、届かなくても何も変わりません）</li>
+<li>やめたいときは、いつでもひと言で。やめる日までのお申込みの報酬はお支払い</li>
 <li>2か月目以降の月額は報酬の対象外（今後どうするかは、実績を見て決めたらお知らせ）</li>
 </ul>
 </div>
@@ -191,7 +194,7 @@ def build_partner(src):
 <h3>次にやること</h3>
 <ol>
 <li>ご自身のリミーPost を設定する（<a href="../../guide/">はじめかたのマニュアル</a>）。モニター中は無料です</li>
-<li>使ってみた感想を、しのみほに伝える</li>
+<li>設定のあと・投稿が出たあとに、<a id="fbLink" href="kansou/">感想アンケート</a>に答える（選ぶだけ・5分）</li>
 <li>気に入ったら、紹介リンクで知り合いやお客さまに紹介する</li>
 </ol>
 </div>
@@ -209,7 +212,7 @@ def build_partner(src):
     if (!d.agree) { msg.textContent = '覚書への同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = '送信しています…';
     post('/post/partner/join', d).then(function(j){
-      document.getElementById('ref').textContent = j.link;
+      document.getElementById('ref').textContent = j.link; if (j.feedback) document.getElementById('fbLink').href = j.feedback;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '同意して登録する'; });
   });
@@ -220,6 +223,82 @@ def build_partner(src):
 })();
 </script>'''
     return page('販売パートナーの覚書｜リミーPost', 'リミーPost 販売パートナー（モニター）に関する覚書と登録。', body, script, depth=3)
+
+
+# 感想アンケート（2026-10-15 社長「設問を決めた方が答えやすい。最後に自由に書き込み欄」）。
+# 設問を変えるときはここだけ直す（Worker は [設問, 答え] をそのまま保存する）。何度でも答えられる。
+FEEDBACK = [
+    ('stage', 'いま、どこまで進みましたか', 'radio', ['設定の途中', '設定が終わった', '1回目の質問に答えた', '投稿がインスタに出た']),
+    ('time', '最初の設定に、どれくらいかかりましたか', 'radio', ['30分以内', '30分〜1時間', '1〜2時間', '2時間より長い', 'まだ終わっていない']),
+    ('stuck', '設定で、止まったり迷ったりしたところ（いくつでも）', 'check', ['Google にコピーする・許可する', 'AI（Gemini）の鍵を貼る', 'インスタをビジネスアカウントにする', 'Facebook ページをつくる・つなぐ', 'Make の設定', 'デザインを選ぶ', 'とくになし']),
+    ('manual', 'はじめかたのマニュアル（画面写真・動画）は分かりやすかったですか', 'scale', ['分かりにくい', 'とても分かりやすい']),
+    ('interview', '毎月の質問に答えるのは、どうでしたか', 'radio', ['話しやすかった', 'ふつう', '答えにくかった', 'まだ答えていない']),
+    ('words', 'できた投稿は「自分の言葉」らしいですか', 'scale', ['自分らしくない', 'とても自分らしい']),
+    ('design', 'デザイン（見た目）の満足度', 'scale', ['いまひとつ', 'とても満足']),
+    ('price', '初期 19,800円＋月 4,980円（税込）は、どう感じますか', 'radio', ['安い', 'ちょうどいい', '少し高い', '高い']),
+    ('recommend', '知り合いにすすめたいですか', 'scale', ['すすめない', 'ぜひすすめたい']),
+    ('who', 'すすめるとしたら、どんな人に（いくつでも）', 'check', ['個人事業主・ひとり社長', 'サロン・美容', '講師・コーチ・コンサル', 'お店（飲食・小売）', '士業・専門職', 'その他']),
+    ('quote', 'この感想を、紹介（サイト・SNS）に使ってもよいですか', 'radio', ['お名前つきでよい', 'お名前なし（匿名）ならよい', '使わないでほしい']),
+    ('free', '自由にどうぞ（よかったこと・分かりにくかったこと・ほしい機能など）', 'text', []),
+]
+
+FEEDBACK_JS = '''
+  var code = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (code) {
+    fetch(API + '/post/ref?code=' + encodeURIComponent(code)).then(function(r){ return r.json(); }).then(function(j){
+      if (j.ok) { var w = document.getElementById('who'); w.textContent = j.name + ' さんの回答として送ります'; w.hidden = false; document.getElementById('nameRow').hidden = true; }
+      else code = '';
+    }).catch(function(){});
+  }
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); msg.textContent = '';
+    var answers = [].map.call(document.querySelectorAll('.q'), function(el){
+      var kind = el.dataset.kind, v;
+      if (kind === 'text') v = el.querySelector('textarea').value.trim();
+      else v = [].map.call(el.querySelectorAll('input:checked'), function(i){ return i.value; }).join('、');
+      if (kind === 'scale' && v) v = v + ' / 5';
+      return [el.dataset.label, v];
+    });
+    var d = { code: code, name: document.getElementById('name').value.trim(), answers: answers, website: document.getElementById('website').value };
+    if (!code && !d.name) { msg.textContent = '「お名前」を入力してください。'; return; }
+    if (!answers.some(function(a){ return a[1]; })) { msg.textContent = '1つ以上答えてください。'; return; }
+    go.disabled = true; go.textContent = '送っています…';
+    post('/post/partner/feedback', d).then(function(){ f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); })
+      .catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '送る'; });
+  });
+'''
+
+
+def build_feedback():
+    qs = ''
+    for i, (key, label, kind, opts) in enumerate(FEEDBACK, 1):
+        if kind in ('radio', 'check'):
+            t = 'radio' if kind == 'radio' else 'checkbox'
+            body = '<div class="opts">' + ''.join(f'<label class="opt-l"><input type="{t}" name="{key}" value="{o}"><span>{o}</span></label>' for o in opts) + '</div>'
+        elif kind == 'scale':
+            body = (f'<div class="scale"><span class="hint">{opts[0]}</span><div class="nums">'
+                    + ''.join(f'<label><input type="radio" name="{key}" value="{n}"><span>{n}</span></label>' for n in range(1, 6))
+                    + f'</div><span class="hint">{opts[1]}</span></div>')
+        else:
+            body = f'<textarea name="{key}" placeholder="なんでも。箇条書きでも大丈夫です"></textarea>'
+        qs += f'<div class="q" data-kind="{kind}" data-label="{label}"><p class="ql"><span class="qn">Q{i}</span>{label}</p>{body}</div>\n'
+    body = f"""<header class="top"><div class="wrap"><p class="eyebrow">FEEDBACK</p>
+<h1>リミーPost<br>使ってみた感想アンケート</h1>
+<p class="lead">選ぶだけ・5分ほどです。答えられるところだけで大丈夫。何度でも答えられるので、設定のあと・投稿が出たあと、それぞれ教えてください。</p></div></header>
+<main><div class="wrap">
+<form id="f" novalidate>
+<div class="row" id="nameRow"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="name"></div>
+<p class="refbox" id="who" hidden></p>
+{qs}
+<div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="go" type="submit" id="go">送る</button>
+<p class="msg" id="msg" role="alert"></p>
+</form>
+<div id="done" class="card" hidden><h2 style="margin-top:0">ありがとうございます</h2><p>感想を受け取りました。いただいた声で、マニュアルと仕組みを直していきます。</p><p class="hint">次の段階（投稿が出たあとなど）でも、同じページからまた答えられます。</p></div>
+</div></main>"""
+    script = '<script>\n(function(){' + COMMON_JS + FEEDBACK_JS + '})();\n</script>'
+    return page('感想アンケート｜リミーPost', 'リミーPost モニターの感想アンケート。', body, script, depth=4)
 
 
 def build_memo_only(src):
@@ -323,6 +402,7 @@ def main():
     pages = {
         f'post/partner/{PARTNER_SLUG}': build_partner(src),
         f'post/partner/{PARTNER_SLUG}/oboegaki': build_memo_only(src),
+        f'post/partner/{PARTNER_SLUG}/kansou': build_feedback(),
         'post/terms': build_terms(src),
         'post/apply': build_apply(src),
         'post/apply/thanks': build_thanks(),

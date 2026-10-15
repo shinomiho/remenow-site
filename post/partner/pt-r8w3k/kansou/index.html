@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>感想アンケート｜リミーPost</title>
+<meta name="description" content="リミーPost モニターの感想アンケート。">
+<link rel="icon" type="image/png" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8E7;--cream-2:#FFF1CC;--yellow:#FFC93C;--coral:#FF7A59;--ink:#1F2A44;--ink-soft:#4A5470;--mute:#7A8299;--white:#FFFFFF;--line:#F0DFAF;--err:#B3261E;
+--round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:16px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+a{color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{padding:36px 0 6px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--coral);margin:0}
+h1{font-size:25px;line-height:1.5;margin:6px 0 10px;font-weight:900}
+.lead{color:var(--ink-soft);margin:0 0 8px}
+main{padding:8px 0 56px}
+h2{font-size:18px;margin:30px 0 8px;font-weight:900;line-height:1.6}
+h3{font-size:16px;margin:20px 0 6px}
+p{margin:0 0 12px}
+ol,ul{margin:0 0 12px;padding-left:1.4em}
+li{margin:0 0 6px}
+.tbl{overflow-x:auto;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--white);font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--cream-2);font-weight:700}
+.card{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:20px 18px;margin:0 0 18px}
+.legal{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:6px 18px 10px;max-height:460px;overflow-y:auto;font-size:15px}
+.legal h2{font-size:16px;margin:20px 0 6px}
+.key{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.key li{background:var(--cream-2);border-radius:12px;padding:10px 12px;margin:0}
+.key b{color:var(--coral)}
+form .row{margin:0 0 16px}
+label.lb{display:block;font-weight:700;margin:0 0 6px}
+.req{font-size:11px;color:#fff;background:var(--coral);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.opt{font-size:11px;color:var(--mute);margin-left:6px}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--yellow);outline-offset:0}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+fieldset{border:2px dashed var(--line);border-radius:16px;padding:12px 14px 2px;margin:0 0 16px}
+legend{font-weight:900;padding:0 6px}
+.agree{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:14px;padding:14px}
+.agree input{margin-top:6px;width:20px;height:20px;accent-color:var(--coral);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:16px;cursor:pointer;box-shadow:0 4px 0 #D9573A}
+button.go:disabled{opacity:.5;cursor:default}
+.msg{margin:12px 0 0;color:var(--err);font-weight:700}
+.link{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.link code{flex:1 1 260px;background:var(--cream-2);border-radius:10px;padding:10px 12px;font-size:14px;word-break:break-all}
+.link button{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.price{font-size:15px}.price b{font-size:24px;font-weight:900}
+.q{background:var(--white);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}.ql{font-weight:700;margin:0 0 10px}.qn{display:inline-block;background:var(--yellow);border-radius:999px;font-size:12px;font-weight:900;padding:0 9px;margin-right:8px}.opts{display:grid;gap:8px}.opt-l{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:10px;padding:8px 12px;cursor:pointer}.opt-l input{width:18px;height:18px;accent-color:var(--coral);flex:none}.scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nums{display:flex;gap:6px}.nums label{cursor:pointer;position:relative}.nums input{position:absolute;opacity:0}.nums span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font-weight:900}.nums input:checked+span{background:var(--coral);border-color:var(--coral);color:#fff}.nums input:focus-visible+span{outline:3px solid var(--yellow)}
+.refbox{background:var(--cream-2);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700}
+footer{border-top:2px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--mute)}
+footer a{margin-right:12px}
+@media print{body{background:#fff;font-size:12px;line-height:1.7}.wrap{max-width:none;padding:0}header.top{padding:0 0 4px}h1{font-size:19px}h2{font-size:13.5px;margin:14px 0 4px;break-after:avoid}a{color:inherit;text-decoration:none}footer{display:none}table{min-width:0;font-size:11px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><p class="eyebrow">FEEDBACK</p>
+<h1>リミーPost<br>使ってみた感想アンケート</h1>
+<p class="lead">選ぶだけ・5分ほどです。答えられるところだけで大丈夫。何度でも答えられるので、設定のあと・投稿が出たあと、それぞれ教えてください。</p></div></header>
+<main><div class="wrap">
+<form id="f" novalidate>
+<div class="row" id="nameRow"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="name"></div>
+<p class="refbox" id="who" hidden></p>
+<div class="q" data-kind="radio" data-label="いま、どこまで進みましたか"><p class="ql"><span class="qn">Q1</span>いま、どこまで進みましたか</p><div class="opts"><label class="opt-l"><input type="radio" name="stage" value="設定の途中"><span>設定の途中</span></label><label class="opt-l"><input type="radio" name="stage" value="設定が終わった"><span>設定が終わった</span></label><label class="opt-l"><input type="radio" name="stage" value="1回目の質問に答えた"><span>1回目の質問に答えた</span></label><label class="opt-l"><input type="radio" name="stage" value="投稿がインスタに出た"><span>投稿がインスタに出た</span></label></div></div>
+<div class="q" data-kind="radio" data-label="最初の設定に、どれくらいかかりましたか"><p class="ql"><span class="qn">Q2</span>最初の設定に、どれくらいかかりましたか</p><div class="opts"><label class="opt-l"><input type="radio" name="time" value="30分以内"><span>30分以内</span></label><label class="opt-l"><input type="radio" name="time" value="30分〜1時間"><span>30分〜1時間</span></label><label class="opt-l"><input type="radio" name="time" value="1〜2時間"><span>1〜2時間</span></label><label class="opt-l"><input type="radio" name="time" value="2時間より長い"><span>2時間より長い</span></label><label class="opt-l"><input type="radio" name="time" value="まだ終わっていない"><span>まだ終わっていない</span></label></div></div>
+<div class="q" data-kind="check" data-label="設定で、止まったり迷ったりしたところ（いくつでも）"><p class="ql"><span class="qn">Q3</span>設定で、止まったり迷ったりしたところ（いくつでも）</p><div class="opts"><label class="opt-l"><input type="checkbox" name="stuck" value="Google にコピーする・許可する"><span>Google にコピーする・許可する</span></label><label class="opt-l"><input type="checkbox" name="stuck" value="AI（Gemini）の鍵を貼る"><span>AI（Gemini）の鍵を貼る</span></label><label class="opt-l"><input type="checkbox" name="stuck" value="インスタをビジネスアカウントにする"><span>インスタをビジネスアカウントにする</span></label><label class="opt-l"><input type="checkbox" name="stuck" value="Facebook ページをつくる・つなぐ"><span>Facebook ページをつくる・つなぐ</span></label><label class="opt-l"><input type="checkbox" name="stuck" value="Make の設定"><span>Make の設定</span></label><label class="opt-l"><input type="checkbox" name="stuck" value="デザインを選ぶ"><span>デザインを選ぶ</span></label><label class="opt-l"><input type="checkbox" name="stuck" value="とくになし"><span>とくになし</span></label></div></div>
+<div class="q" data-kind="scale" data-label="はじめかたのマニュアル（画面写真・動画）は分かりやすかったですか"><p class="ql"><span class="qn">Q4</span>はじめかたのマニュアル（画面写真・動画）は分かりやすかったですか</p><div class="scale"><span class="hint">分かりにくい</span><div class="nums"><label><input type="radio" name="manual" value="1"><span>1</span></label><label><input type="radio" name="manual" value="2"><span>2</span></label><label><input type="radio" name="manual" value="3"><span>3</span></label><label><input type="radio" name="manual" value="4"><span>4</span></label><label><input type="radio" name="manual" value="5"><span>5</span></label></div><span class="hint">とても分かりやすい</span></div></div>
+<div class="q" data-kind="radio" data-label="毎月の質問に答えるのは、どうでしたか"><p class="ql"><span class="qn">Q5</span>毎月の質問に答えるのは、どうでしたか</p><div class="opts"><label class="opt-l"><input type="radio" name="interview" value="話しやすかった"><span>話しやすかった</span></label><label class="opt-l"><input type="radio" name="interview" value="ふつう"><span>ふつう</span></label><label class="opt-l"><input type="radio" name="interview" value="答えにくかった"><span>答えにくかった</span></label><label class="opt-l"><input type="radio" name="interview" value="まだ答えていない"><span>まだ答えていない</span></label></div></div>
+<div class="q" data-kind="scale" data-label="できた投稿は「自分の言葉」らしいですか"><p class="ql"><span class="qn">Q6</span>できた投稿は「自分の言葉」らしいですか</p><div class="scale"><span class="hint">自分らしくない</span><div class="nums"><label><input type="radio" name="words" value="1"><span>1</span></label><label><input type="radio" name="words" value="2"><span>2</span></label><label><input type="radio" name="words" value="3"><span>3</span></label><label><input type="radio" name="words" value="4"><span>4</span></label><label><input type="radio" name="words" value="5"><span>5</span></label></div><span class="hint">とても自分らしい</span></div></div>
+<div class="q" data-kind="scale" data-label="デザイン（見た目）の満足度"><p class="ql"><span class="qn">Q7</span>デザイン（見た目）の満足度</p><div class="scale"><span class="hint">いまひとつ</span><div class="nums"><label><input type="radio" name="design" value="1"><span>1</span></label><label><input type="radio" name="design" value="2"><span>2</span></label><label><input type="radio" name="design" value="3"><span>3</span></label><label><input type="radio" name="design" value="4"><span>4</span></label><label><input type="radio" name="design" value="5"><span>5</span></label></div><span class="hint">とても満足</span></div></div>
+<div class="q" data-kind="radio" data-label="初期 19,800円＋月 4,980円（税込）は、どう感じますか"><p class="ql"><span class="qn">Q8</span>初期 19,800円＋月 4,980円（税込）は、どう感じますか</p><div class="opts"><label class="opt-l"><input type="radio" name="price" value="安い"><span>安い</span></label><label class="opt-l"><input type="radio" name="price" value="ちょうどいい"><span>ちょうどいい</span></label><label class="opt-l"><input type="radio" name="price" value="少し高い"><span>少し高い</span></label><label class="opt-l"><input type="radio" name="price" value="高い"><span>高い</span></label></div></div>
+<div class="q" data-kind="scale" data-label="知り合いにすすめたいですか"><p class="ql"><span class="qn">Q9</span>知り合いにすすめたいですか</p><div class="scale"><span class="hint">すすめない</span><div class="nums"><label><input type="radio" name="recommend" value="1"><span>1</span></label><label><input type="radio" name="recommend" value="2"><span>2</span></label><label><input type="radio" name="recommend" value="3"><span>3</span></label><label><input type="radio" name="recommend" value="4"><span>4</span></label><label><input type="radio" name="recommend" value="5"><span>5</span></label></div><span class="hint">ぜひすすめたい</span></div></div>
+<div class="q" data-kind="check" data-label="すすめるとしたら、どんな人に（いくつでも）"><p class="ql"><span class="qn">Q10</span>すすめるとしたら、どんな人に（いくつでも）</p><div class="opts"><label class="opt-l"><input type="checkbox" name="who" value="個人事業主・ひとり社長"><span>個人事業主・ひとり社長</span></label><label class="opt-l"><input type="checkbox" name="who" value="サロン・美容"><span>サロン・美容</span></label><label class="opt-l"><input type="checkbox" name="who" value="講師・コーチ・コンサル"><span>講師・コーチ・コンサル</span></label><label class="opt-l"><input type="checkbox" name="who" value="お店（飲食・小売）"><span>お店（飲食・小売）</span></label><label class="opt-l"><input type="checkbox" name="who" value="士業・専門職"><span>士業・専門職</span></label><label class="opt-l"><input type="checkbox" name="who" value="その他"><span>その他</span></label></div></div>
+<div class="q" data-kind="radio" data-label="この感想を、紹介（サイト・SNS）に使ってもよいですか"><p class="ql"><span class="qn">Q11</span>この感想を、紹介（サイト・SNS）に使ってもよいですか</p><div class="opts"><label class="opt-l"><input type="radio" name="quote" value="お名前つきでよい"><span>お名前つきでよい</span></label><label class="opt-l"><input type="radio" name="quote" value="お名前なし（匿名）ならよい"><span>お名前なし（匿名）ならよい</span></label><label class="opt-l"><input type="radio" name="quote" value="使わないでほしい"><span>使わないでほしい</span></label></div></div>
+<div class="q" data-kind="text" data-label="自由にどうぞ（よかったこと・分かりにくかったこと・ほしい機能など）"><p class="ql"><span class="qn">Q12</span>自由にどうぞ（よかったこと・分かりにくかったこと・ほしい機能など）</p><textarea name="free" placeholder="なんでも。箇条書きでも大丈夫です"></textarea></div>
+
+<div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="go" type="submit" id="go">送る</button>
+<p class="msg" id="msg" role="alert"></p>
+</form>
+<div id="done" class="card" hidden><h2 style="margin-top:0">ありがとうございます</h2><p>感想を受け取りました。いただいた声で、マニュアルと仕組みを直していきます。</p><p class="hint">次の段階（投稿が出たあとなど）でも、同じページからまた答えられます。</p></div>
+</div></main>
+<footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">株式会社リミー</a>（代表取締役 四戸美穂）</p>
+<p><a href="../../../../post/">リミーPost</a><a href="../../../../post/terms/">ご利用規約</a><a href="../../../../privacy.html">プライバシーポリシー</a></p></div></footer>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var API = q.get("api") || "https://shinomiho-line.remeops.workers.dev";
+  function esc(x){ return String(x).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+  function post(path, d){
+    return fetch(API + path, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d) })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || '送信できませんでした'); return j; }); });
+  }
+
+  var code = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (code) {
+    fetch(API + '/post/ref?code=' + encodeURIComponent(code)).then(function(r){ return r.json(); }).then(function(j){
+      if (j.ok) { var w = document.getElementById('who'); w.textContent = j.name + ' さんの回答として送ります'; w.hidden = false; document.getElementById('nameRow').hidden = true; }
+      else code = '';
+    }).catch(function(){});
+  }
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); msg.textContent = '';
+    var answers = [].map.call(document.querySelectorAll('.q'), function(el){
+      var kind = el.dataset.kind, v;
+      if (kind === 'text') v = el.querySelector('textarea').value.trim();
+      else v = [].map.call(el.querySelectorAll('input:checked'), function(i){ return i.value; }).join('、');
+      if (kind === 'scale' && v) v = v + ' / 5';
+      return [el.dataset.label, v];
+    });
+    var d = { code: code, name: document.getElementById('name').value.trim(), answers: answers, website: document.getElementById('website').value };
+    if (!code && !d.name) { msg.textContent = '「お名前」を入力してください。'; return; }
+    if (!answers.some(function(a){ return a[1]; })) { msg.textContent = '1つ以上答えてください。'; return; }
+    go.disabled = true; go.textContent = '送っています…';
+    post('/post/partner/feedback', d).then(function(){ f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); })
+      .catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '送る'; });
+  });
+})();
+</script>
+</body>
+</html>
