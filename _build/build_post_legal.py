@@ -132,12 +132,13 @@ def build_partner(src):
     memo = md_to_html(section(src, '第1部'))
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">PARTNER</p>
 <h1>リミーPost<br>販売パートナー（モニター）の覚書</h1>
-<p class="lead">モニターとして無料で使ってみて、知り合いや交流会などで紹介・販売していただくときの約束ごとです。下の覚書を読んで、同意のうえご登録ください。</p></div></header>
+<p class="lead">モニターとして無料で使い、使い方がわかったら知り合いや交流会などで紹介・販売していただくときの約束ごとです。下の覚書を読んで、同意のうえご登録ください。</p></div></header>
 <main><div class="wrap">
 <div id="formbox">
 <div class="card">
 <p class="eyebrow" style="margin:0 0 8px">POINT</p>
 <ul class="key">
+<li>使い方がわかったら、<b>登録から2週間以内</b>を目安に紹介を始めてください</li>
 <li>モニター中は、初期登録費用・月額とも<b>無料</b>（通常は初期 19,800円＋月 4,980円・税込）。感想はアンケートで教えてください</li>
 <li>無料期間が終わって続けるときは、<b>月 4,980円</b>から（初期費用はかかりません）</li>
 <li>お客さまの申込は<b>あなた専用の紹介リンク</b>から。ご契約と代金の受け取りはリミー</li>
@@ -201,7 +202,7 @@ def build_partner(src):
 <li>ご自身のリミーPost を設定する（<a href="../../guide/">はじめかたのマニュアル</a>）。モニター中は無料です</li>
 <li>紹介する前に、<a href="manual/">販売パートナーマニュアル</a>を読む（紹介文の例・お客さま対応の流れ）</li>
 <li>設定のあと・投稿が出たあとに、<a id="fbLink" href="kansou/">感想アンケート</a>に答える（選ぶだけ・5分）</li>
-<li>使ってみたら、営業用 LP で、知り合いや交流会などで紹介する</li>
+<li>使い方がわかったら、営業用 LP で、知り合いや交流会などで紹介を始める（登録から2週間以内が目安）</li>
 </ol>
 </div>
 </div></main>'''
