@@ -132,7 +132,7 @@ def build_partner(src):
     memo = md_to_html(section(src, '第1部'))
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">PARTNER</p>
 <h1>リミーPost<br>販売パートナー（モニター）の覚書</h1>
-<p class="lead">モニターとして無料で使い、気に入ったら紹介・販売していただくときの約束ごとです。下の覚書を読んで、同意のうえご登録ください。</p></div></header>
+<p class="lead">モニターとして無料で使ってみて、知り合いや交流会などで紹介・販売していただくときの約束ごとです。下の覚書を読んで、同意のうえご登録ください。</p></div></header>
 <main><div class="wrap">
 <div id="formbox">
 <div class="card">
@@ -201,7 +201,7 @@ def build_partner(src):
 <li>ご自身のリミーPost を設定する（<a href="../../guide/">はじめかたのマニュアル</a>）。モニター中は無料です</li>
 <li>紹介する前に、<a href="manual/">販売パートナーマニュアル</a>を読む（紹介文の例・お客さま対応の流れ）</li>
 <li>設定のあと・投稿が出たあとに、<a id="fbLink" href="kansou/">感想アンケート</a>に答える（選ぶだけ・5分）</li>
-<li>気に入ったら、紹介リンクで知り合いやお客さまに紹介する</li>
+<li>使ってみたら、営業用 LP で、知り合いや交流会などで紹介する</li>
 </ol>
 </div>
 </div></main>'''
@@ -392,7 +392,7 @@ def build_manual():
 <span class="badges"><span class="badge"><i>✎</i>リミーPost</span><span class="ptag">販売パートナー専用</span></span>
 <h1>販売パートナー<br>マニュアル</h1>
 <p><span class="mk">紹介して、設定をお手伝いするだけ。</span></p>
-<p class="lead">紹介のしかた（そのまま使える紹介文つき）、お客さま対応の流れ、つまずきやすいところと答え方をまとめました。迷ったら、このページに戻ってきてください。</p>
+<p class="lead">紹介のしかた（そのまま使える紹介文つき）、お客さま対応の流れ、つまずきやすいところ、よくある質問（Q&A）をまとめました。迷ったら、このページに戻ってきてください。</p>
 </header>
 <nav class="toc" aria-label="もくじ"><b>もくじ</b>{toc}</nav>
 {cards}
