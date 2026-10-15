@@ -81,6 +81,7 @@ button.go:disabled{opacity:.5;cursor:default}
 .link button{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
 .price{font-size:15px}.price b{font-size:24px;font-weight:900}
 .q{background:var(--white);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}.ql{font-weight:700;margin:0 0 10px}.qn{display:inline-block;background:var(--yellow);border-radius:999px;font-size:12px;font-weight:900;padding:0 9px;margin-right:8px}.opts{display:grid;gap:8px}.opt-l{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:10px;padding:8px 12px;cursor:pointer}.opt-l input{width:18px;height:18px;accent-color:var(--coral);flex:none}.scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nums{display:flex;gap:6px}.nums label{cursor:pointer;position:relative}.nums input{position:absolute;opacity:0}.nums span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font-weight:900}.nums input:checked+span{background:var(--coral);border-color:var(--coral);color:#fff}.nums input:focus-visible+span{outline:3px solid var(--yellow)}
+.manual h2{border-left:6px solid var(--yellow);padding-left:10px}.quote{background:var(--white);border:2px dashed var(--coral);border-radius:14px;padding:12px 14px}
 .refbox{background:var(--cream-2);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700}
 footer{border-top:2px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--mute)}
 footer a{margin-right:12px}
@@ -188,7 +189,7 @@ def build_partner(src):
 
 <div id="done" class="card" hidden>
 <h2 style="margin-top:0">ご登録ありがとうございます</h2>
-<p>覚書の控え（PDF）・申込書の控え・営業用の LP・お客さまの申込書・感想アンケートを、<b>1通のメールにまとめて</b>お送りしました（届いていなければ迷惑メールもご確認ください）。</p>
+<p>覚書の控え（PDF）・申込書の控え・営業用の LP・お客さまの申込書・感想アンケート・販売パートナーマニュアルを、<b>1通のメールにまとめて</b>お送りしました（届いていなければ迷惑メールもご確認ください）。</p>
 <h3>営業に使う LP（あなた専用）</h3>
 <div class="link"><code id="lp"></code><button type="button" class="cpy" data-t="lp">コピー</button></div>
 <p class="hint">お客さまにはこのリンクを。開くと「あなたからのご紹介」と料金が出て、申込ボタンがあなた専用の申込書につながります。</p>
@@ -198,6 +199,7 @@ def build_partner(src):
 <h3>次にやること</h3>
 <ol>
 <li>ご自身のリミーPost を設定する（<a href="../../guide/">はじめかたのマニュアル</a>）。モニター中は無料です</li>
+<li>紹介する前に、<a href="manual/">販売パートナーマニュアル</a>を読む（紹介文の例・お客さま対応の流れ）</li>
 <li>設定のあと・投稿が出たあとに、<a id="fbLink" href="kansou/">感想アンケート</a>に答える（選ぶだけ・5分）</li>
 <li>気に入ったら、紹介リンクで知り合いやお客さまに紹介する</li>
 </ol>
@@ -327,6 +329,21 @@ def build_feedback(questions=None, title='リミーPost<br>使ってみた感想
     return page('アンケート｜リミーPost', 'リミーPost のアンケート。', body, script, depth=depth)
 
 
+MANUAL_SRC = os.path.expanduser('~/remenow-docs/limee-post/07_販売パートナーマニュアル.md')
+
+
+def build_manual():
+    """販売パートナーマニュアル（2026-10-15）。原本は limee-post/07。登録メールにリンクが入る。"""
+    md = section(open(MANUAL_SRC, encoding='utf-8').read(), '本文')
+    body_html = md_to_html(md).replace('<p>&gt; ', '<p class="quote">')
+    body = f"""<header class="top"><div class="wrap"><p class="eyebrow">PARTNER MANUAL</p>
+<h1>リミーPost<br>販売パートナーマニュアル</h1>
+<p class="lead">紹介のしかた、お客さま対応の流れ、つまずきやすいところと答え方をまとめました。迷ったらここを見てください。</p></div></header>
+<main><div class="wrap manual">{body_html}
+<p class="hint" style="margin-top:24px">覚書の全文：<a href="../">販売パートナー（モニター）の覚書</a>　はじめかた：<a href="../../../guide/">はじめかたのマニュアル</a></p></div></main>"""
+    return page('販売パートナーマニュアル｜リミーPost', 'リミーPost 販売パートナーマニュアル。', body, depth=4)
+
+
 def build_memo_only(src):
     memo = md_to_html(section(src, '第1部'))
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">MEMORANDUM ／ {PARTNER_VERSION} 版</p>
@@ -429,6 +446,7 @@ def main():
         f'post/partner/{PARTNER_SLUG}': build_partner(src),
         f'post/partner/{PARTNER_SLUG}/oboegaki': build_memo_only(src),
         f'post/partner/{PARTNER_SLUG}/kansou': build_feedback(),
+        f'post/partner/{PARTNER_SLUG}/manual': build_manual(),
         'post/kansou': build_feedback(CUSTOMER_SURVEY, 'リミーPost<br>使い心地のアンケート', '選ぶだけ・3分ほどです。答えられるところだけで大丈夫です。いただいた声で、マニュアルと仕組みを直していきます。', '/post/feedback', 2),
         'post/terms': build_terms(src),
         'post/apply': build_apply(src),
