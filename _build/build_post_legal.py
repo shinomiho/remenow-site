@@ -246,8 +246,30 @@ FEEDBACK = [
     ('free', '自由にどうぞ（よかったこと・分かりにくかったこと・ほしい機能など）', 'text', []),
 ]
 
+# お客さまアンケート（2026-10-15 社長「顧客にも不定期で。リミーから一斉配信」）。/admin/post のボタンで、支払い中の全員に ?a=受付番号 つきで届く
+CUSTOMER_SURVEY = [
+    ('since', 'リミーPost を使い始めて、どれくらいですか', 'radio', ['1か月未満', '1〜3か月', '3〜6か月', '6か月以上']),
+    ('interview', '毎月の質問に答えるのは、どうですか', 'radio', ['話しやすい', 'ふつう', '答えにくい', '答えていない月がある']),
+    ('words', '投稿は「自分の言葉」らしいですか', 'scale', ['自分らしくない', 'とても自分らしい']),
+    ('design', 'デザイン（見た目）の満足度', 'scale', ['いまひとつ', 'とても満足']),
+    ('effect', 'インスタで変わったこと（いくつでも）', 'check', ['いいね・保存が増えた', 'フォロワーが増えた', '問い合わせ・申込・来店につながった', '投稿が続くようになった', 'まだ分からない', 'とくに変わらない']),
+    ('effort', '投稿にかける手間は、どうなりましたか', 'radio', ['とても減った', '少し減った', '変わらない', '増えた']),
+    ('price', '月 4,980円（税込）は、どう感じますか', 'radio', ['安い', 'ちょうどいい', '少し高い', '高い']),
+    ('cancel', 'やめようと思ったことはありますか', 'radio', ['ない', '少しある', 'ある']),
+    ('recommend', '知り合いにすすめたいですか', 'scale', ['すすめない', 'ぜひすすめたい']),
+    ('quote', 'この感想を、紹介（サイト・SNS）に使ってもよいですか', 'radio', ['お名前つきでよい', 'お名前なし（匿名）ならよい', '使わないでほしい']),
+    ('free', '自由にどうぞ（よかったこと・困っていること・ほしい機能など）', 'text', []),
+]
+
 FEEDBACK_JS = '''
   var code = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  var app = (q.get('a') || '').replace(/[^a-z0-9-]/gi, '');
+  if (app) {
+    fetch(API + '/post/who?a=' + encodeURIComponent(app)).then(function(r){ return r.json(); }).then(function(j){
+      if (j.ok) { var w = document.getElementById('who'); w.textContent = j.name + ' さまの回答として送ります'; w.hidden = false; document.getElementById('nameRow').hidden = true; }
+      else app = '';
+    }).catch(function(){});
+  }
   if (code) {
     fetch(API + '/post/ref?code=' + encodeURIComponent(code)).then(function(r){ return r.json(); }).then(function(j){
       if (j.ok) { var w = document.getElementById('who'); w.textContent = j.name + ' さんの回答として送ります'; w.hidden = false; document.getElementById('nameRow').hidden = true; }
@@ -264,19 +286,19 @@ FEEDBACK_JS = '''
       if (kind === 'scale' && v) v = v + ' / 5';
       return [el.dataset.label, v];
     });
-    var d = { code: code, name: document.getElementById('name').value.trim(), answers: answers, website: document.getElementById('website').value };
-    if (!code && !d.name) { msg.textContent = '「お名前」を入力してください。'; return; }
+    var d = { code: code, app: app, name: document.getElementById('name').value.trim(), answers: answers, website: document.getElementById('website').value };
+    if (!code && !app && !d.name) { msg.textContent = '「お名前」を入力してください。'; return; }
     if (!answers.some(function(a){ return a[1]; })) { msg.textContent = '1つ以上答えてください。'; return; }
     go.disabled = true; go.textContent = '送っています…';
-    post('/post/partner/feedback', d).then(function(){ f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); })
+    post(PATH, d).then(function(){ f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); })
       .catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '送る'; });
   });
 '''
 
 
-def build_feedback():
+def build_feedback(questions=None, title='リミーPost<br>使ってみた感想アンケート', lead='選ぶだけ・5分ほどです。答えられるところだけで大丈夫。何度でも答えられるので、設定のあと・投稿が出たあと、それぞれ教えてください。', path='/post/partner/feedback', depth=4):
     qs = ''
-    for i, (key, label, kind, opts) in enumerate(FEEDBACK, 1):
+    for i, (key, label, kind, opts) in enumerate(questions or FEEDBACK, 1):
         if kind in ('radio', 'check'):
             t = 'radio' if kind == 'radio' else 'checkbox'
             body = '<div class="opts">' + ''.join(f'<label class="opt-l"><input type="{t}" name="{key}" value="{o}"><span>{o}</span></label>' for o in opts) + '</div>'
@@ -288,8 +310,8 @@ def build_feedback():
             body = f'<textarea name="{key}" placeholder="なんでも。箇条書きでも大丈夫です"></textarea>'
         qs += f'<div class="q" data-kind="{kind}" data-label="{label}"><p class="ql"><span class="qn">Q{i}</span>{label}</p>{body}</div>\n'
     body = f"""<header class="top"><div class="wrap"><p class="eyebrow">FEEDBACK</p>
-<h1>リミーPost<br>使ってみた感想アンケート</h1>
-<p class="lead">選ぶだけ・5分ほどです。答えられるところだけで大丈夫。何度でも答えられるので、設定のあと・投稿が出たあと、それぞれ教えてください。</p></div></header>
+<h1>{title}</h1>
+<p class="lead">{lead}</p></div></header>
 <main><div class="wrap">
 <form id="f" novalidate>
 <div class="row" id="nameRow"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="name"></div>
@@ -301,8 +323,8 @@ def build_feedback():
 </form>
 <div id="done" class="card" hidden><h2 style="margin-top:0">ありがとうございます</h2><p>感想を受け取りました。いただいた声で、マニュアルと仕組みを直していきます。</p><p class="hint">次の段階（投稿が出たあとなど）でも、同じページからまた答えられます。</p></div>
 </div></main>"""
-    script = '<script>\n(function(){' + COMMON_JS + FEEDBACK_JS + '})();\n</script>'
-    return page('感想アンケート｜リミーPost', 'リミーPost モニターの感想アンケート。', body, script, depth=4)
+    script = '<script>\n(function(){' + COMMON_JS + f'  var PATH = "{path}";' + FEEDBACK_JS + '})();\n</script>'
+    return page('アンケート｜リミーPost', 'リミーPost のアンケート。', body, script, depth=depth)
 
 
 def build_memo_only(src):
@@ -407,6 +429,7 @@ def main():
         f'post/partner/{PARTNER_SLUG}': build_partner(src),
         f'post/partner/{PARTNER_SLUG}/oboegaki': build_memo_only(src),
         f'post/partner/{PARTNER_SLUG}/kansou': build_feedback(),
+        'post/kansou': build_feedback(CUSTOMER_SURVEY, 'リミーPost<br>使い心地のアンケート', '選ぶだけ・3分ほどです。答えられるところだけで大丈夫です。いただいた声で、マニュアルと仕組みを直していきます。', '/post/feedback', 2),
         'post/terms': build_terms(src),
         'post/apply': build_apply(src),
         'post/apply/thanks': build_thanks(),

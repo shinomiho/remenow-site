@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
-<title>感想アンケート｜リミーPost</title>
-<meta name="description" content="リミーPost モニターの感想アンケート。">
+<title>アンケート｜リミーPost</title>
+<meta name="description" content="リミーPost のアンケート。">
 <link rel="icon" type="image/png" href="../../../../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,8 +106,15 @@ footer a{margin-right:12px}
     return fetch(API + path, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d) })
       .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || '送信できませんでした'); return j; }); });
   }
-
+  var PATH = "/post/partner/feedback";
   var code = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  var app = (q.get('a') || '').replace(/[^a-z0-9-]/gi, '');
+  if (app) {
+    fetch(API + '/post/who?a=' + encodeURIComponent(app)).then(function(r){ return r.json(); }).then(function(j){
+      if (j.ok) { var w = document.getElementById('who'); w.textContent = j.name + ' さまの回答として送ります'; w.hidden = false; document.getElementById('nameRow').hidden = true; }
+      else app = '';
+    }).catch(function(){});
+  }
   if (code) {
     fetch(API + '/post/ref?code=' + encodeURIComponent(code)).then(function(r){ return r.json(); }).then(function(j){
       if (j.ok) { var w = document.getElementById('who'); w.textContent = j.name + ' さんの回答として送ります'; w.hidden = false; document.getElementById('nameRow').hidden = true; }
@@ -124,11 +131,11 @@ footer a{margin-right:12px}
       if (kind === 'scale' && v) v = v + ' / 5';
       return [el.dataset.label, v];
     });
-    var d = { code: code, name: document.getElementById('name').value.trim(), answers: answers, website: document.getElementById('website').value };
-    if (!code && !d.name) { msg.textContent = '「お名前」を入力してください。'; return; }
+    var d = { code: code, app: app, name: document.getElementById('name').value.trim(), answers: answers, website: document.getElementById('website').value };
+    if (!code && !app && !d.name) { msg.textContent = '「お名前」を入力してください。'; return; }
     if (!answers.some(function(a){ return a[1]; })) { msg.textContent = '1つ以上答えてください。'; return; }
     go.disabled = true; go.textContent = '送っています…';
-    post('/post/partner/feedback', d).then(function(){ f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); })
+    post(PATH, d).then(function(){ f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0); })
       .catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '送る'; });
   });
 })();
