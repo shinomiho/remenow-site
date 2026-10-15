@@ -200,7 +200,7 @@ def build_partner(src):
 <h3>次にやること</h3>
 <ol>
 <li>ご自身のリミーPost を設定する（<a href="../../guide/">はじめかたのマニュアル</a>）。モニター中は無料です</li>
-<li>紹介する前に、<a href="manual/">販売パートナーマニュアル</a>を読む（紹介文の例・お客さま対応の流れ）</li>
+<li>紹介する前に、<a id="manLink" href="manual/">販売パートナーマニュアル</a>を読む（紹介文の例・お客さま対応の流れ）</li>
 <li>設定のあと・投稿が出たあとに、<a id="fbLink" href="kansou/">感想アンケート</a>に答える（選ぶだけ・5分）</li>
 <li>使い方がわかったら、営業用 LP で、知り合いや交流会などで紹介を始める（登録から2週間以内が目安）</li>
 </ol>
@@ -219,7 +219,7 @@ def build_partner(src):
     if (!d.agree) { msg.textContent = '覚書への同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = '送信しています…';
     post('/post/partner/join', d).then(function(j){
-      document.getElementById('ref').textContent = j.link; document.getElementById('lp').textContent = j.lp || ''; if (j.feedback) document.getElementById('fbLink').href = j.feedback;
+      document.getElementById('ref').textContent = j.link; document.getElementById('lp').textContent = j.lp || ''; if (j.feedback) document.getElementById('fbLink').href = j.feedback; document.getElementById('manLink').href = 'manual/?c=' + j.code;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '同意して登録する'; });
   });
@@ -376,6 +376,8 @@ def build_manual():
     import re as _re
     md = section(open(MANUAL_SRC, encoding='utf-8').read(), '本文')
     html_ = md_to_html(md).replace('<p>&gt; ', '<p class="say"><b>紹介文の例</b><br>')
+    LINKS = {'lp': 'https://remenow.tokyo/post/', 'apply': 'https://remenow.tokyo/post/apply/', 'kansou': '../kansou/', 'guide': '../../../guide/', 'memo': '../'}
+    html_ = _re.sub(r'\[\[(\w+):(.*?)\]\]', lambda m: f'<a class="ulink" data-k="{m.group(1)}" href="{LINKS[m.group(1)]}" target="_blank" rel="noopener">{m.group(2)}</a>', html_)
     parts = _re.split(r'<h2>(.*?)</h2>', html_)[1:]
     chapters = list(zip(parts[0::2], parts[1::2]))
     toc = ''.join(f'<a href="#c{i}"><em>{i}</em>{t}</a>' for i, (t, _) in enumerate(chapters, 1))
@@ -398,7 +400,21 @@ def build_manual():
 <nav class="toc" aria-label="もくじ"><b>もくじ</b>{toc}</nav>
 {cards}
 <p class="lead" style="font-size:14px">覚書の全文：<a href="../">販売パートナー（モニター）の覚書</a>　自分とお客さまの設定：<a href="../../../guide/">はじめかたのマニュアル</a></p>
-</div></body></html>"""
+</div>
+<script>
+/* 登録メールのリンク（?c=パートナー番号）で開いたときだけ、③④⑤ を本人専用の URL にする */
+(function(){{
+  var c = (new URLSearchParams(location.search).get('c') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!c) return;
+  fetch('https://shinomiho-line.remeops.workers.dev/post/ref?code=' + encodeURIComponent(c)).then(function(r){{ return r.json(); }}).then(function(j){{
+    if (!j.ok) return;
+    var U = {{lp: 'https://remenow.tokyo/post/?ref=' + c, apply: 'https://remenow.tokyo/post/apply/?ref=' + c, kansou: '../kansou/?c=' + c}};
+    document.querySelectorAll('a.ulink').forEach(function(a){{ if (U[a.dataset.k]) {{ a.href = U[a.dataset.k]; a.insertAdjacentHTML('afterend', '<br><small style="color:var(--ink-soft);word-break:break-all">' + a.href + '</small>'); }} }});
+    var t = document.querySelector('.ptag'); if (t) t.textContent = j.name + ' さん専用';
+  }}).catch(function(){{}});
+}})();
+</script>
+</body></html>"""
 
 
 def build_memo_only(src):

@@ -160,7 +160,7 @@ footer a{margin-right:12px}
 <h3>次にやること</h3>
 <ol>
 <li>ご自身のリミーPost を設定する（<a href="../../guide/">はじめかたのマニュアル</a>）。モニター中は無料です</li>
-<li>紹介する前に、<a href="manual/">販売パートナーマニュアル</a>を読む（紹介文の例・お客さま対応の流れ）</li>
+<li>紹介する前に、<a id="manLink" href="manual/">販売パートナーマニュアル</a>を読む（紹介文の例・お客さま対応の流れ）</li>
 <li>設定のあと・投稿が出たあとに、<a id="fbLink" href="kansou/">感想アンケート</a>に答える（選ぶだけ・5分）</li>
 <li>使い方がわかったら、営業用 LP で、知り合いや交流会などで紹介を始める（登録から2週間以内が目安）</li>
 </ol>
@@ -189,7 +189,7 @@ footer a{margin-right:12px}
     if (!d.agree) { msg.textContent = '覚書への同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = '送信しています…';
     post('/post/partner/join', d).then(function(j){
-      document.getElementById('ref').textContent = j.link; document.getElementById('lp').textContent = j.lp || ''; if (j.feedback) document.getElementById('fbLink').href = j.feedback;
+      document.getElementById('ref').textContent = j.link; document.getElementById('lp').textContent = j.lp || ''; if (j.feedback) document.getElementById('fbLink').href = j.feedback; document.getElementById('manLink').href = 'manual/?c=' + j.code;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '同意して登録する'; });
   });
