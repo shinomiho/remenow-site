@@ -148,10 +148,13 @@ footer a{margin-right:12px}
 
 <div id="done" class="card" hidden>
 <h2 style="margin-top:0">ご登録ありがとうございます</h2>
-<p>覚書の控え（PDF）と紹介リンクを、メールでお送りしました（届いていなければ迷惑メールもご確認ください）。</p>
-<h3>あなた専用の紹介リンク</h3>
-<div class="link"><code id="ref"></code><button type="button" id="copy">コピー</button></div>
-<p class="hint">このリンクから申し込んだお客さまが、最初のお支払いを済ませると報酬の対象になります。</p>
+<p>覚書の控え（PDF）・申込書の控え・営業用の LP・お客さまの申込書・感想アンケートを、<b>1通のメールにまとめて</b>お送りしました（届いていなければ迷惑メールもご確認ください）。</p>
+<h3>営業に使う LP（あなた専用）</h3>
+<div class="link"><code id="lp"></code><button type="button" class="cpy" data-t="lp">コピー</button></div>
+<p class="hint">お客さまにはこのリンクを。開くと「あなたからのご紹介」と料金が出て、申込ボタンがあなた専用の申込書につながります。</p>
+<h3>お客さまの申込書（あなた専用）</h3>
+<div class="link"><code id="ref"></code><button type="button" class="cpy" data-t="ref">コピー</button></div>
+<p class="hint">このどちらかから申し込んだお客さまが、最初のお支払いを済ませると報酬の対象になります。</p>
 <h3>次にやること</h3>
 <ol>
 <li>ご自身のリミーPost を設定する（<a href="../../guide/">はじめかたのマニュアル</a>）。モニター中は無料です</li>
@@ -183,14 +186,14 @@ footer a{margin-right:12px}
     if (!d.agree) { msg.textContent = '覚書への同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = '送信しています…';
     post('/post/partner/join', d).then(function(j){
-      document.getElementById('ref').textContent = j.link; if (j.feedback) document.getElementById('fbLink').href = j.feedback;
+      document.getElementById('ref').textContent = j.link; document.getElementById('lp').textContent = j.lp || ''; if (j.feedback) document.getElementById('fbLink').href = j.feedback;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '同意して登録する'; });
   });
-  document.getElementById('copy').addEventListener('click', function(){
-    var t = document.getElementById('ref').textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ document.getElementById('copy').textContent = 'コピーしました'; }, function(){});
-  });
+  document.querySelectorAll('.cpy').forEach(function(b){ b.addEventListener('click', function(){
+    var t = document.getElementById(b.dataset.t).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = 'コピーしました'; }, function(){});
+  }); });
 })();
 </script>
 </body>

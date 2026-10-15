@@ -154,7 +154,7 @@ footer{padding-block:28px 50px;color:var(--ink-soft);font-size:13px;text-align:c
       <img src="img/H-cover.jpg" alt="" width="540" height="675">
     </div>
     <a class="cta" href="#start">モニターについて相談する</a>
-    <p class="cta-note">いまはモニターを募集しています</p>
+    <p class="cta-note" data-ref-note>いまはモニターを募集しています</p>
   </div>
 </header>
 
@@ -275,7 +275,7 @@ footer{padding-block:28px 50px;color:var(--ink-soft);font-size:13px;text-align:c
       <details><summary>出したくない投稿は止められますか？</summary><p>はい。投稿ができた時点でメールでお知らせするので、出したくない回だけ止められます。</p></details>
       <details><summary>パソコンが苦手でもできますか？</summary><p>最初の設定は、画面写真と動画つきのマニュアルのとおりに進めるだけです。機械が苦手な方でも進められるように作っています。</p></details>
       <details><summary>動画（リール）には対応していますか？</summary><p>いまは画像のカルーセルで提供しています（理由は<a href="#why">こちら</a>）。動画のプランは準備中です。</p></details>
-      <details><summary>費用はかかりますか？</summary><p>サービスの料金は、モニター期間のあとにご案内します。仕組みを動かす Google・Make などは、この使い方なら無料の範囲でおさまる見込みです。</p></details>
+      <details><summary>費用はかかりますか？</summary><p data-ref-fee>サービスの料金は、モニター期間のあとにご案内します。仕組みを動かす Google・Make などは、この使い方なら無料の範囲でおさまる見込みです。</p></details>
     </div>
   </div>
 </section>
@@ -283,11 +283,29 @@ footer{padding-block:28px 50px;color:var(--ink-soft);font-size:13px;text-align:c
 <section class="last">
   <div class="wrap">
     <h2 class="h2">あなたの言葉を、<br>毎週、届けよう。</h2>
-    <p class="lead" style="color:var(--ink)">いまはモニターを募集しています。気になったら、気軽にご相談ください。</p>
+    <p class="lead" style="color:var(--ink)" data-ref-last>いまはモニターを募集しています。気になったら、気軽にご相談ください。</p>
     <a class="cta" href="../contact.html">モニターについて相談する</a>
   </div>
 </section>
 
 <footer>リミーPost ／ 株式会社リミー</footer>
+<script>
+/* 販売パートナーの紹介リンク（/post/?ref=コード）で開いたときだけ、申込ボタンと料金を出す（2026-10-15）。
+   コードは申込ページでも使えるように残す。ふつうに開いた人には今までどおりモニター募集のまま */
+(function(){
+  var ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  try { if (ref) localStorage.setItem('rpRef', ref); } catch (_) {}
+  if (!ref) return;
+  fetch('https://shinomiho-line.remeops.workers.dev/post/ref?code=' + encodeURIComponent(ref)).then(function(r){ return r.json(); }).then(function(j){
+    if (!j.ok) return;
+    var url = 'apply/?ref=' + ref;
+    document.querySelectorAll('a.cta').forEach(function(a){ a.href = url; a.textContent = '申し込む'; });
+    var fee = '初期登録費用 19,800円＋月額 4,980円（いずれも税込）';
+    var n = document.querySelector('[data-ref-note]'); if (n) n.textContent = j.name + ' さんからのご紹介です。' + fee;
+    var f = document.querySelector('[data-ref-fee]'); if (f) f.textContent = 'リミーPost の料金は、' + fee + 'です。月額はいつでも解約できます。仕組みを動かす Google・Make などは、この使い方なら無料の範囲でおさまる見込みです。';
+    var l = document.querySelector('[data-ref-last]'); if (l) l.textContent = fee + '。お申込みのあと、すぐに「はじめかた」が届きます。';
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
