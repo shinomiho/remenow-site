@@ -415,7 +415,7 @@ def build_manual():
   fetch('https://shinomiho-line.remeops.workers.dev/post/ref?code=' + encodeURIComponent(c)).then(function(r){{ return r.json(); }}).then(function(j){{
     if (!j.ok) return;
     var U = {{lp: 'https://remenow.tokyo/post/?ref=' + c, apply: 'https://remenow.tokyo/post/apply/?ref=' + c, kansou: '../kansou/?c=' + c}};
-    document.querySelectorAll('a.ulink').forEach(function(a){{ if (U[a.dataset.k]) {{ a.href = U[a.dataset.k]; a.insertAdjacentHTML('afterend', '<br><small style="color:var(--ink-soft);word-break:break-all">' + a.href + '</small>'); }} }});
+    document.querySelectorAll('a.ulink').forEach(function(a){{ if (U[a.dataset.k]) {{ a.href = U[a.dataset.k]; a.insertAdjacentHTML('afterend', '<br><a href="' + a.href + '" target="_blank" rel="noopener" style="font-size:13px;word-break:break-all">' + a.href + '</a>'); }} }});
     var t = document.querySelector('.ptag'); if (t) t.textContent = j.name + ' さん専用';
   }}).catch(function(){{}});
 }})();
