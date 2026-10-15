@@ -362,6 +362,7 @@ header::after{content:"";position:absolute;right:-120px;top:-120px;width:250px;h
 .bd strong{font-weight:900;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
 .tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border:2px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--cream-2);font-weight:900;white-space:nowrap}
+.vid{display:flex;flex-direction:column;gap:6px}.vid video{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:14px;background:#1F2A44;display:block}.vid span{font-size:13px;font-weight:900;color:var(--ink-soft)}
 .say{background:var(--white);border:2px solid var(--coral);border-radius:16px;padding:12px 16px;font-size:15px}
 .say b{color:var(--coral);font-weight:900}
 @media (max-width:480px){h1{font-size:32px}}
@@ -381,7 +382,12 @@ def build_manual():
     parts = _re.split(r'<h2>(.*?)</h2>', html_)[1:]
     chapters = list(zip(parts[0::2], parts[1::2]))
     toc = ''.join(f'<a href="#c{i}"><em>{i}</em>{t}</a>' for i, (t, _) in enumerate(chapters, 1))
-    cards = ''.join(f'<section class="step" id="c{i}"><div class="hd"><span class="n">{i}</span><h3>{t}</h3></div><div class="bd">{c}</div></section>' for i, (t, c) in enumerate(chapters, 1))
+    # 章ごとの動画（字幕つき・音なし。キットは ~/contents/remepost/20261015_partner-manual/video）。章の見出しで当てる
+    VIDEOS = {'あなた専用の URL': 'p3', '紹介のしかた': 'p4', 'お客さま対応の流れ': 'p5', 'つまずきやすいところ': 'p6'}
+    def vid(t):
+        k = next((v for key, v in VIDEOS.items() if t.startswith(key)), None)
+        return f'<div class="vid"><video controls playsinline preload="none" poster="video/{k}.jpg"><source src="video/{k}.mp4" type="video/mp4"></video><span>動画で見る（25秒・音なし）</span></div>' if k else ''
+    cards = ''.join(f'<section class="step" id="c{i}"><div class="hd"><span class="n">{i}</span><h3>{t}</h3></div><div class="bd">{vid(t)}{c}</div></section>' for i, (t, c) in enumerate(chapters, 1))
     css = GUIDE_CSS
     return f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
