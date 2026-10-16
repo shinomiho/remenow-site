@@ -82,6 +82,7 @@ button.go:disabled{opacity:.5;cursor:default}
 .price{font-size:15px}.price b{font-size:24px;font-weight:900}
 .q{background:var(--white);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}.ql{font-weight:700;margin:0 0 10px}.qn{display:inline-block;background:var(--yellow);border-radius:999px;font-size:12px;font-weight:900;padding:0 9px;margin-right:8px}.opts{display:grid;gap:8px}.opt-l{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:10px;padding:8px 12px;cursor:pointer}.opt-l input{width:18px;height:18px;accent-color:var(--coral);flex:none}.scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nums{display:flex;gap:6px}.nums label{cursor:pointer;position:relative}.nums input{position:absolute;opacity:0}.nums span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font-weight:900}.nums input:checked+span{background:var(--coral);border-color:var(--coral);color:#fff}.nums input:focus-visible+span{outline:3px solid var(--yellow)}
 .manual h2{border-left:6px solid var(--yellow);padding-left:10px}.quote{background:var(--white);border:2px dashed var(--coral);border-radius:14px;padding:12px 14px}
+.steps3{display:grid;gap:12px;margin:0 0 10px}.s3{display:grid;gap:2px;background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;color:var(--ink)}.s3 .sn{justify-self:start;font-size:12px;font-weight:900;background:var(--ink);color:var(--yellow);border-radius:999px;padding:1px 10px}.s3 b{font-size:18px;font-weight:900}.s3 span{font-size:14px;color:var(--ink-soft)}.s3 em{font-style:normal;font-weight:900;color:var(--coral)}.go3{background:var(--cream-2)}
 .refbox{background:var(--cream-2);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700}
 footer{border-top:2px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--mute)}
 footer a{margin-right:12px}
@@ -131,12 +132,18 @@ COMMON_JS = '''
 def build_partner(src):
     memo = md_to_html(section(src, '第1部'))
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">PARTNER</p>
-<h1>リミーPost<br>販売パートナー（モニター）の覚書</h1>
-<p class="lead">モニターとして無料で使い、あなたが使い方を理解したら知り合いや交流会などで紹介・販売していただくときの約束ごとです。下の覚書を読んで、同意のうえご登録ください。</p></div></header>
+<h1>リミーPost<br>販売パートナーのご案内</h1>
+<p class="lead">モニターとして無料で使い、あなたが使い方を理解したら、知り合いや交流会などで紹介・販売していただく取り組みです。このページだけで、<b>知る → 確かめる → 登録</b>まで進めます。</p></div></header>
 <main><div class="wrap">
 <div id="formbox">
-<div class="card">
-<p class="eyebrow" style="margin:0 0 8px">POINT</p>
+<div class="steps3">
+<a class="s3" href="../../" target="_blank" rel="noopener"><span class="sn">STEP 1</span><b>リミーPost を知る</b><span>お客さまにお見せする LP です。どんなサービスかを見てください</span><em>LP を開く →</em></a>
+<a class="s3" href="manual/" target="_blank" rel="noopener"><span class="sn">STEP 2</span><b>販売パートナーの仕事を知る</b><span>紹介のしかた・お客さま対応の流れ・よくある質問（動画つき）</span><em>マニュアルを開く →</em></a>
+<a class="s3 go3" href="#memo"><span class="sn">STEP 3</span><b>覚書を読んで、登録する</b><span>約束ごとを確かめて、このページの下で登録します（3分）</span><em>覚書へ進む ↓</em></a>
+</div>
+<p class="hint" style="margin:-4px 0 22px">登録すると、スタートの手順（STEP 1〜4）と、あなた専用のリンクがメールで届きます。</p>
+<div class="card" id="memo">
+<p class="eyebrow" style="margin:0 0 8px">覚書のポイント</p>
 <ul class="key">
 <li>あなたが使い方を理解したら、<b>登録から2週間以内</b>を目安に紹介を始めてください</li>
 <li>モニター中は、初期登録費用・月額とも<b>無料</b>（通常は初期 19,800円＋月 4,980円・税込）。感想はアンケートで教えてください</li>
@@ -151,11 +158,11 @@ def build_partner(src):
 </ul>
 </div>
 
-<h2>覚書の全文</h2>
+<h2>STEP 3　覚書の全文</h2>
 <div class="legal">{memo}</div>
 <p class="hint">PDF：<a href="oboegaki_{PARTNER_VERSION}.pdf" target="_blank" rel="noopener">覚書（{PARTNER_VERSION} 版）</a>。同意のあと、控えをメールでもお送りします。</p>
 
-<h2>ご登録</h2>
+<h2>STEP 3　ご登録</h2>
 <form id="f" novalidate>
 <div class="two">
 <div class="row"><label class="lb" for="name">お名前<span class="req">必須</span></label><input type="text" id="name" autocomplete="name"></div>
@@ -230,7 +237,7 @@ def build_partner(src):
   }); });
 })();
 </script>'''
-    return page('販売パートナーの覚書｜リミーPost', 'リミーPost 販売パートナー（モニター）に関する覚書と登録。', body, script, depth=3)
+    return page('販売パートナーのご案内｜リミーPost', 'リミーPost 販売パートナーのご案内・覚書・登録。', body, script, depth=3)
 
 
 # 感想アンケート（2026-10-15 社長「設問を決めた方が答えやすい。最後に自由に書き込み欄」）。
