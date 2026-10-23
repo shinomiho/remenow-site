@@ -3,25 +3,27 @@
 2026-10-02 まではトップ（index.html）だった。トップは会社の入口になり、build_pages.py が作る。
 原本の相対パス（assets/… service.html など）は、最後に reme/ から見た ../ 付きに書き換える。
 実行: python3 _build/build_index.py
+下書き: python3 _build/build_index.py --draft  → _build/index.draft.src.html から reme-draft/index.html（noindex・コミットしない）
 """
-import os, re
+import os, re, sys
 from build_pages import GA, COMPANY, ADDRESS, EMAIL, BOOK_EMBED, BOOK_LINK, GAS, WP_PDF, REP, INCORPORATED, ORG, PERSON, WEBSITE, ldjson
 import bizbar
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INQUIRY = 'https://belong-workers.remeops.workers.dev/public/inquiry'   # 問い合わせ台帳（Cloudflare Workers）
 RISK = 'https://reme-risk-diagnosis.pages.dev/'                          # 3分の簡易リスク診断（無料）
-src = open(os.path.join(ROOT, '_build', 'index.src.html'), encoding='utf-8').read()
+DRAFT = '--draft' in sys.argv
+src = open(os.path.join(ROOT, '_build', 'index.draft.src.html' if DRAFT else 'index.src.html'), encoding='utf-8').read()
 s = src
 
-# ── 「RE:Meとは」Q&A（2026-10-07）。本文は company.html・faq.html・このLP・要件定義書 limee-ai-diagnosis/01 の記述に合わせる。
+# ── 「RE:Meとは」Q&A（2026-10-07、10-23 に対話の道具として書き直し）。本文は company.html・faq.html・このLP・要件定義書 limee-ai-diagnosis/01 の記述に合わせる。
 #    HTML の節（#about）と FAQPage の JSON-LD を同じ文から作る。料金の金額は書かない（社則）。
 ABOUT_QA = [
   ("RE:Me（リミー）は何をするサービスですか",
-   "全社員を90日ごとに30問（約10分）で6つの因子で測り、辞める予兆と活躍の度合いを、本人・上司・経営者に返す定着診断です。本人向けと管理者向けの2種類のレポートが回答直後に届き、測った結果は人的資本の5指標（指標定義書付き）としても使えます。"),
+   "本人と上司が90日ごとに話すきっかけをつくる定着診断です。全社員が30問（約10分）に答えると、本人向けと上司向けのレポートが回答直後に届きます。それをもとに1on1で次の90日の一手を決め、90日後にもう一度測って変化を確かめます。"),
   ("対象はだれですか",
-   "対象は従業員全員です。新入社員だけではありません。導入先は、採用・定着に悩む中小〜中堅企業、IPO準備で人的資本の記載が初めて必要になった企業、事業部ごとの離職率のばらつきを説明できない企業などで、会社の規模や上場の有無は問いません。"),
+   "対象は従業員全員です。新入社員だけではありません。採用・定着に悩む中小〜中堅企業、人が増えて社長の目が届かなくなった会社、部署ごとに離職のばらつきがある会社などで、会社の規模や上場の有無は問いません。"),
   ("なぜ90日ごとに測るのですか",
-   "人の状態は、業績より先に動くからです。年1回の計測では、打った手が効いたかが分かるのは1年後になります。90日ごとなら、計測、本人・上司へのレポート、1on1と改善施策、再計測のひとまわりが四半期に収まり、効果が次の四半期に数字で出ます。周期は3か月を推奨していますが、回数と間隔は会社が決められます。"),
+   "人の状態は、辞める前から少しずつ動いているからです。90日あれば、診断・レビュー・面談・前進のひとまわりが四半期に収まり、話して決めた一手が効いたかを次の診断で確かめられます。周期は3か月を推奨していますが、回数と間隔は会社が決められます。"),
   ("無料で使える期間はありますか",
    "無償のお試し期間はありません。最初はスターター（診断1回＋90日間の改善フォロー＋結果報告会）から始め、その分は本契約の初回に充当します。無料で使えるのは、30分の個別相談（オンライン）、3分の離職リスク簡易診断、指標定義書（PDF）です。"),
   ("運営会社はどこですか",
@@ -43,7 +45,7 @@ about_html = '''<!-- 12b RE:Meとは -->
 '''
 
 TITLE = 'リミー（RE:Me）｜採用しても、辞めない会社へ。'
-DESC = '採用しても、辞めない会社へ。RE:Me（リミー）は全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを、本人・上司・経営者に返します。測った結果は、人的資本経営の指標としても使えます。'
+DESC = '採用しても、辞めない会社へ。定着診断 リミー（RE:Me）は、本人と上司が90日ごとに話すきっかけをつくる道具です。全社員が10分で答え、本人と上司にレポートが届き、1on1で次の一手を決め、90日後に確かめます。'
 
 # ── head
 head_extra = f'''{GA}
@@ -51,7 +53,7 @@ head_extra = f'''{GA}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
-<meta name="keywords" content="リミー,RE:Me,Remenow,四戸美穂,人的資本,先行指標,人的資本開示,有価証券報告書,エンゲージメント,90日,6因子,離職">
+<meta name="keywords" content="リミー,RE:Me,Remenow,四戸美穂,定着診断,1on1,90日サイクル,エンゲージメント,6因子,離職,人的資本">
 <link rel="canonical" href="https://remenow.tokyo/reme/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remenow.tokyo/reme/">
@@ -189,6 +191,7 @@ contact_new = f'''<!-- 14 最終CTA -->
 </section>
 '''
 s = re.sub(r'<!-- 14 最終CTA -->.*?</section>\n', contact_new, s, count=1, flags=re.S)
+s = s.replace('__BOOK_EMBED__', BOOK_EMBED).replace('__BOOK_LINK__', BOOK_LINK).replace('__RISK__', RISK)   # 下書き側の最終CTAで使う
 
 # ── footer
 footer_new = f'''<section style="padding:48px 0;border-top:1px solid var(--line);background:#fff;">
@@ -244,6 +247,9 @@ s = s.replace('</head>', f'<style>html{{scroll-padding-top:{bizbar.HEIGHT + 72}p
 s = re.sub(r'\b(href|src|poster)="(?!https?:|#|/|mailto:|tel:|data:|javascript:|\.\./)([^"]+)"', r'\1="../\2"', s)
 s = re.sub(r"url\('(?!https?:|/|data:|\.\./)([^']+)'\)", r"url('../\1')", s)
 s = s.replace('__BIZBAR__', bizbar.bar('reme'), 1)   # ../ 書き換えの後に入れる（バーのリンクは最初から ../ 付き）
-os.makedirs(os.path.join(ROOT, 'reme'), exist_ok=True)
-open(os.path.join(ROOT, 'reme', 'index.html'), 'w', encoding='utf-8').write(s)
-print('wrote reme/index.html', len(s))
+OUT = 'reme-draft' if DRAFT else 'reme'
+if DRAFT:
+    s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<meta name="robots" content="noindex,nofollow">', 1)
+os.makedirs(os.path.join(ROOT, OUT), exist_ok=True)
+open(os.path.join(ROOT, OUT, 'index.html'), 'w', encoding='utf-8').write(s)
+print(f'wrote {OUT}/index.html', len(s))
