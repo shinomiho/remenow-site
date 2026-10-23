@@ -224,7 +224,7 @@ pages['service.html'] = (
     <div class="tablewrap">
       <table>
         <tr><th>指標</th><th>定義</th><th>対応する開示領域（ISO 30414 など）</th></tr>
-        <tr><td>① エンゲージメントスコア</td><td>6因子の平均（1〜5点）</td><td>Engagement／人材版伊藤レポート2.0「従業員エンゲージメント」</td></tr>
+        <tr><td>① エンゲージメントスコア</td><td>6因子の平均（1〜5点）</td><td>Engagement／<a href="https://www.meti.go.jp/policy/economy/jinteki_shihon/index.html" target="_blank" rel="noopener">人材版伊藤レポート2.0</a>「従業員エンゲージメント」</td></tr>
         <tr><td>② 定着率</td><td>継続定着意思3.5以上の割合。実離職率と併記して突合</td><td>Retention／離職率の先行指標</td></tr>
         <tr><td>③ マネジメントアクション実施率</td><td>推奨アクションの実施割合（管理者の自己申告）</td><td>Leadership／プロセス指標</td></tr>
         <tr><td>④ 早期離職リスク検知率</td><td>要注視に該当する割合（低いほど良い）</td><td>Workforce Health &amp; Safety／先行指標</td></tr>
@@ -381,7 +381,7 @@ pages['company.html'] = (
     <dt>設立・開始</dt><dd>{FOUNDED}</dd>{'<dt>資本金</dt><dd>100万円</dd>' if INCORPORATED else ''}
     <dt>事業内容</dt><dd>・<a href="reme/">定着診断「リミー」</a>の開発・運営（全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを本人・上司・経営者に返す。測った結果は人的資本の指標としても使える。株式会社オルタナのネットワーク向けには「be-long」の名称で提供）<br>・<a href="mei/">ESG経営支援ツール「メイ」</a>の開発・運営（サステナビリティ推進部・ESG担当者が、役員会と稟議でそのまま使える一言と根拠を1枚にまとめるためのツール。根拠は法令と官公庁の統計）<br>・<a href="shien.html">個人事業のご支援</a>（個人事業主・経営者向け。休んでも止まらない、経営者が抜けても回る事業の形に整えるコンサルティング「人生100年時代の、事業の続け方」、顧客管理を AI で回す仕組み「めんどくさがり屋さんのCS」、インスタ投稿の自動化「リミーPost」）<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応、開示文書の代筆は行いません（専門家・監査法人と連携）</dd>
     <dt>連絡先</dt><dd><a href="contact.html">お問い合わせフォーム</a>／{EMAIL}</dd>
-    <dt>業務提携先</dt><dd>・<a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>（be-long の販売パートナー。開発・運営はリミー）<br>・一般社団法人サステナ経営協会</dd>
+    <dt>業務提携先</dt><dd>・<a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>（be-long の販売パートナー。開発・運営は株式会社リミー）<br>・一般社団法人サステナ経営協会</dd>
     <dt>主な対象</dt><dd>定着診断 リミー：採用・定着に悩む中小〜中堅企業<br>ESG経営支援ツール メイ：サステナビリティ推進部・ESG担当のいる中堅企業<br>人生100年時代の、事業の続け方：個人事業主・経営者</dd>
   </dl>
   <div style="margin-top:36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:20px 24px;background:var(--soft);">
@@ -494,7 +494,7 @@ pages['news.html'] = (
  'リミーの最新情報。be-long オンライン説明会（2026年11月24日）、株式会社リミーの設立、人的資本可視化サーベイ「be-long」の発売開始、お試し企業5社の募集、登壇・出展など。',
  hero('NEWS', '最新情報') + '<section><div class="wrap">' +
  news_card('2026.11.24', 'Seminar', 'be-long オンライン説明会（第2回）を開催します',
-  '9月に続き、株式会社オルタナ主催で人的資本可視化サーベイ「be-long（ビロング）」のオンライン説明会を開きます。全従業員を対象に6因子［3Ps+WAT］で組織の状態を計測し、最短90日ごとの再計測で施策の効果を追う仕組みについて、設計思想・運用イメージ・導入までのプロセスや予算をご説明します。経済産業省「人材版伊藤レポート2.0」が掲げる、人材を「資本」として捉え、その価値を引き出すという考え方。be-long も、同じ考え方に立って作られています。',
+  '9月に続き、株式会社オルタナ主催で人的資本可視化サーベイ「be-long（ビロング）」のオンライン説明会を開きます。全従業員を対象に6因子［3Ps+WAT］で組織の状態を計測し、最短90日ごとの再計測で施策の効果を追う仕組みについて、設計思想・運用イメージ・導入までのプロセスや予算をご説明します。経済産業省「<a href="https://www.meti.go.jp/policy/economy/jinteki_shihon/index.html" target="_blank" rel="noopener">人材版伊藤レポート2.0</a>」が掲げる、人材を「資本」として捉え、その価値を引き出すという考え方。be-long も、同じ考え方に立って作られています。',
   '開催日：2026年11月24日（火）12:00〜12:45　会場：オンライン（Zoom・参加無料）　主催：株式会社オルタナ　登壇：森摂（株式会社オルタナ 代表取締役社長）／四戸美穂（株式会社リミー 代表取締役）',
   'belong-seminar-2026-11-kv.png', 'https://peatix.com/event/5235830', 'Peatix でお申し込み（無料）') +
  news_card('2026.10.01', 'Company', '株式会社リミーを設立しました',
