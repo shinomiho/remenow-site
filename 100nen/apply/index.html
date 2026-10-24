@@ -85,11 +85,7 @@ button.go:disabled{opacity:.5;cursor:default}
 <p class="hint">どのコースにも、LINEでのご質問（回数の制限なし）、毎回の議事録（宿題・次回つき）、プロンプトライブラリー（コースに合わせたページ）、受講生用グループチャットが付きます。AI に仕事を渡すところは「止まらない」の内容です。</p>
 </div>
 
-<div class="row"><span class="lb">料金の種類<span class="req">必須</span></span>
-<div class="choices">
-<label class="choice"><input type="radio" name="price_type" value="regular" checked><span><span class="t">通常料金</span></span></label>
-<label class="choice" id="monitorChoice"><input type="radio" name="price_type" value="monitor"><span><span class="t">モニター料金（通常の半額）</span><span class="d"><br>先着3名さま。アンケートにご協力いただくことがあります。<span id="slots"></span></span></span></label>
-</div></div>
+<input type="hidden" name="price_type" value="regular">
 
 <div class="row"><span class="lb">お支払い方法<span class="req">必須</span></span>
 <div class="choices">
@@ -159,16 +155,6 @@ button.go:disabled{opacity:.5;cursor:default}
   } else if (qs.get('canceled')) {
     msg.textContent = 'カードのお支払いは終わっていません。お手数ですが、もう一度お申し込みください。';
   }
-  var mc = document.getElementById('monitorChoice'), slots = document.getElementById('slots');
-  function prices(){
-    var m = f.price_type.value === 'monitor';
-    document.querySelectorAll('.js-price').forEach(function(p){ p.innerHTML = '<br>' + (m ? p.dataset.m : p.dataset.r) + '円（税込）' + (m ? '　通常 ' + p.dataset.r + '円' : ''); });
-  }
-  f.addEventListener('change', prices);
-  fetch(API + '/apply/slots').then(function(r){ return r.json(); }).then(function(j){
-    if (j.monitorLeft > 0) { slots.textContent = '（残り ' + j.monitorLeft + ' 名）'; }
-    else { slots.textContent = '（受付を終了しました）'; mc.classList.add('off'); mc.querySelector('input').disabled = true; f.price_type.value = 'regular'; prices(); }
-  }).catch(function(){});
   var LABEL = {course:'コース', name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'};
   f.addEventListener('submit', function(e){
     e.preventDefault(); msg.textContent = '';
@@ -185,7 +171,7 @@ button.go:disabled{opacity:.5;cursor:default}
         if (x.j.checkoutUrl) { go.textContent = 'お支払い画面に移ります…'; location.href = x.j.checkoutUrl; return; }
         var c = f.querySelector('input[name=course]:checked').closest('label').querySelector('.t').textContent;
         var price = f.querySelector('input[name=course]:checked').closest('label').querySelector('.js-price').textContent.trim();
-        var rows = [['受付番号', x.j.id], ['コース', c + (d.price_type === 'monitor' ? '（モニター料金）' : '')], ['料金', price], ['お支払い方法', {card:'クレジットカード', once:'銀行振込（一括）', split:'銀行振込（3回の分割）'}[d.pay]], ['お名前', d.name], ['メールアドレス', d.email]];
+        var rows = [['受付番号', x.j.id], ['コース', c], ['料金', price], ['お支払い方法', {card:'クレジットカード', once:'銀行振込（一括）', split:'銀行振込（3回の分割）'}[d.pay]], ['お名前', d.name], ['メールアドレス', d.email]];
         document.getElementById('sum').innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1].replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }) + '</dd>'; }).join('');
         var bank = d.pay !== 'card';
         document.querySelectorAll('.pay-card').forEach(function(el){ el.hidden = bank; });
