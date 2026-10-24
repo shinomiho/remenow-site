@@ -23,7 +23,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
-TERMS_VERSION = '2026-10-10'  # 2026-10-10 銀行振込（一括・3回分割）、8日以内の全額返金を追加
+TERMS_VERSION = '2026-10-24'  # 2026-10-24 モニター料金を廃止（2026-10-10 銀行振込・8日以内の全額返金を追加）
 MONTHLY_TERMS_VERSION = '2026-10-10'
 MONTHLY_SLUG = 'm3-7hx2q'  # 他の人に見せない専用ページの名前（apply/ と terms/ の下）
 # 契約成立のときに Worker がメールに添付する PDF（3か月モニター ご利用約款）。名前に版を入れる。Worker の MONTHLY.pdf と合わせる
@@ -252,11 +252,11 @@ def build_apply(src):
 <p>ありがとうございます。</p>
 <h3>これからの流れ</h3>
 <ol>
-<li class="pay-card"><strong>お支払い</strong>：カードのお支払いが済み、ご契約が成り立ちました（<a href="../terms/">ご利用約款</a> 第4条）。Stripe から領収書のメールが届きます</li>
+<li class="pay-card"><strong>お支払い</strong>：カードのお支払いが済み、ご契約が成り立ちました（<a href="../terms/">ご利用約款</a> 第3条）。Stripe から領収書のメールが届きます</li>
 <li class="pay-card"><strong>スターターキット</strong>：件名「【重要】スターターキット」のメールをお送りしました。公式LINE・初回面談の予約・プロンプトライブラリーの3つを、順番に進めてください（届いていなければ迷惑メールもご確認ください）</li>
 <li class="pay-bank" hidden><strong>控えとお振込先</strong>：お振込先・金額・期限を、控えのメールでお送りしました（届いていなければ迷惑メールもご確認ください）</li>
 <li class="pay-bank" hidden><strong>お振込み</strong>：お申込みから7日以内に<span class="pay-split" hidden>1回目を（2回目・3回目は1か月後・2か月後。期限の7日前にメールでご案内します）</span><span class="pay-once">全額を</span>お振込みください。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義で振り込む場合は、先にメールでお知らせください</li>
-<li class="pay-bank" hidden><strong>ご契約成立とスターターキット</strong>：最初のご入金を確認した時点でご契約が成り立ち（<a href="../terms/">ご利用約款</a> 第4条）、スターターキット（公式LINE・初回面談の予約・プロンプトライブラリー）をメールでお送りします</li>
+<li class="pay-bank" hidden><strong>ご契約成立とスターターキット</strong>：最初のご入金を確認した時点でご契約が成り立ち（<a href="../terms/">ご利用約款</a> 第3条）、スターターキット（公式LINE・初回面談の予約・プロンプトライブラリー）をメールでお送りします</li>
 <li><strong>初回面談の予約</strong>：スターターキットの予約ページ（Googleカレンダー）から、まず1回目だけご予約ください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
 <li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします。<strong>友だち追加のあと、この画面の受付番号をトークで1回送ってください</strong>（お申込みと LINE がつながります）</li>
 <li><strong>面談</strong>：お申込みのコースの回数で進めます（1回90分・オンライン）</li>
