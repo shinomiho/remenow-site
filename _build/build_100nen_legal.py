@@ -68,6 +68,7 @@ def md_to_html(md):
             t += ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in body)
             out.append(t + '</tbody></table></div>')
         elif re.match(r'^\d+\. ', l):
+            start = int(l.split('.')[0])  # 表をはさんで続く番号（第2条の3項など）を振り直さない
             items = []
             while i < len(lines) and (re.match(r'^\d+\. ', lines[i]) or lines[i].startswith('   ')):
                 cur = lines[i]
@@ -82,7 +83,7 @@ def md_to_html(md):
             for text, subs in items:
                 sub = '<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in subs) + '</ul>' if subs else ''
                 li += f'<li>{inline(text).replace("&lt;br&gt;", "<br>")}{sub}</li>'
-            out.append(f'<ol>{li}</ol>')
+            out.append(f'<ol start="{start}">{li}</ol>' if start != 1 else f'<ol>{li}</ol>')
         elif l.startswith('- '):
             items = []
             while i < len(lines) and lines[i].startswith('- '):
