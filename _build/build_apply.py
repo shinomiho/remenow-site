@@ -235,14 +235,18 @@ def build():
     html = head(f'お申込み｜{COMPANY}', 'リミーのお申込みページ。個別相談でご案内した内容でお申込みいただけます。', 'apply/')
     # 限定公開：検索に載せない。サブフォルダなので相対パスを1つ上げる
     html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
-    html = html.replace('href="favicon.png"', 'href="../favicon.png"').replace('href="site.css"', 'href="../site.css"')
+    html = html.replace('href="favicon.png"', 'href="../favicon.png"').replace('href="site.css', 'href="../site.css')
     html = html.replace('</head>', STYLE + '\n</head>', 1)
     nav = NAV.replace('href="index.html"', 'href="../index.html"').replace('src="assets/', 'src="../assets/')
     for p in ('service', 'news', 'works', 'faq', 'representative', 'company', 'contact', 'privacy', 'terms', 'tokushoho'):
         nav = nav.replace(f'href="{p}.html', f'href="../{p}.html')
+    for d in ('reme', 'mei', '100nen', 'cs', 'post'):
+        nav = nav.replace(f'href="{d}/', f'href="../{d}/')
     footer = FOOTER.replace('href="index.html"', 'href="../index.html"').replace('src="assets/', 'src="../assets/')
     for p in ('service', 'news', 'works', 'faq', 'representative', 'company', 'contact', 'privacy', 'terms', 'tokushoho'):
         footer = footer.replace(f'href="{p}.html', f'href="../{p}.html')
+    for d in ('reme', 'mei', '100nen', 'cs', 'post'):
+        footer = footer.replace(f'href="{d}/', f'href="../{d}/')
     os.makedirs(os.path.join(ROOT, 'apply'), exist_ok=True)
     out = os.path.join(ROOT, 'apply', 'index.html')
     with open(out, 'w', encoding='utf-8') as fp:
