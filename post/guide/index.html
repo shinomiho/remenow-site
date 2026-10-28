@@ -351,10 +351,11 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <h3>C. インスタとつなぐ</h3>
     <ol class="do">
       <li><i>1</i><span>真ん中の<b>インスタのマークの丸</b>を押す</span></li>
-      <li><i>2</i><span>「Connection」の<b>「Create a connection」</b>（または「Add」）を押す →<b>「Save」</b></span></li>
+      <li><i>2</i><span>「Connection」の<b>「Create a connection」</b>（または「Add」）を押す →<b>「Save」</b>。<br>※「Connection」に<b>「◯◯'s Facebook connection」とすでに入っていたら、つなぎ済み</b>です。2と3はとばして4へ</span></li>
       <li><i>3</i><span>Facebook の画面が開くので、<b>インスタとつないだ Facebook のアカウント</b>でログイン → 出てくる画面で<b>「続行」「許可」</b></span></li>
-      <li><i>4</i><span>「Page」で、手順7でつないだ<b>あなたの Facebook ページ</b>を選ぶ →<b>「Save」</b></span></li>
+      <li><i>4</i><span>「Page」で、手順7でつないだ<b>あなたの Facebook ページ</b>を選ぶ →「Files」「Caption」は最初から入っているので<b>さわらずに</b>、右下の<b>「Save」</b></span></li>
     </ol>
+    <div class="say"><b>Facebook のアカウントがいくつかある人へ</b>　3でちがうアカウントが出てエラーになったら、別のタブで Facebook を開き、いったんログアウト → インスタとつないだアカウントでログインし直してから、もう一度2からやってください。</div>
     <div class="scr">
       <div class="bar"><i></i><i></i><i></i>make.com</div>
       <div class="in">
@@ -366,23 +367,33 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
         <div class="row" style="justify-content:flex-end;margin-top:12px"><span class="btn purple">Save</span></div>
       </div>
     </div>
-    <p class="cap"><span class="mock">見本</span></p>
+    <p class="cap"><span class="mock">見本</span>「Page」の下に英語で「Page Publishing Authorization (PPA)…」という注意書きが出ますが、いつも出ている文なので気にしなくて大丈夫です。</p>
     <h3>D. 受け口の URL を作って、コピーする</h3>
     <ol class="do">
-      <li><i>1</i><span>左の<b>「Webhook」の丸</b>を押す →<b>「Create a webhook」</b>→ 名前はそのままで<b>「Save」</b></span></li>
-      <li><i>2</i><span>「Webhook URL」の横の<b>コピーのボタン</b>（四角が2つ重なったマーク）を押す</span></li>
-      <li><i>3</i><span>画面右上の<b>「Inactive」のスイッチを押して「Active」</b>にする</span></li>
+      <li><i>1</i><span>左の<b>「Webhook」の丸</b>（赤い数字がついています）を押す → 開いた小さな画面のピンクの<b>「Create a webhook」</b>→ 名前はそのままで<b>「Save」</b></span></li>
+      <li><i>2</i><span>「Webhook URL」が出るので、横の<b>コピーのボタン</b>（四角が2つ重なったマーク）を押す →<b>「Save」</b>で小さな画面をとじる</span></li>
+      <li><i>3</i><span>シナリオの画面の<b>上のほう</b>にある<b>ON／OFF のスイッチ</b>（「Inactive」「Active」と書かれていることもあります）を押して<b>ON</b>にする → 保存のマークを押す</span></li>
     </ol>
     <div class="scr">
       <div class="bar"><i></i><i></i><i></i>make.com</div>
       <div class="in">
         <div class="t" style="font-size:15px">Webhooks</div>
-        <div class="s">Webhook URL</div>
+        <div class="s">Webhook *</div>
+        <div class="row" style="margin-top:22px"><span class="btn purple hit" data-l="1. ここを押す">Create a webhook</span></div>
+        <div class="s" style="margin-top:14px">↓ Save を押すと、URL が出ます</div>
         <div class="row" style="margin-top:22px"><span class="field" style="flex:1;color:#6D28D9">https://hook.eu1.make.com/••••••••••</span><span class="btn hit r" data-l="2. コピー">⧉</span></div>
-        <div class="row" style="justify-content:flex-end;margin-top:28px"><span class="btn hit r" data-l="3. Active にする">● Active</span></div>
       </div>
     </div>
     <p class="cap"><span class="mock">見本</span>この URL は合鍵と同じです。人に見せないでください。</p>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>make.com</div>
+      <div class="in">
+        <div class="t" style="font-size:15px">← リミーPost インスタ投稿</div>
+        <div class="s">（丸が3つ並んだ画面の、上のほう）</div>
+        <div class="row" style="justify-content:flex-end;margin-top:30px"><span class="btn hit r" data-l="3. ON にする">● ON</span></div>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>Make の画面が新しくなり、ON／OFF のスイッチは Webhook の小さな画面の中ではなく、シナリオの画面の上に移りました。</p>
     <h3>E. スプレッドシートに貼る</h3>
     <ol class="do">
       <li><i>1</i><span>リミーPost のスプレッドシートに戻って、<b>「設定を変える」</b>ボタン（または上のメニュー「リミーPost」→「設定を変える」）</span></li>
@@ -444,6 +455,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <details><summary>APIキーで「使えないようです」と出る</summary><p>コピーした文字の前後に空白が入っていないか見てください。それでもだめなら、AI Studio でもう一度 APIキーを作って、貼りつけ直してください。</p></details>
     <details><summary>デザイン集の「確かめる」でエラーが出る</summary><p>コピーしたスライドのアドレス（https://docs.google.com/presentation/d/… で始まる）を、途中で切れずに全部貼ってください。元のデザイン集ではなく、「コピーを作成」でできたほうのアドレスです。</p></details>
     <details><summary>Make でインスタのページが選べない</summary><p>インスタが「ビジネス」になっているか、Facebook ページとつながっているかを確かめてください（手順7）。「クリエイター」のアカウントは使えません。</p></details>
+    <details><summary>Make で Facebook にログインしたらエラーが出た</summary><p>ちがう Facebook のアカウントでログインしていることが多いです。別のタブで Facebook を開いてログアウトし、インスタとつないだアカウントで入り直してから、Make のインスタの丸でもう一度「Create a connection」を押してください。</p></details>
+    <details><summary>手順書と Make の画面がちがう</summary><p>Make は画面が時々変わります。インスタの丸ですでに「◯◯'s Facebook connection」が入っていれば、つなぐ作業は終わっています。ON／OFF のスイッチは、シナリオの画面の上のほうにあります。</p></details>
     <details><summary>メールが届かない</summary><p>Gmail の「迷惑メール」と「プロモーション」を見てください。件名は【リミーPost】で始まります。届いていたら「迷惑メールではない」を押しておくと、次から受信トレイに入ります。</p></details>
     <details><summary>「投稿を確かめてください」とメールが来た</summary><p>Make に送ったけれど、うまく出たか分からなかったときのお知らせです。インスタを開いて、その投稿が出ているか見てください。出ていなければ、Make の画面でインスタとのつながり（Connection）が切れていないか確かめてください。二重に出ないよう、自動では送り直しません。</p></details>
     <details><summary>お金はかかりますか？</summary><p>Google のスプレッドシート・フォーム・スライド・メールは無料です。AI（Gemini）と Make も、この使い方なら無料の範囲でおさまる見込みです（Make は1回の投稿で3クレジット、無料プランは月1,000クレジット）。</p></details>
