@@ -230,6 +230,45 @@
   .ico svg { width: 24px; height: 24px; }
   .timeline { margin-top: 32px; background: var(--ground); border: 1px solid var(--line); border-radius: 10px; padding: 20px; overflow-x: auto; }
   .timeline svg { min-width: 720px; }
+
+  /* 2026-10-30 紹介資料11月版に合わせて足したもの：ツールの一文・しくみ・困っている人・設問の考え方 */
+  .toolline { font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; color: #FFFFFF; margin-bottom: 14px; max-width: none; }
+  .toolline span { display: inline-block; background: #FFFFFF; color: var(--navy); padding: 0 12px; border-radius: 6px; margin: 0 4px; }
+  .hw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .hw-row { grid-template-columns: 1fr; } }
+  .hw { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; background: var(--accent-soft); border-radius: 12px; padding: 22px; }
+  .hw-n { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .hw-n.p { background: var(--accent); }
+  .hw h3, .hw-3 h3 { font-family: 'Noto Sans JP', sans-serif; font-size: 19px; font-weight: 700; color: var(--navy); margin: 0 0 6px; }
+  .hw h3 small, .hw-3 h3 small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+  .hw p { font-size: 14px; color: var(--muted); }
+  .hw-ph { width: 120px; filter: drop-shadow(0 3px 6px rgba(30,30,74,.2)); }
+  .hw .radar { width: 120px; height: 120px; }
+  @media (max-width: 520px) { .hw { grid-template-columns: auto 1fr; } .hw-ph, .hw .radar { grid-column: 1 / -1; justify-self: center; } }
+  .hw-down { width: 22px; height: 22px; margin: 14px auto; border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent); transform: rotate(45deg); }
+  .hw-3 { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .hw-3 h3 { margin: 0; }
+  #how .gets figure { background: var(--ground); border-top: 4px solid var(--accent); }
+  #how .gets figure img { background: var(--soft); }
+  .gets .pc-hide { display: none; }
+  .gets-radar { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; display: flex; justify-content: center; padding: 10px; }
+  .gets-radar .radar { width: 150px; height: 150px; }
+  .hw-loop { display: grid; grid-template-columns: 1fr 380px; gap: 28px; align-items: center; background: var(--accent-soft); border-radius: 12px; padding: 24px 28px; }
+  @media (max-width: 860px) { .hw-loop { grid-template-columns: 1fr; } }
+  .hw-loop p { font-size: 15px; color: var(--ink); }
+  .hw-strong { font-weight: 700; color: var(--navy) !important; margin-top: 10px; }
+  .hw-loop .happy { width: 240px; max-width: 100%; height: auto; margin-top: 10px; display: block; }
+  .hw-loop .pdca { width: 100%; height: auto; }
+  #how .grid.g2[style] { margin-top: 28px !important; }
+  .worry { width: 66px; height: 62px; display: block; margin-bottom: 8px; background: #fff; border-radius: 12px; }
+  .th-h { font-family: 'Noto Sans JP', sans-serif; font-size: 20px; font-weight: 700; color: var(--navy); margin-top: 36px; }
+  .th > div { background: var(--accent-soft); border-radius: 10px; padding: 20px 22px; }
+  .th-b { display: inline-block; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; padding: 1px 10px; border-radius: 4px; }
+  .th h4 { font-size: 18px; color: var(--navy); margin: 8px 0 4px; }
+  .th h4 small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .th p { font-size: 14px; color: var(--muted); max-width: none; }
+  .th p.th-u { font-size: 12.5px; margin-top: 8px; }
+  .th-n { font-weight: 700; color: var(--navy); margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -239,9 +278,8 @@
     <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）" style="height:34px;width:auto;display:block;"></a>
     <button class="burger" aria-label="メニュー" aria-expanded="false" aria-controls="navMenu" onclick="var m=document.getElementById('navMenu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))"><span></span><span></span><span></span></button>
     <ul id="navMenu" onclick="if(event.target.tagName==='A'){this.classList.remove('open');}">
-      <li><a href="#for">対象</a></li>
-      <li><a href="#cycle">90日サイクル</a></li>
-      <li><a href="#gets">届くもの</a></li>
+      <li><a href="#how">しくみ</a></li>
+      <li><a href="#for">お悩み</a></li>
       <li><a href="#factors">6つの因子</a></li>
       <li><a href="#trust">データの守り方</a></li>
       <li><a href="#pricing">始め方</a></li>
@@ -256,28 +294,67 @@
     <div>
       <span class="tagline">採用しても、辞めない会社へ。</span>
       <h1>辞める前に、<br><em>話せる</em>会社へ。</h1>
-      <p class="lead">定着診断 リミー（RE:Me）は、<strong>本人と上司が90日ごとに話すきっかけ</strong>をつくる道具です。<br>全社員が10分で答え、本人と上司にそれぞれのレポートが届く。それをもとに1on1で次の一手を決め、90日後にもう一度確かめます。</p>
+      <p class="toolline">リミー（RE:Me）は、社員との対話のための<span>Webツール</span>です。</p>
+      <p class="lead">30問に答えるだけで、本人・上司・会社が、それぞれ次の一手を持てる。<br>90日ごとにPDCAを回し、前回と比べながら、対話と改善を重ねます。</p>
       <div class="actions">
         <a href="#contact" class="btn btn-primary">30分個別相談を予約する</a>
-        <a href="#cycle" class="btn btn-secondary">しくみを見る</a>
+        <a href="#how" class="btn btn-secondary">しくみを見る</a>
       </div>
     </div>
   </div>
 </header>
 
+<!-- 02 しくみ（紹介資料11月版の1枚目と同じ流れ） -->
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>リミーのしくみ</h2>
+    <p class="lead">働く全社員が対象です。人事の手作業は、招待メールを送ることだけです。</p>
+    <div class="hw-row">
+      <div class="hw"><span class="hw-n">1</span><div class="hw-t"><h3>従業員が、6因子の設問に答える<small>約10分</small></h3><p>スマホやパソコンから、30問に答えます。働きやすさと働きがいの、2つの考え方をもとにした設問です。毎回同じ設問なので、前回と比べられます。</p></div><img class="hw-ph" src="assets/mock_phone.svg" alt="スマホの設問画面のイメージ。Q12/30、5段階で答える"></div>
+      <div class="hw"><span class="hw-n">2</span><div class="hw-t"><h3>6つの因子で見る</h3><p>回答をまとめて、レーダーチャートでひと目でわかる形にします。前回と重ねて見るので、どこが変わったかがすぐにわかります。</p></div><svg class="radar" viewBox="0 0 60 60" role="img" aria-label="6つの因子のレーダーチャート（イメージ）"><g fill="none" stroke="#d9d0de" stroke-width=".8"><polygon points="30,6 51,18 51,42 30,54 9,42 9,18"/><polygon points="30,18 40.5,24 40.5,36 30,42 19.5,36 19.5,24"/></g><g stroke="#e3dbe8" stroke-width=".6"><line x1="30" y1="30" x2="30" y2="6"/><line x1="30" y1="30" x2="51" y2="18"/><line x1="30" y1="30" x2="51" y2="42"/><line x1="30" y1="30" x2="30" y2="54"/><line x1="30" y1="30" x2="9" y2="42"/><line x1="30" y1="30" x2="9" y2="18"/></g><polygon points="30,15 42,23 41,37 30,44 21,35 19,24" fill="none" stroke="#7b3f78" stroke-width="1" stroke-dasharray="2 1.6"/><polygon points="30,10 46,21 43,38 30,49 18,37 16,22" fill="rgba(123,63,120,.22)" stroke="#7b3f78" stroke-width="1.6"/></svg></div>
+    </div>
+    <div class="hw-down" aria-hidden="true"></div>
+    <div class="hw-3"><span class="hw-n">3</span><h3>結果が、3方向に届く</h3></div>
+    <div class="grid g3 gets">
+      <figure><div class="gets-radar"><svg class="radar" viewBox="0 0 60 60" role="img" aria-label="6つの因子のレーダーチャート（イメージ）"><g fill="none" stroke="#d9d0de" stroke-width=".8"><polygon points="30,6 51,18 51,42 30,54 9,42 9,18"/><polygon points="30,18 40.5,24 40.5,36 30,42 19.5,36 19.5,24"/></g><g stroke="#e3dbe8" stroke-width=".6"><line x1="30" y1="30" x2="30" y2="6"/><line x1="30" y1="30" x2="51" y2="18"/><line x1="30" y1="30" x2="51" y2="42"/><line x1="30" y1="30" x2="30" y2="54"/><line x1="30" y1="30" x2="9" y2="42"/><line x1="30" y1="30" x2="9" y2="18"/></g><polygon points="30,15 42,23 41,37 30,44 21,35 19,24" fill="none" stroke="#7b3f78" stroke-width="1" stroke-dasharray="2 1.6"/><polygon points="30,10 46,21 43,38 30,49 18,37 16,22" fill="rgba(123,63,120,.22)" stroke="#7b3f78" stroke-width="1.6"/></svg></div><h3>本人に</h3><p>自分の状態がわかるフィードバック。強みと伸ばすポイント、次の一歩のヒント。上司に話す前に、自分で振り返れます。</p></figure>
+      <figure><img src="assets/mock_report.svg" alt="上司に届くレポートのイメージ。気にかけたい点と今日使える声かけ"><h3>上司に</h3><p>部下ごとの変化と、1on1で使える声かけ。下がった人に早めに気づき、何を話せばいいかが分かります。</p></figure>
+      <figure><img src="assets/mock_dashboard.svg" alt="経営・人事が見るダッシュボードのイメージ。部署別の推移"><h3>経営・人事に</h3><p>部署ごとの状態と、前回からの変化。職場をよくする材料と、人的資本の開示に使える5つの指標。届くのは集計値だけです。</p></figure>
+    </div>
+    <div class="cta-mid"><a href="service.html#reports" class="btn btn-secondary">サンプルレポートを見る</a></div>
+    <div class="hw-down" aria-hidden="true"></div>
+    <div class="hw-loop">
+      <div>
+        <div class="hw-3" style="margin:0 0 8px;"><span class="hw-n p">4</span><h3>90日ごとに、PDCAを回す<small>おすすめの間隔です</small></h3></div>
+        <p>レポートをもとに1on1で次の90日の一手を決め、やってみて、90日後にもう一度答えて前回と比べます。打った手が効いたかが、毎回わかります。</p>
+        <p class="hw-strong">回すたびにビフォーアフターが積み上がり、改善を重ねていけます。</p>
+        <svg class="happy" viewBox="0 0 200 62" role="img" aria-label="改善が進んで笑顔の社員たち"><g transform="translate(14,4) scale(0.72,0.72)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#2D2D6B"/><path d="M25 50 L30 60 L35 50 Z" fill="#fff"/><path d="M29 52 L31 52 L32 62 L30 65 L28 62 Z" fill="#7b3f78"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q15 12 30 12 Q45 12 44 28 Q41 19 31 19 Q22 19 16 28 Z" fill="#3a2e3f"/><g stroke="#3a2e3f" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M22 30 q3 -3.5 6 0"/><path d="M32 30 q3 -3.5 6 0"/></g><path d="M24 35 Q30 43 36 35 Z" fill="#b5475f"/><path d="M26 36.2 Q30 38 34 36.2 L34 35.4 L26 35.4Z" fill="#fff"/><g fill="#f2a7b5" opacity=".7"><circle cx="20.5" cy="34" r="2.6"/><circle cx="39.5" cy="34" r="2.6"/></g><path d="M48 64 Q58 56 56 44" fill="none" stroke="#2D2D6B" stroke-width="7" stroke-linecap="round"/><rect x="51.5" y="36" width="9" height="8" rx="3" fill="#f5d3bf"/><rect x="54" y="30" width="4" height="8" rx="2" fill="#f5d3bf"/></g><g transform="translate(70,0) scale(0.78,0.78)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#7B3F78"/><path d="M23 51 Q30 58 37 51" fill="none" stroke="#fff" stroke-width="2"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><path d="M15 32 Q13 11 30 11 Q47 11 45 32 L47 50 Q40 46 41 30 L19 30 Q20 46 13 50 Z" fill="#5a3a2e"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q17 13 30 13 Q43 13 44 28 Q38 18 26 21 Q20 23 16 28 Z" fill="#5a3a2e"/><g stroke="#3a2e3f" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M22 30 q3 -3.5 6 0"/><path d="M32 30 q3 -3.5 6 0"/></g><path d="M24 35 Q30 43 36 35 Z" fill="#b5475f"/><path d="M26 36.2 Q30 38 34 36.2 L34 35.4 L26 35.4Z" fill="#fff"/><g fill="#f2a7b5" opacity=".7"><circle cx="20.5" cy="34" r="2.6"/><circle cx="39.5" cy="34" r="2.6"/></g><path d="M12 60 Q4 46 6 28" fill="none" stroke="#7B3F78" stroke-width="7" stroke-linecap="round"/><circle cx="6" cy="25" r="4.4" fill="#f5d3bf"/></g><g transform="translate(130,4) scale(0.72,0.72)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#4a4a7a"/><path d="M23 51 Q30 58 37 51" fill="none" stroke="#fff" stroke-width="2"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><path d="M15 32 Q13 11 30 11 Q47 11 45 32 L47 50 Q40 46 41 30 L19 30 Q20 46 13 50 Z" fill="#2b2230"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q17 13 30 13 Q43 13 44 28 Q38 18 26 21 Q20 23 16 28 Z" fill="#2b2230"/><g stroke="#3a2e3f" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M22 30 q3 -3.5 6 0"/><path d="M32 30 q3 -3.5 6 0"/></g><path d="M24 35 Q30 43 36 35 Z" fill="#b5475f"/><path d="M26 36.2 Q30 38 34 36.2 L34 35.4 L26 35.4Z" fill="#fff"/><g fill="#f2a7b5" opacity=".7"><circle cx="20.5" cy="34" r="2.6"/><circle cx="39.5" cy="34" r="2.6"/></g></g><path d="M72 5 Q72 10 77 10 Q72 10 72 15 Q72 10 67 10 Q72 10 72 5Z" fill="#e0a93b"/><path d="M186 10 Q186 14 190 14 Q186 14 186 18 Q186 14 182 14 Q186 14 186 10Z" fill="#e0a93b"/><path d="M60 27 Q60 30 63 30 Q60 30 60 33 Q60 30 57 30 Q60 30 60 27Z" fill="#c58aa8"/></svg>
+      </div>
+      <svg class="pdca" viewBox="0 -4 272 160" role="img" aria-label="90日ごとに回るPDCAの図"><defs><marker id="pdcaA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B3F78"/></marker></defs><circle cx="130" cy="80" r="44" fill="#fff" stroke="#EDE6F1" stroke-width="10"/><path d="M142.1 37.7A44 44 0 0 1 172.3 67.9" fill="none" stroke="#7B3F78" stroke-width="3.2" marker-end="url(#pdcaA)"/><path d="M172.3 92.1A44 44 0 0 1 142.1 122.3" fill="none" stroke="#7B3F78" stroke-width="3.2" marker-end="url(#pdcaA)"/><path d="M117.9 122.3A44 44 0 0 1 87.7 92.1" fill="none" stroke="#7B3F78" stroke-width="3.2" marker-end="url(#pdcaA)"/><path d="M87.7 67.9A44 44 0 0 1 117.9 37.7" fill="none" stroke="#7B3F78" stroke-width="3.2" marker-end="url(#pdcaA)"/><text x="130" y="77" font-size="15" font-weight="700" fill="#2D2D6B" text-anchor="middle">90日</text><text x="130" y="93" font-size="9" fill="#6B6B8A" text-anchor="middle">ごとに1周</text><rect x="86.1" y="15" width="87.8" height="18" rx="9" fill="#fff" stroke="#E0DDF0"/><circle cx="96.1" cy="24" r="7" fill="#2D2D6B"/><text x="96.1" y="27.4" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">P</text><text x="106.1" y="27.4" font-size="9.4" font-weight="700" fill="#7B3F78">次の手を決める</text><rect x="182.0" y="71" width="87.8" height="18" rx="9" fill="#fff" stroke="#E0DDF0"/><circle cx="192.0" cy="80" r="7" fill="#2D2D6B"/><text x="192.0" y="83.4" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">D</text><text x="202.0" y="83.4" font-size="9.4" font-weight="700" fill="#7B3F78">1on1・改善</text><rect x="90.8" y="127" width="78.4" height="18" rx="9" fill="#fff" stroke="#E0DDF0"/><circle cx="100.8" cy="136" r="7" fill="#2D2D6B"/><text x="100.8" y="139.4" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">C</text><text x="110.8" y="139.4" font-size="9.4" font-weight="700" fill="#7B3F78">測って比べる</text><rect x="-0.4" y="71" width="78.4" height="18" rx="9" fill="#fff" stroke="#E0DDF0"/><circle cx="9.6" cy="80" r="7" fill="#2D2D6B"/><text x="9.6" y="83.4" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">A</text><text x="19.6" y="83.4" font-size="9.4" font-weight="700" fill="#7B3F78">続ける・直す</text></svg>
+    </div>
+    <div class="grid g2" style="margin-top:36px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:24px 28px;">
+      <img src="assets/ill_desks.png" alt="レポートをもとに話す本人と上司" style="max-width:360px;width:100%;justify-self:center;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">いちばん大事なのは、③の面談</div>
+        <p style="font-size:16px;">「最近どう？」から始めなくていい。レポートに出ている因子をきっかけに、「この90日で、何をひとつ変えるか」を一緒に決めます。</p>
+      </div>
+    </div>
+    <p class="loopnote">周期は3か月をおすすめしていますが、回数と間隔は会社が決められます。いまの評価制度や面談の仕組みは変えません。</p>
+  </div>
+</section>
+
 <!-- 01b 対象 -->
 <section id="for">
   <div class="wrap">
     <div class="eyebrow">For whom</div>
-    <h2>こんな会社のための道具です。</h2>
-    <p class="lead">従業員全員が対象です。新入社員だけではありません。会社の規模や、上場しているかどうかは問いません。</p>
+    <h2>こんなお悩みはありませんか。</h2>
+    <p class="lead">経営者・人事の方から、実際に伺っているお悩みです。リミーは従業員全員が対象で、会社の規模や、上場しているかどうかは問いません。</p>
     <div class="who-grid">
-      <div class="who-card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7B3F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 11l4 4M21 11l-4 4"/></svg></div><h3>採用しても、人が定着しない</h3><p>辞める理由が分からないまま、採用をくり返している。</p></div>
-      <div class="who-card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7B3F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M12 10v3M8 15l2-2M16 15l-2-2"/></svg></div><h3>人が増えて、目が届かなくなった</h3><p>社長が全員と話せていた頃のようには、一人ひとりが見えない。</p></div>
-      <div class="who-card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7B3F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>部署ごとに、差がある</h3><p>同じ会社なのに、辞める人が出る部署と出ない部署がある。</p></div>
-      <div class="who-card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7B3F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div><h3>1on1が、雑談で終わる</h3><p>面談の時間はとっているのに、何を話せばいいか上司が迷っている。</p></div>
+      <div class="who-card"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#2D2D6B"/><path d="M25 50 L30 60 L35 50 Z" fill="#fff"/><path d="M29 52 L31 52 L32 62 L30 65 L28 62 Z" fill="#7b3f78"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q15 12 30 12 Q45 12 44 28 Q41 19 31 19 Q22 19 16 28 Z" fill="#3a2e3f"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M48 60 Q56 44 46 26" fill="none" stroke="#2D2D6B" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="24" r="4.4" fill="#f5d3bf"/></g></svg><h3>採用しても、人が定着しない</h3><p>辞める理由が分からないまま、採用をくり返している。</p></div>
+      <div class="who-card"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#7B3F78"/><path d="M23 51 Q30 58 37 51" fill="none" stroke="#fff" stroke-width="2"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><path d="M15 32 Q13 11 30 11 Q47 11 45 32 L47 50 Q40 46 41 30 L19 30 Q20 46 13 50 Z" fill="#5a3a2e"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q17 13 30 13 Q43 13 44 28 Q38 18 26 21 Q20 23 16 28 Z" fill="#5a3a2e"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M14 66 Q16 52 26 44" fill="none" stroke="#7B3F78" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="42.5" r="4.2" fill="#f5d3bf"/></g></svg><h3>人が増えて、目が届かなくなった</h3><p>社長が全員と話せていた頃のようには、一人ひとりが見えない。</p></div>
+      <div class="who-card"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#4a4a7a"/><path d="M25 50 L30 60 L35 50 Z" fill="#fff"/><path d="M29 52 L31 52 L32 62 L30 65 L28 62 Z" fill="#7b3f78"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q15 12 30 12 Q45 12 44 28 Q41 19 31 19 Q22 19 16 28 Z" fill="#2b2230"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M14 66 Q16 52 26 44" fill="none" stroke="#4a4a7a" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="42.5" r="4.2" fill="#f5d3bf"/></g></svg><h3>部署ごとに、差がある</h3><p>同じ会社なのに、辞める人が出る部署と出ない部署がある。</p></div>
+      <div class="who-card"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#7B3F78"/><path d="M23 51 Q30 58 37 51" fill="none" stroke="#fff" stroke-width="2"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><path d="M15 32 Q13 11 30 11 Q47 11 45 32 L47 50 Q40 46 41 30 L19 30 Q20 46 13 50 Z" fill="#3a2e3f"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q17 13 30 13 Q43 13 44 28 Q38 18 26 21 Q20 23 16 28 Z" fill="#3a2e3f"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M48 60 Q56 44 46 26" fill="none" stroke="#7B3F78" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="24" r="4.4" fill="#f5d3bf"/></g></svg><h3>1on1が、雑談で終わる</h3><p>面談の時間はとっているのに、何を話せばいいか上司が迷っている。</p></div>
     </div>
-    <p class="src" style="margin-top:18px;">ご相談いただくのは、経営者・人事の方が中心です。</p>
   </div>
 </section>
 
@@ -331,49 +408,11 @@
   </div>
 </section>
 
-<!-- 03 90日サイクル（このページの中心） -->
-<section id="cycle">
+<!-- 03b 一般的なサーベイとの違い -->
+<section id="diff">
   <div class="wrap">
-    <div class="eyebrow">90-day cycle</div>
-    <h2>診断して、読んで、話して、前に進む。</h2>
-    <p class="lead">リミーは、この4つを90日ごとにくり返します。人事の手作業は、招待メールを送ることだけです。</p>
-    <div class="cyclewrap">
-      <svg class="viz" viewBox="0 0 380 380" role="img" aria-labelledby="cycT">
-        <title id="cycT">診断・レビュー・面談・前進を90日でひとまわりする図</title>
-        <defs><marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7B3F78"/></marker></defs>
-        <circle cx="190" cy="190" r="128" fill="none" stroke="#E0DDF0" stroke-width="22"/>
-        <g fill="none" stroke="#7B3F78" stroke-width="3" marker-end="url(#arr)">
-          <path d="M228,68 A128,128 0 0 1 310,150"/>
-          <path d="M312,230 A128,128 0 0 1 230,312"/>
-          <path d="M152,312 A128,128 0 0 1 70,230"/>
-          <path d="M68,150 A128,128 0 0 1 150,68"/>
-        </g>
-        <circle cx="190" cy="190" r="70" fill="#2D2D6B"/>
-        <text x="190" y="184" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF" font-family="'Noto Serif JP',serif">90日</text>
-        <text x="190" y="210" text-anchor="middle" font-size="12" fill="#D9D6EE">でひとまわり</text>
-        <g text-anchor="middle" font-weight="700">
-          <circle cx="190" cy="62" r="40" fill="#7B3F78"/><text x="190" y="58" font-size="11" fill="#F3EEF5">1</text><text x="190" y="76" font-size="15" fill="#FFFFFF">診断</text>
-          <circle cx="318" cy="190" r="40" fill="#FFFFFF" stroke="#7B3F78" stroke-width="2"/><text x="318" y="186" font-size="11" fill="#7B3F78">2</text><text x="318" y="204" font-size="14" fill="#2D2D6B">レビュー</text>
-          <circle cx="190" cy="318" r="40" fill="#FFFFFF" stroke="#7B3F78" stroke-width="2"/><text x="190" y="314" font-size="11" fill="#7B3F78">3</text><text x="190" y="332" font-size="15" fill="#2D2D6B">面談</text>
-          <circle cx="62" cy="190" r="40" fill="#FFFFFF" stroke="#7B3F78" stroke-width="2"/><text x="62" y="186" font-size="11" fill="#7B3F78">4</text><text x="62" y="204" font-size="15" fill="#2D2D6B">前進</text>
-        </g>
-      </svg>
-    <div class="cycle">
-      <div class="cyc"><h3>診断</h3><p>全社員が30問に答えます。スマホで約10分。毎回同じ設問なので、前回と比べられます。</p><span class="who">従業員・10分</span></div>
-      <div class="cyc"><h3>レビュー</h3><p>回答直後に、本人向けと上司向けのレポートが届きます。それぞれが自分の分を読みます。</p><span class="who">本人と上司</span></div>
-      <div class="cyc"><h3>面談</h3><p>レポートをもとに1on1。次の90日でやることを1つ決めます。上司向けには、今日使える声かけが付きます。</p><span class="who">1on1・30分</span></div>
-      <div class="cyc"><h3>前進</h3><p>決めたことをやってみて、90日後の診断で変化を確かめます。そしてまた、次のひとまわりへ。</p><span class="who">次の診断へ</span></div>
-    </div>
-    </div>
-    <div class="grid g2" style="margin-top:36px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:24px 28px;">
-      <img src="assets/ill_desks.png" alt="レポートをもとに話す本人と上司" style="max-width:360px;width:100%;justify-self:center;">
-      <div>
-        <div class="eyebrow" style="margin-bottom:6px;">いちばん大事なのは、③の面談</div>
-        <p style="font-size:16px;">「最近どう？」から始めなくていい。レポートに出ている因子をきっかけに、「この90日で、何をひとつ変えるか」を一緒に決めます。</p>
-      </div>
-    </div>
-    <p class="loopnote">周期は3か月をおすすめしていますが、回数と間隔は会社が決められます。いまの評価制度や面談の仕組みは変えません。</p>
-    <h3 style="margin-top:56px;font-size:22px;">一般的なサーベイとの違い</h3>
+    <div class="eyebrow">Difference</div>
+    <h2>一般的なサーベイとの違い</h2>
     <p style="color:var(--muted);margin-bottom:18px;">違いは「誰が、何のために使うか」です。</p>
     <div class="tablewrap">
       <table class="cmp">
@@ -390,27 +429,6 @@
       <!-- VIDEO_SLOT -->
       <figure><img src="assets/video_poster.jpg" alt="1分でわかる、リミーの仕組み（動画・準備中）" style="width:100%;border:1px solid var(--line);border-radius:8px;"><figcaption>動画は準備中です。公開後、ここで再生できます。</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<!-- 04 だれに何が届くか -->
-<section id="gets" class="soft">
-  <div class="wrap">
-    <div class="eyebrow">What you get</div>
-    <h2>本人・上司・経営に、それぞれ届きます。</h2>
-    <p class="lead">同じ診断から、立場ごとに必要なものだけが届きます。個人の結果を見られるのは、本人と直属の上司だけです。</p>
-    <svg class="viz pc-only" viewBox="0 0 960 120" role="img" aria-labelledby="fanT" style="margin-bottom:8px;">
-      <title id="fanT">ひとつの診断から、本人・上司・経営の3方向に届く</title>
-      <rect x="400" y="6" width="160" height="44" rx="22" fill="#2D2D6B"/>
-      <text x="480" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">1回の診断（30問）</text>
-      <g fill="none" stroke="#7B3F78" stroke-width="2.5"><path d="M480,50 C480,80 160,74 160,112"/><path d="M480,50 L480,112"/><path d="M480,50 C480,80 800,74 800,112"/></g>
-    </svg>
-    <div class="grid g3 gets">
-      <figure><img src="assets/mock_phone.svg" alt="従業員が答える画面のイメージ。30問を5段階で回答"><h3>本人に</h3><p>自分の状態を6つの因子で。上司に話す前に、自分で振り返れます。</p></figure>
-      <figure><img src="assets/mock_report.svg" alt="上司に届くレポートのイメージ。気にかけたい点と今日使える声かけ"><h3>上司に</h3><p>気にかけたい点と、1on1で使える声かけ。何を話せばいいかが分かります。</p></figure>
-      <figure><img src="assets/mock_dashboard.svg" alt="経営・人事が見るダッシュボードのイメージ。部署別の推移"><h3>経営・人事に</h3><p>部署ごとの状態と、前回からの変化。どこに手を打つかを決められます。届くのは集計値だけです。</p></figure>
-    </div>
-    <div class="cta-mid"><a href="service.html#reports" class="btn btn-secondary">サンプルレポートを見る</a></div>
   </div>
 </section>
 
@@ -432,13 +450,14 @@
       </div>
     </div>
     <div class="outcome"><strong>結果の指標：継続定着意思</strong>　6因子の結果として現れる「ここで続けたい」という気持ち。因子と分けて持つので、原因と結果を切り離して読めます。</div>
-    <div class="grid g2" style="margin-top:28px;">
-      <div class="itobox">
-        <p>経済産業省「<a href="https://www.meti.go.jp/policy/economy/jinteki_shihon/index.html" target="_blank" rel="noopener">人材版伊藤レポート2.0</a>」が掲げる、人材を「資本」として捉え、その価値を引き出すという考え方。リミーは、その考え方を、本人と上司の90日ごとの対話として形にしています。</p>
-      </div>
-      <div class="itobox">
-        <p>30問は、厚生労働省『令和元年版 労働経済の分析』でも働きがいを考える枠組みとして紹介されている「仕事の要求度-資源モデル（JD-Rモデル）」に基づき、ワーク・エンゲイジメントの知見を踏まえて独自に設計しています。</p>
-      </div>
+    <h3 class="th-h">設問の考え方</h3>
+    <div class="grid g2 th">
+      <div><span class="th-b">働きやすさ</span><h4>JD-Rモデル<small>（仕事の要求度－資源モデル）</small></h4><p>仕事の負担と、それを支える資源（上司や同僚の支え、任されている範囲など）のバランスを見ます。厚生労働省『令和元年版 労働経済の分析』でも、働きがいを考える枠組みとして紹介されています。</p></div>
+      <div><span class="th-b">働きがい</span><h4>ワーク・エンゲイジメント</h4><p>仕事に前向きに、活力をもって向き合えているかを見ます。</p><p class="th-u">UWES（ユトレヒト・ワーク・エンゲイジメント尺度）で知られる考え方です。リミーの設問は、UWES の質問文は使っていません。</p></div>
+    </div>
+    <p class="th-n">この2つの考え方をもとに、リミーが独自に設計した30問です。</p>
+    <div class="itobox">
+      <p>経済産業省「<a href="https://www.meti.go.jp/policy/economy/jinteki_shihon/index.html" target="_blank" rel="noopener">人材版伊藤レポート2.0</a>」が掲げる、人材を「資本」として捉え、その価値を引き出すという考え方。リミーは、その考え方を、本人と上司の90日ごとの対話として形にしています。</p>
     </div>
     <p class="src">出所：経済産業省「人的資本経営の実現に向けた検討会 報告書（人材版伊藤レポート2.0）」2022年5月／厚生労働省『令和元年版 労働経済の分析』第2部第3章／Schaufeli et al., Work Engagement: A meta-Analysis Using the JD-R Model</p>
   </div>
