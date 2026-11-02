@@ -1,0 +1,21 @@
+--- a/src/partner.js
++++ b/src/partner.js
+@@ -27,14 +27,14 @@
+   feedback: 'https://remenow.tokyo/post/partner/pt-r8w3k/kansou/',
+   manual: 'https://remenow.tokyo/post/partner/pt-r8w3k/manual/',
+   partnerTerms: {
+-    version: '2026-10-15',
++    version: '2026-11-02',
+     url: 'https://remenow.tokyo/post/partner/pt-r8w3k/',
+-    pdf: 'https://remenow.tokyo/post/partner/pt-r8w3k/oboegaki_2026-10-15.pdf',
++    pdf: 'https://remenow.tokyo/post/partner/pt-r8w3k/oboegaki_2026-11-02.pdf',
+   },
+   terms: {
+-    version: '2026-10-15',
++    version: '2026-11-02',
+     url: 'https://remenow.tokyo/post/terms/',
+-    pdf: 'https://remenow.tokyo/post/terms/kiyaku_2026-10-15.pdf',
++    pdf: 'https://remenow.tokyo/post/terms/kiyaku_2026-11-02.pdf',
+   },
+   apply: 'https://remenow.tokyo/post/apply/',
+   thanks: 'https://remenow.tokyo/post/apply/thanks/',

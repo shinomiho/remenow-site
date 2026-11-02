@@ -25,8 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser('~/remenow-docs/limee-post/06_販売パートナー覚書_ご利用規約.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
 PARTNER_SLUG = 'pt-r8w3k'
-PARTNER_VERSION = '2026-10-15'
-TERMS_VERSION = '2026-10-15'
+PARTNER_VERSION = '2026-11-02'
+TERMS_VERSION = '2026-11-02'
 PARTNER_PDF = f'post/partner/{PARTNER_SLUG}/oboegaki_{PARTNER_VERSION}.pdf'
 TERMS_PDF = f'post/terms/kiyaku_{TERMS_VERSION}.pdf'
 
