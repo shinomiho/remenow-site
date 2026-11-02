@@ -179,7 +179,7 @@ footer{padding-block:28px 50px;color:var(--ink-soft);font-size:13px;text-align:c
     <div class="steps">
       <div class="step"><span class="n">1</span><div><b>質問に答える（10〜15分）</b><span>月のはじめにメールで質問が届きます。スマホのマイクで話すと、そのまま文字になります。答えから、もう少し聞きたいところを2〜3問だけ追加で聞きます。</span><em>毎月1回</em></div></div>
       <div class="step"><span class="n">2</span><div><b>あなたの言葉から、投稿ができる</b><span>答えた言葉を材料に、表紙と本文を整えます。答えにない出来事や数字は作りません。できたら「◯日◯時に出ます」とメールでお知らせします。</span><em>何もしなくてOK</em></div></div>
-      <div class="step"><span class="n">3</span><div><b>決まった日時に、インスタへ</b><span>毎週2本（または月にまとめて8本）、選んだ曜日と時間に出ていきます。出したくない回だけ、止められます。</span><em>何もしなくてOK</em></div></div>
+      <div class="step"><span class="n">3</span><div><b>決まった日時に、インスタと Threads へ</b><span>毎週2本（または月にまとめて8本）、選んだ曜日と時間に出ていきます。Threads には、文章だけの投稿を毎回つくって出します。出したくない回だけ、止められます。</span><em>何もしなくてOK</em></div></div>
     </div>
   </div>
 </section>
@@ -259,8 +259,8 @@ footer{padding-block:28px 50px;color:var(--ink-soft);font-size:13px;text-align:c
     <div class="need">
       <div><b>パソコン</b><span>最初の設定のときだけ。あとはスマホで大丈夫</span></div>
       <div><b>Google アカウント</b><span>いつもの Gmail でOK</span></div>
-      <div><b>インスタ（ビジネス）</b><span>無料で切り替えられます</span></div>
-      <div><b>Facebook ページ と Make</b><span>どちらも無料。作り方は画面つきで説明します</span></div>
+      <div><b>インスタ（プロアカウント）</b><span>無料で切り替えられます。Facebook ページはいりません</span></div>
+      <div><b>Buffer（予約投稿のサービス）</b><span>無料。インスタと Threads をつなぎます。作り方は画面つきで説明します</span></div>
     </div>
     <a class="guide" href="guide/">はじめかたのマニュアルを見る<span>画面写真と動画で、1つずつ説明しています</span></a>
   </div>
@@ -277,7 +277,7 @@ footer{padding-block:28px 50px;color:var(--ink-soft);font-size:13px;text-align:c
       <details><summary>動画（リール）には対応していますか？</summary><p>いまは画像のカルーセルで提供しています（理由は<a href="#why">こちら</a>）。動画のプランは準備中です。</p></details>
       <details><summary>投稿の形やデザインは、自由に変えられますか？</summary><p>投稿の型は、いまのインスタでよく保存・反応されると言われている「カルーセル（めくって読む画像）」1つにしています。理由があって、あえてこの型です。デザイン（見た目）は8つから選べ、あとから何度でも変えられます。まずはこの型で続けてみてください。トレンドが変わったときは、最新版をお届けしていく予定です。動画（リール）のプランは準備中です。</p></details>
       <details><summary>集客や売上の相談にも乗ってもらえますか？</summary><p>リミーPost は、あなたの言葉からインスタの投稿をつくって、自動で出すサービスです。集客や売上の戦略を一緒に考える、マーケティングのコンサルティングは含みません。そこまで必要なときは、マーケティングの専門家に相談するのがおすすめです。</p></details>
-      <details><summary>費用はかかりますか？</summary><p data-ref-fee>サービスの料金は、モニター期間のあとにご案内します。仕組みを動かす Google・Make などは、この使い方なら無料の範囲でおさまる見込みです。</p></details>
+      <details><summary>費用はかかりますか？</summary><p data-ref-fee>サービスの料金は、モニター期間のあとにご案内します。仕組みを動かす Google・Buffer などは、この使い方なら無料の範囲でおさまる見込みです。</p></details>
     </div>
   </div>
 </section>
@@ -304,7 +304,7 @@ footer{padding-block:28px 50px;color:var(--ink-soft);font-size:13px;text-align:c
     document.querySelectorAll('a.cta').forEach(function(a){ a.href = url; a.textContent = '申し込む'; });
     var fee = '初期登録費用 19,800円＋月額 4,980円（いずれも税込）';
     var n = document.querySelector('[data-ref-note]'); if (n) n.textContent = j.name + ' さんからのご紹介です。' + fee;
-    var f = document.querySelector('[data-ref-fee]'); if (f) f.textContent = 'リミーPost の料金は、' + fee + 'です。月額はいつでも解約できます。仕組みを動かす Google・Make などは、この使い方なら無料の範囲でおさまる見込みです。';
+    var f = document.querySelector('[data-ref-fee]'); if (f) f.textContent = 'リミーPost の料金は、' + fee + 'です。月額はいつでも解約できます。仕組みを動かす Google・Buffer などは、この使い方なら無料の範囲でおさまる見込みです。';
     var l = document.querySelector('[data-ref-last]'); if (l) l.textContent = fee + '。お申込みのあと、すぐに「はじめかた」が届きます。';
   }).catch(function(){});
 })();
