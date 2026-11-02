@@ -129,6 +129,7 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
   <a href="#s6"><em>6</em>届き方を選んで、保存する<span>1分</span></a>
   <a href="#s7"><em>7</em>インスタを Facebook ページとつなぐ<span>10分</span></a>
   <a href="#s8"><em>8</em>Make で、インスタへの自動投稿をつなぐ<span>15分</span></a>
+  <a href="#threads"><em>9</em>Threads にも出す（IFTTT・あとからでもOK）<span>10分</span></a>
   <a href="#maitsuki"><em>月</em>毎月やること<span>15分</span></a>
   <a href="#kaeru"><em>他</em>変えたい・止めたい・こまったとき</a>
 </nav>
@@ -155,6 +156,7 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <div><b>インスタ（ビジネスアカウント）</b><span>手順7で切り替え方を説明します（無料・1分）</span></div>
     <div><b>Facebook ページ</b><span>インスタとつなぐために使います。投稿しなくて大丈夫。手順7で作れます</span></div>
     <div><b>Make（メイク）のアカウント</b><span>インスタに自動で出すための無料サービス。手順8で作ります</span></div>
+    <div><b>Threads にも出すなら：IFTTT（イフト）のアカウント</b><span>Threads に文章を出すための無料サービス。手順9で作ります。出さないならいりません</span></div>
     <div><b>40分ほどの時間</b><span>途中でやめても、続きからできます</span></div>
   </div>
   <div class="tip"><b>パソコンの画面は大きく：</b> Chrome のウィンドウを画面いっぱいに広げてから始めてください。狭いと、ボタンやメニューが隠れることがあります。</div>
@@ -405,6 +407,41 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
   </div>
 </div></section>
 
+<section id="threads"><div class="step">
+  <div class="hd"><span class="n">9</span><h3>Threads にも出す（IFTTT）<span class="when">あとからでもOK</span></h3></div>
+  <div class="bd">
+    <p>つなぐと、インスタと<b>同じ日時に、Threads へ文章だけの投稿</b>が自動で出ます。文は、インスタの説明文をそのまま使うのではなく、画像を見ない人にも伝わるように<b>Threads 用に毎回作ります</b>（ハッシュタグなし・500字まで）。</p>
+    <p>IFTTT（イフト）は、Threads に投稿してくれる無料のサービスです。Threads のアカウントは、インスタのアカウントで作っておいてください。</p>
+    <h3>A. IFTTT に登録する（無料）</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンから、<b>Google アカウントで登録</b>（「Continue with Google」）</span></li>
+    </ol>
+    <a class="go" href="https://ifttt.com/join" target="_blank" rel="noopener">IFTTT に無料で登録する</a>
+    <h3>B. 「受け取ったら Threads に出す」をつなぐ</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンを押して、<b>「Connect」</b>を押す</span></li>
+      <li><i>2</i><span>Threads のログイン画面が出たら、<b>出したい Threads のアカウント</b>でログイン →<b>「許可」</b></span></li>
+      <li><i>3</i><span>「Event Name」の欄に、<b>reme_threads</b> と入れる（半角・この通りに）</span></li>
+      <li><i>4</i><span>「text」の欄は <b>Value1</b> のままにする（ほかの言葉が入っていたら、消して「Add ingredient」→「Value1」）→<b>「Save」</b>または<b>「Connect」</b></span></li>
+    </ol>
+    <a class="go" href="https://ifttt.com/applets/kqRwcHbp-post-to-threads-when-your-webhook-event-fires" target="_blank" rel="noopener">IFTTT で「受け取ったら Threads に出す」を開く</a>
+    <div class="say"><b>「Event Name」は reme_threads 以外にしない</b>でください。ちがう名前だと、リミーPost から送っても Threads に出ません。</div>
+    <h3>C. キーをコピーする</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンで Webhooks の設定の画面を開く</span></li>
+      <li><i>2</i><span>「URL」に出ている <b>https://maker.ifttt.com/use/…</b> を、<b>まるごとコピー</b>する（キーの部分だけでもOK）</span></li>
+    </ol>
+    <a class="go" href="https://ifttt.com/maker_webhooks/settings" target="_blank" rel="noopener">IFTTT の Webhooks の設定を開く</a>
+    <p class="cap"><span class="mock">見本</span>この URL は合鍵と同じです。人に見せないでください。</p>
+    <h3>D. スプレッドシートに貼る</h3>
+    <ol class="do">
+      <li><i>1</i><span>リミーPost のスプレッドシートに戻って、<b>「設定を変える」</b>ボタン（または上のメニュー「リミーPost」→「設定を変える」）</span></li>
+      <li><i>2</i><span>いちばん下の<b>「Threads にも自動で出す（IFTTT）」</b>の欄に貼りつけて、<b>「保存してはじめる」</b></span></li>
+    </ol>
+    <div class="tip"><b>これで完成です。</b> 次の投稿から、お知らせメールに「Threads にも次の文を出します」と文が載り、その日時に Threads へ出ます。インスタを自分で予約している人（Make をつないでいない人）も、Threads だけ自動で出せます。</div>
+  </div>
+</div></section>
+
 <section id="maitsuki">
   <h2>毎月やること <span class="when">スマホでOK</span></h2>
   <div class="step">
@@ -440,8 +477,8 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="kaeru">
   <h2>変えたい・止めたい</h2>
   <div class="need">
-    <div><b>設定を変える</b><span>スプレッドシートの「設定を変える」ボタン。届き方・曜日・時間・デザイン・APIキー・Make を変えられます</span></div>
-    <div><b>この回だけ出したくない</b><span>スプレッドシートの「投稿の記録」シートで、その日の行の「状態」を「止める」に書き換える</span></div>
+    <div><b>設定を変える</b><span>スプレッドシートの「設定を変える」ボタン。届き方・曜日・時間・デザイン・APIキー・Make・IFTTT を変えられます。Threads をやめるときは、IFTTT の欄を空にして保存</span></div>
+    <div><b>この回だけ出したくない</b><span>スプレッドシートの「投稿の記録」シートで、その日の行の「状態」を「止める」に書き換える（Threads も一緒に止まります）</span></div>
     <div><b>見た目を自分で変える</b><span>コピーしたデザイン集のスライドを開いて、色や文字の形を変える。文字の枠は消さない</span></div>
     <div><b>ぜんぶ止める</b><span>上のメニュー「リミーPost」→「自動で動くのを止める」。また動かすときは「設定を変える」で保存</span></div>
   </div>
@@ -459,7 +496,9 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <details><summary>手順書と Make の画面がちがう</summary><p>Make は画面が時々変わります。インスタの丸ですでに「◯◯'s Facebook connection」が入っていれば、つなぐ作業は終わっています。ON／OFF のスイッチは、シナリオの画面の上のほうにあります。</p></details>
     <details><summary>メールが届かない</summary><p>Gmail の「迷惑メール」と「プロモーション」を見てください。件名は【リミーPost】で始まります。届いていたら「迷惑メールではない」を押しておくと、次から受信トレイに入ります。</p></details>
     <details><summary>「投稿を確かめてください」とメールが来た</summary><p>Make に送ったけれど、うまく出たか分からなかったときのお知らせです。インスタを開いて、その投稿が出ているか見てください。出ていなければ、Make の画面でインスタとのつながり（Connection）が切れていないか確かめてください。二重に出ないよう、自動では送り直しません。</p></details>
-    <details><summary>お金はかかりますか？</summary><p>Google のスプレッドシート・フォーム・スライド・メールは無料です。AI（Gemini）と Make も、この使い方なら無料の範囲でおさまる見込みです（Make は1回の投稿で3クレジット、無料プランは月1,000クレジット）。</p></details>
+    <details><summary>「Threads を確かめてください」とメールが来た</summary><p>IFTTT に送ったけれど、うまく受け取られたか分からなかったときのお知らせです。Threads を開いて、その投稿が出ているか見てください。出ていなければ、IFTTT を開いて、手順9のアプレットが止まっていないか（ON になっているか）、Threads とのつながりが切れていないか確かめてください。二重に出ないよう、自動では送り直しません。</p></details>
+    <details><summary>Threads に出ない（エラーのメールも来ない）</summary><p>IFTTT は「受け取った」ところまでしか教えてくれません。手順9の「Event Name」が reme_threads になっているか、「text」が Value1 になっているかを確かめてください。IFTTT の画面の「Activity」で、動いた記録とエラーが見られます。</p></details>
+    <details><summary>お金はかかりますか？</summary><p>Google のスプレッドシート・フォーム・スライド・メールは無料です。AI（Gemini）と Make も、この使い方なら無料の範囲でおさまる見込みです（Make は1回の投稿で3クレジット、無料プランは月1,000クレジット）。Threads に使う IFTTT も、無料プラン（月1,000クレジット）でおさまる見込みです。</p></details>
     <details><summary>答えた内容はどこにありますか？</summary><p>スプレッドシートの「インタビュー」シートと、ドライブの「リミーPost（投稿の画像）」フォルダです。どちらもあなたの Google の中にだけあります。</p></details>
   </div>
 </section>
