@@ -182,7 +182,7 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 ## やらないこと
 - パスワード・APIキー・Buffer の鍵・認証コードを聞かない。私が誤って貼ったら、すぐ「その鍵は作り直してください」と言う
 - 手順書にない設定やサービスを勧めない
-- 「Facebook でログイン」を勧めない（インスタは「Instagram でログイン」）</textarea>
+- インスタをつなぐときは「Professional」の「Connect to Instagram」。「Personal」は勧めない</textarea>
   <button type="button" class="go" id="aiCopy" style="width:100%;margin-top:10px;cursor:pointer">この文をコピーする</button>
   <script>
   document.getElementById('aiCopy').addEventListener('click', function () {
@@ -344,7 +344,7 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="buffer"><div class="step">
   <div class="hd"><span class="n">7</span><h3>Buffer で、インスタと Threads への自動投稿をつなぐ<span class="when">あとからでもOK</span></h3></div>
   <div class="bd">
-    <div class="vid"><span>▶ 動画で見る（35秒・音なし）</span><video src="video/s7.mp4" poster="video/s7.jpg" controls playsinline preload="none"></video></div>
+    <div class="vid"><span>▶ 動画で見る（49秒・音なし）</span><video src="video/s7.mp4" poster="video/s7.jpg" controls playsinline preload="none"></video></div>
     <p>Buffer（バッファー）は、決まった日時にインスタや Threads へ投稿してくれる無料のサービスです。つなぐと、できた投稿が<b>インスタには画像つきで</b>、<b>Threads には文章だけで</b>、その日時に自動で出ます。Threads の文は、画像を見ない人にも伝わるように、毎回 Threads 用に作ります（ハッシュタグなし・500字まで）。</p>
     <p>つながなくても使えます。そのときは、できた投稿がメールで届くので、自分で予約します（<a href="#jibun">自分で予約するとき</a>）。</p>
 
@@ -358,20 +358,25 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <h3>B. Buffer に登録して、インスタと Threads をつなぐ（パソコンで・5分）</h3>
     <ol class="do">
       <li><i>1</i><span>下のボタンで Buffer に<b>無料で登録</b>する（Google のアカウントで登録できます）</span></li>
-      <li><i>2</i><span>「チャンネルをつなぐ（Connect a channel）」で<b>「Instagram」</b>→<b>「Instagram でログイン」</b>のほうを選ぶ → インスタのアカウントでログイン →<b>「許可」</b></span></li>
-      <li><i>3</i><span>Threads にも出すなら、同じ画面で<b>「Threads」</b>→ Threads のアカウントでログイン →<b>「許可」</b></span></li>
+      <li><i>2</i><span>Buffer の画面の左の<b>「Connect Channel」</b>を押す →<b>「Instagram」</b>を選ぶ</span></li>
+      <li><i>3</i><span>左側「Professional」の緑のボタン<b>「Connect to Instagram」</b>を押す → インスタのアカウントでログイン →<b>「許可」</b></span></li>
+      <li><i>4</i><span>Threads にも出すなら、もう一度「Connect Channel」→<b>「Threads」</b>→ Threads のアカウントでログイン →<b>「許可」</b></span></li>
     </ol>
     <a class="go" href="https://login.buffer.com/signup" target="_blank" rel="noopener">Buffer に無料で登録する</a>
-    <a class="go" href="https://publish.buffer.com/channels/connect" target="_blank" rel="noopener" style="margin-top:10px">Buffer でアカウントをつなぐ画面を開く<small>（登録したあと）</small></a>
-    <div class="say"><b>「Facebook でログイン」は選ばない</b>でください。インスタは「Instagram でログイン」のほうを選ぶと、Facebook ページなしでつながります。</div>
+    <a class="go" href="https://publish.buffer.com/" target="_blank" rel="noopener" style="margin-top:10px">Buffer の画面を開く<small>（登録したあと）</small></a>
+    <div class="shot"><img src="img/40_buffer_connect.jpg" alt="Connect a New Channel の画面。Instagram と Threads を選ぶ" loading="lazy"></div>
+    <div class="shot"><img src="img/41_buffer_ig.jpg" alt="Professional の Connect to Instagram を押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>右の「Personal（Setup a Personal Account）」は選ばないでください。自動では出せず、お知らせが届くだけになります。Facebook ページはいりません。</p>
 
     <h3>C. Buffer の「鍵」を作って、コピーする（2分）</h3>
     <ol class="do">
-      <li><i>1</i><span>下のボタンで Buffer の<b>「API」</b>の画面を開いて、<b>「New Key」</b>（新しい鍵）を押す</span></li>
+      <li><i>1</i><span>下のボタンで Buffer の<b>「Buffer API」</b>の画面を開いて、右の<b>「New Key」</b>を押す</span></li>
       <li><i>2</i><span>名前は<b>「リミーPost」</b>。有効期限は<b>いちばん長いもの（1 year）</b>を選ぶ</span></li>
       <li><i>3</i><span>できた鍵の<b>「コピー」</b>を押す。<b>鍵は、このとき1回しか表示されません</b></span></li>
     </ol>
     <a class="go" href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer の鍵の画面を開く</a>
+    <div class="shot"><img src="img/42_buffer_api.jpg" alt="Buffer API の画面。右の New Key を押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>無料プランで作れる鍵は1本だけです。「New Key」を押して「Upgrade」の画面が出たら、もう鍵があります。下の「Keys」に並んでいる鍵の「…」から消してから、作り直してください。</p>
     <div class="say"><b>鍵は、だれにも見せない</b>でください。鍵があると、あなたの Buffer に投稿できてしまいます。リミーPost に貼った鍵は、あなたの Google の中にだけ置かれます。</div>
 
     <h3>D. スプレッドシートに貼る（1分）</h3>
@@ -438,7 +443,7 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
   <div class="need">
     <div><b>設定を変える</b><span>スプレッドシートの「設定を変える」ボタン。届き方・曜日・時間・デザイン・APIキー・Buffer の出す先を変えられます。Threads をやめるときは、Threads の欄を「Threads には出さない」にして保存</span></div>
     <div><b>この回だけ出したくない</b><span>スプレッドシートの「投稿の記録」シートで、その日の行の「状態」を「止める」に書き換える（Threads も一緒に止まります。Buffer の予約も自動で消えます）</span></div>
-    <div><b>Buffer の鍵を作り直す（1年に1回）</b><span>鍵は1年で使えなくなります。切れる30日前にお知らせのメールが届くので、手順7の「C」で新しい鍵を作り、「設定を変える」で貼って「確かめる」→「保存してはじめる」</span></div>
+    <div><b>Buffer の鍵を作り直す（1年に1回）</b><span>鍵は1年で使えなくなります。切れる30日前にお知らせのメールが届くので、手順7の「C」の画面で古い鍵を「…」から消して新しい鍵を作り（無料プランは1本だけ）、「設定を変える」で貼って「確かめる」→「保存してはじめる」</span></div>
     <div><b>見た目を自分で変える</b><span>コピーしたデザイン集のスライドを開いて、色や文字の形を変える。文字の枠は消さない</span></div>
     <div><b>ぜんぶ止める</b><span>上のメニュー「リミーPost」→「自動で動くのを止める」。また動かすときは「設定を変える」で保存</span></div>
   </div>
@@ -451,9 +456,9 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <details><summary>「確認されていません」の画面がこわい</summary><p>あなたが自分でコピーした仕組みなので、Google の審査を受けていない、という意味の画面です。仕組みはあなたの Google の中だけで動き、答えた内容や APIキーが外に送られることはありません。</p></details>
     <details><summary>APIキーで「使えないようです」と出る</summary><p>コピーした文字の前後に空白が入っていないか見てください。それでもだめなら、AI Studio でもう一度 APIキーを作って、貼りつけ直してください。</p></details>
     <details><summary>デザイン集の「確かめる」でエラーが出る</summary><p>コピーしたスライドのアドレス（https://docs.google.com/presentation/d/… で始まる）を、途中で切れずに全部貼ってください。元のデザイン集ではなく、「コピーを作成」でできたほうのアドレスです。</p></details>
-    <details><summary>Buffer でインスタがつなげない</summary><p>インスタが「ビジネス」か「クリエイター」になっているか確かめてください（手順7の A）。Buffer でインスタを選んだあと、「Instagram でログイン」のほうを選びます。Facebook ページは使いません。</p></details>
+    <details><summary>Buffer でインスタがつなげない</summary><p>インスタが「ビジネス」か「クリエイター」になっているか確かめてください（手順7の A）。Buffer で「Instagram」を選んだあと、左側「Professional」の「Connect to Instagram」を押します。右の「Personal」だと自動では出せません。Facebook ページは使いません。</p></details>
     <details><summary>「確かめる」で、インスタや Threads が出てこない</summary><p>Buffer で、そのアカウントをまだつないでいません。手順7の B をやってから、もう一度「確かめる」を押してください。「つながりが切れています」と出たら、Buffer の画面でそのアカウントをつなぎ直してください。</p></details>
-    <details><summary>Buffer の鍵で「使えないようです」と出る</summary><p>コピーした文字の前後に空白が入っていないか、途中で切れていないか見てください。鍵は作ったときに1回しか表示されません。分からなくなったら、手順7の C で新しい鍵を作り直してください。</p></details>
+    <details><summary>Buffer の鍵で「使えないようです」と出る</summary><p>コピーした文字の前後に空白が入っていないか、途中で切れていないか見てください。鍵は作ったときに1回しか表示されません。分からなくなったら、手順7の C の画面で古い鍵を「…」から消して、新しい鍵を作り直してください（無料プランは1本だけ）。</p></details>
     <details><summary>メールが届かない</summary><p>Gmail の「迷惑メール」と「プロモーション」を見てください。件名は【リミーPost】で始まります。届いていたら「迷惑メールではない」を押しておくと、次から受信トレイに入ります。</p></details>
     <details><summary>「投稿を確かめてください」とメールが来た</summary><p>Buffer に予約を頼んだけれど、うまく届いたか分からなかったときのお知らせです。Buffer を開いて、その日の予約が入っているか見てください。入っていれば、そのまま出ます。入っていなければ、Buffer で自分で予約するか、メールの画像でインスタに予約してください。二重に出ないよう、自動では送り直しません。</p></details>
     <details><summary>「Buffer への予約が、まだできていません」とメールが来た</summary><p>Buffer が予約を受け付けなかったときのお知らせです。メールに書いてある理由を見て、Buffer でアカウントのつながりが切れていないか、鍵が切れていないかを確かめてください。直れば、1時間以内に自動で予約し直します。</p></details>
