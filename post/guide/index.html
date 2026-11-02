@@ -121,6 +121,7 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
   <b>もくじ</b>
   <a href="#zentai"><em>図</em>全体の流れ<span>1分</span></a>
   <a href="#junbi"><em>0</em>用意するもの<span>1分</span></a>
+  <a href="#ai"><em>AI</em>AI に案内してもらう（貼るだけ）<span>1分</span></a>
   <a href="#s1"><em>1</em>仕組みを、自分の Google にコピーする<span>2分</span></a>
   <a href="#s2"><em>2</em>Google に「使っていいよ」と許可する<span>3分</span></a>
   <a href="#s3"><em>3</em>あなたのことを入れる<span>3分</span></a>
@@ -157,6 +158,40 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <div><b>25分ほどの時間</b><span>途中でやめても、続きからできます</span></div>
   </div>
   <div class="tip"><b>パソコンの画面は大きく：</b> Chrome のウィンドウを画面いっぱいに広げてから始めてください。狭いと、ボタンやメニューが隠れることがあります。</div>
+</section>
+
+<section id="ai">
+  <h2>AI に案内してもらう <span class="when">貼るだけ</span></h2>
+  <p>ChatGPT や Claude などの AI に、下の文をそのまま貼ると、このページの手順を1つずつ案内してくれます。迷ったら、画面の写真を AI に見せてください。</p>
+  <div class="say"><b>AI でも代わりにできないこと</b>　ログイン・パスワード・「許可」を押すこと・アカウントを作ることは、あなたが自分でやります。APIキーと Buffer の鍵は、AI のチャットに貼らず、設定の画面に直接貼ってください。</div>
+  <textarea id="aiPrompt" readonly rows="10" style="width:100%;box-sizing:border-box;margin-top:12px;border:2px solid var(--ink);border-radius:14px;padding:12px;font-size:14px;line-height:1.6;background:#fff">あなたは、リミーPost の最初の設定を、私といっしょに進める案内役です。
+手順書：https://remenow.tokyo/post/guide/
+（読めないときは、私が画面の写真を見せます）
+
+## 進め方
+- 手順書の手順1〜7を、1つずつ順番に進める。1回に出す指示は1つだけ。「どの画面の、どこにある、何という名前のボタンを押すか」を、画面に出ている言葉どおりに言う
+- 1つ終わるごとに止まって、「できた」か画面の写真を待つ。写真が来たら、手順書の画面と同じかを確かめてから次へ
+- 私の画面が手順書とちがうときは、近いボタンの名前を3つまで挙げて、どれがあるかを聞く。推測で先に進まない
+- 手順7（Buffer）は、インスタと Threads をつなぐか先に聞く。つながないなら手順6で終わり
+- 最後に、設定の画面の5つの欄（あなたのこと・APIキー・デザイン・届き方・Buffer）が入ったかを一覧で確かめる
+
+## 私が自分でやること（あなたは代わりにやらない）
+- ログイン、パスワードの入力、「許可」「続行」を押すこと、アカウントを作ること
+- APIキーと Buffer の鍵は、コピーしたら設定の画面に直接貼る。このチャットには貼らない
+
+## やらないこと
+- パスワード・APIキー・Buffer の鍵・認証コードを聞かない。私が誤って貼ったら、すぐ「その鍵は作り直してください」と言う
+- 手順書にない設定やサービスを勧めない
+- 「Facebook でログイン」を勧めない（インスタは「Instagram でログイン」）</textarea>
+  <button type="button" class="go" id="aiCopy" style="width:100%;margin-top:10px;cursor:pointer">この文をコピーする</button>
+  <script>
+  document.getElementById('aiCopy').addEventListener('click', function () {
+    var t = document.getElementById('aiPrompt'), b = this;
+    var done = function () { b.textContent = 'コピーしました。AI に貼りつけてください'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, function () { t.select(); document.execCommand('copy'); done(); });
+    else { t.select(); document.execCommand('copy'); done(); }
+  });
+  </script>
 </section>
 
 <section id="s1"><div class="step">
