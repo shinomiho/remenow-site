@@ -127,9 +127,7 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
   <a href="#s4"><em>4</em>APIキーを作って貼る<span>3分</span></a>
   <a href="#s5"><em>5</em>デザインを選ぶ<span>3分</span></a>
   <a href="#s6"><em>6</em>届き方を選んで、保存する<span>1分</span></a>
-  <a href="#s7"><em>7</em>インスタを Facebook ページとつなぐ<span>10分</span></a>
-  <a href="#s8"><em>8</em>Make で、インスタへの自動投稿をつなぐ<span>15分</span></a>
-  <a href="#threads"><em>9</em>Threads にも出す（IFTTT・あとからでもOK）<span>10分</span></a>
+  <a href="#buffer"><em>7</em>Buffer で、インスタと Threads への自動投稿をつなぐ<span>10分</span></a>
   <a href="#maitsuki"><em>月</em>毎月やること<span>15分</span></a>
   <a href="#kaeru"><em>他</em>変えたい・止めたい・こまったとき</a>
 </nav>
@@ -137,13 +135,13 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="zentai">
   <h2>全体の流れ</h2>
   <div class="map">
-    <div class="row"><div class="ic" style="background:var(--yellow)">最初<br>だけ</div><div><b>パソコンで設定する</b><span class="tag">40分</span><small>手順1〜8。このページのとおりに進めるだけ</small></div></div>
+    <div class="row"><div class="ic" style="background:var(--yellow)">最初<br>だけ</div><div><b>パソコンで設定する</b><span class="tag">25分</span><small>手順1〜7。このページのとおりに進めるだけ</small></div></div>
     <div class="arrow">↓</div>
     <div class="row"><div class="ic" style="background:#fff">毎月</div><div><b>メールが届く → 質問に答える</b><span class="tag">スマホでOK</span><small>マイクで話すと文字になります。答えたら、深掘りの質問が2〜3個だけ届きます</small></div></div>
     <div class="arrow">↓</div>
     <div class="row"><div class="ic" style="background:var(--mint-soft)">自動</div><div><b>投稿ができる → お知らせメール</b><small>あなたの答えから、AI が表紙と本文を作ります。答えにない話は作りません</small></div></div>
     <div class="arrow">↓</div>
-    <div class="row"><div class="ic" style="background:var(--mint-soft)">自動</div><div><b>決まった日時に、インスタへ出る</b><small>あなたは何もしなくて大丈夫。出したくない回だけ止められます</small></div></div>
+    <div class="row"><div class="ic" style="background:var(--mint-soft)">自動</div><div><b>決まった日時に、インスタと Threads へ出る</b><small>あなたは何もしなくて大丈夫。出したくない回だけ止められます</small></div></div>
   </div>
   <div class="tip"><b>安心してください：</b> 仕組みは全部、あなた自身の Google の中で動きます。答えた内容や APIキーが、だれかに送られることはありません。</div>
 </section>
@@ -153,11 +151,10 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
   <div class="need">
     <div><b>パソコン</b><span>最初の設定のときだけ。Chrome がおすすめ</span></div>
     <div><b>Google アカウント</b><span>いつも使っている Gmail でOK</span></div>
-    <div><b>インスタ（ビジネスアカウント）</b><span>手順7で切り替え方を説明します（無料・1分）</span></div>
-    <div><b>Facebook ページ</b><span>インスタとつなぐために使います。投稿しなくて大丈夫。手順7で作れます</span></div>
-    <div><b>Make（メイク）のアカウント</b><span>インスタに自動で出すための無料サービス。手順8で作ります</span></div>
-    <div><b>Threads にも出すなら：IFTTT（イフト）のアカウント</b><span>Threads に文章を出すための無料サービス。手順9で作ります。出さないならいりません</span></div>
-    <div><b>40分ほどの時間</b><span>途中でやめても、続きからできます</span></div>
+    <div><b>インスタ（プロアカウント）</b><span>「ビジネス」か「クリエイター」。手順7で切り替え方を説明します（無料・1分）。Facebook ページはいりません</span></div>
+    <div><b>Threads にも出すなら：Threads のアカウント</b><span>インスタのアカウントで作っておいてください。出さないならいりません</span></div>
+    <div><b>Buffer（バッファー）のアカウント</b><span>決まった日時にインスタと Threads へ出してくれる無料のサービス。手順7で作ります</span></div>
+    <div><b>25分ほどの時間</b><span>途中でやめても、続きからできます</span></div>
   </div>
   <div class="tip"><b>パソコンの画面は大きく：</b> Chrome のウィンドウを画面いっぱいに広げてから始めてください。狭いと、ボタンやメニューが隠れることがあります。</div>
 </section>
@@ -300,145 +297,72 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <ol class="do">
       <li><i>1</i><span><b>「毎週」</b>か<b>「毎月まとめて」</b>を選ぶ（迷ったら毎週）</span></li>
       <li><i>2</i><span>投稿する<b>曜日</b>と<b>時間</b>を選ぶ（週2回がおすすめ）</span></li>
-      <li><i>3</i><span>「インスタに自動で出す（Make）」の欄は、<b>今は空のまま</b>で大丈夫（手順8で入れます）</span></li>
+      <li><i>3</i><span>「インスタと Threads に自動で出す（Buffer）」の欄は、<b>今は空のまま</b>で大丈夫（手順7で入れます）</span></li>
       <li><i>4</i><span>いちばん下の<b>「保存してはじめる」</b>を押す</span></li>
     </ol>
     <div class="shot"><img src="img/s4_mode.jpg" alt="届き方と曜日の欄" loading="lazy"></div>
-    <div class="shot"><img src="img/s5_make.jpg" alt="Makeの欄と保存してはじめるボタン" loading="lazy"></div>
+    <div class="shot"><img src="img/s5_save.jpg" alt="Bufferの欄は空のまま、保存してはじめるボタンを押す" loading="lazy"></div>
     <p class="cap"><span class="real">本物の画面</span>1分ほどで「準備ができました」と出ます。同時に、今月のインタビューのメールが届きます。</p>
   </div>
 </div></section>
 
-<section id="s7"><div class="step">
-  <div class="hd"><span class="n">7</span><h3>インスタを Facebook ページとつなぐ</h3></div>
+<section id="buffer"><div class="step">
+  <div class="hd"><span class="n">7</span><h3>Buffer で、インスタと Threads への自動投稿をつなぐ<span class="when">あとからでもOK</span></h3></div>
   <div class="bd">
-    <div class="vid"><span>▶ 動画で見る（21秒・音なし）</span><video src="video/s7.mp4" poster="video/s7.jpg" controls playsinline preload="none"></video></div>
-    
-    <p>インスタに自動で出すには、インスタが<b>「ビジネスアカウント」</b>で、<b>Facebook ページとつながっている</b>必要があります（インスタの会社 Meta の決まりです）。Facebook ページに投稿する必要はありません。</p>
-    <h3>A. インスタをビジネスアカウントにする（スマホのインスタで）</h3>
+    <div class="vid"><span>▶ 動画で見る（35秒・音なし）</span><video src="video/s7.mp4" poster="video/s7.jpg" controls playsinline preload="none"></video></div>
+    <p>Buffer（バッファー）は、決まった日時にインスタや Threads へ投稿してくれる無料のサービスです。つなぐと、できた投稿が<b>インスタには画像つきで</b>、<b>Threads には文章だけで</b>、その日時に自動で出ます。Threads の文は、画像を見ない人にも伝わるように、毎回 Threads 用に作ります（ハッシュタグなし・500字まで）。</p>
+    <p>つながなくても使えます。そのときは、できた投稿がメールで届くので、自分で予約します（<a href="#jibun">自分で予約するとき</a>）。</p>
+
+    <h3>A. インスタを「プロアカウント」にする（スマホのインスタで・1分）</h3>
     <ol class="do">
-      <li><i>1</i><span>インスタのアプリで、右下の自分のアイコン → 右上の<b>「≡」</b></span></li>
-      <li><i>2</i><span><b>「アカウントの種類とツール」</b>→<b>「プロアカウントに切り替える」</b></span></li>
-      <li><i>3</i><span>カテゴリ（例：パーソナルコーチ）を選び、<b>「ビジネス」</b>を選ぶ（「クリエイター」ではなく「ビジネス」）</span></li>
+      <li><i>1</i><span>インスタのプロフィール →右上の<b>「≡」</b>→<b>「アカウントの種類とツール」</b></span></li>
+      <li><i>2</i><span><b>「プロアカウントに切り替える」</b>→ あてはまるカテゴリを選ぶ →<b>「ビジネス」</b>か<b>「クリエイター」</b>を選ぶ</span></li>
     </ol>
-    <h3>B. Facebook ページを作る（まだない人だけ）</h3>
-    <a class="go" href="https://www.facebook.com/pages/create" target="_blank" rel="noopener">Facebook ページを作る<small>（ページ名は屋号でOK）</small></a>
-    <h3>C. インスタと Facebook ページをつなぐ</h3>
+    <p class="cap">すでに「ビジネス」か「クリエイター」なら、ここはとばしてください。Facebook ページはいりません。</p>
+
+    <h3>B. Buffer に登録して、インスタと Threads をつなぐ（パソコンで・5分）</h3>
     <ol class="do">
-      <li><i>1</i><span>インスタのアプリで、自分のアイコン →<b>「プロフィールを編集」</b></span></li>
-      <li><i>2</i><span><b>「ページ」</b>（または「Facebook ページ」）→ B で作ったページを選ぶ</span></li>
+      <li><i>1</i><span>下のボタンで Buffer に<b>無料で登録</b>する（Google のアカウントで登録できます）</span></li>
+      <li><i>2</i><span>「チャンネルをつなぐ（Connect a channel）」で<b>「Instagram」</b>→<b>「Instagram でログイン」</b>のほうを選ぶ → インスタのアカウントでログイン →<b>「許可」</b></span></li>
+      <li><i>3</i><span>Threads にも出すなら、同じ画面で<b>「Threads」</b>→ Threads のアカウントでログイン →<b>「許可」</b></span></li>
     </ol>
-    <p class="cap">画面の名前は、インスタのバージョンで少し変わることがあります。うまくいかないときは、Meta の公式の手順を見てください：<a href="https://www.facebook.com/business/help/898752960195806" target="_blank" rel="noopener">Instagram アカウントを Facebook ページにつなぐ（Meta ヘルプ）</a></p>
+    <a class="go" href="https://login.buffer.com/signup" target="_blank" rel="noopener">Buffer に無料で登録する</a>
+    <a class="go" href="https://publish.buffer.com/channels/connect" target="_blank" rel="noopener" style="margin-top:10px">Buffer でアカウントをつなぐ画面を開く<small>（登録したあと）</small></a>
+    <div class="say"><b>「Facebook でログイン」は選ばない</b>でください。インスタは「Instagram でログイン」のほうを選ぶと、Facebook ページなしでつながります。</div>
+
+    <h3>C. Buffer の「鍵」を作って、コピーする（2分）</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンで Buffer の<b>「API」</b>の画面を開いて、<b>「New Key」</b>（新しい鍵）を押す</span></li>
+      <li><i>2</i><span>名前は<b>「リミーPost」</b>。有効期限は<b>いちばん長いもの（1 year）</b>を選ぶ</span></li>
+      <li><i>3</i><span>できた鍵の<b>「コピー」</b>を押す。<b>鍵は、このとき1回しか表示されません</b></span></li>
+    </ol>
+    <a class="go" href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer の鍵の画面を開く</a>
+    <div class="say"><b>鍵は、だれにも見せない</b>でください。鍵があると、あなたの Buffer に投稿できてしまいます。リミーPost に貼った鍵は、あなたの Google の中にだけ置かれます。</div>
+
+    <h3>D. スプレッドシートに貼る（1分）</h3>
+    <ol class="do">
+      <li><i>1</i><span>スプレッドシートの<b>「設定を変える」</b>ボタンを押す</span></li>
+      <li><i>2</i><span>「インスタと Threads に自動で出す（Buffer）」の<b>「Buffer の鍵」</b>に貼りつけて、<b>「確かめる」</b></span></li>
+      <li><i>3</i><span>インスタと Threads の欄に、つないだアカウントが出るので<b>「@あなたのアカウント に自動で出す」</b>を選ぶ</span></li>
+      <li><i>4</i><span>いちばん下の<b>「保存してはじめる」</b></span></li>
+    </ol>
+    <div class="shot"><img src="img/s5_buffer.jpg" alt="Bufferの鍵を貼って確かめる、インスタとThreadsの出す先を選ぶ" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>Threads に出さないときは、Threads の欄を「Threads には出さない」のままにします。インスタは自分で予約して、Threads だけ自動で出すこともできます。</p>
+    <div class="tip"><b>これで完成です。</b> 投稿ができると「この日時に出します」というメールが届き、同時に Buffer にも予約が入ります。出たあとは、スプレッドシートの「投稿の記録」に「投稿しました」とリンクが入ります。鍵は1年で切れるので、切れる30日前にお知らせが届きます。</div>
   </div>
 </div></section>
 
-<section id="s8"><div class="step">
-  <div class="hd"><span class="n">8</span><h3>Make で、インスタへの自動投稿をつなぐ</h3></div>
+<section id="jibun"><div class="step">
+  <div class="hd"><span class="n">→</span><h3>自分で予約するとき（Buffer をつながない人）</h3></div>
   <div class="bd">
-    <div class="vid"><span>▶ 動画で見る（35秒・音なし）</span><video src="video/s8.mp4" poster="video/s8.jpg" controls playsinline preload="none"></video></div>
-    
-    <p>Make（メイク）は、決まった日時にインスタへ投稿してくれる無料のサービスです。リミーPost 用の設定はこちらで作ってあるので、あなたはコピーして、インスタとつなぐだけです。</p>
-    <h3>A. Make に登録する（無料）</h3>
+    <p>投稿ができると、画像つきのメールが届きます。スマホでこのとおりに予約してください（3分）。</p>
     <ol class="do">
-      <li><i>1</i><span>下のボタンから、<b>Google アカウントで登録</b>（「Continue with Google」）</span></li>
+      <li><i>1</i><span>メールの画像を、<b>上から順に全部</b>スマホに保存する</span></li>
+      <li><i>2</i><span>「Meta Business Suite」アプリを開いて、下の<b>「＋」→「投稿」</b></span></li>
+      <li><i>3</i><span>「写真/動画を追加」で、保存した画像を<b>1から順番に</b>選ぶ</span></li>
+      <li><i>4</i><span>メールの「説明文」を長押しでコピーして、テキスト欄に貼りつける</span></li>
+      <li><i>5</i><span><b>「日時を指定」</b>でメールに書いてある日時にして、<b>「予約」</b></span></li>
     </ol>
-    <a class="go" href="https://www.make.com/en/register" target="_blank" rel="noopener">Make に無料で登録する</a>
-    <h3>B. リミーPost の設定をコピーする</h3>
-    <ol class="do">
-      <li><i>1</i><span>下のボタンを押して、<b>「Use this scenario」</b>を押す</span></li>
-    </ol>
-    <a class="go" href="https://eu1.make.com/public/shared-scenario/PH5g90uUzGj" target="_blank" rel="noopener">リミーPost の設定を Make にコピーする</a>
-    <div class="shot"><img src="img/20_make_share.jpg" alt="Makeの共有ページ。Use this scenarioを押す" loading="lazy"></div>
-    <p class="cap"><span class="real">本物の画面</span>あなたの Make に「リミーPost インスタ投稿」がコピーされ、丸が3つ並んだ画面が開きます。</p>
-    <h3>C. インスタとつなぐ</h3>
-    <ol class="do">
-      <li><i>1</i><span>真ん中の<b>インスタのマークの丸</b>を押す</span></li>
-      <li><i>2</i><span>「Connection」の<b>「Create a connection」</b>（または「Add」）を押す →<b>「Save」</b>。<br>※「Connection」に<b>「◯◯'s Facebook connection」とすでに入っていたら、つなぎ済み</b>です。2と3はとばして4へ</span></li>
-      <li><i>3</i><span>Facebook の画面が開くので、<b>インスタとつないだ Facebook のアカウント</b>でログイン → 出てくる画面で<b>「続行」「許可」</b></span></li>
-      <li><i>4</i><span>「Page」で、手順7でつないだ<b>あなたの Facebook ページ</b>を選ぶ →「Files」「Caption」は最初から入っているので<b>さわらずに</b>、右下の<b>「Save」</b></span></li>
-    </ol>
-    <div class="say"><b>Facebook のアカウントがいくつかある人へ</b>　3でちがうアカウントが出てエラーになったら、別のタブで Facebook を開き、いったんログアウト → インスタとつないだアカウントでログインし直してから、もう一度2からやってください。</div>
-    <div class="scr">
-      <div class="bar"><i></i><i></i><i></i>make.com</div>
-      <div class="in">
-        <div class="t" style="font-size:15px">Instagram for Business (Facebook login)</div>
-        <div class="s">Connection *</div>
-        <div class="row" style="margin-top:20px"><span class="field" style="flex:1">（まだありません）</span><span class="btn purple hit r" data-l="2. ここを押す">Create a connection</span></div>
-        <div class="s" style="margin-top:8px">Page *</div>
-        <div class="field hit" data-l="4. あなたのページを選ぶ" style="margin-top:26px">あなたの Facebook ページ（@あなたのインスタ）</div>
-        <div class="row" style="justify-content:flex-end;margin-top:12px"><span class="btn purple">Save</span></div>
-      </div>
-    </div>
-    <p class="cap"><span class="mock">見本</span>「Page」の下に英語で「Page Publishing Authorization (PPA)…」という注意書きが出ますが、いつも出ている文なので気にしなくて大丈夫です。</p>
-    <h3>D. 受け口の URL を作って、コピーする</h3>
-    <ol class="do">
-      <li><i>1</i><span>左の<b>「Webhook」の丸</b>（赤い数字がついています）を押す → 開いた小さな画面のピンクの<b>「Create a webhook」</b>→ 名前はそのままで<b>「Save」</b></span></li>
-      <li><i>2</i><span>「Webhook URL」が出るので、横の<b>コピーのボタン</b>（四角が2つ重なったマーク）を押す →<b>「Save」</b>で小さな画面をとじる</span></li>
-      <li><i>3</i><span>シナリオの画面の<b>上のほう</b>にある<b>ON／OFF のスイッチ</b>（「Inactive」「Active」と書かれていることもあります）を押して<b>ON</b>にする → 保存のマークを押す</span></li>
-    </ol>
-    <div class="scr">
-      <div class="bar"><i></i><i></i><i></i>make.com</div>
-      <div class="in">
-        <div class="t" style="font-size:15px">Webhooks</div>
-        <div class="s">Webhook *</div>
-        <div class="row" style="margin-top:22px"><span class="btn purple hit" data-l="1. ここを押す">Create a webhook</span></div>
-        <div class="s" style="margin-top:14px">↓ Save を押すと、URL が出ます</div>
-        <div class="row" style="margin-top:22px"><span class="field" style="flex:1;color:#6D28D9">https://hook.eu1.make.com/••••••••••</span><span class="btn hit r" data-l="2. コピー">⧉</span></div>
-      </div>
-    </div>
-    <p class="cap"><span class="mock">見本</span>この URL は合鍵と同じです。人に見せないでください。</p>
-    <div class="scr">
-      <div class="bar"><i></i><i></i><i></i>make.com</div>
-      <div class="in">
-        <div class="t" style="font-size:15px">← リミーPost インスタ投稿</div>
-        <div class="s">（丸が3つ並んだ画面の、上のほう）</div>
-        <div class="row" style="justify-content:flex-end;margin-top:30px"><span class="btn hit r" data-l="3. ON にする">● ON</span></div>
-      </div>
-    </div>
-    <p class="cap"><span class="mock">見本</span>Make の画面が新しくなり、ON／OFF のスイッチは Webhook の小さな画面の中ではなく、シナリオの画面の上に移りました。</p>
-    <h3>E. スプレッドシートに貼る</h3>
-    <ol class="do">
-      <li><i>1</i><span>リミーPost のスプレッドシートに戻って、<b>「設定を変える」</b>ボタン（または上のメニュー「リミーPost」→「設定を変える」）</span></li>
-      <li><i>2</i><span>いちばん下の<b>「インスタに自動で出す（Make）」</b>の欄に貼りつけて、<b>「保存してはじめる」</b></span></li>
-    </ol>
-    <div class="tip"><b>これで完成です。</b> このあとは、投稿ができるたびに「◯日◯時に、この投稿が出ます」というメールが届き、その日時にインスタへ自動で出ます。</div>
-    <div class="shot"><img src="img/30_ig.jpg" alt="インスタのプロフィールに自動で出た投稿" loading="lazy"></div>
-    <p class="cap"><span class="real">本物の画面</span>実際に自動で出た投稿です（縦長で、表紙の大事な一語が大きく見えます）。</p>
-  </div>
-</div></section>
-
-<section id="threads"><div class="step">
-  <div class="hd"><span class="n">9</span><h3>Threads にも出す（IFTTT）<span class="when">あとからでもOK</span></h3></div>
-  <div class="bd">
-    <p>つなぐと、インスタと<b>同じ日時に、Threads へ文章だけの投稿</b>が自動で出ます。文は、インスタの説明文をそのまま使うのではなく、画像を見ない人にも伝わるように<b>Threads 用に毎回作ります</b>（ハッシュタグなし・500字まで）。</p>
-    <p>IFTTT（イフト）は、Threads に投稿してくれる無料のサービスです。Threads のアカウントは、インスタのアカウントで作っておいてください。</p>
-    <h3>A. IFTTT に登録する（無料）</h3>
-    <ol class="do">
-      <li><i>1</i><span>下のボタンから、<b>Google アカウントで登録</b>（「Continue with Google」）</span></li>
-    </ol>
-    <a class="go" href="https://ifttt.com/join" target="_blank" rel="noopener">IFTTT に無料で登録する</a>
-    <h3>B. 「受け取ったら Threads に出す」をつなぐ</h3>
-    <ol class="do">
-      <li><i>1</i><span>下のボタンを押して、<b>「Connect」</b>を押す</span></li>
-      <li><i>2</i><span>Threads のログイン画面が出たら、<b>出したい Threads のアカウント</b>でログイン →<b>「許可」</b></span></li>
-      <li><i>3</i><span>「Event Name」の欄に、<b>reme_threads</b> と入れる（半角・この通りに）</span></li>
-      <li><i>4</i><span>「text」の欄は <b>Value1</b> のままにする（ほかの言葉が入っていたら、消して「Add ingredient」→「Value1」）→<b>「Save」</b>または<b>「Connect」</b></span></li>
-    </ol>
-    <a class="go" href="https://ifttt.com/applets/kqRwcHbp-post-to-threads-when-your-webhook-event-fires" target="_blank" rel="noopener">IFTTT で「受け取ったら Threads に出す」を開く</a>
-    <div class="say"><b>「Event Name」は reme_threads 以外にしない</b>でください。ちがう名前だと、リミーPost から送っても Threads に出ません。</div>
-    <h3>C. キーをコピーする</h3>
-    <ol class="do">
-      <li><i>1</i><span>下のボタンで Webhooks の設定の画面を開く</span></li>
-      <li><i>2</i><span>「URL」に出ている <b>https://maker.ifttt.com/use/…</b> を、<b>まるごとコピー</b>する（キーの部分だけでもOK）</span></li>
-    </ol>
-    <a class="go" href="https://ifttt.com/maker_webhooks/settings" target="_blank" rel="noopener">IFTTT の Webhooks の設定を開く</a>
-    <p class="cap"><span class="mock">見本</span>この URL は合鍵と同じです。人に見せないでください。</p>
-    <h3>D. スプレッドシートに貼る</h3>
-    <ol class="do">
-      <li><i>1</i><span>リミーPost のスプレッドシートに戻って、<b>「設定を変える」</b>ボタン（または上のメニュー「リミーPost」→「設定を変える」）</span></li>
-      <li><i>2</i><span>いちばん下の<b>「Threads にも自動で出す（IFTTT）」</b>の欄に貼りつけて、<b>「保存してはじめる」</b></span></li>
-    </ol>
-    <div class="tip"><b>これで完成です。</b> 次の投稿から、お知らせメールに「Threads にも次の文を出します」と文が載り、その日時に Threads へ出ます。インスタを自分で予約している人（Make をつないでいない人）も、Threads だけ自動で出せます。</div>
   </div>
 </div></section>
 
@@ -477,8 +401,9 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
 <section id="kaeru">
   <h2>変えたい・止めたい</h2>
   <div class="need">
-    <div><b>設定を変える</b><span>スプレッドシートの「設定を変える」ボタン。届き方・曜日・時間・デザイン・APIキー・Make・IFTTT を変えられます。Threads をやめるときは、IFTTT の欄を空にして保存</span></div>
-    <div><b>この回だけ出したくない</b><span>スプレッドシートの「投稿の記録」シートで、その日の行の「状態」を「止める」に書き換える（Threads も一緒に止まります）</span></div>
+    <div><b>設定を変える</b><span>スプレッドシートの「設定を変える」ボタン。届き方・曜日・時間・デザイン・APIキー・Buffer の出す先を変えられます。Threads をやめるときは、Threads の欄を「Threads には出さない」にして保存</span></div>
+    <div><b>この回だけ出したくない</b><span>スプレッドシートの「投稿の記録」シートで、その日の行の「状態」を「止める」に書き換える（Threads も一緒に止まります。Buffer の予約も自動で消えます）</span></div>
+    <div><b>Buffer の鍵を作り直す（1年に1回）</b><span>鍵は1年で使えなくなります。切れる30日前にお知らせのメールが届くので、手順7の「C」で新しい鍵を作り、「設定を変える」で貼って「確かめる」→「保存してはじめる」</span></div>
     <div><b>見た目を自分で変える</b><span>コピーしたデザイン集のスライドを開いて、色や文字の形を変える。文字の枠は消さない</span></div>
     <div><b>ぜんぶ止める</b><span>上のメニュー「リミーPost」→「自動で動くのを止める」。また動かすときは「設定を変える」で保存</span></div>
   </div>
@@ -491,14 +416,15 @@ footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);pa
     <details><summary>「確認されていません」の画面がこわい</summary><p>あなたが自分でコピーした仕組みなので、Google の審査を受けていない、という意味の画面です。仕組みはあなたの Google の中だけで動き、答えた内容や APIキーが外に送られることはありません。</p></details>
     <details><summary>APIキーで「使えないようです」と出る</summary><p>コピーした文字の前後に空白が入っていないか見てください。それでもだめなら、AI Studio でもう一度 APIキーを作って、貼りつけ直してください。</p></details>
     <details><summary>デザイン集の「確かめる」でエラーが出る</summary><p>コピーしたスライドのアドレス（https://docs.google.com/presentation/d/… で始まる）を、途中で切れずに全部貼ってください。元のデザイン集ではなく、「コピーを作成」でできたほうのアドレスです。</p></details>
-    <details><summary>Make でインスタのページが選べない</summary><p>インスタが「ビジネス」になっているか、Facebook ページとつながっているかを確かめてください（手順7）。「クリエイター」のアカウントは使えません。</p></details>
-    <details><summary>Make で Facebook にログインしたらエラーが出た</summary><p>ちがう Facebook のアカウントでログインしていることが多いです。別のタブで Facebook を開いてログアウトし、インスタとつないだアカウントで入り直してから、Make のインスタの丸でもう一度「Create a connection」を押してください。</p></details>
-    <details><summary>手順書と Make の画面がちがう</summary><p>Make は画面が時々変わります。インスタの丸ですでに「◯◯'s Facebook connection」が入っていれば、つなぐ作業は終わっています。ON／OFF のスイッチは、シナリオの画面の上のほうにあります。</p></details>
+    <details><summary>Buffer でインスタがつなげない</summary><p>インスタが「ビジネス」か「クリエイター」になっているか確かめてください（手順7の A）。Buffer でインスタを選んだあと、「Instagram でログイン」のほうを選びます。Facebook ページは使いません。</p></details>
+    <details><summary>「確かめる」で、インスタや Threads が出てこない</summary><p>Buffer で、そのアカウントをまだつないでいません。手順7の B をやってから、もう一度「確かめる」を押してください。「つながりが切れています」と出たら、Buffer の画面でそのアカウントをつなぎ直してください。</p></details>
+    <details><summary>Buffer の鍵で「使えないようです」と出る</summary><p>コピーした文字の前後に空白が入っていないか、途中で切れていないか見てください。鍵は作ったときに1回しか表示されません。分からなくなったら、手順7の C で新しい鍵を作り直してください。</p></details>
     <details><summary>メールが届かない</summary><p>Gmail の「迷惑メール」と「プロモーション」を見てください。件名は【リミーPost】で始まります。届いていたら「迷惑メールではない」を押しておくと、次から受信トレイに入ります。</p></details>
-    <details><summary>「投稿を確かめてください」とメールが来た</summary><p>Make に送ったけれど、うまく出たか分からなかったときのお知らせです。インスタを開いて、その投稿が出ているか見てください。出ていなければ、Make の画面でインスタとのつながり（Connection）が切れていないか確かめてください。二重に出ないよう、自動では送り直しません。</p></details>
-    <details><summary>「Threads を確かめてください」とメールが来た</summary><p>IFTTT に送ったけれど、うまく受け取られたか分からなかったときのお知らせです。Threads を開いて、その投稿が出ているか見てください。出ていなければ、IFTTT を開いて、手順9のアプレットが止まっていないか（ON になっているか）、Threads とのつながりが切れていないか確かめてください。二重に出ないよう、自動では送り直しません。</p></details>
-    <details><summary>Threads に出ない（エラーのメールも来ない）</summary><p>IFTTT は「受け取った」ところまでしか教えてくれません。手順9の「Event Name」が reme_threads になっているか、「text」が Value1 になっているかを確かめてください。IFTTT の画面の「Activity」で、動いた記録とエラーが見られます。</p></details>
-    <details><summary>お金はかかりますか？</summary><p>Google のスプレッドシート・フォーム・スライド・メールは無料です。AI（Gemini）と Make も、この使い方なら無料の範囲でおさまる見込みです（Make は1回の投稿で3クレジット、無料プランは月1,000クレジット）。Threads に使う IFTTT も、無料プラン（月1,000クレジット）でおさまる見込みです。</p></details>
+    <details><summary>「投稿を確かめてください」とメールが来た</summary><p>Buffer に予約を頼んだけれど、うまく届いたか分からなかったときのお知らせです。Buffer を開いて、その日の予約が入っているか見てください。入っていれば、そのまま出ます。入っていなければ、Buffer で自分で予約するか、メールの画像でインスタに予約してください。二重に出ないよう、自動では送り直しません。</p></details>
+    <details><summary>「Buffer への予約が、まだできていません」とメールが来た</summary><p>Buffer が予約を受け付けなかったときのお知らせです。メールに書いてある理由を見て、Buffer でアカウントのつながりが切れていないか、鍵が切れていないかを確かめてください。直れば、1時間以内に自動で予約し直します。</p></details>
+    <details><summary>「出せませんでした」とメールが来た</summary><p>予約の時間に、Buffer がインスタや Threads へ出せなかったときのお知らせです。多いのは、インスタや Threads とのつながりが切れたときです。Buffer を開いてつなぎ直し、その投稿は Buffer の画面から出し直してください。</p></details>
+    <details><summary>予約されているか、自分で見たい</summary><p>Buffer の画面（スマホの Buffer アプリでも）の「Queue（予約）」に、日時と画像つきで並んでいます。出たあとは「Sent（送信済み）」に移り、スプレッドシートの「投稿の記録」にも「投稿しました」とリンクが入ります。</p></details>
+    <details><summary>お金はかかりますか？</summary><p>Google のスプレッドシート・フォーム・スライド・メールは無料です。AI（Gemini）も、この使い方なら無料の範囲でおさまる見込みです。Buffer も無料プラン（つなげるのは3つまで。インスタと Threads で2つ）で使えます。予約は1つのアカウントにつき10件までですが、リミーPost は出す日の近くに1件ずつ予約するので、おさまります。</p></details>
     <details><summary>答えた内容はどこにありますか？</summary><p>スプレッドシートの「インタビュー」シートと、ドライブの「リミーPost（投稿の画像）」フォルダです。どちらもあなたの Google の中にだけあります。</p></details>
   </div>
 </section>
