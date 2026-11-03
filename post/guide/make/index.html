@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>リミーPost はじめかた（Make 版）</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="リミーPost はじめかた">
+<meta property="og:description" content="画面写真と動画で、最初の設定を1つずつ説明します。">
+<meta property="og:url" content="https://remenow.tokyo/post/guide/">
+<meta property="og:image" content="https://remenow.tokyo/post/guide/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* CSキットLPと同じ見た目。スマホで上から順に読む1カラム。1つの手順＝1枚のカード（本物の画面写真 or 見本の絵＋押す場所） */
+:root{
+  --cream:#FFF8E7; --cream-2:#FFF1CC; --yellow:#FFC93C; --coral:#FF7A59; --red:#FF4D2E; --ink:#1F2A44; --ink-soft:#4A5470;
+  --white:#FFFFFF; --line:#F0DFAF; --mint:#2E9D74; --mint-soft:#E3F5EC;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:17px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+.wrap{max-width:720px;margin:0 auto;padding-inline:18px;padding-block:28px 90px;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.4;text-wrap:balance}
+h1{font-size:38px}
+h2{font-size:26px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+h3{font-size:19px}
+p{margin:0}
+a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.lead{color:var(--ink-soft)}
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .1em;color:var(--ink);font-weight:900}
+header{position:relative;display:flex;flex-direction:column;gap:14px}
+header::after{content:"";position:absolute;right:-120px;top:-120px;width:250px;height:250px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:-1}
+.badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.when{font-size:13px;font-weight:900;letter-spacing:.06em;padding:3px 14px;border-radius:999px;background:var(--ink);color:var(--yellow);white-space:nowrap;transform:rotate(-2deg)}
+.toc{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:16px 20px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:2px}
+.toc b{font-size:13px;font-weight:900;color:#fff;background:var(--coral);border-radius:999px;padding:2px 12px;justify-self:start;margin-bottom:6px}
+.toc a{text-decoration:none;font-weight:700;display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:8px 0;border-bottom:2px dashed var(--line);align-items:baseline}
+.toc a:last-child{border-bottom:0}
+.toc em{font-style:normal;font-weight:900;color:var(--coral)}
+.toc span{color:var(--ink-soft);font-size:13px;white-space:nowrap;font-weight:500}
+.map{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:18px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:10px}
+.map .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.map .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:13px;line-height:1.2;text-align:center;border:2px solid var(--ink)}
+.map .arrow{padding-left:20px;color:var(--ink-soft);font-weight:900;line-height:1}
+.map b{font-size:16px}
+.map small{display:block;color:var(--ink-soft);font-size:13px;line-height:1.6}
+.map .tag{display:inline-block;font-size:11px;font-weight:900;background:var(--ink);color:var(--yellow);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.need div{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.need b{font-size:16px;font-weight:900}
+.need span{color:var(--ink-soft);font-size:14px;line-height:1.7}
+.step{background:var(--white);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.step>.hd{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:16px 18px;background:var(--cream-2);border-bottom:3px solid var(--ink)}
+.step>.hd .n{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:22px}
+.step>.bd{padding:18px;display:flex;flex-direction:column;gap:14px}
+.do{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.do li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.75}
+.do li i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:1px}
+.do b{font-weight:900}
+.vid{display:flex;flex-direction:column;gap:6px}
+.vid video{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:14px;background:#1F2A44;display:block}
+.vid span{font-size:13px;font-weight:900;color:var(--ink-soft)}
+.shot{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--ink-soft);margin-top:-6px}
+.real,.mock{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 9px;color:#fff;margin-right:6px}
+.real{background:var(--mint)} .mock{background:var(--ink-soft)}
+.go{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;background:var(--coral);color:#fff;font-weight:900;font-size:18px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:14px 18px;box-shadow:4px 4px 0 var(--ink);text-align:center}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.go small{font-size:13px;font-weight:700}
+.say{background:var(--white);border:2px solid var(--coral);border-radius:16px;padding:12px 16px;font-size:15px}
+.say b{color:var(--coral);font-weight:900}
+.tip{background:var(--mint-soft);border-radius:16px;padding:12px 16px;font-size:15px}
+.tip b{color:var(--mint);font-weight:900}
+.scr{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;font-family:"Hiragino Sans","Yu Gothic",sans-serif;font-size:14px;line-height:1.6}
+.scr .bar{background:#EEF1F5;border-bottom:1px solid #D7DCE3;padding:6px 12px;font-size:12px;color:#5f6b7a;display:flex;gap:6px;align-items:center}
+.scr .bar i{width:9px;height:9px;border-radius:50%;background:#C5CBD3;display:inline-block}
+.scr .in{padding:16px;display:flex;flex-direction:column;gap:10px}
+.scr .t{font-size:17px;font-weight:700;color:#1f1f1f}
+.scr .s{font-size:13px;color:#5f6368}
+.scr .btn{display:inline-block;border-radius:20px;padding:6px 18px;font-weight:700;font-size:13px;background:#fff;border:1px solid #DADCE0;color:#1a73e8}
+.scr .btn.blue{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.scr .btn.purple{background:#6D28D9;color:#fff;border-color:#6D28D9;border-radius:8px}
+.scr .lnk{color:#1a73e8;font-weight:700}
+.scr .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scr .field{border:1px solid #DADCE0;border-radius:6px;padding:7px 10px;color:#5f6368;font-size:13px;min-width:0;overflow-wrap:anywhere}
+.hit{position:relative;outline:4px solid var(--red);outline-offset:4px;border-radius:8px}
+.hit.r::after{left:auto;right:-4px}
+.hit::after{content:attr(data-l);position:absolute;left:-4px;top:-34px;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:2px 9px;border-radius:7px;white-space:nowrap;font-family:var(--round)}
+@media (prefers-reduced-motion:no-preference){.hit{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{0%,100%{outline-color:var(--red)}50%{outline-color:rgba(255,77,46,.25)}}
+details{background:var(--white);border:2px solid var(--ink);border-radius:16px;padding:12px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:900;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--coral);font-weight:900}
+details[open] summary::after{content:"－"}
+details p{margin-top:8px;color:var(--ink-soft);font-size:15px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);padding-top:16px}
+@media (max-width:460px){.need{grid-template-columns:1fr} h1{font-size:32px} .go{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge"><i>✎</i>リミーPost</span>
+  <h1>はじめかた（Make 版）</h1>
+  <p class="lead" style="background:#FBEFD9;border-radius:12px;padding:10px 14px"><b>2026年11月2日までにコピーした方の手順です。</b>このページは、Make でインスタに出す前の版の使い方です。新しくはじめる方は<a href="../">こちらの新しい手順（Buffer でインスタと Threads に出す）</a>へ。</p>
+  <p class="lead"><span class="mk">月に1回、質問に答えるだけ。</span>その言葉から、インスタのカルーセル投稿（めくって読む投稿）ができて、決まった日時に自動で出ます。</p>
+  <p class="lead">このページを<b>上から順に</b>進めてください。必要なボタンは全部このページにあります。最初の設定はパソコンで40分くらいです。途中でやめても、続きからできます。</p>
+</header>
+
+<nav class="toc" aria-label="もくじ">
+  <b>もくじ</b>
+  <a href="#zentai"><em>図</em>全体の流れ<span>1分</span></a>
+  <a href="#junbi"><em>0</em>用意するもの<span>1分</span></a>
+  <a href="#s1"><em>1</em>仕組みを、自分の Google にコピーする<span>2分</span></a>
+  <a href="#s2"><em>2</em>Google に「使っていいよ」と許可する<span>3分</span></a>
+  <a href="#s3"><em>3</em>あなたのことを入れる<span>3分</span></a>
+  <a href="#s4"><em>4</em>APIキーを作って貼る<span>3分</span></a>
+  <a href="#s5"><em>5</em>デザインを選ぶ<span>3分</span></a>
+  <a href="#s6"><em>6</em>届き方を選んで、保存する<span>1分</span></a>
+  <a href="#s7"><em>7</em>インスタを Facebook ページとつなぐ<span>10分</span></a>
+  <a href="#s8"><em>8</em>Make で、インスタへの自動投稿をつなぐ<span>15分</span></a>
+  <a href="#threads"><em>9</em>Threads にも出す（IFTTT・あとからでもOK）<span>10分</span></a>
+  <a href="#maitsuki"><em>月</em>毎月やること<span>15分</span></a>
+  <a href="#kaeru"><em>他</em>変えたい・止めたい・こまったとき</a>
+</nav>
+
+<section id="zentai">
+  <h2>全体の流れ</h2>
+  <div class="map">
+    <div class="row"><div class="ic" style="background:var(--yellow)">最初<br>だけ</div><div><b>パソコンで設定する</b><span class="tag">40分</span><small>手順1〜8。このページのとおりに進めるだけ</small></div></div>
+    <div class="arrow">↓</div>
+    <div class="row"><div class="ic" style="background:#fff">毎月</div><div><b>メールが届く → 質問に答える</b><span class="tag">スマホでOK</span><small>マイクで話すと文字になります。答えたら、深掘りの質問が2〜3個だけ届きます</small></div></div>
+    <div class="arrow">↓</div>
+    <div class="row"><div class="ic" style="background:var(--mint-soft)">自動</div><div><b>投稿ができる → お知らせメール</b><small>あなたの答えから、AI が表紙と本文を作ります。答えにない話は作りません</small></div></div>
+    <div class="arrow">↓</div>
+    <div class="row"><div class="ic" style="background:var(--mint-soft)">自動</div><div><b>決まった日時に、インスタへ出る</b><small>あなたは何もしなくて大丈夫。出したくない回だけ止められます</small></div></div>
+  </div>
+  <div class="tip"><b>安心してください：</b> 仕組みは全部、あなた自身の Google の中で動きます。答えた内容や APIキーが、だれかに送られることはありません。</div>
+</section>
+
+<section id="junbi">
+  <h2>用意するもの</h2>
+  <div class="need">
+    <div><b>パソコン</b><span>最初の設定のときだけ。Chrome がおすすめ</span></div>
+    <div><b>Google アカウント</b><span>いつも使っている Gmail でOK</span></div>
+    <div><b>インスタ（ビジネスアカウント）</b><span>手順7で切り替え方を説明します（無料・1分）</span></div>
+    <div><b>Facebook ページ</b><span>インスタとつなぐために使います。投稿しなくて大丈夫。手順7で作れます</span></div>
+    <div><b>Make（メイク）のアカウント</b><span>インスタに自動で出すための無料サービス。手順8で作ります</span></div>
+    <div><b>Threads にも出すなら：IFTTT（イフト）のアカウント</b><span>Threads に文章を出すための無料サービス。手順9で作ります。出さないならいりません</span></div>
+    <div><b>40分ほどの時間</b><span>途中でやめても、続きからできます</span></div>
+  </div>
+  <div class="tip"><b>パソコンの画面は大きく：</b> Chrome のウィンドウを画面いっぱいに広げてから始めてください。狭いと、ボタンやメニューが隠れることがあります。</div>
+</section>
+
+<section id="s1"><div class="step">
+  <div class="hd"><span class="n">1</span><h3>仕組みを、自分の Google にコピーする</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（7秒・音なし）</span><video src="video/s1.mp4" poster="video/s1.jpg" controls playsinline preload="none"></video></div>
+    
+    <ol class="do">
+      <li><i>1</i><span>下のボタンを押す</span></li>
+      <li><i>2</i><span>「ドキュメントのコピー」の画面で、青い<b>「コピーを作成」</b>を押す</span></li>
+    </ol>
+    <a class="go" href="https://docs.google.com/spreadsheets/d/17cUaV99db5dPJ6DqPdDo8sDnjrl8jNNjR9_ONFvTrj4/copy" target="_blank" rel="noopener">リミーPost をコピーする<small>（別のタブで開きます）</small></a>
+    <div class="shot"><img src="img/01_copy.jpg" alt="ドキュメントのコピーの画面。青いコピーを作成ボタンを押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>黄色い帯の「Apps Script ファイルと機能もコピーされます」は、仕組みも一緒にコピーされるという意味です。そのままで大丈夫です。</p>
+  </div>
+</div></section>
+
+<section id="s2"><div class="step">
+  <div class="hd"><span class="n">2</span><h3>Google に「使っていいよ」と許可する</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（42秒・音なし）</span><video src="video/s2.mp4" poster="video/s2.jpg" controls playsinline preload="none"></video></div>
+    
+    <p>コピーしたスプレッドシートが開きます。右に「Gemini」の欄が開いていたら、右上の <b>×</b> で閉じてください。</p>
+    <div class="shot"><img src="img/02_gemini.jpg" alt="右に開いたGeminiの欄。右上の×で閉じる" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>1</i><span>「はじめに」の画面の、黄色い<b>「ここを押して、はじめる」</b>ボタンを押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/03_start.jpg" alt="はじめにシートの黄色いボタン" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>押しても何も起きないときは、ページを再読み込みして10秒待ってから、もう一度押してください。</p>
+    <ol class="do">
+      <li><i>2</i><span>「認証が必要です」と出たら<b>「OK」</b></span></li>
+    </ol>
+    <div class="shot"><img src="img/04_auth.jpg" alt="認証が必要ですの画面。OKを押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>3</i><span>別の小さな画面が開くので、<b>自分の Google アカウント</b>を押す</span></li>
+      <li><i>4</i><span>「このアプリは Google で確認されていません」と出たら、左下の小さな<b>「詳細」</b>→ いちばん下の<b>「リミーPost（安全ではないページ）に移動」</b></span></li>
+    </ol>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>accounts.google.com</div>
+      <div class="in">
+        <div class="t">このアプリは Google で確認されていません</div>
+        <div class="s">アプリは、あなたの Google アカウントの機密情報へのアクセスをリクエストしています。…</div>
+        <div class="row" style="margin-top:24px"><span class="lnk hit" data-l="1. 詳細" style="padding:2px 6px">詳細</span><span class="btn blue">安全なページに戻る</span></div>
+        <div class="s" style="border-top:1px solid #eee;padding-top:8px;margin-top:4px">（「詳細」を押すと、下に出てきます）</div>
+        <span class="lnk hit" data-l="2. ここを押す" style="padding:2px 6px;align-self:flex-start;margin-top:26px">リミーPost（安全ではないページ）に移動</span>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>実際の画面は、文字の位置や色が少し違うことがあります。</p>
+    <div class="say"><b>こわくありません。</b> これは「あなたが自分でコピーした仕組みなので、Google の審査は通していません」という意味です。仕組みはあなたの Google の中だけで動きます。</div>
+    <ol class="do">
+      <li><i>5</i><span><b>「すべて選択」</b>にチェックを入れて、<b>「続行」</b></span></li>
+    </ol>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>accounts.google.com</div>
+      <div class="in">
+        <div class="t" style="font-size:15px">リミーPost が Google アカウントへの追加アクセスを求めています</div>
+        <span class="hit" data-l="1. チェック" style="padding:2px 6px;align-self:flex-start;margin-top:26px">☑ すべて選択</span>
+        <div class="s">☑ このスプレッドシートの表示・編集　☑ メールの送信<br>☑ フォーム　☑ スライド　☑ この仕組みが作ったドライブのファイル　…</div>
+        <div class="row" style="justify-content:flex-end;margin-top:22px"><span class="btn">キャンセル</span><span class="btn blue hit r" data-l="2. ここを押す">続行</span></div>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>ドライブは「この仕組みが作ったファイルだけ」を触る許可です。ほかのファイルは見えません。</p>
+    <ol class="do">
+      <li><i>6</i><span>もう一度、黄色い<b>「ここを押して、はじめる」</b>ボタンを押す → 設定の画面が開きます</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="s3"><div class="step">
+  <div class="hd"><span class="n">3</span><h3>あなたのことを入れる</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（7秒・音なし）</span><video src="video/s3.mp4" poster="video/s3.jpg" controls playsinline preload="none"></video></div>
+    
+    <p>設定の画面のいちばん上です。<b>お名前</b>と<b>お仕事の内容</b>だけは必ず入れてください。ほかは空でも大丈夫です。ここに書いたことを手がかりに、AI があなたらしい投稿に整えます。</p>
+    <div class="shot"><img src="img/s1_you.jpg" alt="設定の画面。お名前とお仕事の内容の欄" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>見本の値が入っています。</p>
+  </div>
+</div></section>
+
+<section id="s4"><div class="step">
+  <div class="hd"><span class="n">4</span><h3>APIキーを作って貼る</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（21秒・音なし）</span><video src="video/s4.mp4" poster="video/s4.jpg" controls playsinline preload="none"></video></div>
+    
+    <p>「APIキー」は、AI が文章を作るときに使う合鍵です。Google の「AI Studio」で、無料で作れます。</p>
+    <ol class="do">
+      <li><i>1</i><span>設定の画面の<b>「APIキーを作る画面を開く」</b>を押す（または下のボタン）</span></li>
+      <li><i>2</i><span>開いた画面で<b>「APIキーを作成」</b>を押す（英語なら「Create API key」）</span></li>
+      <li><i>3</i><span>できた APIキーの横の<b>コピーのボタン</b>を押す</span></li>
+      <li><i>4</i><span>設定の画面に戻って、「APIキー」の欄に貼りつけて<b>「確かめる」</b>→「使えます。」と出ればOK</span></li>
+    </ol>
+    <a class="go" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">APIキーを作る画面を開く<small>（Google AI Studio）</small></a>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>aistudio.google.com</div>
+      <div class="in">
+        <div class="t">API キー</div>
+        <div style="margin-top:24px"><span class="btn blue hit" data-l="2. ここを押す">API キーを作成</span></div>
+        <div class="row" style="margin-top:28px"><span class="field" style="flex:1">AQ.••••••••••••••••••••</span><span class="btn hit r" data-l="3. コピー">コピー</span></div>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>APIキーは人に見せないでください。チャットにも貼らないでください。</p>
+    <div class="shot"><img src="img/s2_key.jpg" alt="設定の画面のAPIキーの欄" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <div class="tip"><b>お金のこと：</b> APIキーは無料で作れて、この使い方なら無料の範囲でおさまる見込みです。無料の範囲では、AI に渡した文章が Google の改善に使われることがあります。気になる方は AI Studio で有料の設定にできます。</div>
+  </div>
+</div></section>
+
+<section id="s5"><div class="step">
+  <div class="hd"><span class="n">5</span><h3>デザインを選ぶ</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（14秒・音なし）</span><video src="video/s5.mp4" poster="video/s5.jpg" controls playsinline preload="none"></video></div>
+    
+    <p>インスタの投稿の見た目です。8つのデザインが入った「デザイン集」を、あなたの Google にコピーしてから選びます。</p>
+    <ol class="do">
+      <li><i>1</i><span>設定の画面の<b>「デザイン集をコピーする」</b>を押す（または下のボタン）</span></li>
+      <li><i>2</i><span>「ドキュメントのコピー」の画面で、青い<b>「コピーを作成」</b>を押す</span></li>
+    </ol>
+    <a class="go" href="https://docs.google.com/presentation/d/1OtAkyKeji1HQFBVlN19-U5RKkdvvdtN5LhEGO56Rb9k/copy" target="_blank" rel="noopener">デザイン集をコピーする</a>
+    <div class="shot"><img src="img/10_design_copy.jpg" alt="デザイン集のコピーの画面" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>3</i><span>開いたスライドの、<b>いちばん上のアドレス</b>（https://docs.google.com/presentation/d/… で始まる文字）を全部選んでコピーする</span></li>
+      <li><i>4</i><span>設定の画面に戻って、「コピーしたデザイン集のアドレス」に貼りつけて<b>「確かめる」</b></span></li>
+      <li><i>5</i><span>8つの見本が出るので、<b>好きなデザインを1つ押す</b></span></li>
+    </ol>
+    <div class="shot"><img src="img/s3_design.jpg" alt="設定の画面のデザインを選ぶ欄。8つの見本" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>デザインは、あとからいつでも変えられます。迷ったら「F ポップ」がおすすめです（インスタでよく見られている型）。</p>
+  </div>
+</div></section>
+
+<section id="s6"><div class="step">
+  <div class="hd"><span class="n">6</span><h3>届き方を選んで、保存する</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（14秒・音なし）</span><video src="video/s6.mp4" poster="video/s6.jpg" controls playsinline preload="none"></video></div>
+    
+    <ol class="do">
+      <li><i>1</i><span><b>「毎週」</b>か<b>「毎月まとめて」</b>を選ぶ（迷ったら毎週）</span></li>
+      <li><i>2</i><span>投稿する<b>曜日</b>と<b>時間</b>を選ぶ（週2回がおすすめ）</span></li>
+      <li><i>3</i><span>「インスタに自動で出す（Make）」の欄は、<b>今は空のまま</b>で大丈夫（手順8で入れます）</span></li>
+      <li><i>4</i><span>いちばん下の<b>「保存してはじめる」</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/s4_mode.jpg" alt="届き方と曜日の欄" loading="lazy"></div>
+    <div class="shot"><img src="img/s5_make.jpg" alt="Makeの欄と保存してはじめるボタン" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>1分ほどで「準備ができました」と出ます。同時に、今月のインタビューのメールが届きます。</p>
+  </div>
+</div></section>
+
+<section id="s7"><div class="step">
+  <div class="hd"><span class="n">7</span><h3>インスタを Facebook ページとつなぐ</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（21秒・音なし）</span><video src="video/s7.mp4" poster="video/s7.jpg" controls playsinline preload="none"></video></div>
+    
+    <p>インスタに自動で出すには、インスタが<b>「ビジネスアカウント」</b>で、<b>Facebook ページとつながっている</b>必要があります（インスタの会社 Meta の決まりです）。Facebook ページに投稿する必要はありません。</p>
+    <h3>A. インスタをビジネスアカウントにする（スマホのインスタで）</h3>
+    <ol class="do">
+      <li><i>1</i><span>インスタのアプリで、右下の自分のアイコン → 右上の<b>「≡」</b></span></li>
+      <li><i>2</i><span><b>「アカウントの種類とツール」</b>→<b>「プロアカウントに切り替える」</b></span></li>
+      <li><i>3</i><span>カテゴリ（例：パーソナルコーチ）を選び、<b>「ビジネス」</b>を選ぶ（「クリエイター」ではなく「ビジネス」）</span></li>
+    </ol>
+    <h3>B. Facebook ページを作る（まだない人だけ）</h3>
+    <a class="go" href="https://www.facebook.com/pages/create" target="_blank" rel="noopener">Facebook ページを作る<small>（ページ名は屋号でOK）</small></a>
+    <h3>C. インスタと Facebook ページをつなぐ</h3>
+    <ol class="do">
+      <li><i>1</i><span>インスタのアプリで、自分のアイコン →<b>「プロフィールを編集」</b></span></li>
+      <li><i>2</i><span><b>「ページ」</b>（または「Facebook ページ」）→ B で作ったページを選ぶ</span></li>
+    </ol>
+    <p class="cap">画面の名前は、インスタのバージョンで少し変わることがあります。うまくいかないときは、Meta の公式の手順を見てください：<a href="https://www.facebook.com/business/help/898752960195806" target="_blank" rel="noopener">Instagram アカウントを Facebook ページにつなぐ（Meta ヘルプ）</a></p>
+  </div>
+</div></section>
+
+<section id="s8"><div class="step">
+  <div class="hd"><span class="n">8</span><h3>Make で、インスタへの自動投稿をつなぐ</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（35秒・音なし）</span><video src="video/s8.mp4" poster="video/s8.jpg" controls playsinline preload="none"></video></div>
+    
+    <p>Make（メイク）は、決まった日時にインスタへ投稿してくれる無料のサービスです。リミーPost 用の設定はこちらで作ってあるので、あなたはコピーして、インスタとつなぐだけです。</p>
+    <h3>A. Make に登録する（無料）</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンから、<b>Google アカウントで登録</b>（「Continue with Google」）</span></li>
+    </ol>
+    <a class="go" href="https://www.make.com/en/register" target="_blank" rel="noopener">Make に無料で登録する</a>
+    <h3>B. リミーPost の設定をコピーする</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンを押して、<b>「Use this scenario」</b>を押す</span></li>
+    </ol>
+    <a class="go" href="https://eu1.make.com/public/shared-scenario/PH5g90uUzGj" target="_blank" rel="noopener">リミーPost の設定を Make にコピーする</a>
+    <div class="shot"><img src="img/20_make_share.jpg" alt="Makeの共有ページ。Use this scenarioを押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>あなたの Make に「リミーPost インスタ投稿」がコピーされ、丸が3つ並んだ画面が開きます。</p>
+    <h3>C. インスタとつなぐ</h3>
+    <ol class="do">
+      <li><i>1</i><span>真ん中の<b>インスタのマークの丸</b>を押す</span></li>
+      <li><i>2</i><span>「Connection」の<b>「Create a connection」</b>（または「Add」）を押す →<b>「Save」</b>。<br>※「Connection」に<b>「◯◯'s Facebook connection」とすでに入っていたら、つなぎ済み</b>です。2と3はとばして4へ</span></li>
+      <li><i>3</i><span>Facebook の画面が開くので、<b>インスタとつないだ Facebook のアカウント</b>でログイン → 出てくる画面で<b>「続行」「許可」</b></span></li>
+      <li><i>4</i><span>「Page」で、手順7でつないだ<b>あなたの Facebook ページ</b>を選ぶ →「Files」「Caption」は最初から入っているので<b>さわらずに</b>、右下の<b>「Save」</b></span></li>
+    </ol>
+    <div class="say"><b>Facebook のアカウントがいくつかある人へ</b>　3でちがうアカウントが出てエラーになったら、別のタブで Facebook を開き、いったんログアウト → インスタとつないだアカウントでログインし直してから、もう一度2からやってください。</div>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>make.com</div>
+      <div class="in">
+        <div class="t" style="font-size:15px">Instagram for Business (Facebook login)</div>
+        <div class="s">Connection *</div>
+        <div class="row" style="margin-top:20px"><span class="field" style="flex:1">（まだありません）</span><span class="btn purple hit r" data-l="2. ここを押す">Create a connection</span></div>
+        <div class="s" style="margin-top:8px">Page *</div>
+        <div class="field hit" data-l="4. あなたのページを選ぶ" style="margin-top:26px">あなたの Facebook ページ（@あなたのインスタ）</div>
+        <div class="row" style="justify-content:flex-end;margin-top:12px"><span class="btn purple">Save</span></div>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>「Page」の下に英語で「Page Publishing Authorization (PPA)…」という注意書きが出ますが、いつも出ている文なので気にしなくて大丈夫です。</p>
+    <h3>D. 受け口の URL を作って、コピーする</h3>
+    <ol class="do">
+      <li><i>1</i><span>左の<b>「Webhook」の丸</b>（赤い数字がついています）を押す → 開いた小さな画面のピンクの<b>「Create a webhook」</b>→ 名前はそのままで<b>「Save」</b></span></li>
+      <li><i>2</i><span>「Webhook URL」が出るので、横の<b>コピーのボタン</b>（四角が2つ重なったマーク）を押す →<b>「Save」</b>で小さな画面をとじる</span></li>
+      <li><i>3</i><span>シナリオの画面の<b>上のほう</b>にある<b>ON／OFF のスイッチ</b>（「Inactive」「Active」と書かれていることもあります）を押して<b>ON</b>にする → 保存のマークを押す</span></li>
+    </ol>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>make.com</div>
+      <div class="in">
+        <div class="t" style="font-size:15px">Webhooks</div>
+        <div class="s">Webhook *</div>
+        <div class="row" style="margin-top:22px"><span class="btn purple hit" data-l="1. ここを押す">Create a webhook</span></div>
+        <div class="s" style="margin-top:14px">↓ Save を押すと、URL が出ます</div>
+        <div class="row" style="margin-top:22px"><span class="field" style="flex:1;color:#6D28D9">https://hook.eu1.make.com/••••••••••</span><span class="btn hit r" data-l="2. コピー">⧉</span></div>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>この URL は合鍵と同じです。人に見せないでください。</p>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>make.com</div>
+      <div class="in">
+        <div class="t" style="font-size:15px">← リミーPost インスタ投稿</div>
+        <div class="s">（丸が3つ並んだ画面の、上のほう）</div>
+        <div class="row" style="justify-content:flex-end;margin-top:30px"><span class="btn hit r" data-l="3. ON にする">● ON</span></div>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>Make の画面が新しくなり、ON／OFF のスイッチは Webhook の小さな画面の中ではなく、シナリオの画面の上に移りました。</p>
+    <h3>E. スプレッドシートに貼る</h3>
+    <ol class="do">
+      <li><i>1</i><span>リミーPost のスプレッドシートに戻って、<b>「設定を変える」</b>ボタン（または上のメニュー「リミーPost」→「設定を変える」）</span></li>
+      <li><i>2</i><span>いちばん下の<b>「インスタに自動で出す（Make）」</b>の欄に貼りつけて、<b>「保存してはじめる」</b></span></li>
+    </ol>
+    <div class="tip"><b>これで完成です。</b> このあとは、投稿ができるたびに「◯日◯時に、この投稿が出ます」というメールが届き、その日時にインスタへ自動で出ます。</div>
+    <div class="shot"><img src="img/30_ig.jpg" alt="インスタのプロフィールに自動で出た投稿" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>実際に自動で出た投稿です（縦長で、表紙の大事な一語が大きく見えます）。</p>
+  </div>
+</div></section>
+
+<section id="threads"><div class="step">
+  <div class="hd"><span class="n">9</span><h3>Threads にも出す（IFTTT）<span class="when">あとからでもOK</span></h3></div>
+  <div class="bd">
+    <p>つなぐと、インスタと<b>同じ日時に、Threads へ文章だけの投稿</b>が自動で出ます。文は、インスタの説明文をそのまま使うのではなく、画像を見ない人にも伝わるように<b>Threads 用に毎回作ります</b>（ハッシュタグなし・500字まで）。</p>
+    <p>IFTTT（イフト）は、Threads に投稿してくれる無料のサービスです。Threads のアカウントは、インスタのアカウントで作っておいてください。</p>
+    <h3>A. IFTTT に登録する（無料）</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンから、<b>Google アカウントで登録</b>（「Continue with Google」）</span></li>
+    </ol>
+    <a class="go" href="https://ifttt.com/join" target="_blank" rel="noopener">IFTTT に無料で登録する</a>
+    <h3>B. 「受け取ったら Threads に出す」をつなぐ</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンを押して、<b>「Connect」</b>を押す</span></li>
+      <li><i>2</i><span>Threads のログイン画面が出たら、<b>出したい Threads のアカウント</b>でログイン →<b>「許可」</b></span></li>
+      <li><i>3</i><span>「Event Name」の欄に、<b>reme_threads</b> と入れる（半角・この通りに）</span></li>
+      <li><i>4</i><span>「text」の欄は <b>Value1</b> のままにする（ほかの言葉が入っていたら、消して「Add ingredient」→「Value1」）→<b>「Save」</b>または<b>「Connect」</b></span></li>
+    </ol>
+    <a class="go" href="https://ifttt.com/applets/kqRwcHbp-post-to-threads-when-your-webhook-event-fires" target="_blank" rel="noopener">IFTTT で「受け取ったら Threads に出す」を開く</a>
+    <div class="say"><b>「Event Name」は reme_threads 以外にしない</b>でください。ちがう名前だと、リミーPost から送っても Threads に出ません。</div>
+    <h3>C. キーをコピーする</h3>
+    <ol class="do">
+      <li><i>1</i><span>下のボタンで Webhooks の設定の画面を開く</span></li>
+      <li><i>2</i><span>「URL」に出ている <b>https://maker.ifttt.com/use/…</b> を、<b>まるごとコピー</b>する（キーの部分だけでもOK）</span></li>
+    </ol>
+    <a class="go" href="https://ifttt.com/maker_webhooks/settings" target="_blank" rel="noopener">IFTTT の Webhooks の設定を開く</a>
+    <p class="cap"><span class="mock">見本</span>この URL は合鍵と同じです。人に見せないでください。</p>
+    <h3>D. スプレッドシートに貼る</h3>
+    <ol class="do">
+      <li><i>1</i><span>リミーPost のスプレッドシートに戻って、<b>「設定を変える」</b>ボタン（または上のメニュー「リミーPost」→「設定を変える」）</span></li>
+      <li><i>2</i><span>いちばん下の<b>「Threads にも自動で出す（IFTTT）」</b>の欄に貼りつけて、<b>「保存してはじめる」</b></span></li>
+    </ol>
+    <div class="tip"><b>これで完成です。</b> 次の投稿から、お知らせメールに「Threads にも次の文を出します」と文が載り、その日時に Threads へ出ます。インスタを自分で予約している人（Make をつないでいない人）も、Threads だけ自動で出せます。</div>
+  </div>
+</div></section>
+
+<section id="maitsuki">
+  <h2>毎月やること <span class="when">スマホでOK</span></h2>
+  <div class="step">
+    <div class="hd"><span class="n">月</span><h3>インタビューに答える（10〜15分）</h3></div>
+    <div class="bd">
+      <div class="vid"><span>▶ 動画で見る（14秒・音なし）</span><video src="video/month.mp4" poster="video/month.jpg" controls playsinline preload="none"></video></div>
+    
+      <ol class="do">
+        <li><i>1</i><span>月のはじめに「【リミーPost】◯月のインタビューです」というメールが届く</span></li>
+        <li><i>2</i><span>リンクを押して、質問に答える。<b>1つ目だけ答えれば大丈夫</b>です</span></li>
+        <li><i>3</i><span>少しあとに「あと少しだけ聞かせてください」のメールが来たら、それにも答える（2〜3問）</span></li>
+      </ol>
+      <div class="scr" style="max-width:340px">
+        <div class="bar"><i></i><i></i><i></i>docs.google.com/forms</div>
+        <div class="in">
+          <div class="t" style="font-size:15px">この1か月で、いちばん印象に残っている出来事は何ですか？</div>
+          <div class="field" style="color:#1f1f1f">先週のお客さまに「服を選ぶのが楽しくなった」と言われて…</div>
+          <div class="row" style="justify-content:flex-end;margin-top:24px"><span class="btn hit r" data-l="マイクで話す">マイク</span></div>
+        </div>
+      </div>
+      <p class="cap"><span class="mock">見本</span>答える欄を押すと出てくるキーボードの、マイクのボタンで話すと、そのまま文字になります。</p>
+      <div class="say"><b>答えないと、その月の投稿はお休み</b>になります（中身のない投稿は出さないため）。答えていないときは、7日と14日にお知らせが届きます。</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="hd"><span class="n">→</span><h3>投稿ができたら（何もしなくてOK）</h3></div>
+    <div class="bd">
+      <p>「【リミーPost】10/16（金）12時に、この投稿が出ます」のようなメールが届きます。画像がついているので、どんな投稿か見ておけます。<b>出したくないときだけ</b>、下の「この回だけ出したくない」のとおりにしてください。</p>
+    </div>
+  </div>
+</section>
+
+<section id="kaeru">
+  <h2>変えたい・止めたい</h2>
+  <div class="need">
+    <div><b>設定を変える</b><span>スプレッドシートの「設定を変える」ボタン。届き方・曜日・時間・デザイン・APIキー・Make・IFTTT を変えられます。Threads をやめるときは、IFTTT の欄を空にして保存</span></div>
+    <div><b>この回だけ出したくない</b><span>スプレッドシートの「投稿の記録」シートで、その日の行の「状態」を「止める」に書き換える（Threads も一緒に止まります）</span></div>
+    <div><b>見た目を自分で変える</b><span>コピーしたデザイン集のスライドを開いて、色や文字の形を変える。文字の枠は消さない</span></div>
+    <div><b>ぜんぶ止める</b><span>上のメニュー「リミーPost」→「自動で動くのを止める」。また動かすときは「設定を変える」で保存</span></div>
+  </div>
+</section>
+
+<section id="komatta">
+  <h2>こまったとき</h2>
+  <div>
+    <details><summary>黄色いボタンを押しても何も起きない</summary><p>ページを再読み込みして、10秒ほど待ってから、もう一度押してください。上のメニューの「リミーPost」→「はじめる（最初の設定）」でも同じ画面が開きます。メニューが見えないときは、Chrome のウィンドウを画面いっぱいに広げてください。</p></details>
+    <details><summary>「確認されていません」の画面がこわい</summary><p>あなたが自分でコピーした仕組みなので、Google の審査を受けていない、という意味の画面です。仕組みはあなたの Google の中だけで動き、答えた内容や APIキーが外に送られることはありません。</p></details>
+    <details><summary>APIキーで「使えないようです」と出る</summary><p>コピーした文字の前後に空白が入っていないか見てください。それでもだめなら、AI Studio でもう一度 APIキーを作って、貼りつけ直してください。</p></details>
+    <details><summary>デザイン集の「確かめる」でエラーが出る</summary><p>コピーしたスライドのアドレス（https://docs.google.com/presentation/d/… で始まる）を、途中で切れずに全部貼ってください。元のデザイン集ではなく、「コピーを作成」でできたほうのアドレスです。</p></details>
+    <details><summary>Make でインスタのページが選べない</summary><p>インスタが「ビジネス」になっているか、Facebook ページとつながっているかを確かめてください（手順7）。「クリエイター」のアカウントは使えません。</p></details>
+    <details><summary>Make で Facebook にログインしたらエラーが出た</summary><p>ちがう Facebook のアカウントでログインしていることが多いです。別のタブで Facebook を開いてログアウトし、インスタとつないだアカウントで入り直してから、Make のインスタの丸でもう一度「Create a connection」を押してください。</p></details>
+    <details><summary>手順書と Make の画面がちがう</summary><p>Make は画面が時々変わります。インスタの丸ですでに「◯◯'s Facebook connection」が入っていれば、つなぐ作業は終わっています。ON／OFF のスイッチは、シナリオの画面の上のほうにあります。</p></details>
+    <details><summary>メールが届かない</summary><p>Gmail の「迷惑メール」と「プロモーション」を見てください。件名は【リミーPost】で始まります。届いていたら「迷惑メールではない」を押しておくと、次から受信トレイに入ります。</p></details>
+    <details><summary>「投稿を確かめてください」とメールが来た</summary><p>Make に送ったけれど、うまく出たか分からなかったときのお知らせです。インスタを開いて、その投稿が出ているか見てください。出ていなければ、Make の画面でインスタとのつながり（Connection）が切れていないか確かめてください。二重に出ないよう、自動では送り直しません。</p></details>
+    <details><summary>「Threads を確かめてください」とメールが来た</summary><p>IFTTT に送ったけれど、うまく受け取られたか分からなかったときのお知らせです。Threads を開いて、その投稿が出ているか見てください。出ていなければ、IFTTT を開いて、手順9のアプレットが止まっていないか（ON になっているか）、Threads とのつながりが切れていないか確かめてください。二重に出ないよう、自動では送り直しません。</p></details>
+    <details><summary>Threads に出ない（エラーのメールも来ない）</summary><p>IFTTT は「受け取った」ところまでしか教えてくれません。手順9の「Event Name」が reme_threads になっているか、「text」が Value1 になっているかを確かめてください。IFTTT の画面の「Activity」で、動いた記録とエラーが見られます。</p></details>
+    <details><summary>お金はかかりますか？</summary><p>Google のスプレッドシート・フォーム・スライド・メールは無料です。AI（Gemini）と Make も、この使い方なら無料の範囲でおさまる見込みです（Make は1回の投稿で3クレジット、無料プランは月1,000クレジット）。Threads に使う IFTTT も、無料プラン（月1,000クレジット）でおさまる見込みです。</p></details>
+    <details><summary>答えた内容はどこにありますか？</summary><p>スプレッドシートの「インタビュー」シートと、ドライブの「リミーPost（投稿の画像）」フォルダです。どちらもあなたの Google の中にだけあります。</p></details>
+  </div>
+</section>
+
+<footer>リミーPost ／ 株式会社リミー</footer>
+</div>
+</body>
+</html>

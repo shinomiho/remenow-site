@@ -54,6 +54,12 @@ legend{font-weight:900;padding:0 6px}
 .agree{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:14px;padding:14px}
 .agree input{margin-top:6px;width:20px;height:20px;accent-color:var(--coral);flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column;gap:4px;background:var(--white);border:3px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
+.plan:has(input:checked){border-color:var(--coral);box-shadow:0 4px 0 var(--line)}
+.plan input{accent-color:var(--coral);width:20px;height:20px;margin:0}
+.plan .pn{font-weight:900;font-size:18px}.plan .pp{font-size:15px}.plan .pp b{font-size:24px}.plan .pp small{font-size:12px}
+.plan ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 button.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:16px;cursor:pointer;box-shadow:0 4px 0 #D9573A}
 button.go:disabled{opacity:.5;cursor:default}
 .msg{margin:12px 0 0;color:var(--err);font-weight:700}
@@ -63,6 +69,7 @@ button.go:disabled{opacity:.5;cursor:default}
 .price{font-size:15px}.price b{font-size:24px;font-weight:900}
 .q{background:var(--white);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}.ql{font-weight:700;margin:0 0 10px}.qn{display:inline-block;background:var(--yellow);border-radius:999px;font-size:12px;font-weight:900;padding:0 9px;margin-right:8px}.opts{display:grid;gap:8px}.opt-l{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:10px;padding:8px 12px;cursor:pointer}.opt-l input{width:18px;height:18px;accent-color:var(--coral);flex:none}.scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nums{display:flex;gap:6px}.nums label{cursor:pointer;position:relative}.nums input{position:absolute;opacity:0}.nums span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font-weight:900}.nums input:checked+span{background:var(--coral);border-color:var(--coral);color:#fff}.nums input:focus-visible+span{outline:3px solid var(--yellow)}
 .manual h2{border-left:6px solid var(--yellow);padding-left:10px}.quote{background:var(--white);border:2px dashed var(--coral);border-radius:14px;padding:12px 14px}
+.steps3{display:grid;gap:12px;margin:0 0 10px}.s3{display:grid;gap:2px;background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;color:var(--ink)}.s3 .sn{justify-self:start;font-size:12px;font-weight:900;background:var(--ink);color:var(--yellow);border-radius:999px;padding:1px 10px}.s3 b{font-size:18px;font-weight:900}.s3 span{font-size:14px;color:var(--ink-soft)}.s3 em{font-style:normal;font-weight:900;color:var(--coral)}.go3{background:var(--cream-2)}
 .refbox{background:var(--cream-2);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700}
 footer{border-top:2px solid var(--line);padding:22px 0 36px;font-size:13px;color:var(--mute)}
 footer a{margin-right:12px}
@@ -74,13 +81,29 @@ footer a{margin-right:12px}
 <h1>リミーPost のお申込み</h1><p class="lead">話すだけで、あなたの言葉が毎週インスタに。（<a href="../">リミーPost とは</a>）</p></div></header>
 <main><div class="wrap">
 <div id="refbox" class="refbox" hidden></div>
-<div class="card">
-<p class="price">初期登録費用 <b>19,800円</b>（税込）<br>月額 <b>4,980円</b>（税込）</p>
+<div class="plans" role="radiogroup" aria-label="プランを選ぶ">
+<label class="plan"><input type="radio" name="plan" value="sub" checked>
+<span class="pn">月額プラン</span>
+<span class="pp">初期 <b>19,800円</b>＋月 <b>4,980円</b><small>（税込）</small></span>
 <ul>
-<li>お申込みのときに、初期登録費用と1か月目の月額をカードでお支払いいただきます。2か月目からは毎月同じ日に自動で引き落とし</li>
+<li>いつでも解約できる（その月の末日までのお知らせで翌月分から止めます）</li>
+<li>インスタや Buffer の仕様が変わって止まったときの直しも、流行りに合わせた新しい版も、<b>ずっと追加の料金なし</b></li>
+<li>お申込みのときに、初期登録費用と1か月目の月額をカードで。2か月目からは毎月同じ日に自動で引き落とし</li>
+</ul></label>
+<label class="plan"><input type="radio" name="plan" value="buyout">
+<span class="pn">買い切りプラン</span>
+<span class="pp"><b>50,000円</b><small>（税込）・一度だけ</small></span>
+<ul>
+<li>月額はかかりません。半年より長く使うなら、こちらがおトク</li>
+<li>お支払いから<b>3か月</b>は、仕様が変わって止まったときの直しが追加の料金なし</li>
+<li>そのあとの直しや新しい版は、乗り換え価格 <b>19,800円</b>（設定と記録はそのまま引っ越せます）</li>
+</ul></label>
+</div>
+<div class="card">
+<ul>
 <li>お支払いのあと、すぐに「はじめかた」のご案内がメールで届きます（最初の設定だけパソコンで）</li>
-<li>仕組みはあなたの Google の中で動きます。Google・Make・Instagram などはご自身のアカウントで（この使い方なら無料の範囲の見込み）</li>
-<li>月額はいつでも解約できます（その月の末日までのお知らせで、翌月分から止めます）。初期登録費用とお支払い済みの月額は返金できません</li>
+<li>仕組みはあなたの Google の中で動きます。Google・Buffer・Instagram・Threads などはご自身のアカウントで（この使い方なら無料の範囲の見込み）</li>
+<li>初期登録費用・お支払い済みの月額・買い切りの代金は返金できません</li>
 </ul>
 </div>
 <form id="f" novalidate>
@@ -94,14 +117,14 @@ footer a{margin-right:12px}
 <div class="row" id="refRow"><label class="lb" for="referrer">ご紹介者<span class="opt">いれば</span></label><input type="text" id="referrer" placeholder="紹介してくれた方のお名前"></div>
 <div class="row"><label class="lb" for="note">ひとこと<span class="opt">任意</span></label><textarea id="note" placeholder="どんなお仕事か、インスタで伝えたいことなど"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">リミーPost ご利用規約</a>（初期19,800円・月額4,980円 税込・月額はいつでも解約可・初期費用とお支払い済みの月額は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">リミーPost ご利用規約</a>（月額プラン＝初期19,800円・月額4,980円、いつでも解約可／買い切りプラン＝50,000円／いずれも税込・お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 <button class="go" type="submit" id="go">同意して、お支払いへ進む</button>
 <p class="msg" id="msg" role="alert"></p>
 <p class="hint" style="margin-top:10px">ボタンを押すと、カードのお支払い画面（Stripe）が開きます。</p>
 </form>
 <section id="tokusho" style="padding:36px 0 0">
 <h2>特定商取引法に基づく表記</h2>
-<div class="tbl"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>販売事業者</td><td>株式会社リミー</td></tr><tr><td>代表者</td><td>代表取締役 四戸美穂</td></tr><tr><td>所在地</td><td>東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</td></tr><tr><td>連絡先</td><td>miho.shinohe@remenow.com（お電話番号は、ご請求があれば遅滞なくお知らせします）</td></tr><tr><td>販売価格</td><td>初期登録費用 19,800円（税込）・月額 4,980円（税込）</td></tr><tr><td>商品代金以外の必要料金</td><td>インターネットの通信費、外部サービス（Google・Make・Instagram 等）の利用料がかかる場合はお客さまのご負担</td></tr><tr><td>お支払い方法</td><td>クレジットカード</td></tr><tr><td>お支払いの時期</td><td>初期登録費用と1か月目の月額はお申込みのとき。2か月目からは毎月同じ日に自動で引き落とし</td></tr><tr><td>提供の時期</td><td>お支払いの確認後、すぐにはじめかたのご案内をメールでお送りします</td></tr><tr><td>解約・返金</td><td>月額はいつでも解約でき、その月の末日までのお知らせで翌月分から止めます。初期登録費用とお支払い済みの月額は返金しません（サービスの性質上）</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>販売事業者</td><td>株式会社リミー</td></tr><tr><td>代表者</td><td>代表取締役 四戸美穂</td></tr><tr><td>所在地</td><td>東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</td></tr><tr><td>連絡先</td><td>miho.shinohe@remenow.com（お電話番号は、ご請求があれば遅滞なくお知らせします）</td></tr><tr><td>販売価格</td><td>月額プラン：初期登録費用 19,800円・月額 4,980円／買い切りプラン：50,000円／新しい版への乗り換え：19,800円（いずれも税込）</td></tr><tr><td>商品代金以外の必要料金</td><td>インターネットの通信費、外部サービス（Google・Buffer・Instagram・Threads 等）の利用料がかかる場合はお客さまのご負担</td></tr><tr><td>お支払い方法</td><td>クレジットカード</td></tr><tr><td>お支払いの時期</td><td>月額プラン：初期登録費用と1か月目の月額はお申込みのとき、2か月目からは毎月同じ日に自動で引き落とし／買い切りプラン・乗り換え：お申込みのときに一度だけ</td></tr><tr><td>提供の時期</td><td>お支払いの確認後、すぐにはじめかたのご案内をメールでお送りします</td></tr><tr><td>解約・返金</td><td>月額プランはいつでも解約でき、その月の末日までのお知らせで翌月分から止めます。初期登録費用・お支払い済みの月額・買い切りの代金・乗り換え価格は返金しません（サービスの性質上）</td></tr></tbody></table></div>
 </section>
 </div></main>
 <footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">株式会社リミー</a>（代表取締役 四戸美穂）</p>
@@ -130,6 +153,7 @@ footer a{margin-right:12px}
     e.preventDefault(); msg.textContent = '';
     var d = {}; ['name','kana','email','phone','instagram','referrer','note','website'].forEach(function(k){ d[k] = document.getElementById(k).value.trim(); });
     d.ref = ref; d.agree = document.getElementById('agree').checked;
+    d.plan = (document.querySelector('input[name=plan]:checked') || {}).value || 'sub';
     for (var k in NEED) { if (!d[k]) { msg.textContent = '「' + NEED[k] + '」を入力してください。'; return; } }
     if (!d.agree) { msg.textContent = 'ご利用規約とプライバシーポリシーへの同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = 'お支払い画面を開いています…';

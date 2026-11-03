@@ -25,8 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser('~/remenow-docs/limee-post/06_販売パートナー覚書_ご利用規約.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
 PARTNER_SLUG = 'pt-r8w3k'
-PARTNER_VERSION = '2026-10-15'
-TERMS_VERSION = '2026-10-15'
+PARTNER_VERSION = '2026-11-02'
+TERMS_VERSION = '2026-11-02'
 PARTNER_PDF = f'post/partner/{PARTNER_SLUG}/oboegaki_{PARTNER_VERSION}.pdf'
 TERMS_PDF = f'post/terms/kiyaku_{TERMS_VERSION}.pdf'
 
@@ -73,6 +73,12 @@ legend{font-weight:900;padding:0 6px}
 .agree{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:14px;padding:14px}
 .agree input{margin-top:6px;width:20px;height:20px;accent-color:var(--coral);flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column;gap:4px;background:var(--white);border:3px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
+.plan:has(input:checked){border-color:var(--coral);box-shadow:0 4px 0 var(--line)}
+.plan input{accent-color:var(--coral);width:20px;height:20px;margin:0}
+.plan .pn{font-weight:900;font-size:18px}.plan .pp{font-size:15px}.plan .pp b{font-size:24px}.plan .pp small{font-size:12px}
+.plan ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 button.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:16px;cursor:pointer;box-shadow:0 4px 0 #D9573A}
 button.go:disabled{opacity:.5;cursor:default}
 .msg{margin:12px 0 0;color:var(--err);font-weight:700}
@@ -146,15 +152,15 @@ def build_partner(src):
 <p class="eyebrow" style="margin:0 0 8px">覚書のポイント</p>
 <ul class="key">
 <li>あなたが使い方を理解したら、<b>登録から2週間以内</b>を目安に紹介を始めてください</li>
-<li>モニター中は、初期登録費用・月額とも<b>無料</b>（通常は初期 19,800円＋月 4,980円・税込）。感想はアンケートで教えてください</li>
+<li>モニター中は、初期登録費用・月額とも<b>無料</b>（通常は、月額プラン＝初期 19,800円＋月 4,980円か、買い切りプラン＝50,000円・いずれも税込）。感想はアンケートで教えてください</li>
 <li>無料期間が終わって続けるときは、<b>月 4,980円</b>から（初期費用はかかりません）</li>
 <li>お客さまの申込は<b>あなた専用の紹介リンク</b>から。ご契約と代金の受け取りはリミー</li>
-<li>お客さまの最初のお支払い（24,780円）の<b>50％＝12,390円</b>を、1人につき1回お支払い</li>
+<li>お客さまの最初のお支払いの<b>50％</b>を、1人につき1回お支払い（月額プラン＝<b>12,390円</b>・買い切りプラン＝<b>25,000円</b>）</li>
 <li>支払いは、お客さまのお支払いを確認した月の<b>翌月末まで</b>に振込（手数料はリミー）</li>
 <li>紹介したお客さまのサポートをお願いします。難しくないので、1か月ほどでお客さまは使いこなせる想定です</li>
 <li>目標は<b>月3件くらい</b>のご紹介（義務ではありません）。1件もなかった月は15分ほど一緒に振り返り、3か月続けて0件なら無料期間を終えるか相談します</li>
 <li>やめたいときは、いつでもひと言で。やめる日までのお申込みの報酬はお支払い</li>
-<li>2か月目以降の月額は報酬の対象外（今後どうするかは、実績を見て決めたらお知らせ）</li>
+<li>2か月目以降の月額と、新しい版への乗り換え・買い直しは報酬の対象外（報酬は新しいお客さまを紹介してくれたことへのお礼）</li>
 </ul>
 </div>
 
@@ -245,12 +251,12 @@ def build_partner(src):
 FEEDBACK = [
     ('stage', 'いま、どこまで進みましたか', 'radio', ['設定の途中', '設定が終わった', '1回目の質問に答えた', '投稿がインスタに出た']),
     ('time', '最初の設定に、どれくらいかかりましたか', 'radio', ['30分以内', '30分〜1時間', '1〜2時間', '2時間より長い', 'まだ終わっていない']),
-    ('stuck', '設定で、止まったり迷ったりしたところ（いくつでも）', 'check', ['Google にコピーする・許可する', 'AI（Gemini）の鍵を貼る', 'インスタをビジネスアカウントにする', 'Facebook ページをつくる・つなぐ', 'Make の設定', 'デザインを選ぶ', 'とくになし']),
+    ('stuck', '設定で、止まったり迷ったりしたところ（いくつでも）', 'check', ['Google にコピーする・許可する', 'AI（Gemini）の鍵を貼る', 'インスタをビジネスアカウントにする', 'Buffer に登録する・インスタと Threads をつなぐ', 'Buffer の鍵を貼る', 'デザインを選ぶ', 'とくになし']),
     ('manual', 'はじめかたのマニュアル（画面写真・動画）は分かりやすかったですか', 'scale', ['分かりにくい', 'とても分かりやすい']),
     ('interview', '毎月の質問に答えるのは、どうでしたか', 'radio', ['話しやすかった', 'ふつう', '答えにくかった', 'まだ答えていない']),
     ('words', 'できた投稿は「自分の言葉」らしいですか', 'scale', ['自分らしくない', 'とても自分らしい']),
     ('design', 'デザイン（見た目）の満足度', 'scale', ['いまひとつ', 'とても満足']),
-    ('price', '初期 19,800円＋月 4,980円（税込）は、どう感じますか', 'radio', ['安い', 'ちょうどいい', '少し高い', '高い']),
+    ('price', '料金（月額プラン＝初期 19,800円＋月 4,980円／買い切りプラン＝50,000円・税込）は、どう感じますか', 'radio', ['安い', 'ちょうどいい', '少し高い', '高い']),
     ('recommend', '知り合いにすすめたいですか', 'scale', ['すすめない', 'ぜひすすめたい']),
     ('who', 'すすめるとしたら、どんな人に（いくつでも）', 'check', ['個人事業主・ひとり社長', 'サロン・美容', '講師・コーチ・コンサル', 'お店（飲食・小売）', '士業・専門職', 'その他']),
     ('quote', 'この感想を、紹介（サイト・SNS）に使ってもよいですか', 'radio', ['お名前つきでよい', 'お名前なし（匿名）ならよい', '使わないでほしい']),
@@ -265,7 +271,7 @@ CUSTOMER_SURVEY = [
     ('design', 'デザイン（見た目）の満足度', 'scale', ['いまひとつ', 'とても満足']),
     ('effect', 'インスタで変わったこと（いくつでも）', 'check', ['いいね・保存が増えた', 'フォロワーが増えた', '問い合わせ・申込・来店につながった', '投稿が続くようになった', 'まだ分からない', 'とくに変わらない']),
     ('effort', '投稿にかける手間は、どうなりましたか', 'radio', ['とても減った', '少し減った', '変わらない', '増えた']),
-    ('price', '月 4,980円（税込）は、どう感じますか', 'radio', ['安い', 'ちょうどいい', '少し高い', '高い']),
+    ('price', 'いまの料金は、どう感じますか', 'radio', ['安い', 'ちょうどいい', '少し高い', '高い']),
     ('cancel', 'やめようと思ったことはありますか', 'radio', ['ない', '少しある', 'ある']),
     ('recommend', '知り合いにすすめたいですか', 'scale', ['すすめない', 'ぜひすすめたい']),
     ('quote', 'この感想を、紹介（サイト・SNS）に使ってもよいですか', 'radio', ['お名前つきでよい', 'お名前なし（匿名）ならよい', '使わないでほしい']),
@@ -454,13 +460,29 @@ def build_apply(src):
 <h1>リミーPost のお申込み</h1><p class="lead">話すだけで、あなたの言葉が毎週インスタに。（<a href="../">リミーPost とは</a>）</p></div></header>
 <main><div class="wrap">
 <div id="refbox" class="refbox" hidden></div>
-<div class="card">
-<p class="price">初期登録費用 <b>19,800円</b>（税込）<br>月額 <b>4,980円</b>（税込）</p>
+<div class="plans" role="radiogroup" aria-label="プランを選ぶ">
+<label class="plan"><input type="radio" name="plan" value="sub" checked>
+<span class="pn">月額プラン</span>
+<span class="pp">初期 <b>19,800円</b>＋月 <b>4,980円</b><small>（税込）</small></span>
 <ul>
-<li>お申込みのときに、初期登録費用と1か月目の月額をカードでお支払いいただきます。2か月目からは毎月同じ日に自動で引き落とし</li>
+<li>いつでも解約できる（その月の末日までのお知らせで翌月分から止めます）</li>
+<li>インスタや Buffer の仕様が変わって止まったときの直しも、流行りに合わせた新しい版も、<b>ずっと追加の料金なし</b></li>
+<li>お申込みのときに、初期登録費用と1か月目の月額をカードで。2か月目からは毎月同じ日に自動で引き落とし</li>
+</ul></label>
+<label class="plan"><input type="radio" name="plan" value="buyout">
+<span class="pn">買い切りプラン</span>
+<span class="pp"><b>50,000円</b><small>（税込）・一度だけ</small></span>
+<ul>
+<li>月額はかかりません。半年より長く使うなら、こちらがおトク</li>
+<li>お支払いから<b>3か月</b>は、仕様が変わって止まったときの直しが追加の料金なし</li>
+<li>そのあとの直しや新しい版は、乗り換え価格 <b>19,800円</b>（設定と記録はそのまま引っ越せます）</li>
+</ul></label>
+</div>
+<div class="card">
+<ul>
 <li>お支払いのあと、すぐに「はじめかた」のご案内がメールで届きます（最初の設定だけパソコンで）</li>
-<li>仕組みはあなたの Google の中で動きます。Google・Make・Instagram などはご自身のアカウントで（この使い方なら無料の範囲の見込み）</li>
-<li>月額はいつでも解約できます（その月の末日までのお知らせで、翌月分から止めます）。初期登録費用とお支払い済みの月額は返金できません</li>
+<li>仕組みはあなたの Google の中で動きます。Google・Buffer・Instagram・Threads などはご自身のアカウントで（この使い方なら無料の範囲の見込み）</li>
+<li>初期登録費用・お支払い済みの月額・買い切りの代金は返金できません</li>
 </ul>
 </div>
 <form id="f" novalidate>
@@ -474,7 +496,7 @@ def build_apply(src):
 <div class="row" id="refRow"><label class="lb" for="referrer">ご紹介者<span class="opt">いれば</span></label><input type="text" id="referrer" placeholder="紹介してくれた方のお名前"></div>
 <div class="row"><label class="lb" for="note">ひとこと<span class="opt">任意</span></label><textarea id="note" placeholder="どんなお仕事か、インスタで伝えたいことなど"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">リミーPost ご利用規約</a>（初期19,800円・月額4,980円 税込・月額はいつでも解約可・初期費用とお支払い済みの月額は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">リミーPost ご利用規約</a>（月額プラン＝初期19,800円・月額4,980円、いつでも解約可／買い切りプラン＝50,000円／いずれも税込・お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 <button class="go" type="submit" id="go">同意して、お支払いへ進む</button>
 <p class="msg" id="msg" role="alert"></p>
 <p class="hint" style="margin-top:10px">ボタンを押すと、カードのお支払い画面（Stripe）が開きます。</p>
@@ -500,6 +522,7 @@ def build_apply(src):
     e.preventDefault(); msg.textContent = '';
     var d = {}; ['name','kana','email','phone','instagram','referrer','note','website'].forEach(function(k){ d[k] = document.getElementById(k).value.trim(); });
     d.ref = ref; d.agree = document.getElementById('agree').checked;
+    d.plan = (document.querySelector('input[name=plan]:checked') || {}).value || 'sub';
     for (var k in NEED) { if (!d[k]) { msg.textContent = '「' + NEED[k] + '」を入力してください。'; return; } }
     if (!d.agree) { msg.textContent = 'ご利用規約とプライバシーポリシーへの同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = 'お支払い画面を開いています…';
