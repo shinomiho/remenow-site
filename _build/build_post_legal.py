@@ -10,7 +10,7 @@
   post/partner/<PARTNER_SLUG>/            … 覚書の全文＋同意して登録（パートナーにだけ渡す。どこからもリンクしない）
   post/partner/<PARTNER_SLUG>/oboegaki/   … 覚書だけ（PDF の元）
   post/terms/                             … お客さま向け ご利用規約（＋PDF）
-  post/apply/                             … お客さまの申込（?ref=紹介コード）。いまは LP からリンクしない
+  post/apply/                             … お客さまの申込（?ref=紹介コード）。2026-11-03 から LP の「申し込む」からリンクする
   post/apply/thanks/                      … 決済のあと
 すべて noindex。
 """
