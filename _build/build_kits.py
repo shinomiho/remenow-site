@@ -1,0 +1,300 @@
+# -*- coding: utf-8 -*-
+"""個人向けメニュー「リミー〇〇」のキットの販売ページ（2026-11-03 社長「LP・申込・Stripe の金額・規約まで全部」）。
+   python3 _build/build_kits.py → kit/<key>/index.html（販売ページ）・terms/（規約と特商法）・thanks/（買ったあと）
+   買う口は shinomiho-line の /kit/<key>/（line-worker/src/kit.js）。値段はそちらの vars KIT_<KEY>_AMOUNT。空なら「準備中」と出る。
+   どのキットも、こちらのサーバーでは何も作らない（お客さまの AI とブラウザで作る）。出力の HTML は直接直さず、ここを直して作り直す。"""
+import os, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+API = 'https://shinomiho-line.remeops.workers.dev/kit'
+LINE_URL = 'https://lin.ee/qdIdyeF'
+e = html.escape
+
+KITS = {
+ 'kokuchi': dict(
+  name='リミー告知キット',
+  title='リミー告知キット｜告知文・LP・SNS の画像を、1回の入力で全部そろえる',
+  desc='好きな投稿を見せて、その雰囲気で。または用意した型から。Instagram・Threads・X・Facebook・LINE・note・Peatix・stand.fm の告知文と画像を、媒体ごとの形とサイズで。あなたの AI に貼るだけのキット。買い切り・回数無制限。',
+  terms_version='2026-11-03',
+  h1='告知、<br><span class="mk">1回の入力で</span><br>全部そろう。',
+  sub='告知文・LP・SNS の画像を、媒体ごとの形とサイズで。<br>画像は、好きな投稿の雰囲気でも、用意した型からでも。',
+  what=['<b>告知の素</b>：AI が1問ずつ聞くので、答えるだけ',
+        '<b>告知文</b>：9媒体の長さと口調に、一度に書き分け',
+        '<b>画像</b>：好きな投稿を見せて、その雰囲気で／型から選んで。どちらでも全サイズ',
+        '<b>LP</b>：申込の手前に置く1ページも、ファイル1枚で'],
+  pains=['Peatix 用、インスタ用、note の見出し……サイズが全部ちがう', '同じ告知を、媒体ごとに書き直している', '画像を AI に頼むと、文字が崩れる', 'デザインは、毎回なんとなく'],
+  big='告知のたびの「作り直し」を、<br><span class="mk">1回で終わらせる。</span>',
+  steps=[('AI に聞かれたことに答える', '指示文を貼ると、AI が1問ずつ聞いてきます。答え終わると、告知の文言がまとまった「告知の素」が1枚できます。'),
+         ('告知文を、媒体ごとに', '告知の素を貼ると、Instagram・Threads・X・Facebook・LINE・note・Peatix・stand.fm・メールの形に書き分けて出てきます。'),
+         ('画像は、2つのやり方から', '好きな投稿のスクリーンショットを見せると、並べ方・色・文字の強弱を読み取って、あなたの文言で全サイズの画像を組みます（会話で自由に直せます）。人のデザインを参考にしたくないときは、用意した型から選んで、文言を入れるだけでも作れます。'),
+         ('PNG で保存して、出すだけ', '画像はその場で正しいサイズの PNG に。投稿・登録は、いつもどおりあなたが行います。')],
+  media=[('Instagram', '正方形・縦長・ストーリーズ'), ('Threads', '縦長'), ('X', '投稿の画像'), ('Facebook', '投稿・イベントのカバー'), ('LINE', '配信の画像'),
+         ('note', '記事の見出し画像'), ('Peatix', 'イベントのメイン画像'), ('stand.fm', '放送のサムネ'), ('自分で指定', '幅と高さを入れれば、どんな大きさでも')],
+  extra_h='参考にしたくない方は、型から。',
+  extra='用意した型（並べ方・配色・文字の形）から選んで、文言を入れるだけで全サイズを一度に保存できる「サムネ一式ツール」も付いています。人の投稿を参考にしたくない方、早く作りたい方はこちら。画像は、あなたのブラウザの中だけで作られます（写真もどこにも送られません）。',
+  need=['AI のチャット（Claude がいちばん確実です。文章だけなら ChatGPT でも）', 'パソコンかスマホのブラウザ', 'AI の利用料はご自身のご契約です（無料の範囲でも使えますが、画像のデザインまでなら有料プランが安定します）'],
+  ok=['セミナー・イベント・講座を、ひとりで告知している', 'いくつもの SNS に、同じ告知を出している', 'デザインの「好き」は分かるけど、作るのは苦手', 'AI のチャットに貼ることに、抵抗がない'],
+  ng=['投稿・予約まで、全部自動でやってほしい', '作るのも直すのも、誰かに代わりにやってほしい', 'ロゴや写真を、他人の投稿からそのまま使いたい'],
+  price_note='税込・買い切り・何回でも使えます',
+  faq=[('何回まで使えますか？', '回数の上限はありません。告知のたびに、何度でもお使いください。'),
+       ('ChatGPT でも使えますか？', '告知文は使えます。画像のデザイン（画面を作って保存するところ）は、Claude がいちばん確実です。'),
+       ('人の投稿を参考にしても大丈夫ですか？', '参考にするのは、並べ方・色・文字の強弱などの雰囲気だけです。ロゴ・写真・イラスト・文章はそのまま使わないよう、指示文に書いてあります。'),
+       ('使い方を質問できますか？', '個別のサポート・作成代行は付いていません。指示文どおりに AI が1つずつ確かめながら進めます。専用リンクが届かない・開けないときは、お問い合わせください。'),
+       ('返金はできますか？', 'デジタル商品のため、専用リンクをお送りしたあとの返金はできません。')],
+  # 規約の第2条・第3条（キットごとの中身）と、特商法の欄
+  t_content=['本キットは、告知の文言・告知文・LP・告知画像を、お客さまご自身の AI に作らせるための指示書（ウェブページ）と、お客さまのブラウザの中で画像を作る道具（サムネ一式ツール）です。',
+             'お渡しは、お客さま専用のリンク（プロンプトライブラリー）をメールでお送りする方法で行います。',
+             '本キットは「作り方」をお渡しするものであり、当社が告知文・画像・LP を作ること、投稿・登録・公開を行うことは含みません。',
+             '回数の上限なく、何度でもお使いいただけます。指示書と道具の追加・修正（更新）は、同じリンクでご覧いただけます。'],
+  t_need=['告知文や画像を作る AI（Claude・ChatGPT など）のアカウントは、お客さまご自身でご用意・ご契約ください。その利用料は、お客さまのご負担です。',
+          '作ったものを投稿・登録・公開する各サービス（SNS・Peatix・ホームページなど）のアカウントと操作は、お客さまご自身で行ってください。',
+          '画像のデザインで他の方の投稿を参考にするときは、雰囲気だけを参考にし、ロゴ・写真・イラスト・文章などをそのまま使わないでください。お客さまが用意した写真・文言の権利は、お客さまご自身でご確認ください。'],
+  t_extra_cost='インターネット接続の通信料。AI（Claude・ChatGPT など）の利用料（お客さまのご契約）',
+  t_env='最新のWebブラウザ（Chrome・Safari・Firefox・Edge）と、AI のチャット（画像のデザインは Claude を推奨）',
+  thanks_first='メールのリンクを開いて、1ページ目「告知の素」から始めてください。',
+ ),
+}
+
+STYLE = '''<style>
+:root{--cream:#FFF8E7;--cream-2:#FFF1CC;--yellow:#FFC93C;--coral:#FF7A59;--ink:#1F2A44;--ink-soft:#4A5470;--white:#FFFFFF;--line:#F0DFAF;--mint:#2E9D74;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:17px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding-inline:20px}
+section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .1em}
+.tag{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:900;font-size:13px;letter-spacing:.08em;padding:4px 14px;border-radius:999px;transform:rotate(-2deg)}
+.h2{font-weight:900;font-size:32px;line-height:1.45;margin-top:14px;text-wrap:balance}@media (max-width:600px){.h2{font-size:26px}}
+.lead{font-size:17px;line-height:2;color:var(--ink-soft);margin-top:18px}
+.hero{padding-block:40px 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
+.hero h1{font-weight:900;font-size:52px;line-height:1.3;margin-top:22px}@media (max-width:600px){.hero h1{font-size:40px}}
+.hero .sub{font-size:18px;line-height:1.85;margin-top:18px;font-weight:700}@media (max-width:600px){.hero .sub{font-size:16px}}
+.what{margin-top:26px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:5px 5px 0 var(--ink)}
+.what li{position:relative;padding:7px 0 7px 30px;font-size:16px;line-height:1.6;border-bottom:2px dashed var(--line)}.what li:last-child{border-bottom:0}
+.what li::before{content:"✓";position:absolute;left:2px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;margin:0 auto;padding:18px 20px;background:var(--coral);color:#fff;font:inherit;font-weight:900;font-size:18px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.btn:disabled{background:#B9B2A3;cursor:default}
+.btn-note{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:12px}.cta{margin-top:30px}
+.white{background:var(--white);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.todo{margin-top:26px;background:var(--cream-2);border:2.5px solid var(--ink);border-radius:20px;padding:16px 22px;transform:rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
+.todo li{position:relative;padding:9px 0 9px 32px;font-weight:700;font-size:16.5px;border-bottom:1.5px dashed var(--line)}.todo li:last-child{border-bottom:0}
+.todo li::before{content:"";position:absolute;left:2px;top:50%;margin-top:-10px;width:20px;height:20px;border:2.5px solid var(--ink);border-radius:6px;background:#fff}
+.big{font-weight:900;font-size:28px;line-height:1.55;margin-top:34px;text-align:center}@media (max-width:600px){.big{font-size:23px}}
+.steps{display:grid;gap:16px;margin-top:28px;counter-reset:s}
+.step{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 18px 16px 70px;position:relative;box-shadow:4px 4px 0 var(--ink)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-weight:900;font-size:17.5px;line-height:1.5}.step p{font-size:15px;color:var(--ink-soft);line-height:1.8;margin-top:4px}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:24px}
+.media div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px}.media b{display:block;font-weight:900}.media span{font-size:13.5px;color:var(--ink-soft)}
+.box{margin-top:22px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 20px}
+.box li{position:relative;padding:5px 0 5px 22px;font-size:15.5px;line-height:1.7}.box li::before{content:"・";position:absolute;left:4px}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}@media (max-width:600px){.fit{grid-template-columns:1fr}}
+.fit>div{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px}.fit .h{font-weight:900;margin-bottom:6px}.fit .ok .h{color:var(--mint)}.fit .ng .h{color:var(--coral)}
+.fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
+.buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
+.price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
+.buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
+.buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
+.agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
+.err{color:#C0392B;font-weight:700;font-size:14px;min-height:1.2em;margin-top:10px;text-align:center}
+.hp{position:absolute;left:-9999px}
+.faq dt{font-weight:900;margin-top:20px}.faq dd{margin:4px 0 0;color:var(--ink-soft);font-size:15.5px}
+footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:center}footer a{margin:0 8px}
+.doc h1{font-weight:900;font-size:28px;line-height:1.5;margin-top:10px}.doc h2{font-weight:900;font-size:19px;margin-top:30px}
+.doc ol{list-style:decimal;padding-left:1.4em}.doc li{margin:4px 0;font-size:15.5px}
+.doc table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;background:#fff}.doc th,.doc td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.doc th{width:32%;background:var(--cream-2)}
+</style>'''
+
+def head(k, title, desc, path, index=True):
+    robots = '' if index else '<meta name="robots" content="noindex, nofollow">\n'
+    url = f'https://remenow.tokyo/kit/{k}/{path}'
+    return f'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ9HFMXHJV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-EQ9HFMXHJV');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{robots}<meta name="format-detection" content="telephone=no">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="https://remenow.tokyo/ogp.jpg"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+{STYLE}
+</head>
+<body>
+'''
+
+def foot(k):
+    return f'''<footer><div class="wrap">
+  <p>© <a href="https://remenow.tokyo/">株式会社リミー</a></p>
+  <p><a href="/kit/{k}/terms/">ご利用規約・特定商取引法に基づく表記</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">お問い合わせ</a><a href="/shien.html">個人事業のご支援</a></p>
+</div></footer>
+</body>
+</html>
+'''
+
+def lp(k, c):
+    li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
+    steps = ''.join(f'<div class="step"><b>{e(t)}</b><p>{e(d)}</p></div>' for t, d in c['steps'])
+    media = ''.join(f'<div><b>{e(n)}</b><span>{e(d)}</span></div>' for n, d in c['media'])
+    faq = ''.join(f'<dt>{e(q)}</dt><dd>{e(a)}</dd>' for q, a in c['faq'])
+    body = f'''<section class="hero"><div class="wrap">
+  <span class="badge"><i>★</i>{e(c['name'])}</span>
+  <h1>{c['h1']}</h1>
+  <p class="sub">{c['sub']}</p>
+  <ul class="what">{li(c['what'])}</ul>
+  <div class="cta"><a class="btn" href="#buy">キットを見る ↓</a><p class="btn-note">買い切り・何回でも使えます</p></div>
+</div></section>
+
+<section class="white"><div class="wrap">
+  <span class="tag">あるある</span>
+  <h2 class="h2">告知のたびに、<br>こうなっていませんか。</h2>
+  <ul class="todo">{li(c['pains'])}</ul>
+  <p class="big">{c['big']}</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">使い方</span>
+  <h2 class="h2">あなたの AI に、<br>貼るだけ。</h2>
+  <div class="steps">{steps}</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+  <span class="tag">作れるもの</span>
+  <h2 class="h2">媒体ごとの、<br>正しいサイズで。</h2>
+  <div class="media">{media}</div>
+  <h3 class="h2" style="font-size:22px;margin-top:34px">{e(c['extra_h'])}</h3>
+  <p class="lead">{e(c['extra'])}</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">いちおう、確認</span>
+  <h2 class="h2">用意するもの</h2>
+  <ul class="box">{li([e(x) for x in c['need']])}</ul>
+  <div class="fit">
+    <div class="ok"><p class="h">向いています</p><ul>{li([e(x) for x in c['ok']])}</ul></div>
+    <div class="ng"><p class="h">向いていません</p><ul>{li([e(x) for x in c['ng']])}</ul></div>
+  </div>
+</div></section>
+
+<section class="white" id="buy"><div class="wrap">
+  <span class="tag">お申込み</span>
+  <h2 class="h2">{e(c['name'])}</h2>
+  <form class="buy" id="buyForm" novalidate>
+    <p class="price tbd" id="price">ただいま準備中です</p>
+    <label>お名前<input type="text" name="name" autocomplete="name" required></label>
+    <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+    <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/{k}/terms/" target="_blank" rel="noopener">ご利用規約（{c['terms_version']} 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
+    <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
+    <p class="err" id="err"></p>
+    <p class="btn-note">お支払いはカード（Stripe）です。お支払いのあと、すぐにメールでお届けします。</p>
+  </form>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">よくある質問</span>
+  <dl class="faq">{faq}</dl>
+  <div class="cta"><a class="btn" href="#buy">キットを見る ↑</a><p class="btn-note">まだ早いかも、という方は <a href="{LINE_URL}" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
+</div></section>
+<script>
+(function(){{
+  var API = "{API}/{k}";
+  var btn = document.getElementById('buyBtn'), err = document.getElementById('err');
+  var label = 'キットを買う（カード払い）→';
+  fetch(API + '/info').then(function(r){{ return r.json(); }}).then(function(d){{
+    if (!d.open || !d.amount) return;
+    var p = document.getElementById('price'); p.classList.remove('tbd');
+    p.innerHTML = d.amount.toLocaleString('ja-JP') + '円<small>{c['price_note']}</small>';
+    btn.disabled = false; btn.textContent = label;
+  }}).catch(function(){{}});
+  document.getElementById('buyForm').addEventListener('submit', function(ev){{
+    ev.preventDefault(); err.textContent = '';
+    var f = ev.target;
+    if (!document.getElementById('ag').checked) {{ err.textContent = 'ご利用規約への同意にチェックを入れてください'; return; }}
+    btn.disabled = true; btn.textContent = 'お支払い画面を開いています…';
+    var src = ''; try {{ src = new URLSearchParams(location.search).get('utm_source') || ''; }} catch(_) {{}}
+    fetch(API + '/buy', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
+      body: JSON.stringify({{ name: f.name.value, email: f.email.value, agree: true, website: f.website.value, src: src }}) }})
+      .then(function(r){{ return r.json(); }})
+      .then(function(d){{
+        if (d.checkoutUrl) {{ location.href = d.checkoutUrl; return; }}
+        err.textContent = d.error || 'うまく送れませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label;
+      }})
+      .catch(function(){{ err.textContent = '通信できませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label; }});
+  }});
+}})();
+</script>
+'''
+    return head(k, c['title'], c['desc'], '') + body + foot(k)
+
+def terms(k, c):
+    ol = lambda xs: '<ol>' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ol>'
+    rows = [('販売事業者', '株式会社リミー'), ('代表者', '代表取締役 四戸美穂'), ('所在地', '〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206'),
+            ('連絡先', 'miho.shinohe@remenow.com／<a href="/contact.html">お問い合わせフォーム</a>（通常2〜3営業日以内にご返答します）'),
+            ('商品名', e(c['name'])), ('販売価格', '購入ページに表示（税込）'), ('商品代金以外の必要料金', e(c['t_extra_cost'])),
+            ('支払方法', 'クレジットカード（Stripe）'), ('支払時期', 'ご購入時に決済されます'),
+            ('引渡時期', '決済の完了後、ただちに専用リンクをメールでお送りします（通常数分以内。遅くとも翌日まで）'),
+            ('返品・返金', 'デジタル商品のため、専用リンクをお送りしたあとの返品・返金はできません（当社の都合でお渡しできない場合は全額返金）'),
+            ('動作環境', e(c['t_env']))]
+    table = '<table>' + ''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in rows) + '</table>'
+    n = c['name']
+    body = f'''<section class="doc"><div class="wrap">
+  <span class="tag">{e(n)}</span>
+  <h1>ご利用規約</h1>
+  <p class="lead" style="margin-top:6px">{c['terms_version']} 版　／　株式会社リミー</p>
+  <h2>第1条（この規約について）</h2>
+  {ol([f'この規約は、株式会社リミー（以下「当社」）が販売する「{n}」（以下「本キット」）のご購入とご利用について定めます。', '購入ページで「同意します」にチェックしてお申込みいただいた時点で、この規約に同意いただいたものとします。同意の日時・版は、受付番号とともに当社が記録・保管します。'])}
+  <h2>第2条（本キットの内容）</h2>
+  {ol(c['t_content'])}
+  <h2>第3条（お客さまにご用意いただくもの）</h2>
+  {ol(c['t_need'])}
+  <h2>第4条（サポート）</h2>
+  {ol(['本キットに個別のサポート（質問への回答・作業の代行・結果の保証）は付きません。', '専用リンクが届かない・開けないなど、お渡しに関するお問い合わせには対応します。'])}
+  <h2>第5条（禁止事項）</h2>
+  {ol(['専用リンク・指示書・道具を、第三者に共有・転載・販売・配布すること。', '本キットの内容をもとに、同種の商品を作って販売すること。', 'ご自身の事業の告知のために作り、使うことは自由です（作った告知文・画像・LP は、お客さまのものです）。'])}
+  <h2>第6条（返品・返金）</h2>
+  {ol(['本キットはデジタル商品のため、専用リンクをお送りしたあとの返品・返金はお受けできません。', '当社の都合で専用リンクをお渡しできない場合は、全額を返金します。'])}
+  <h2>第7条（責任の範囲）</h2>
+  {ol(['本キットをもとに作った告知文・画像・LP の内容と、その利用の結果（集客の成果、外部サービスの仕様変更、第三者との権利の問題などを含む）について、当社は責任を負いません。', '当社が責任を負う場合でも、その範囲は、お客さまが本キットに支払った金額を上限とします。ただし、当社の故意または重大な過失による場合はこの限りではありません。'])}
+  <h2>第8条（規約の変更）</h2>
+  {ol(['当社は、この規約を変更することがあります。変更後の規約は、このページに掲載した時点から効力を持ちます。ご購入時に同意いただいた版の内容は、記録として保管します。'])}
+  <h2 id="tokushoho">特定商取引法に基づく表記</h2>
+  {table}
+  <p style="margin-top:26px"><a href="/kit/{k}/">← 購入ページに戻る</a></p>
+</div></section>
+'''
+    return head(k, f'ご利用規約・特定商取引法に基づく表記｜{n}', f'{n}のご利用規約と、特定商取引法に基づく表記です。', 'terms/') + body + foot(k)
+
+def thanks(k, c):
+    body = f'''<section class="doc"><div class="wrap" style="text-align:center">
+  <span class="tag">{e(c['name'])}</span>
+  <h1>お買い上げ、<br>ありがとうございます。</h1>
+  <p class="lead">ご入力のメールアドレスに、<b>あなた専用のリンク</b>をお送りしました。<br>{e(c['thanks_first'])}</p>
+  <p class="lead" style="font-size:15px">数分たってもメールが届かないときは、迷惑メールのフォルダもご確認ください。それでも見当たらない場合は、<a href="/contact.html">お問い合わせ</a>から受付番号<b id="rid"></b>を添えてご連絡ください。</p>
+  <p class="lead" style="font-size:14px">お支払いを途中でやめた場合は、メールは届きません。<a href="/kit/{k}/">購入ページ</a>からもう一度お進みください。</p>
+</div></section>
+<script>try{{var i=new URLSearchParams(location.search).get('id');if(i)document.getElementById('rid').textContent='（'+i+'）';}}catch(_){{}}</script>
+'''
+    return head(k, f'お買い上げありがとうございます｜{c["name"]}', 'お買い上げありがとうございます。', 'thanks/', index=False) + body + foot(k)
+
+if __name__ == '__main__':
+    for k, c in KITS.items():
+        for sub, fn in (('', lp), ('terms', terms), ('thanks', thanks)):
+            d = os.path.join(ROOT, 'kit', k, sub)
+            os.makedirs(d, exist_ok=True)
+            out = os.path.join(d, 'index.html')
+            open(out, 'w', encoding='utf-8').write(fn(k, c))
+            print('wrote', os.path.relpath(out, ROOT))

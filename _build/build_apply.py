@@ -238,14 +238,14 @@ def build():
     html = html.replace('href="favicon.png"', 'href="../favicon.png"').replace('href="site.css', 'href="../site.css')
     html = html.replace('</head>', STYLE + '\n</head>', 1)
     nav = NAV.replace('href="index.html"', 'href="../index.html"').replace('src="assets/', 'src="../assets/')
-    for p in ('service', 'news', 'works', 'faq', 'representative', 'company', 'contact', 'privacy', 'terms', 'tokushoho'):
+    for p in ('service', 'news', 'works', 'faq', 'representative', 'company', 'contact', 'privacy', 'terms', 'tokushoho', 'shien'):
         nav = nav.replace(f'href="{p}.html', f'href="../{p}.html')
-    for d in ('reme', 'mei', '100nen', 'cs', 'post'):
+    for d in ('reme', 'mei', '100nen', 'cs', 'post', 'kit'):
         nav = nav.replace(f'href="{d}/', f'href="../{d}/')
     footer = FOOTER.replace('href="index.html"', 'href="../index.html"').replace('src="assets/', 'src="../assets/')
-    for p in ('service', 'news', 'works', 'faq', 'representative', 'company', 'contact', 'privacy', 'terms', 'tokushoho'):
+    for p in ('service', 'news', 'works', 'faq', 'representative', 'company', 'contact', 'privacy', 'terms', 'tokushoho', 'shien'):
         footer = footer.replace(f'href="{p}.html', f'href="../{p}.html')
-    for d in ('reme', 'mei', '100nen', 'cs', 'post'):
+    for d in ('reme', 'mei', '100nen', 'cs', 'post', 'kit'):
         footer = footer.replace(f'href="{d}/', f'href="../{d}/')
     os.makedirs(os.path.join(ROOT, 'apply'), exist_ok=True)
     out = os.path.join(ROOT, 'apply', 'index.html')
