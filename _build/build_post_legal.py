@@ -26,7 +26,7 @@ SRC = os.path.expanduser('~/remenow-docs/limee-post/06_販売パートナー覚�
 API = 'https://shinomiho-line.remeops.workers.dev'
 PARTNER_SLUG = 'pt-r8w3k'
 PARTNER_VERSION = '2026-11-02'
-TERMS_VERSION = '2026-11-02'
+TERMS_VERSION = '2026-11-03'
 PARTNER_PDF = f'post/partner/{PARTNER_SLUG}/oboegaki_{PARTNER_VERSION}.pdf'
 TERMS_PDF = f'post/terms/kiyaku_{TERMS_VERSION}.pdf'
 
@@ -474,8 +474,9 @@ def build_apply(src):
 <span class="pp"><b>50,000円</b><small>（税込）・一度だけ</small></span>
 <ul>
 <li>月額はかかりません。半年より長く使うなら、こちらがおトク</li>
+<li>使い方の質問は、公式 LINE でお支払いから<b>30日以内</b></li>
 <li>お支払いから<b>3か月</b>は、仕様が変わって止まったときの直しが追加の料金なし</li>
-<li>そのあとの直しや新しい版は、乗り換え価格 <b>19,800円</b>（設定と記録はそのまま引っ越せます）</li>
+<li>そのあとの直しや新しい版は、乗り換え価格 <b>30,000円</b>（その版が出てから30日以内。過ぎたら50,000円。設定と記録はそのまま引っ越せます）</li>
 </ul></label>
 </div>
 <div class="card">
