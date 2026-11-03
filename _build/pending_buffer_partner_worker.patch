@@ -1,6 +1,23 @@
---- a/src/partner.js
-+++ b/src/partner.js
-@@ -27,14 +27,14 @@
+diff --git a/reme-brand-2026-09/line-worker/src/partner.js b/reme-brand-2026-09/line-worker/src/partner.js
+index 752f76d..f0a27d6 100644
+--- a/reme-brand-2026-09/line-worker/src/partner.js
++++ b/reme-brand-2026-09/line-worker/src/partner.js
+@@ -6,7 +6,7 @@
+  * ページと PDF は remenow-site の _build/build_post_legal.py が作る（版と URL はここの POST と合わせる）。
+  *
+  * 1. パートナー登録  POST /post/partner/join … 覚書に同意 → KV partner:<code> → 控えメール（覚書 PDF・紹介リンク）→ 社長へ
+- * 2. お客さまの申込  POST /post/apply        … 規約に同意 → KV postapp:<id> → Stripe Checkout（初期＋月額のサブスク）
++ * 2. お客さまの申込  POST /post/apply        … 規約に同意 → KV postapp:<id> → Stripe Checkout（月額プラン＝初期＋月額のサブスク／買い切りプラン＝一度だけ）
+  *                    GET  /post/return       … 決済から戻ったところ。支払済みなら settlePost → /post/apply/thanks/
+  *                    Cron（朝・夜）           … 戻ってこなかった人の分を確かめる（runPostCheck）
+  * 3. 支払済み（settlePost）… お客さまに「はじめかた」と規約 PDF、紹介ならパートナーに成約のお知らせ、
+@@ -23,24 +23,28 @@ export const POST = {
+   name: 'リミーPost',
+   setup: 19800,
+   monthly: 4980,
++  buyout: 50000,    // 買い切りプラン（2026-11-03 社長決定）
++  upgrade: 19800,   // 新しい版への乗り換え（買い切りの人。報酬の対象外）
+   payoutRate: 0.5,
    feedback: 'https://remenow.tokyo/post/partner/pt-r8w3k/kansou/',
    manual: 'https://remenow.tokyo/post/partner/pt-r8w3k/manual/',
    partnerTerms: {
@@ -19,3 +36,165 @@
    },
    apply: 'https://remenow.tokyo/post/apply/',
    thanks: 'https://remenow.tokyo/post/apply/thanks/',
+   guide: 'https://remenow.tokyo/post/guide/',
+ };
+-export const payoutAmount = () => Math.round((POST.setup + POST.monthly) * POST.payoutRate); // 12,390
++// 報酬は新しいお客さまの最初のお支払いの50％（月額プラン 12,390円・買い切り 25,000円）。乗り換え・買い直しは対象外
++export const firstAmount = (plan) => plan === 'buyout' ? POST.buyout : POST.setup + POST.monthly;
++export const payoutAmount = (plan) => Math.round(firstAmount(plan) * POST.payoutRate);
+ 
+ const ORIGINS = ['https://remenow.tokyo', 'https://www.remenow.tokyo', 'http://127.0.0.1:8765', 'http://localhost:8765'];
+ const cors = (req) => {
+@@ -143,15 +147,15 @@ async function sendWelcome(env, p, note = '') {
+   const lp = lpLink(code);
+   const fb = feedbackLink(code);
+   // 2026-10-15 社長：申込書・覚書の控え・LP・お客さまの申込書・アンケートをワンセットで。文字だけだと見づらいので HTML は囲みで
+-  const Y = yen(payoutAmount());
++  const Y = yen(payoutAmount('sub')), YB = yen(payoutAmount('buyout'));
+   const sections = [
+     { group: 'スタートの手順' },
+-    { aud: 'self', title: 'STEP 1　ご自身のリミーPost を設定する', button: ['はじめかたのマニュアル', POST.guide], lines: ['はじめかたのマニュアルのとおりに進めます（最初だけパソコンで30分ほど）。', 'モニターの間は初期・月額とも無料です（通常は初期19,800円＋月4,980円・税込）。', '設定のときの画面録画は、できる範囲で大丈夫です。'] },
++    { aud: 'self', title: 'STEP 1　ご自身のリミーPost を設定する', button: ['はじめかたのマニュアル', POST.guide], lines: ['はじめかたのマニュアルのとおりに進めます（最初だけパソコンで30分ほど）。', 'モニターの間は初期・月額とも無料です（通常は、月額プラン＝初期19,800円＋月4,980円か、買い切りプラン＝50,000円・税込）。', '設定のときの画面録画は、できる範囲で大丈夫です。'] },
+     { aud: 'self', title: 'STEP 2　使ってみた感想を送る（2週間以内）', strong: true, url: fb, button: ['感想アンケートに答える', fb], lines: ['あなたが使ってみた感想を教えてください（2週間以内に必ず）。', '選ぶだけ・5分です。'] },
+     { aud: 'self', title: 'STEP 3　販売パートナーマニュアルを読む', url: `${POST.manual}?c=${code}`, button: ['マニュアルを開く', `${POST.manual}?c=${code}`], lines: ['紹介のしかた（そのまま使える紹介文つき）、お客さま対応の流れ、つまずきやすいところ、よくある質問。迷ったらここを見てください。'] },
+     { group: 'STEP 4　あなたが使い方を理解したら、紹介を始める（登録から2週間以内が目安）', cust: true, lines: ['お客さまには、下の緑の2つを、この順番で渡します。お支払いのあと、お客さまには「はじめかた」が自動で届き、あなたにもお知らせが届きます。お客さまの設定は、マニュアルを見ながらお手伝いしてください。'] },
+     { aud: 'cust', step: 'お客さまに渡す 1番目', title: '営業に使う LP（あなた専用）', url: lp, button: ['営業用 LP を開く', lp], lines: [`お客さまにはこのリンクを送ってください。開くと「${p.name} さんからのご紹介です」と料金が出て、「申し込む」ボタンが、下のお客さまの申込書につながります。`] },
+-    { aud: 'cust', step: 'お客さまに渡す 2番目（申し込むと決めたら）', title: 'お客さまの申込書（あなた専用）', url: link, button: ['申込書を開く', link], lines: ['LP を見ずにすぐ申し込む方には、こちらを直接。', `営業用 LP か申込書から申し込んだお客さまが最初のお支払い（初期19,800円＋1か月目4,980円＝24,780円・税込）を済ませると、その50％＝${Y}（税込）を、お支払いを確認した月の翌月末までにお振込みします（1人につき1回）。「ご紹介者」欄にあなたのお名前を書いた場合も対象です。`, '※ あなた自身は使わないでください（カード決済になり、料金がかかります）。'] },
++    { aud: 'cust', step: 'お客さまに渡す 2番目（申し込むと決めたら）', title: 'お客さまの申込書（あなた専用）', url: link, button: ['申込書を開く', link], lines: ['LP を見ずにすぐ申し込む方には、こちらを直接。', `営業用 LP か申込書から申し込んだお客さまが最初のお支払いを済ませると、その50％（月額プラン＝初期19,800円＋1か月目4,980円の50％で${Y}、買い切りプラン＝50,000円の50％で${YB}・税込）を、お支払いを確認した月の翌月末までにお振込みします（1人につき1回）。「ご紹介者」欄にあなたのお名前を書いた場合も対象です。`, '※ あなた自身は使わないでください（カード決済になり、料金がかかります）。'] },
+     { group: '保管用（あとで見返すとき）' },
+     { aud: 'self', title: '覚書の控え（PDF）', lines: [`同意いただいた覚書（${POST.partnerTerms.version} 版）です。下のボタンから PDF を開いて、保存しておいてください。`], button: ['覚書の PDF を開く', POST.partnerTerms.pdf], url: POST.partnerTerms.pdf },
+     { aud: 'self', title: 'あなたの申込書の控え', rows: [['パートナー番号', code], ['お名前', `${p.name}（${p.kana}）`], ['メール', p.email], ['電話番号', p.phone], ['ご住所', p.address], ...(p.instagram ? [['インスタ', p.instagram]] : []), ['報酬の振込先', `${p.bank.bank} ${p.bank.branch}（${p.bank.type}）${p.bank.number} ${p.bank.holder}`], ...(p.invoiceNo ? [['インボイス登録番号', p.invoiceNo]] : []), ['覚書への同意', jpDateTime(now)]], lines: ['変わったときは、このメールに返信してください。'] },
+@@ -253,6 +257,7 @@ async function apply(req, env, url) {
+   }
+   if (!isEmail(a.email)) return out(req, { error: 'メールアドレスの形式を確かめてください' }, 400);
+   if (d.agree !== true) return out(req, { error: 'ご利用規約への同意が必要です' }, 400);
++  const plan = d.plan === 'buyout' ? 'buyout' : 'sub';
+ 
+   // 紹介：リンクのコードが正。無ければ「ご紹介者」欄の名前をパートナーの名前と照らす（一致しなければ記録だけ）
+   let ref = clean(d.ref, 20).toLowerCase();
+@@ -269,19 +274,26 @@ async function apply(req, env, url) {
+   const now = new Date();
+   const app = {
+     ...a, id: `rp${now.toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomUUID().slice(0, 8)}`,
+-    at: now.toISOString(), ref, status: 'checkout', setup: POST.setup, monthly: POST.monthly,
++    at: now.toISOString(), ref, status: 'checkout', plan, ...(plan === 'buyout' ? { buyout: POST.buyout } : { setup: POST.setup, monthly: POST.monthly }),
+     agreedTerms: POST.terms.version, agreedAt: now.toISOString(),
+     agreeIp: req.headers.get('CF-Connecting-IP') || '', agreeUa: clean(req.headers.get('User-Agent') || '', 300),
+   };
+   try {
+-    const s = await stripe(env, 'POST', 'checkout/sessions', {
++    const s = await stripe(env, 'POST', 'checkout/sessions', plan === 'buyout' ? {
++      mode: 'payment', customer_email: app.email, locale: 'ja',
++      line_items: { 0: { quantity: 1, price_data: { currency: 'jpy', unit_amount: POST.buyout, product_data: { name: 'リミーPost 買い切りプラン' } } } },
++      metadata: { reme_post: app.id, ref, plan },
++      payment_intent_data: { metadata: { reme_post: app.id, ref, plan } },
++      success_url: `${url.origin}/post/return?id=${app.id}`,
++      cancel_url: `${POST.apply}${ref ? `?ref=${ref}` : ''}`,
++    } : {
+       mode: 'subscription', customer_email: app.email, locale: 'ja',
+       line_items: {
+         0: { quantity: 1, price_data: { currency: 'jpy', unit_amount: POST.monthly, recurring: { interval: 'month' }, product_data: { name: 'リミーPost 月額' } } },
+         1: { quantity: 1, price_data: { currency: 'jpy', unit_amount: POST.setup, product_data: { name: 'リミーPost 初期登録費用' } } },
+       },
+-      metadata: { reme_post: app.id, ref },
+-      subscription_data: { metadata: { reme_post: app.id, ref } },
++      metadata: { reme_post: app.id, ref, plan },
++      subscription_data: { metadata: { reme_post: app.id, ref, plan } },
+       success_url: `${url.origin}/post/return?id=${app.id}`,
+       cancel_url: `${POST.apply}${ref ? `?ref=${ref}` : ''}`,
+     });
+@@ -301,7 +313,7 @@ export async function settlePost(env, app) {
+   const s = await stripe(env, 'GET', `checkout/sessions/${app.sessionId}`);
+   if (s.payment_status !== 'paid' && s.status !== 'complete') return app;
+   const first = app.status !== 'paid';
+-  app = { ...app, status: 'paid', paidAt: app.paidAt || new Date().toISOString(), subscription: s.subscription || '', customer: s.customer || '', amountPaid: s.amount_total ?? (POST.setup + POST.monthly) };
++  app = { ...app, status: 'paid', paidAt: app.paidAt || new Date().toISOString(), subscription: s.subscription || '', customer: s.customer || '', amountPaid: s.amount_total ?? firstAmount(app.plan) };
+   await putJson(env, `postapp:${app.id}`, app);
+ 
+   const partner = app.ref ? await getJson(env, `partner:${app.ref}`) : null;
+@@ -309,7 +321,7 @@ export async function settlePost(env, app) {
+   // 報酬の記録（1人のお客さまにつき1回。キーをお客さまの受付番号にして重ならないようにする）
+   if (first && partner && !(await env.SENT.get(`payout:${app.id}`))) {
+     const due = payoutDue(app.paidAt);
+-    await putJson(env, `payout:${app.id}`, { id: app.id, at: app.paidAt, code: partner.code, partnerName: partner.name, customer: app.name, amount: payoutAmount(), due, status: 'due' });
++    await putJson(env, `payout:${app.id}`, { id: app.id, at: app.paidAt, code: partner.code, partnerName: partner.name, customer: app.name, amount: payoutAmount(app.plan), due, status: 'due' });
+     try {
+       await mail(env, {
+         to: partner.email, subject: `【リミーPost】ご紹介のお客さまのお申込みがありました（${app.name}さま）`,
+@@ -318,7 +330,7 @@ export async function settlePost(env, app) {
+ ご紹介いただいた ${app.name} さまが、リミーPost にお申込みいただき、最初のお支払いが済みました。ありがとうございます。
+ 
+ ■ 報酬
+-${yen(payoutAmount())}（税込）を、${jpDate(due + 'T00:00:00+09:00')}までに、ご登録の口座へお振込みします。
++${yen(payoutAmount(app.plan))}（税込）を、${jpDate(due + 'T00:00:00+09:00')}までに、ご登録の口座へお振込みします。
+ 振り込んだら、あらためてお知らせします。
+ 
+ ■ サポートをお願いします（覚書 第2条5項）
+@@ -332,7 +344,7 @@ ${SIGN}`,
+   const text = `${app.name} さま
+ 
+ リミーPost にお申込みいただき、ありがとうございます。
+-お支払い（初期登録費用 ${yen(POST.setup)}＋1か月目の月額 ${yen(POST.monthly)}・税込）を確認しました。ご契約が成り立ちました。
++お支払い（${app.plan === 'buyout' ? `買い切りプラン ${yen(POST.buyout)}` : `月額プラン：初期登録費用 ${yen(POST.setup)}＋1か月目の月額 ${yen(POST.monthly)}`}・税込）を確認しました。ご契約が成り立ちました。
+ 同意いただいたご利用規約の写し（PDF）はこちらです：${POST.terms.pdf}
+ 
+ ■ はじめかた
+@@ -340,8 +352,12 @@ ${SIGN}`,
+ ${POST.guide}
+ ${partner ? `\n設定は、ご紹介者の ${partner.name} さんがお手伝いします。止まったら ${partner.name} さんに声をかけてください。\n` : '\n設定で止まったら、このメールに返信してください。\n'}
+ ■ お支払い
+-2か月目からは、毎月同じ日に月額 ${yen(POST.monthly)}（税込）が、ご登録のカードから引き落とされます。
+-解約はいつでも、このメールへの返信でお知らせください（その月の末日までのお知らせで、翌月分から止めます）。
++${app.plan === 'buyout'
++    ? `買い切りプランなので、月額はかかりません。
++お支払いから3か月の間に、インスタや Buffer の仕様が変わって投稿できなくなったときは、直した版を追加の料金なしでお渡しします。そのあとの直した版と新しい版は、乗り換え価格 ${yen(POST.upgrade)}（税込）でお求めいただけます（設定と記録は「引っ越し」でそのまま移せます）。`
++    : `2か月目からは、毎月同じ日に月額 ${yen(POST.monthly)}（税込）が、ご登録のカードから引き落とされます。
++直した版や新しい版が出たときは、追加の料金なしでお渡しします（設定と記録は「引っ越し」でそのまま移せます）。
++解約はいつでも、このメールへの返信でお知らせください（その月の末日までのお知らせで、翌月分から止めます）。`}
+ 
+ ■ ご利用規約
+ ${POST.terms.version} 版：${POST.terms.url}
+@@ -356,7 +372,7 @@ ${SIGN}`;
+   } catch (e) { app.mailError = e.message; }
+   await putJson(env, `postapp:${app.id}`, app);
+   if (first) {
+-    await lineOwner(env, `【リミーPost が売れました】${app.name}さん ${yen(app.amountPaid)}${partner ? `\nご紹介：${partner.name}さん → 報酬 ${yen(payoutAmount())} を ${payoutDue(app.paidAt)} までに振込（/admin/post）` : app.referrer ? `\nご紹介者欄：「${app.referrer}」（パートナーと一致せず。報酬の要否を確認）` : ''}\nはじめかたメール：${app.mailedAt ? '送付済み' : `失敗（${app.mailError}）`}`);
++    await lineOwner(env, `【リミーPost が売れました】${app.name}さん ${app.plan === 'buyout' ? '買い切り' : '月額'} ${yen(app.amountPaid)}${partner ? `\nご紹介：${partner.name}さん → 報酬 ${yen(payoutAmount(app.plan))} を ${payoutDue(app.paidAt)} までに振込（/admin/post）` : app.referrer ? `\nご紹介者欄：「${app.referrer}」（パートナーと一致せず。報酬の要否を確認）` : ''}\nはじめかたメール：${app.mailedAt ? '送付済み' : `失敗（${app.mailError}）`}`);
+   }
+   return app;
+ }
+@@ -447,11 +463,13 @@ export async function sendCustomerSurvey(env) {
+   const r = { sent: 0, skipped: 0, failed: 0 };
+   const week = Date.now() - 7 * 86400 * 1000;
+   for (const a of await allPostApps(env)) {
+-    if (a.status !== 'paid' || !a.subscription) { if (a.status === 'paid') r.skipped++; continue; }
++    if (a.status !== 'paid' || (a.plan !== 'buyout' && !a.subscription)) { if (a.status === 'paid') r.skipped++; continue; }
+     if (a.lastSurveyAt && new Date(a.lastSurveyAt).getTime() > week) { r.skipped++; continue; }
+     try {
+-      const sub = await stripe(env, 'GET', `subscriptions/${a.subscription}`);
+-      if (!ACTIVE.includes(sub.status)) { r.skipped++; continue; }
++      if (a.plan !== 'buyout') {
++        const sub = await stripe(env, 'GET', `subscriptions/${a.subscription}`);
++        if (!ACTIVE.includes(sub.status)) { r.skipped++; continue; }
++      }
+       const link = `${SURVEY_URL}?a=${a.id}`;
+       const text = `${a.name} さま
+ 
+@@ -567,7 +585,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;verti
+ code{font-size:12px}</style></head><body><main>
+ <p class="sub"><a href="/admin">← お客さま一覧（100nen）に戻る</a></p>
+ <h1>リミーPost｜販売パートナーと申込</h1>
+-<p class="sub">報酬はお客さまの最初のお支払いの50％＝${yen(payoutAmount())}を1人1回、支払いを確認した月の翌月末まで（覚書 第3条）。振込は手で行い、済んだら「振り込んだ」を押すとパートナーにお知らせが届きます。</p>
++<p class="sub">報酬は新しいお客さまの最初のお支払いの50％（月額プラン ${yen(payoutAmount('sub'))}・買い切り ${yen(payoutAmount('buyout'))}）を1人1回、乗り換え・買い直しは対象外、支払いを確認した月の翌月末まで（覚書 第3条）。振込は手で行い、済んだら「振り込んだ」を押すとパートナーにお知らせが届きます。</p>
+ ${due.length ? `<div class="due"><b>振り込む報酬が ${due.length} 件あります</b>（合計 ${yen(due.reduce((s, p) => s + p.amount, 0))}）</div>` : ''}
+ 
+ <h2>報酬（パートナーへの支払い）</h2>
+@@ -577,7 +595,7 @@ ${rows(payouts, (p) => { const pt = partners.find((x) => x.code === p.code); con
+ 
+ <h2>お客さまの申込</h2>
+ <div class="tbl"><table><thead><tr><th>受付</th><th>お名前</th><th>連絡先</th><th>インスタ</th><th>ご紹介</th><th>状態</th><th>規約への同意</th></tr></thead><tbody>
+-${rows(apps, (a) => `<tr><td>${esc(jpDateTime(a.at))}<br><code>${esc(a.id)}</code></td><td>${esc(a.name)}<br><span class="sub">${esc(a.kana)}</span></td><td>${esc(a.email)}<br>${esc(a.phone)}</td><td>${esc(a.instagram)}</td><td>${a.ref ? esc(pname(a.ref)) : a.referrer ? `「${esc(a.referrer)}」<span class="sub">（一致なし）</span>` : '—'}</td><td>${esc(STATUS[a.status] || a.status)}${a.mailError ? `<br><span class="sub">メール失敗：${esc(a.mailError)}</span>` : ''}</td><td class="sub">${esc(a.agreedTerms)} 版<br>${esc(jpDateTime(a.agreedAt))}</td></tr>`)}
++${rows(apps, (a) => `<tr><td>${esc(jpDateTime(a.at))}<br><code>${esc(a.id)}</code></td><td>${esc(a.name)}<br><span class="sub">${esc(a.kana)}</span></td><td>${esc(a.email)}<br>${esc(a.phone)}</td><td>${esc(a.instagram)}</td><td>${a.ref ? esc(pname(a.ref)) : a.referrer ? `「${esc(a.referrer)}」<span class="sub">（一致なし）</span>` : '—'}</td><td>${a.plan === 'buyout' ? '買い切り' : '月額'}<br>${esc(STATUS[a.status] || a.status)}${a.mailError ? `<br><span class="sub">メール失敗：${esc(a.mailError)}</span>` : ''}</td><td class="sub">${esc(a.agreedTerms)} 版<br>${esc(jpDateTime(a.agreedAt))}</td></tr>`)}
+ </tbody></table></div>
+ 
+ <h2>お客さまアンケート</h2>

@@ -54,6 +54,12 @@ legend{font-weight:900;padding:0 6px}
 .agree{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:14px;padding:14px}
 .agree input{margin-top:6px;width:20px;height:20px;accent-color:var(--coral);flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column;gap:4px;background:var(--white);border:3px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
+.plan:has(input:checked){border-color:var(--coral);box-shadow:0 4px 0 var(--line)}
+.plan input{accent-color:var(--coral);width:20px;height:20px;margin:0}
+.plan .pn{font-weight:900;font-size:18px}.plan .pp{font-size:15px}.plan .pp b{font-size:24px}.plan .pp small{font-size:12px}
+.plan ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 button.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:16px;cursor:pointer;box-shadow:0 4px 0 #D9573A}
 button.go:disabled{opacity:.5;cursor:default}
 .msg{margin:12px 0 0;color:var(--err);font-weight:700}

@@ -54,6 +54,12 @@ legend{font-weight:900;padding:0 6px}
 .agree{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:14px;padding:14px}
 .agree input{margin-top:6px;width:20px;height:20px;accent-color:var(--coral);flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column;gap:4px;background:var(--white);border:3px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
+.plan:has(input:checked){border-color:var(--coral);box-shadow:0 4px 0 var(--line)}
+.plan input{accent-color:var(--coral);width:20px;height:20px;margin:0}
+.plan .pn{font-weight:900;font-size:18px}.plan .pp{font-size:15px}.plan .pp b{font-size:24px}.plan .pp small{font-size:12px}
+.plan ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 button.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:16px;cursor:pointer;box-shadow:0 4px 0 #D9573A}
 button.go:disabled{opacity:.5;cursor:default}
 .msg{margin:12px 0 0;color:var(--err);font-weight:700}
@@ -78,15 +84,15 @@ footer a{margin-right:12px}
 <h2>第1条（本サービスの内容）</h2>
 <ol><li>本サービスは、毎月の質問に答えた言葉から、Instagram のカルーセル投稿（画像と説明文）と Threads の文章の投稿をつくり、決めた日時に投稿する仕組みです。</li><li>仕組みは、お客さまご自身の Google アカウントの中で動きます。当社のサーバーは通りません。</li><li>投稿には、お客さまご自身の Instagram（プロアカウント）・Threads・Buffer などのアカウントを使います。これらの外部サービスの利用料がかかる場合は、お客さまのご負担です（この使い方なら無料の範囲でおさまる見込みです）。</li><li>文章を整えるのに AI を使います。材料はお客さまが答えた言葉だけで、答えにない出来事や数字は作りません。投稿の内容は、投稿前にお客さまが確かめ、止めることができます。</li><li>投稿の型は、当社が選んだ1つ（カルーセル）です。デザインは当社が用意したものから選べます。型やデザインは、インスタの傾向に合わせて当社が見直すことがあります。</li><li>本サービスは、投稿をつくって自動で出す仕組みの提供です。集客・売上などのマーケティングのコンサルティングは含みません。</li></ol>
 <h2>第2条（料金とお支払い）</h2>
-<ol><li>初期登録費用 <strong>19,800円</strong>（税込）と、月額 <strong>4,980円</strong>（税込）です。</li><li>お申込みのときに、初期登録費用と1か月目の月額をクレジットカードでお支払いいただきます。2か月目からは、毎月同じ日に月額が自動で引き落とされます。</li><li>お支払いが済んだ時点で、ご契約が成り立ちます。</li></ol>
+<ol><li>お申込みのときに、次の2つから選んでいただきます（いずれも税込）。<ul><li><strong>月額プラン</strong>：初期登録費用 <strong>19,800円</strong>＋月額 <strong>4,980円</strong>。お申込みのときに初期登録費用と1か月目の月額をクレジットカードでお支払いいただき、2か月目からは毎月同じ日に月額が自動で引き落とされます。</li><li><strong>買い切りプラン</strong>：<strong>50,000円</strong>。お申込みのときにクレジットカードで一度だけお支払いいただきます。月額はかかりません。</li></ul></li><li>お支払いが済んだ時点で、ご契約が成り立ちます。</li><li>仕組みはお客さまの Google の中にあるコピーなので、当社が仕組みを新しくしても、お客さまのコピーは自動では変わりません。新しくした仕組みは「新しい版」としてお渡しし、お客さまの設定と記録は「引っ越し」でそのまま移せます。</li><li><strong>月額プラン</strong>の間は、外部サービスの仕様変更で投稿できなくなったときに直した版も、投稿の傾向に合わせて作り直した新しい版も、追加の料金なしでお渡しします。</li><li><strong>買い切りプラン</strong>は、お支払いの時点の版です。お支払いから<strong>3か月</strong>の間は、外部サービスの仕様変更で投稿できなくなったときに直した版を、追加の料金なしでお渡しします。そのあとの直した版と、新しい版は、乗り換え価格 <strong>19,800円</strong>（税込）でお求めいただけます。</li></ol>
 <h2>第3条（サポート）</h2>
 <ol><li>はじめかたのマニュアル（画面写真と動画）をお渡しします。</li><li>ご紹介者（販売パートナー）がいる場合、設定のサポートはご紹介者が行います。当社にも、メールまたは LINE でご相談いただけます。</li></ol>
 <h2>第4条（解約）</h2>
-<ol><li>月額は、いつでも解約できます。メールか LINE でお知らせください。その月の末日までに受けた解約は、翌月分から引き落としを止めます。</li><li>初期登録費用と、すでにお支払いいただいた月の月額は、お返しできません（日割りもしません）。</li><li>解約のあとも、お客さまの Google の中にある仕組みと作った投稿は、お客さまのものとして残ります。</li></ol>
+<ol><li>月額プランは、いつでも解約できます。メールか LINE でお知らせください。その月の末日までに受けた解約は、翌月分から引き落としを止めます。</li><li>初期登録費用、すでにお支払いいただいた月の月額、買い切りプランの代金、乗り換え価格は、お返しできません（日割りもしません）。</li><li>解約のあとも、お客さまの Google の中にある仕組みと作った投稿は、お客さまのものとして残ります。</li></ol>
 <h2>第5条（してはいけないこと）</h2>
 <p>法令や Instagram の規約に反する投稿、他人の権利を侵す投稿、本サービスの仕組みを第三者に配ったり売ったりすることは、禁止です。</p>
 <h2>第6条（責任の範囲）</h2>
-<ol><li>本サービスは、フォロワー数や売上などの効果を約束するものではありません。</li><li>Instagram・Threads・Buffer など外部サービスの仕様変更や停止で投稿できなくなった場合、当社はできる範囲で対応を案内しますが、そのことによる損害の責任は負いません。</li><li>当社に故意または重い過失がある場合を除き、当社が負う責任は、直近1か月にお支払いいただいた金額までとします。</li></ol>
+<ol><li>本サービスは、フォロワー数や売上などの効果を約束するものではありません。</li><li>Instagram・Threads・Buffer など外部サービスの仕様変更や停止で投稿できなくなった場合、当社はできる範囲で対応を案内しますが、そのことによる損害の責任は負いません。</li><li>当社に故意または重い過失がある場合を除き、当社が負う責任は、月額プランは直近1か月にお支払いいただいた金額、買い切りプランはお支払いいただいた代金までとします。</li></ol>
 <h2>第7条（規約の変更）</h2>
 <p>この規約を変えるときは、変更の内容と時期を、事前にメールでお知らせします。</p>
 <h2>第8条（準拠法・管轄）</h2>
