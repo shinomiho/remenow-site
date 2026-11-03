@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser('~/remenow-docs/limee-post/06_販売パートナー覚書_ご利用規約.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
 PARTNER_SLUG = 'pt-r8w3k'
-PARTNER_VERSION = '2026-11-02'
+PARTNER_VERSION = '2026-11-03'
 TERMS_VERSION = '2026-11-03'
 PARTNER_PDF = f'post/partner/{PARTNER_SLUG}/oboegaki_{PARTNER_VERSION}.pdf'
 TERMS_PDF = f'post/terms/kiyaku_{TERMS_VERSION}.pdf'
@@ -155,7 +155,7 @@ def build_partner(src):
 <li>モニター中は、初期登録費用・月額とも<b>無料</b>（通常は、月額プラン＝初期 19,800円＋月 4,980円か、買い切りプラン＝50,000円・いずれも税込）。感想はアンケートで教えてください</li>
 <li>無料期間が終わって続けるときは、<b>月 4,980円</b>から（初期費用はかかりません）</li>
 <li>お客さまの申込は<b>あなた専用の紹介リンク</b>から。ご契約と代金の受け取りはリミー</li>
-<li>お客さまの最初のお支払いの<b>50％</b>を、1人につき1回お支払い（月額プラン＝<b>12,390円</b>・買い切りプラン＝<b>25,000円</b>）</li>
+<li>お客さまの最初のお支払いに対して、1人につき1回お支払い（月額プラン＝50％で<b>12,390円</b>・買い切りプラン＝20％で<b>10,000円</b>）</li>
 <li>支払いは、お客さまのお支払いを確認した月の<b>翌月末まで</b>に振込（手数料はリミー）</li>
 <li>紹介したお客さまのサポートをお願いします。難しくないので、1か月ほどでお客さまは使いこなせる想定です</li>
 <li>目標は<b>月3件くらい</b>のご紹介（義務ではありません）。1件もなかった月は15分ほど一緒に振り返り、3か月続けて0件なら無料期間を終えるか相談します</li>
