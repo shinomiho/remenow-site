@@ -81,6 +81,10 @@ section{padding-block:64px}
 .step em{font-style:normal;display:inline-block;font-size:12px;font-weight:900;background:var(--mint);color:#fff;border-radius:999px;padding:0 10px;margin-top:8px}
 
 /* 見本 */
+.thr{margin:24px 0 0;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 18px 12px;box-shadow:5px 5px 0 var(--ink)}
+.thr-h{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center}.thr-h i{width:40px;height:40px;border-radius:50%;background:var(--cream-2);border:2px solid var(--ink)}.thr-h b{font-weight:900;font-size:15px}.thr-h span{font-size:13px;color:var(--ink-soft)}
+.thr p{margin:10px 0 0 50px;font-size:15.5px;line-height:1.8;color:#222}.thr .acts{display:flex;gap:18px;margin:10px 0 0 50px;font-size:13.5px;color:var(--ink-soft)}
+.thr-points{display:grid;gap:8px;margin-top:24px}.thr-points li{position:relative;padding-left:26px;font-weight:700;line-height:1.7}.thr-points li::before{content:"✓";position:absolute;left:0;color:var(--coral);font-weight:900}
 .samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
 .samples figure{margin:0;display:flex;flex-direction:column;gap:6px}
 .samples img{border:2px solid var(--ink);border-radius:12px;background:#fff}
@@ -194,6 +198,27 @@ footer{padding-block:28px 50px;color:var(--ink-soft);font-size:13px;text-align:c
       <figure><img src="img/F-body.jpg" alt="本文の見本。1枚に1つのこと" width="540" height="675" loading="lazy"><figcaption>本文：1枚に1つのこと</figcaption></figure>
     </div>
     <p class="small">見本の文はすべて架空の例です。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="tag">Threads の投稿</span>
+    <h2 class="h2">インスタは画像で、<br>Threads は文章で</h2>
+    <p class="lead">Threads は、文章を読む人が集まる場所です。だから同じ話でも、画像を貼り回すのではなく、<b>文章だけの投稿に書き直して</b>届けます。</p>
+    <figure class="thr" style="margin-inline:0" aria-label="Threads に出る文章の投稿のイメージ">
+      <div class="thr-h"><i></i><b>あなたのアカウント</b><span>9:00</span></div>
+      <p>「今日、何を着よう」で、朝の時間がなくなっていませんか。<br><br>迷う原因は、服の数ではありませんでした。<br>決めていなかっただけです。<br><br>まず、いちばんよく着る1枚を決める。<br>そこに合わせる服を、2つだけ選ぶ。<br>それだけで、朝がずいぶん軽くなります。</p>
+      <div class="acts"><span>♡ いいね</span><span>返信</span><span>再投稿</span></div>
+    </figure>
+    <p class="small">画面はイメージです。見本の文は架空の例です。</p>
+    <ul class="thr-points">
+      <li>1行目で止まる一文から始める</li>
+      <li>画像を見なくても伝わるように、文章だけで書く</li>
+      <li>150〜400字ほど。ハッシュタグと URL は入れない</li>
+      <li>あなたの口調で。話していないことは書かない</li>
+      <li>インスタと同じ日時に、自動で出す</li>
+    </ul>
   </div>
 </section>
 
