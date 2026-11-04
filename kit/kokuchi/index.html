@@ -68,6 +68,8 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
 .buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
+[hidden]{display:none !important}
+.payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
 .agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
@@ -128,11 +130,16 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     <p class="price tbd" id="price">ただいま準備中です</p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
+    <fieldset class="payway"><legend>お支払い方法</legend>
+      <label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
+      <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
+    </fieldset>
+    <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
-    <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/kokuchi/terms/" target="_blank" rel="noopener">ご利用規約（2026-11-03 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
+    <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/kokuchi/terms/" target="_blank" rel="noopener">ご利用規約（2026-11-04 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
-    <p class="btn-note">お支払いはカード（Stripe）です。お支払いのあと、すぐにメールでお届けします。</p>
+    <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
   </form>
 </div></section>
 
@@ -145,27 +152,35 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 (function(){
   var API = "https://shinomiho-line.remeops.workers.dev/kit/kokuchi";
   var btn = document.getElementById('buyBtn'), err = document.getElementById('err');
-  var label = 'キットを買う（カード払い）→';
+  var form = document.getElementById('buyForm');
+  var isBank = function(){ return form.pay.value === 'bank'; };
+  var label = function(){ return isBank() ? '銀行振込で申し込む →' : 'キットを買う（カード払い）→'; };
+  form.querySelectorAll('input[name=pay]').forEach(function(x){ x.addEventListener('change', function(){
+    document.getElementById('kanaRow').hidden = !isBank();
+    if (!btn.disabled) btn.textContent = label();
+  }); });
   fetch(API + '/info').then(function(r){ return r.json(); }).then(function(d){
     if (!d.open || !d.amount) return;
     var p = document.getElementById('price'); p.classList.remove('tbd');
     p.innerHTML = d.amount.toLocaleString('ja-JP') + '円<small>税込・買い切り・何回でも使えます</small>';
-    btn.disabled = false; btn.textContent = label;
+    btn.disabled = false; btn.textContent = label();
   }).catch(function(){});
   document.getElementById('buyForm').addEventListener('submit', function(ev){
     ev.preventDefault(); err.textContent = '';
     var f = ev.target;
     if (!document.getElementById('ag').checked) { err.textContent = 'ご利用規約への同意にチェックを入れてください'; return; }
-    btn.disabled = true; btn.textContent = 'お支払い画面を開いています…';
+    if (isBank() && !f.kana.value.trim()) { err.textContent = 'ふりがなを入力してください'; return; }
+    btn.disabled = true; btn.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
     var src = ''; try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch(_) {}
     fetch(API + '/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name.value, email: f.email.value, agree: true, website: f.website.value, src: src }) })
+      body: JSON.stringify({ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, website: f.website.value, src: src }) })
       .then(function(r){ return r.json(); })
       .then(function(d){
+        if (d.bank) { location.href = 'thanks/?bank=1&id=' + encodeURIComponent(d.id); return; }
         if (d.checkoutUrl) { location.href = d.checkoutUrl; return; }
-        err.textContent = d.error || 'うまく送れませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label;
+        err.textContent = d.error || 'うまく送れませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label();
       })
-      .catch(function(){ err.textContent = '通信できませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label; });
+      .catch(function(){ err.textContent = '通信できませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label(); });
   });
 })();
 </script>

@@ -16,7 +16,7 @@ KITS = {
   kind='告知文・画像づくり',
   title='まとめて告知｜告知文・LP・SNS の画像を、1回の入力で全部そろえる',
   desc='好きな投稿を見せて、その雰囲気で。または用意した型から。Instagram・Threads・X・Facebook・LINE・note・Peatix・stand.fm の告知文と画像を、媒体ごとの形とサイズで。あなたの AI に貼るだけのキット。買い切り・回数無制限。',
-  terms_version='2026-11-03',
+  terms_version='2026-11-04',
   h1='告知、<br><span class="mk">1回の入力で</span><br>全部そろう。',
   sub='告知文・LP・SNS の画像を、媒体ごとの形とサイズで。<br>画像は、好きな投稿の雰囲気でも、用意した型からでも。',
   what=['<b>告知の素</b>：AI が1問ずつ聞くので、答えるだけ',
@@ -176,6 +176,8 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
 .buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
+[hidden]{display:none !important}
+.payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
 .agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
@@ -278,11 +280,16 @@ def lp(k, c):
     <p class="price tbd" id="price">ただいま準備中です</p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
+    <fieldset class="payway"><legend>お支払い方法</legend>
+      <label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
+      <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
+    </fieldset>
+    <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/{k}/terms/" target="_blank" rel="noopener">ご利用規約（{c['terms_version']} 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
-    <p class="btn-note">お支払いはカード（Stripe）です。お支払いのあと、すぐにメールでお届けします。</p>
+    <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
   </form>
 </div></section>
 
@@ -295,27 +302,35 @@ def lp(k, c):
 (function(){{
   var API = "{API}/{k}";
   var btn = document.getElementById('buyBtn'), err = document.getElementById('err');
-  var label = 'キットを買う（カード払い）→';
+  var form = document.getElementById('buyForm');
+  var isBank = function(){{ return form.pay.value === 'bank'; }};
+  var label = function(){{ return isBank() ? '銀行振込で申し込む →' : 'キットを買う（カード払い）→'; }};
+  form.querySelectorAll('input[name=pay]').forEach(function(x){{ x.addEventListener('change', function(){{
+    document.getElementById('kanaRow').hidden = !isBank();
+    if (!btn.disabled) btn.textContent = label();
+  }}); }});
   fetch(API + '/info').then(function(r){{ return r.json(); }}).then(function(d){{
     if (!d.open || !d.amount) return;
     var p = document.getElementById('price'); p.classList.remove('tbd');
     p.innerHTML = d.amount.toLocaleString('ja-JP') + '円<small>{c['price_note']}</small>';
-    btn.disabled = false; btn.textContent = label;
+    btn.disabled = false; btn.textContent = label();
   }}).catch(function(){{}});
   document.getElementById('buyForm').addEventListener('submit', function(ev){{
     ev.preventDefault(); err.textContent = '';
     var f = ev.target;
     if (!document.getElementById('ag').checked) {{ err.textContent = 'ご利用規約への同意にチェックを入れてください'; return; }}
-    btn.disabled = true; btn.textContent = 'お支払い画面を開いています…';
+    if (isBank() && !f.kana.value.trim()) {{ err.textContent = 'ふりがなを入力してください'; return; }}
+    btn.disabled = true; btn.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
     var src = ''; try {{ src = new URLSearchParams(location.search).get('utm_source') || ''; }} catch(_) {{}}
     fetch(API + '/buy', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
-      body: JSON.stringify({{ name: f.name.value, email: f.email.value, agree: true, website: f.website.value, src: src }}) }})
+      body: JSON.stringify({{ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, website: f.website.value, src: src }}) }})
       .then(function(r){{ return r.json(); }})
       .then(function(d){{
+        if (d.bank) {{ location.href = 'thanks/?bank=1&id=' + encodeURIComponent(d.id); return; }}
         if (d.checkoutUrl) {{ location.href = d.checkoutUrl; return; }}
-        err.textContent = d.error || 'うまく送れませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label;
+        err.textContent = d.error || 'うまく送れませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label();
       }})
-      .catch(function(){{ err.textContent = '通信できませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label; }});
+      .catch(function(){{ err.textContent = '通信できませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = label(); }});
   }});
 }})();
 </script>
@@ -327,8 +342,8 @@ def terms(k, c):
     rows = [('販売事業者', '株式会社リミー'), ('代表者', '代表取締役 四戸美穂'), ('所在地', '〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206'),
             ('連絡先', 'miho.shinohe@remenow.com／<a href="/contact.html">お問い合わせフォーム</a>（通常2〜3営業日以内にご返答します）'),
             ('商品名', e(c['name'])), ('販売価格', '購入ページに表示（税込）'), ('商品代金以外の必要料金', e(c['t_extra_cost'])),
-            ('支払方法', 'クレジットカード（Stripe）'), ('支払時期', 'ご購入時に決済されます'),
-            ('引渡時期', '決済の完了後、ただちに専用リンクをメールでお送りします（通常数分以内。遅くとも翌日まで）'),
+            ('支払方法', 'クレジットカード（Stripe）／銀行振込（振込手数料はお客さまのご負担）'), ('支払時期', 'クレジットカードはご購入時に決済されます。銀行振込はお申込みから7日以内にお支払いください（期限を過ぎてご入金がない場合、お申込みを取り消すことがあります）'),
+            ('引渡時期', 'クレジットカードは決済の完了後、ただちに専用リンクをメールでお送りします（通常数分以内。遅くとも翌日まで）。銀行振込は入金の確認後にお送りします（通常1〜2営業日ほど）'),
             ('返品・返金', 'デジタル商品のため、専用リンクをお送りしたあとの返品・返金はできません（当社の都合でお渡しできない場合は全額返金）'),
             ('動作環境', e(c['t_env']))]
     table = '<table>' + ''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in rows) + '</table>'
@@ -361,14 +376,20 @@ def terms(k, c):
     return head(k, f'ご利用規約・特定商取引法に基づく表記｜{n}', f'{n}のご利用規約と、特定商取引法に基づく表記です。', 'terms/') + body + foot(k)
 
 def thanks(k, c):
-    body = f'''<section class="doc"><div class="wrap" style="text-align:center">
+    body = f'''<section class="doc"><div class="wrap" style="text-align:center" id="bankdone" hidden>
+  <span class="tag">{e(c['name'])}</span>
+  <h1>銀行振込のお申込みを、<br>受け付けました。</h1>
+  <p class="lead">ご入力のメールアドレスに、<b>振込先と金額</b>をお送りしました。7日以内にお振込みください。</p>
+  <p class="lead" style="font-size:15px">入金を確認したら、<b>あなた専用のリンク</b>をメールでお送りします（通常1〜2営業日ほど）。振込先のメールが届かないときは、迷惑メールのフォルダもご確認のうえ、<a href="/contact.html">お問い合わせ</a>ください。</p>
+</div>
+<div class="wrap" style="text-align:center" id="carddone">
   <span class="tag">{e(c['name'])}</span>
   <h1>お買い上げ、<br>ありがとうございます。</h1>
   <p class="lead">ご入力のメールアドレスに、<b>あなた専用のリンク</b>をお送りしました。<br>{e(c['thanks_first'])}</p>
   <p class="lead" style="font-size:15px">数分たってもメールが届かないときは、迷惑メールのフォルダもご確認ください。それでも見当たらない場合は、<a href="/contact.html">お問い合わせ</a>から受付番号<b id="rid"></b>を添えてご連絡ください。</p>
   <p class="lead" style="font-size:14px">お支払いを途中でやめた場合は、メールは届きません。<a href="/kit/{k}/">購入ページ</a>からもう一度お進みください。</p>
 </div></section>
-<script>try{{var i=new URLSearchParams(location.search).get('id');if(i)document.getElementById('rid').textContent='（'+i+'）';}}catch(_){{}}</script>
+<script>try{{var q=new URLSearchParams(location.search);if(q.get('bank')){{document.getElementById('bankdone').hidden=false;document.getElementById('carddone').hidden=true;}}var i=q.get('id');if(i)document.getElementById('rid').textContent='（'+i+'）';}}catch(_){{}}</script>
 '''
     return head(k, f'お買い上げありがとうございます｜{c["name"]}', 'お買い上げありがとうございます。', 'thanks/', index=False) + body + foot(k)
 

@@ -59,6 +59,8 @@ legend{font-weight:900;padding:0 6px}
 .plan:has(input:checked){border-color:var(--coral);box-shadow:0 4px 0 var(--line)}
 .plan input{accent-color:var(--coral);width:20px;height:20px;margin:0}
 .plan .pn{font-weight:900;font-size:18px}.plan .pp{font-size:15px}.plan .pp b{font-size:24px}.plan .pp small{font-size:12px}
+[hidden]{display:none !important}
+.payway{border:3px solid var(--line);border-radius:16px;background:var(--white);padding:12px 16px;margin:0 0 18px}.payway legend{font-weight:900;padding:0 6px}.payway label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}.payway input{accent-color:var(--coral);width:20px;height:20px;margin:2px 0 0;flex:none}
 .plan ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 button.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:16px;cursor:pointer;box-shadow:0 4px 0 #D9573A}
 button.go:disabled{opacity:.5;cursor:default}
@@ -79,7 +81,12 @@ footer a{margin-right:12px}
 <body>
 <header class="top"><div class="wrap"><p class="eyebrow">THANK YOU</p>
 <h1>お申込みありがとうございます</h1></div></header>
-<main><div class="wrap"><div class="card">
+<main><div class="wrap"><div class="card" id="bankdone" hidden>
+<h3>銀行振込のお申込みを受け付けました</h3>
+<p><b>振込先と金額</b>を、メールでお送りしました。7日以内にお振込みください（数分たっても届かなければ、迷惑メールもご確認ください）。</p>
+<p>入金を確認したら、<b>「はじめかた」のご案内とご利用規約の写し（PDF）</b>をメールでお送りします（通常1〜2営業日ほど）。</p>
+<p class="hint">ご質問は miho.shinohe@remenow.com まで。</p>
+</div><div class="card" id="carddone">
 <p>お支払いを確認しました。<b>「はじめかた」のご案内とご利用規約の写し（PDF）</b>を、メールでお送りしています（数分たっても届かなければ、迷惑メールもご確認ください）。</p>
 <h3>次にやること</h3>
 <ol>
@@ -89,6 +96,7 @@ footer a{margin-right:12px}
 </ol>
 <p class="hint">ご質問は miho.shinohe@remenow.com まで。</p>
 </div></div></main>
+<script>try{if(new URLSearchParams(location.search).get('bank')){document.getElementById('bankdone').hidden=false;document.getElementById('carddone').hidden=true;}}catch(_){}</script>
 <footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">株式会社リミー</a>（代表取締役 四戸美穂）</p>
 <p><a href="../../../post/">止まらない投稿</a><a href="../../../post/terms/">ご利用規約</a><a href="../../../privacy.html">プライバシーポリシー</a></p></div></footer>
 

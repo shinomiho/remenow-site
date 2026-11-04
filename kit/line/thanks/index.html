@@ -69,6 +69,8 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
 .buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
+[hidden]{display:none !important}
+.payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
 .agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
@@ -82,14 +84,20 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 </style><style>:root{--cream:#EFFAF1;--cream-2:#DDF3E3;--yellow:#8EDDA8;--coral:#12A150;--line:#CFE9D6;--mint:#12A150;--ng:#C0392B}</style>
 </head>
 <body>
-<section class="doc"><div class="wrap" style="text-align:center">
+<section class="doc"><div class="wrap" style="text-align:center" id="bankdone" hidden>
+  <span class="tag">止まらない配信</span>
+  <h1>銀行振込のお申込みを、<br>受け付けました。</h1>
+  <p class="lead">ご入力のメールアドレスに、<b>振込先と金額</b>をお送りしました。7日以内にお振込みください。</p>
+  <p class="lead" style="font-size:15px">入金を確認したら、<b>あなた専用のリンク</b>をメールでお送りします（通常1〜2営業日ほど）。振込先のメールが届かないときは、迷惑メールのフォルダもご確認のうえ、<a href="/contact.html">お問い合わせ</a>ください。</p>
+</div>
+<div class="wrap" style="text-align:center" id="carddone">
   <span class="tag">止まらない配信</span>
   <h1>お買い上げ、<br>ありがとうございます。</h1>
   <p class="lead">ご入力のメールアドレスに、<b>あなた専用のリンク</b>をお送りしました。<br>メールのリンクを開いて、「スプレッドシートを受け取る」から始めてください。</p>
   <p class="lead" style="font-size:15px">数分たってもメールが届かないときは、迷惑メールのフォルダもご確認ください。それでも見当たらない場合は、<a href="/contact.html">お問い合わせ</a>から受付番号<b id="rid"></b>を添えてご連絡ください。</p>
   <p class="lead" style="font-size:14px">お支払いを途中でやめた場合は、メールは届きません。<a href="/kit/line/">購入ページ</a>からもう一度お進みください。</p>
 </div></section>
-<script>try{var i=new URLSearchParams(location.search).get('id');if(i)document.getElementById('rid').textContent='（'+i+'）';}catch(_){}</script>
+<script>try{var q=new URLSearchParams(location.search);if(q.get('bank')){document.getElementById('bankdone').hidden=false;document.getElementById('carddone').hidden=true;}var i=q.get('id');if(i)document.getElementById('rid').textContent='（'+i+'）';}catch(_){}</script>
 <footer><div class="wrap">
   <p>© <a href="https://remenow.tokyo/">株式会社リミー</a></p><p>LINE は LINEヤフー株式会社の商標または登録商標です。本キットは、LINEヤフー株式会社が提供するものではありません。</p>
   <p><a href="/kit/line/terms/">ご利用規約・特定商取引法に基づく表記</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">お問い合わせ</a><a href="/shien.html">個人事業のご支援</a></p>

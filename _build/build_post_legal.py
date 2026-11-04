@@ -26,7 +26,7 @@ SRC = os.path.expanduser('~/remenow-docs/limee-post/06_販売パートナー覚�
 API = 'https://shinomiho-line.remeops.workers.dev'
 PARTNER_SLUG = 'pt-r8w3k'
 PARTNER_VERSION = '2026-11-03'
-TERMS_VERSION = '2026-11-03'
+TERMS_VERSION = '2026-11-04'
 PARTNER_PDF = f'post/partner/{PARTNER_SLUG}/oboegaki_{PARTNER_VERSION}.pdf'
 TERMS_PDF = f'post/terms/kiyaku_{TERMS_VERSION}.pdf'
 
@@ -78,6 +78,8 @@ legend{font-weight:900;padding:0 6px}
 .plan:has(input:checked){border-color:var(--coral);box-shadow:0 4px 0 var(--line)}
 .plan input{accent-color:var(--coral);width:20px;height:20px;margin:0}
 .plan .pn{font-weight:900;font-size:18px}.plan .pp{font-size:15px}.plan .pp b{font-size:24px}.plan .pp small{font-size:12px}
+[hidden]{display:none !important}
+.payway{border:3px solid var(--line);border-radius:16px;background:var(--white);padding:12px 16px;margin:0 0 18px}.payway legend{font-weight:900;padding:0 6px}.payway label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}.payway input{accent-color:var(--coral);width:20px;height:20px;margin:2px 0 0;flex:none}
 .plan ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 button.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:16px;cursor:pointer;box-shadow:0 4px 0 #D9573A}
 button.go:disabled{opacity:.5;cursor:default}
@@ -479,9 +481,13 @@ def build_apply(src):
 <li>そのあとの直しや新しい版は、乗り換え価格 <b>30,000円</b>（その版が出てから30日以内。過ぎたら50,000円。設定と記録はそのまま引っ越せます）</li>
 </ul></label>
 </div>
+<fieldset class="payway" id="payway" hidden><legend>お支払い方法</legend>
+<label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード</b>　すぐに「はじめかた」が届きます</span></label>
+<label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に「はじめかた」が届きます（通常1〜2営業日ほど）</span></label>
+</fieldset>
 <div class="card">
 <ul>
-<li>お支払いのあと、すぐに「はじめかた」のご案内がメールで届きます（最初の設定だけパソコンで）</li>
+<li>お支払いのあと、すぐに「はじめかた」のご案内がメールで届きます（銀行振込は入金の確認後。最初の設定だけパソコンで）</li>
 <li>仕組みはあなたの Google の中で動きます。Google・Buffer・Instagram・Threads などはご自身のアカウントで（この使い方なら無料の範囲の見込み）</li>
 <li>初期登録費用・お支払い済みの月額・買い切りの代金は返金できません</li>
 </ul>
@@ -500,7 +506,7 @@ def build_apply(src):
 <div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用規約（規約上の名称：リミーPost）</a>（月額プラン＝初期19,800円・月額4,980円、いつでも解約可／買い切りプラン＝50,000円／いずれも税込・お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 <button class="go" type="submit" id="go">同意して、お支払いへ進む</button>
 <p class="msg" id="msg" role="alert"></p>
-<p class="hint" style="margin-top:10px">ボタンを押すと、カードのお支払い画面（Stripe）が開きます。</p>
+<p class="hint" style="margin-top:10px" id="payhint">ボタンを押すと、カードのお支払い画面（Stripe）が開きます。</p>
 </form>
 <section id="tokusho" style="padding:36px 0 0">
 <h2>特定商取引法に基づく表記</h2>
@@ -518,17 +524,28 @@ def build_apply(src):
     }).catch(function(){});
   }
   var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var pv = function(n){ return (document.querySelector('input[name=' + n + ']:checked') || {}).value; };
+  var isBank = function(){ return pv('plan') === 'buyout' && pv('pay') === 'bank'; };
+  var goLabel = function(){ return isBank() ? '同意して、銀行振込で申し込む' : '同意して、お支払いへ進む'; };
+  var syncPay = function(){
+    document.getElementById('payway').hidden = pv('plan') !== 'buyout';
+    document.getElementById('payhint').textContent = isBank() ? 'ボタンを押すと、振込先がメールで届きます。振込名義は、ふりがなと同じにしてください。' : 'ボタンを押すと、カードのお支払い画面（Stripe）が開きます。';
+    go.textContent = goLabel();
+  };
+  document.querySelectorAll('input[name=plan],input[name=pay]').forEach(function(x){ x.addEventListener('change', syncPay); });
+  syncPay();
   var NEED = {name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号'};
   f.addEventListener('submit', function(e){
     e.preventDefault(); msg.textContent = '';
     var d = {}; ['name','kana','email','phone','instagram','referrer','note','website'].forEach(function(k){ d[k] = document.getElementById(k).value.trim(); });
     d.ref = ref; d.agree = document.getElementById('agree').checked;
-    d.plan = (document.querySelector('input[name=plan]:checked') || {}).value || 'sub';
+    d.plan = pv('plan') || 'sub';
+    d.pay = isBank() ? 'bank' : 'card';
     for (var k in NEED) { if (!d[k]) { msg.textContent = '「' + NEED[k] + '」を入力してください。'; return; } }
     if (!d.agree) { msg.textContent = 'ご利用規約とプライバシーポリシーへの同意にチェックを入れてください。'; return; }
-    go.disabled = true; go.textContent = 'お支払い画面を開いています…';
-    post('/post/apply', d).then(function(j){ location.href = j.checkoutUrl; })
-      .catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '同意して、お支払いへ進む'; });
+    go.disabled = true; go.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
+    post('/post/apply', d).then(function(j){ location.href = j.bank ? 'thanks/?bank=1' : j.checkoutUrl; })
+      .catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = goLabel(); });
   });
 })();
 </script>'''
@@ -538,7 +555,12 @@ def build_apply(src):
 def build_thanks():
     body = '''<header class="top"><div class="wrap"><p class="eyebrow">THANK YOU</p>
 <h1>お申込みありがとうございます</h1></div></header>
-<main><div class="wrap"><div class="card">
+<main><div class="wrap"><div class="card" id="bankdone" hidden>
+<h3>銀行振込のお申込みを受け付けました</h3>
+<p><b>振込先と金額</b>を、メールでお送りしました。7日以内にお振込みください（数分たっても届かなければ、迷惑メールもご確認ください）。</p>
+<p>入金を確認したら、<b>「はじめかた」のご案内とご利用規約の写し（PDF）</b>をメールでお送りします（通常1〜2営業日ほど）。</p>
+<p class="hint">ご質問は miho.shinohe@remenow.com まで。</p>
+</div><div class="card" id="carddone">
 <p>お支払いを確認しました。<b>「はじめかた」のご案内とご利用規約の写し（PDF）</b>を、メールでお送りしています（数分たっても届かなければ、迷惑メールもご確認ください）。</p>
 <h3>次にやること</h3>
 <ol>
@@ -547,7 +569,8 @@ def build_thanks():
 <li>月のはじめに届く質問に答える。あとは決まった日時にインスタへ出ていきます</li>
 </ol>
 <p class="hint">ご質問は miho.shinohe@remenow.com まで。</p>
-</div></div></main>'''
+</div></div></main>
+<script>try{if(new URLSearchParams(location.search).get('bank')){document.getElementById('bankdone').hidden=false;document.getElementById('carddone').hidden=true;}}catch(_){}</script>'''
     return page('お申込みありがとうございます｜止まらない投稿', '止まらない投稿 のお申込み完了。', body, depth=3)
 
 
