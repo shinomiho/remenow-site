@@ -234,7 +234,7 @@ def lp(k, c):
   <p class="sub">{c['sub']}</p>
   {c.get('visual', '')}
   <ul class="what">{li(c['what'])}</ul>
-  <div class="cta"><a class="btn" href="#buy">キットを見る ↓</a><p class="btn-note">買い切り・何回でも使えます</p></div>
+  <div class="cta"><a class="btn" href="#buy">申し込む ↓</a><p class="btn-note">買い切り・何回でも使えます</p></div>
 </div></section>
 
 <section class="white"><div class="wrap">
@@ -286,7 +286,7 @@ def lp(k, c):
 <section><div class="wrap">
   <span class="tag">よくある質問</span>
   <dl class="faq">{faq}</dl>
-  <div class="cta"><a class="btn" href="#buy">キットを見る ↑</a><p class="btn-note">まだ早いかも、という方は <a href="{LINE_URL}" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
+  <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="{LINE_URL}" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
 <script>
 (function(){{
