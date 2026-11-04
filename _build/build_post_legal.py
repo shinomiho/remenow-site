@@ -99,7 +99,7 @@ footer a{margin-right:12px}
 def page(title, desc, body, script='', depth=2, footer=True):
     up = '../' * depth
     foot = f'''<footer><div class="wrap"><p>© <a href="https://remenow.tokyo/">株式会社リミー</a>（代表取締役 四戸美穂）</p>
-<p><a href="{up}post/">リミーPost</a><a href="{up}post/terms/">ご利用規約</a><a href="{up}privacy.html">プライバシーポリシー</a></p></div></footer>''' if footer else ''
+<p><a href="{up}post/">止まらない投稿</a><a href="{up}post/terms/">ご利用規約</a><a href="{up}privacy.html">プライバシーポリシー</a></p></div></footer>''' if footer else ''
     return f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -265,7 +265,7 @@ FEEDBACK = [
 
 # お客さまアンケート（2026-10-15 社長「顧客にも不定期で。リミーから一斉配信」）。/admin/post のボタンで、支払い中の全員に ?a=受付番号 つきで届く
 CUSTOMER_SURVEY = [
-    ('since', 'リミーPost を使い始めて、どれくらいですか', 'radio', ['1か月未満', '1〜3か月', '3〜6か月', '6か月以上']),
+    ('since', '止まらない投稿 を使い始めて、どれくらいですか', 'radio', ['1か月未満', '1〜3か月', '3〜6か月', '6か月以上']),
     ('interview', '毎月の質問に答えるのは、どうですか', 'radio', ['話しやすい', 'ふつう', '答えにくい', '答えていない月がある']),
     ('words', '投稿は「自分の言葉」らしいですか', 'scale', ['自分らしくない', 'とても自分らしい']),
     ('design', 'デザイン（見た目）の満足度', 'scale', ['いまひとつ', 'とても満足']),
@@ -313,7 +313,7 @@ FEEDBACK_JS = '''
 '''
 
 
-def build_feedback(questions=None, title='リミーPost<br>使ってみた感想アンケート', lead='選ぶだけ・5分ほどです。答えられるところだけで大丈夫。何度でも答えられるので、設定のあと・投稿が出たあと、それぞれ教えてください。', path='/post/partner/feedback', depth=4):
+def build_feedback(questions=None, title='止まらない投稿<br>使ってみた感想アンケート', lead='選ぶだけ・5分ほどです。答えられるところだけで大丈夫。何度でも答えられるので、設定のあと・投稿が出たあと、それぞれ教えてください。', path='/post/partner/feedback', depth=4):
     qs = ''
     for i, (key, label, kind, opts) in enumerate(questions or FEEDBACK, 1):
         if kind in ('radio', 'check'):
@@ -341,7 +341,7 @@ def build_feedback(questions=None, title='リミーPost<br>使ってみた感想
 <div id="done" class="card" hidden><h2 style="margin-top:0">ありがとうございます</h2><p>感想を受け取りました。いただいた声で、マニュアルと仕組みを直していきます。</p><p class="hint">次の段階（投稿が出たあとなど）でも、同じページからまた答えられます。</p></div>
 </div></main>"""
     script = '<script>\n(function(){' + COMMON_JS + f'  var PATH = "{path}";' + FEEDBACK_JS + '})();\n</script>'
-    return page('アンケート｜リミーPost', 'リミーPost のアンケート。', body, script, depth=depth)
+    return page('アンケート｜止まらない投稿', '止まらない投稿 のアンケート。', body, script, depth=depth)
 
 
 GUIDE_CSS = """
@@ -448,7 +448,7 @@ def build_memo_only(src):
 def build_terms(src):
     terms = md_to_html(section(src, '第2部'))
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">TERMS ／ {TERMS_VERSION} 版</p>
-<h1>リミーPost ご利用規約</h1><p class="lead">株式会社リミー</p></div></header>
+<h1>リミーPost ご利用規約</h1><p class="lead">株式会社リミー ／ 「止まらない投稿」の名前で提供しています（本文の「リミーPost」は同じサービスです）</p></div></header>
 <main><div class="wrap">{terms}
 <p class="hint" style="margin-top:20px">PDF：<a href="kiyaku_{TERMS_VERSION}.pdf">ご利用規約（{TERMS_VERSION} 版）</a></p></div></main>'''
     return page('ご利用規約｜リミーPost', 'リミーPost のご利用規約。', body, depth=2)
@@ -457,7 +457,7 @@ def build_terms(src):
 def build_apply(src):
     tok = md_to_html(section(src, '第3部'))
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">APPLICATION</p>
-<h1>リミーPost のお申込み</h1><p class="lead">話すだけで、あなたの言葉が毎週インスタに。（<a href="../">リミーPost とは</a>）</p></div></header>
+<h1>止まらない投稿 のお申込み</h1><p class="lead">話すだけで、あなたの言葉が毎週インスタに。（<a href="../">止まらない投稿 とは</a>）</p></div></header>
 <main><div class="wrap">
 <div id="refbox" class="refbox" hidden></div>
 <div class="plans" role="radiogroup" aria-label="プランを選ぶ">
@@ -497,7 +497,7 @@ def build_apply(src):
 <div class="row" id="refRow"><label class="lb" for="referrer">ご紹介者<span class="opt">いれば</span></label><input type="text" id="referrer" placeholder="紹介してくれた方のお名前"></div>
 <div class="row"><label class="lb" for="note">ひとこと<span class="opt">任意</span></label><textarea id="note" placeholder="どんなお仕事か、インスタで伝えたいことなど"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">リミーPost ご利用規約</a>（月額プラン＝初期19,800円・月額4,980円、いつでも解約可／買い切りプラン＝50,000円／いずれも税込・お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用規約（規約上の名称：リミーPost）</a>（月額プラン＝初期19,800円・月額4,980円、いつでも解約可／買い切りプラン＝50,000円／いずれも税込・お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 <button class="go" type="submit" id="go">同意して、お支払いへ進む</button>
 <p class="msg" id="msg" role="alert"></p>
 <p class="hint" style="margin-top:10px">ボタンを押すと、カードのお支払い画面（Stripe）が開きます。</p>
@@ -532,7 +532,7 @@ def build_apply(src):
   });
 })();
 </script>'''
-    return page('お申込み｜リミーPost', 'リミーPost のお申込みページ。', body, script, depth=2)
+    return page('お申込み｜止まらない投稿', '止まらない投稿 のお申込みページ。', body, script, depth=2)
 
 
 def build_thanks():
@@ -548,7 +548,7 @@ def build_thanks():
 </ol>
 <p class="hint">ご質問は miho.shinohe@remenow.com まで。</p>
 </div></div></main>'''
-    return page('お申込みありがとうございます｜リミーPost', 'リミーPost のお申込み完了。', body, depth=3)
+    return page('お申込みありがとうございます｜止まらない投稿', '止まらない投稿 のお申込み完了。', body, depth=3)
 
 
 def main():
@@ -558,7 +558,7 @@ def main():
         f'post/partner/{PARTNER_SLUG}/oboegaki': build_memo_only(src),
         f'post/partner/{PARTNER_SLUG}/kansou': build_feedback(),
         f'post/partner/{PARTNER_SLUG}/manual': build_manual(),
-        'post/kansou': build_feedback(CUSTOMER_SURVEY, 'リミーPost<br>使い心地のアンケート', '選ぶだけ・3分ほどです。答えられるところだけで大丈夫です。いただいた声で、マニュアルと仕組みを直していきます。', '/post/feedback', 2),
+        'post/kansou': build_feedback(CUSTOMER_SURVEY, '止まらない投稿<br>使い心地のアンケート', '選ぶだけ・3分ほどです。答えられるところだけで大丈夫です。いただいた声で、マニュアルと仕組みを直していきます。', '/post/feedback', 2),
         'post/terms': build_terms(src),
         'post/apply': build_apply(src),
         'post/apply/thanks': build_thanks(),
@@ -566,6 +566,9 @@ def main():
     for sub, content in pages.items():
         d = os.path.join(ROOT, sub)
         os.makedirs(d, exist_ok=True)
+        if sub.startswith('post/apply'):
+            for _old, _new in (('#FFF8E7', '#FFF3EE'), ('#FFF1CC', '#FFE4DB'), ('#FFC93C', '#FFB199'), ('#F0DFAF', '#F6D3C8')):
+                content = content.replace(_old, _new)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(content)
         print('生成:', f'{sub}/index.html')

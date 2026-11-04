@@ -12,8 +12,9 @@ e = html.escape
 
 KITS = {
  'kokuchi': dict(
-  name='リミー告知キット',
-  title='リミー告知キット｜告知文・LP・SNS の画像を、1回の入力で全部そろえる',
+  name='まとめて告知',
+  kind='告知文・画像づくり',
+  title='まとめて告知｜告知文・LP・SNS の画像を、1回の入力で全部そろえる',
   desc='好きな投稿を見せて、その雰囲気で。または用意した型から。Instagram・Threads・X・Facebook・LINE・note・Peatix・stand.fm の告知文と画像を、媒体ごとの形とサイズで。あなたの AI に貼るだけのキット。買い切り・回数無制限。',
   terms_version='2026-11-03',
   h1='告知、<br><span class="mk">1回の入力で</span><br>全部そろう。',
@@ -54,8 +55,9 @@ KITS = {
   thanks_first='メールのリンクを開いて、1ページ目「告知の素」から始めてください。',
  ),
  'line': dict(
-  name='リミーLINEオート投稿',
-  title='リミーLINEオート投稿｜LINE の配信、1か月分を1回で',
+  name='止まらない配信',
+  kind='LINE 自動配信',
+  title='止まらない配信｜LINE の配信、1か月分を1回で',
   desc='1か月分の LINE 配信文を AI で作り、スプレッドシートに入れるだけ。書いた日時に、友だち全員へ自動で届きます。あなたの Google の中で動くので、月額はかかりません。買い切り・何回でも。',
   terms_version='2026-11-04',
   theme={'cream': '#EFFAF1', 'cream-2': '#DDF3E3', 'yellow': '#8EDDA8', 'coral': '#12A150', 'line': '#CFE9D6', 'mint': '#12A150', 'ng': '#C0392B'},
@@ -138,6 +140,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .hero::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:0}
 .hero .wrap{position:relative;z-index:1}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.badge small{display:block;font-size:11.5px;font-weight:700;line-height:1.3;color:var(--ink-soft)}
 .badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
 .hero h1{font-weight:900;font-size:52px;line-height:1.3;margin-top:22px}@media (max-width:600px){.hero h1{font-size:40px}}
 .hero .sub{font-size:18px;line-height:1.85;margin-top:18px;font-weight:700}@media (max-width:600px){.hero .sub{font-size:16px}}
@@ -229,7 +232,7 @@ def lp(k, c):
     media = ''.join(f'<div><b>{e(n)}</b><span>{e(d)}</span></div>' for n, d in c['media'])
     faq = ''.join(f'<dt>{e(q)}</dt><dd>{e(a)}</dd>' for q, a in c['faq'])
     body = f'''<section class="hero"><div class="wrap">
-  <span class="badge"><i>★</i>{e(c['name'])}</span>
+  <span class="badge"><i>★</i><span><small>{e(c['kind'])}</small>{e(c['name'])}</span></span>
   <h1>{c['h1']}</h1>
   <p class="sub">{c['sub']}</p>
   {c.get('visual', '')}
