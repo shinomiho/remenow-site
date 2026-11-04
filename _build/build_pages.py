@@ -137,6 +137,7 @@ FOOTER = f'''<footer class="site">
         <li><a href="cs/">めんどくさがり屋さんのCS</a></li>
         <li><a href="post/">リミーPost（インスタ・Threads）</a></li>
         <li><a href="kit/kokuchi/">リミー告知キット</a></li>
+        <li><a href="kit/line/">リミーLINEオート投稿</a></li>
       </ul>
       <ul>
         <li class="h">会社</li>
@@ -690,6 +691,8 @@ SHIEN = [
   '月に1回、質問に答えるだけ。あなたの言葉から縦長のカルーセル投稿ができて、決まった日時にインスタと Threads へ出ていきます。', 'リミーPostを見る →'),
  ('kit/kokuchi/', '#E0A100', '告知', 'リミー告知キット', '告知文・LP・SNS の画像を、1回の入力で全部そろえる。',
   'あなたの AI に貼るだけ。9媒体の告知文と、媒体ごとのサイズの画像を一度に。画像は好きな投稿の雰囲気でも、用意した型からでも。買い切り・何回でも。', 'リミー告知キットを見る →'),
+ ('kit/line/', '#12A150', 'LINE', 'リミーLINEオート投稿', 'LINE の配信、1か月分を1回で。',
+  'AI が書いた1か月分の配信文を、スプレッドシートに入れるだけ。書いた日時に自動で届きます。あなたの Google の中で動くので月額なし。買い切り・何回でも。', 'リミーLINEオート投稿を見る →'),
 ]
 _cards = ''.join(f"""      <a class="biz-card" href="{href}" style="border-top-color:{col};">
         <span class="for" style="color:{col};">{kind}</span>
@@ -702,7 +705,7 @@ _cards = ''.join(f"""      <a class="biz-card" href="{href}" style="border-top-c
 pages['shien.html'] = (
  '個人事業のご支援｜株式会社リミー',
  '個人事業主・小さな会社のためのご支援。事業の続け方のコンサルティング、顧客管理を勝手に回す仕組み、インスタ投稿の自動化、告知文と SNS 画像をそろえるキットから選べます。',
- hero('SUPPORT', '個人事業のご支援', '個人事業主・小さな会社の方へ。いまのお困りごとに合わせて、4つから選べます。') + f"""
+ hero('SUPPORT', '個人事業のご支援', '個人事業主・小さな会社の方へ。いまのお困りごとに合わせて、5つから選べます。') + f"""
 <section><div class="wrap">
     <div class="biz">
 {_cards}    </div>

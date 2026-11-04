@@ -53,6 +53,57 @@ KITS = {
   t_env='最新のWebブラウザ（Chrome・Safari・Firefox・Edge）と、AI のチャット（画像のデザインは Claude を推奨）',
   thanks_first='メールのリンクを開いて、1ページ目「告知の素」から始めてください。',
  ),
+ 'line': dict(
+  name='リミーLINEオート投稿',
+  title='リミーLINEオート投稿｜LINE の配信、1か月分を1回で',
+  desc='1か月分の LINE 配信文を AI で作り、スプレッドシートに入れるだけ。書いた日時に、友だち全員へ自動で届きます。あなたの Google の中で動くので、月額はかかりません。買い切り・何回でも。',
+  terms_version='2026-11-04',
+  theme={'cream': '#EFFAF1', 'cream-2': '#DDF3E3', 'yellow': '#8EDDA8', 'coral': '#12A150', 'line': '#CFE9D6', 'mint': '#12A150', 'ng': '#C0392B'},
+  foot_note='LINE は LINEヤフー株式会社の商標または登録商標です。本キットは、LINEヤフー株式会社が提供するものではありません。',
+  h1='LINE の配信、<br><span class="mk">1か月分を</span><br>1回で。',
+  sub='文章は、あなたの AI が。届けるのは、あなたのスプレッドシートが。<br>書いた日時に、友だち全員へ自動で届きます。',
+  what=['<b>配信の素</b>：AI が1問ずつ聞くので、答えるだけ',
+        '<b>1か月分の配信文</b>：あなたの口調で、案内は4本に1本まで',
+        '<b>自動で配信</b>：パソコンを閉じていても、書いた日時に届く',
+        '<b>切らさない</b>：残りが2本になったら、通数が足りなくなりそうなら、メールで知らせる'],
+  pains_h='LINE の配信、<br>こうなっていませんか。',
+  pains=['友だちはいるのに、配信が止まっている', '毎回「今日は何を書こう」から始まる', '書いても、予約するのを忘れる', '配信ツールの月額が、気になる'],
+  big='配信を止めないために、<br><span class="mk">月に1回だけ、座る。</span>',
+  steps=[('最初の設定をする', 'スプレッドシートをコピーして、LINE のトークンを貼ります。AI が1つずつ案内するので、画面を見せながら進められます。最初の1回だけです。'),
+         ('AI に聞かれたことに答える', '指示文を貼ると、AI が1問ずつ聞いてきます。答え終わると、あなたの話し方と出せる話がまとまった「配信の素」が1枚できます。'),
+         ('1か月分を作って、読んで直す', '配信の素を貼ると、1か月分の配信文ができます。読んで直したら、取り込み用の枠をコピーして、スプレッドシートに貼ります。'),
+         ('あとは、届く', '書いた日時に、友だち全員へ自動で届きます。残りが2本になると、メールでお知らせします。')],
+  media_tag='ついてくるもの',
+  media_h='止まらないように、<br>見張りつき。',
+  media=[('お試し送信', '行を選んで、自分にだけ送れる'), ('二重に送らない', '届いたか分からない時は、自動で送り直さない'), ('通数の見張り', '今月足りなくなりそうなら、メールで'),
+         ('残りの見張り', '残り2本で、次を作る合図'), ('画像', '本文の上に1枚つけられる'), ('止める', 'メニューから、いつでも止められる')],
+  extra_h='あなたの Google の中で、動きます。',
+  extra='スプレッドシートをコピーして使うので、リミーのサーバーは通りません。トークンも配信文も、あなたの Google の中だけにあります。だから月額がかからず、リミーに何があっても、配信は止まりません。',
+  need=['LINE 公式アカウント（お持ちでなければ、無料で作れます）', 'Google アカウント（無料のもので動きます）', 'AI のチャット（Claude・ChatGPT など）', 'パソコン（最初の設定に使います）', 'LINE の通数の料金はご自身のご契約です。無料プランは月200通までで、配信1本につき友だちの人数分を使います（50人に週1回で、ちょうど200通）'],
+  ok=['友だちはいるのに、配信が続かない', 'ひとりで事業をしていて、配信に時間をかけられない', '配信ツールの月額を、増やしたくない', 'AI のチャットに貼るくらいなら、できる'],
+  ng=['友だちを分けて、人ごとに配信を変えたい', '登録の順に届けるステップ配信をしたい', '設定も文章も、誰かに代わりにやってほしい'],
+  price_note='税込・買い切り・何回でも使えます',
+  faq=[('月額はかかりますか？', '本キットの月額はかかりません。LINE 公式アカウントの通数が無料プランの月200通を超えるときは、LINE のプランの料金がかかります（お客さまのご契約です）。'),
+       ('何人に届きますか？', '友だち全員に届きます。友だちを分けて送る機能はありません。'),
+       ('パソコンを閉じていても届きますか？', '届きます。スプレッドシートの仕組みは Google の中で動くので、パソコンの電源は関係ありません。'),
+       ('すでに別の配信ツールを使っています。', 'そのツールと同じ LINE 公式アカウントに併用できる場合が多いですが、設定によります。トークンの「再発行」を押すと、そのツールが止まるのでご注意ください。'),
+       ('文章は AI 任せで大丈夫ですか？', '配信の前に、あなたが読んで直す手順にしています。体験談や実績は、あなたが話したことだけを使うように指示文で決めています。'),
+       ('使い方を質問できますか？', '個別のサポート・設定代行は付いていません。AI が画面を見ながら1つずつ案内します。専用リンクが届かない・開けないときは、お問い合わせからご連絡ください。'),
+       ('返金はできますか？', 'デジタル商品のため、専用リンクをお送りしたあとの返金はできません。')],
+  t_content=['本キットは、LINE 公式アカウントの配信文をお客さまご自身の AI に作らせるための指示書（ウェブページ）と、決めた日時に配信する仕組みが入ったスプレッドシート（お客さまの Google アカウントにコピーして使うもの）です。',
+             'お渡しは、お客さま専用のリンク（プロンプトライブラリー）をメールでお送りする方法で行います。',
+             '本キットは「作り方」と「仕組み」をお渡しするものであり、当社が設定を代行すること、配信文を作ること、配信を行うことは含みません。配信は、お客さまの Google アカウントと LINE 公式アカウントで行われます。当社はトークン・配信文・友だちの情報を受け取りません。',
+             '回数の上限なく、何度でもお使いいただけます。指示書の追加・修正（更新）は、同じリンクでご覧いただけます。コピー済みのスプレッドシートは更新されません。新しい版は、同じリンクからコピーし直してお使いいただけます。'],
+  t_need=['LINE 公式アカウント、Google アカウント、AI（Claude・ChatGPT など）のアカウントは、お客さまご自身でご用意・ご契約ください。その利用料は、お客さまのご負担です。',
+          'LINE 公式アカウントの通数は、お客さまのご契約のプランの範囲で使われます。配信先の友だちの人数によっては、有料プランが必要になります。',
+          'トークンは、お客さまご自身で管理してください。AI のチャットや他の人に渡さないでください。',
+          '配信の内容は、お客さまの責任で確認し、LINE の利用規約・ガイドラインと法令（特定商取引法・景品表示法・著作権法など）を守ってください。'],
+  t_extra_cost='インターネット接続の通信料。LINE 公式アカウントの料金・AI（Claude・ChatGPT など）の利用料（いずれもお客さまのご契約）',
+  t_env='Google スプレッドシートが使えるパソコン（最初の設定）、LINE 公式アカウント、AI のチャット',
+  t_free='ご自身の事業の配信のために使うことは自由です（作った配信文は、お客さまのものです）。',
+  t_liab='本キットをもとに作った配信文の内容と、その利用の結果（集客の成果、配信の遅れ・不達、LINE や Google の仕様変更・障害、アカウントの停止、第三者との権利の問題などを含む）について、当社は責任を負いません。',
+  thanks_first='メールのリンクを開いて、「スプレッドシートを受け取る」から始めてください。',
+ ),
 }
 
 STYLE = '''<style>
@@ -95,7 +146,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .box{margin-top:22px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 20px}
 .box li{position:relative;padding:5px 0 5px 22px;font-size:15.5px;line-height:1.7}.box li::before{content:"・";position:absolute;left:4px}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}@media (max-width:600px){.fit{grid-template-columns:1fr}}
-.fit>div{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px}.fit .h{font-weight:900;margin-bottom:6px}.fit .ok .h{color:var(--mint)}.fit .ng .h{color:var(--coral)}
+.fit>div{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px}.fit .h{font-weight:900;margin-bottom:6px}.fit .ok .h{color:var(--mint)}.fit .ng .h{color:var(--ng,var(--coral))}
 .fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
 .buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
@@ -110,6 +161,10 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 .doc ol{list-style:decimal;padding-left:1.4em}.doc li{margin:4px 0;font-size:15.5px}
 .doc table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;background:#fff}.doc th,.doc td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.doc th{width:32%;background:var(--cream-2)}
 </style>'''
+
+def theme(k):
+    t = KITS[k].get('theme')
+    return '<style>:root{' + ';'.join(f'--{a}:{b}' for a, b in t.items()) + '}</style>' if t else ''
 
 def head(k, title, desc, path, index=True):
     robots = '' if index else '<meta name="robots" content="noindex, nofollow">\n'
@@ -131,14 +186,14 @@ def head(k, title, desc, path, index=True):
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-{STYLE}
+{STYLE}{theme(k)}
 </head>
 <body>
 '''
 
 def foot(k):
     return f'''<footer><div class="wrap">
-  <p>© <a href="https://remenow.tokyo/">株式会社リミー</a></p>
+  <p>© <a href="https://remenow.tokyo/">株式会社リミー</a></p>{('<p>' + e(KITS[k]['foot_note']) + '</p>') if KITS[k].get('foot_note') else ''}
   <p><a href="/kit/{k}/terms/">ご利用規約・特定商取引法に基づく表記</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">お問い合わせ</a><a href="/shien.html">個人事業のご支援</a></p>
 </div></footer>
 </body>
@@ -160,20 +215,20 @@ def lp(k, c):
 
 <section class="white"><div class="wrap">
   <span class="tag">あるある</span>
-  <h2 class="h2">告知のたびに、<br>こうなっていませんか。</h2>
+  <h2 class="h2">{c.get('pains_h', '告知のたびに、<br>こうなっていませんか。')}</h2>
   <ul class="todo">{li(c['pains'])}</ul>
   <p class="big">{c['big']}</p>
 </div></section>
 
 <section><div class="wrap">
   <span class="tag">使い方</span>
-  <h2 class="h2">あなたの AI に、<br>貼るだけ。</h2>
+  <h2 class="h2">{c.get('steps_h', 'あなたの AI に、<br>貼るだけ。')}</h2>
   <div class="steps">{steps}</div>
 </div></section>
 
 <section class="white"><div class="wrap">
-  <span class="tag">作れるもの</span>
-  <h2 class="h2">媒体ごとの、<br>正しいサイズで。</h2>
+  <span class="tag">{c.get('media_tag', '作れるもの')}</span>
+  <h2 class="h2">{c.get('media_h', '媒体ごとの、<br>正しいサイズで。')}</h2>
   <div class="media">{media}</div>
   <h3 class="h2" style="font-size:22px;margin-top:34px">{e(c['extra_h'])}</h3>
   <p class="lead">{e(c['extra'])}</p>
@@ -264,11 +319,11 @@ def terms(k, c):
   <h2>第4条（サポート）</h2>
   {ol(['本キットに個別のサポート（質問への回答・作業の代行・結果の保証）は付きません。', '専用リンクが届かない・開けないなど、お渡しに関するお問い合わせには対応します。'])}
   <h2>第5条（禁止事項）</h2>
-  {ol(['専用リンク・指示書・道具を、第三者に共有・転載・販売・配布すること。', '本キットの内容をもとに、同種の商品を作って販売すること。', 'ご自身の事業の告知のために作り、使うことは自由です（作った告知文・画像・LP は、お客さまのものです）。'])}
+  {ol(['専用リンク・指示書・道具を、第三者に共有・転載・販売・配布すること。', '本キットの内容をもとに、同種の商品を作って販売すること。', c.get('t_free', 'ご自身の事業の告知のために作り、使うことは自由です（作った告知文・画像・LP は、お客さまのものです）。')])}
   <h2>第6条（返品・返金）</h2>
   {ol(['本キットはデジタル商品のため、専用リンクをお送りしたあとの返品・返金はお受けできません。', '当社の都合で専用リンクをお渡しできない場合は、全額を返金します。'])}
   <h2>第7条（責任の範囲）</h2>
-  {ol(['本キットをもとに作った告知文・画像・LP の内容と、その利用の結果（集客の成果、外部サービスの仕様変更、第三者との権利の問題などを含む）について、当社は責任を負いません。', '当社が責任を負う場合でも、その範囲は、お客さまが本キットに支払った金額を上限とします。ただし、当社の故意または重大な過失による場合はこの限りではありません。'])}
+  {ol([c.get('t_liab', '本キットをもとに作った告知文・画像・LP の内容と、その利用の結果（集客の成果、外部サービスの仕様変更、第三者との権利の問題などを含む）について、当社は責任を負いません。'), '当社が責任を負う場合でも、その範囲は、お客さまが本キットに支払った金額を上限とします。ただし、当社の故意または重大な過失による場合はこの限りではありません。'])}
   <h2>第8条（規約の変更）</h2>
   {ol(['当社は、この規約を変更することがあります。変更後の規約は、このページに掲載した時点から効力を持ちます。ご購入時に同意いただいた版の内容は、記録として保管します。'])}
   <h2 id="tokushoho">特定商取引法に基づく表記</h2>
