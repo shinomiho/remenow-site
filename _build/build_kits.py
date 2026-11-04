@@ -62,6 +62,19 @@ KITS = {
   foot_note='LINE は LINEヤフー株式会社の商標または登録商標です。本キットは、LINEヤフー株式会社が提供するものではありません。',
   h1='LINE の配信、<br><span class="mk">1か月分を</span><br>1回で。',
   sub='文章は、あなたの AI が。届けるのは、あなたのスプレッドシートが。<br>書いた日時に、友だち全員へ自動で届きます。',
+  visual='''<figure class="flow" aria-label="スプレッドシートに書いた配信が、LINE に届くイメージ">
+    <div class="sheet"><div class="cap">スプレッドシートに書くと</div>
+      <table><tr><th>配信日</th><th>時刻</th><th>本文</th></tr>
+      <tr><td>12/1</td><td>8:00</td><td>おはようございます…</td></tr>
+      <tr><td>12/8</td><td>8:00</td><td>今月の予約を…</td></tr>
+      <tr><td>12/15</td><td>20:00</td><td>今週のひとこと…</td></tr></table></div>
+    <div class="arrow" aria-hidden="true">▼</div>
+    <div class="phone"><div class="cap">書いた日時に、LINE へ届く</div>
+      <div class="talk"><div class="talk-h">あなたの公式アカウント</div>
+        <div class="talk-b"><div class="day">12月1日（火）</div>
+          <div class="msg"><i></i><p>おはようございます。<br>忙しい朝こそ、深呼吸をひとつ。<br>今週も、無理なくいきましょう。</p><time>8:00</time></div></div></div></div>
+    <figcaption>画面はイメージです。文面は例です。</figcaption>
+  </figure>''',
   what=['<b>配信の素</b>：AI が1問ずつ聞くので、答えるだけ',
         '<b>1か月分の配信文</b>：あなたの口調で、案内は4本に1本まで',
         '<b>好きなタイミングで配信</b>：日時も回数も、自分で決められる。週1回でも、毎日でも',
@@ -131,6 +144,14 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .what{margin-top:26px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:5px 5px 0 var(--ink)}
 .what li{position:relative;padding:7px 0 7px 30px;font-size:16px;line-height:1.6;border-bottom:2px dashed var(--line)}.what li:last-child{border-bottom:0}
 .what li::before{content:"✓";position:absolute;left:2px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.flow{margin:26px 0 0}.flow .cap{font-weight:900;font-size:15px;margin-bottom:8px}
+.flow .sheet,.flow .phone{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink)}
+.flow table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}.flow th,.flow td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap}.flow th{background:var(--cream-2);font-weight:900}.flow td:last-child{width:100%;white-space:normal}
+.flow .arrow{text-align:center;color:var(--coral);font-size:22px;line-height:1;padding:12px 0 8px}
+.talk{border-radius:14px;overflow:hidden;border:2px solid var(--ink)}.talk-h{background:var(--ink);color:#fff;font-weight:900;font-size:13.5px;padding:7px 12px}
+.talk-b{background:#9BB5D6;padding:10px 12px 14px}.talk-b .day{width:max-content;margin:0 auto 10px;background:rgba(0,0,0,.28);color:#fff;font-size:12px;line-height:1.4;padding:2px 12px;border-radius:999px}
+.talk-b .msg{display:flex;align-items:flex-end;gap:7px}.talk-b .msg i{flex:none;align-self:flex-start;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--ink)}.talk-b .msg p{background:#fff;border-radius:14px;padding:9px 12px;font-size:14.5px;line-height:1.65;color:#222}.talk-b time{flex:none;font-size:11px;line-height:1.4;color:#fff}
+.flow figcaption{margin-top:12px;text-align:center;font-size:12.5px;color:var(--ink-soft)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;margin:0 auto;padding:18px 20px;background:var(--coral);color:#fff;font:inherit;font-weight:900;font-size:18px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
 .btn:disabled{background:#B9B2A3;cursor:default}
 .btn-note{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:12px}.cta{margin-top:30px}
@@ -211,6 +232,7 @@ def lp(k, c):
   <span class="badge"><i>★</i>{e(c['name'])}</span>
   <h1>{c['h1']}</h1>
   <p class="sub">{c['sub']}</p>
+  {c.get('visual', '')}
   <ul class="what">{li(c['what'])}</ul>
   <div class="cta"><a class="btn" href="#buy">キットを見る ↓</a><p class="btn-note">買い切り・何回でも使えます</p></div>
 </div></section>
