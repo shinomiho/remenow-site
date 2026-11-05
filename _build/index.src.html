@@ -205,6 +205,20 @@
   table.cmp th, table.cmp td { font-size: 15px; }
   table.cmp th.us, table.cmp td.us { background: var(--accent-soft); width: 42%; }
   table.cmp th:nth-child(2), table.cmp td:nth-child(2) { width: 42%; }
+  table.types th, table.types td { font-size: 15px; vertical-align: top; }
+  table.types th { width: 26%; }
+  table.types th:first-child { width: 22%; }
+  table.types th.us, table.types td.us { background: var(--accent-soft); }
+  table.types th.us { color: var(--accent); }
+  table.types td:first-child { font-weight: 700; color: var(--navy); }
+  table.types th small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  @media (max-width: 600px) {
+    table.types tr:first-child { display: none; }
+    table.types td { display: block; font-size: 14px; padding: 8px 12px; border: none; }
+    table.types td:first-child { background: var(--soft); padding: 10px 12px; }
+    table.types td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); }
+    table.types td.us[data-label]::before { color: var(--accent); font-weight: 700; }
+  }
   table.cmp th.us { color: var(--accent); }
   table.cmp td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
   @media (max-width: 600px) { table.cmp th, table.cmp td { font-size: 13px; padding: 10px; } table.cmp td:first-child { white-space: normal; width: 5.6em; min-width: 5.6em; } table.cmp th.us, table.cmp td.us, table.cmp th:nth-child(2), table.cmp td:nth-child(2) { width: auto; } }
@@ -425,6 +439,19 @@
       </table>
     </div>
     <p class="src">一般的な傾向として整理したもので、サーベイの種類によって異なります。いまのサーベイはそのまま残し、リミーを1on1の材料として一緒に使うこともできます。69.8％の出典：パーソル総合研究所「従業員サーベイに関する定量調査」（2026年6月26日）</p>
+    <h3 style="margin-top:48px;">サーベイは、大きく3つの型に分かれます。</h3>
+    <p style="color:var(--muted);margin-bottom:18px;">個人ツール型は気づくまで、組織型は組織単位。リミーは、対話を促し、1人ごとのPDCAで改善に持っていきます。</p>
+    <div class="tablewrap">
+      <table class="types">
+        <tr><th></th><th>個人ツール型<small>短い質問を、毎月など高い頻度で</small></th><th>組織型<small>部署や会社の課題を見る</small></th><th class="us">対話型<small>リミー</small></th></tr>
+        <tr><td>得意なこと</td><td data-label="個人ツール型">一人ひとりの変化に気づく</td><td data-label="組織型">組織の課題を見つけ、施策を考える</td><td class="us" data-label="対話型（リミー）">本人と上司の対話をつくる</td></tr>
+        <tr><td>結果が届く先</td><td data-label="個人ツール型">主に人事・管理者</td><td data-label="組織型">主に人事・経営・部署の責任者</td><td class="us" data-label="対話型（リミー）">本人と直属の上司</td></tr>
+        <tr><td>変化が出たら</td><td data-label="個人ツール型">アラートで知らせる</td><td data-label="組織型">組織の施策につなげる</td><td class="us" data-label="対話型（リミー）">上司に、15分の1on1で聞くこと3つを届ける</td></tr>
+        <tr><td>対応しなかったら</td><td data-label="個人ツール型">受け取った人しだい</td><td data-label="組織型">受け取った人しだい</td><td class="us" data-label="対話型（リミー）">向き合って記録するまで、知らせが続く</td></tr>
+        <tr><td>次の回に見るもの</td><td data-label="個人ツール型">スコアの変化</td><td data-label="組織型">組織の施策の振り返り</td><td class="us" data-label="対話型（リミー）">1人ごとに前回と比べ、次の一手を決める</td></tr>
+      </table>
+    </div>
+    <p class="src">各社の公式サイトの記載をもとに、一般的な傾向を型として整理したものです。サービスの設定や使い方によって異なります。</p>
     <div id="video" style="max-width:860px;margin:48px 0 0;">
       <!-- VIDEO_SLOT -->
       <figure><img src="assets/video_poster.jpg" alt="1分でわかる、リミーの仕組み（動画・準備中）" style="width:100%;border:1px solid var(--line);border-radius:8px;"><figcaption>動画は準備中です。公開後、ここで再生できます。</figcaption></figure>
