@@ -103,7 +103,6 @@ button.go:disabled{opacity:.5;cursor:default}
 <div class="row"><label class="lb" for="zip">郵便番号<span class="req">必須</span></label><input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="例：170-0013"></div>
 <div class="row"><label class="lb" for="address">ご住所<span class="req">必須</span></label><input type="text" id="address" name="address" autocomplete="street-address"></div>
 <div class="row"><label class="lb" for="line">LINE の表示名<span class="req">必須</span></label><input type="text" id="line" name="line" placeholder="例：ちずこ"><p class="hint">公式LINE「しのみほ」でのやりとりと、お申込みをつなぐために使います。LINE アプリの「ホーム」でいちばん上に出ている名前です。</p><label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:14px;line-height:1.6"><input type="checkbox" id="noLine" name="noLine" style="width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--navy)"> まだ公式LINE「しのみほ」に登録していない（申込のあとに登録します）</label></div>
-<div class="row"><label class="lb" for="start">開始のご希望<span class="opt">任意</span></label><input type="text" id="start" name="start" placeholder="例：11月から"></div>
 <div class="row"><label class="lb" for="note">いちばん困っていること<span class="opt">任意</span></label><textarea id="note" name="note"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
@@ -158,7 +157,7 @@ button.go:disabled{opacity:.5;cursor:default}
   var LABEL = {course:'コース', name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'};
   f.addEventListener('submit', function(e){
     e.preventDefault(); msg.textContent = '';
-    var d = {}; ['name','kana','biz','email','phone','zip','address','line','start','note','website'].forEach(function(k){ d[k] = f[k].value.trim(); }); d.noLine = document.getElementById('noLine').checked;
+    var d = {}; ['name','kana','biz','email','phone','zip','address','line','note','website'].forEach(function(k){ d[k] = f[k].value.trim(); }); d.noLine = document.getElementById('noLine').checked;
     d.course = f.course.value; d.price_type = f.price_type.value; d.pay = f.pay.value; d.agree = document.getElementById('agree').checked;
     for (var k in LABEL) { if (!d[k]) { msg.textContent = '「' + LABEL[k] + '」を入力してください。'; return; } }
     if (!d.line && !d.noLine) { msg.textContent = '「LINE の表示名」を入れてください。まだ公式LINEに登録していない方は「まだ登録していない」にチェックを入れてください。'; return; }
