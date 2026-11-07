@@ -21,9 +21,9 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書.md')
+SRC = os.environ.get('YAKKAN_SRC') or os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
-TERMS_VERSION = '2026-10-24'  # 2026-10-24 モニター料金を廃止（2026-10-10 銀行振込・8日以内の全額返金を追加）
+TERMS_VERSION = '2026-11-07'  # 2026-11-07 コース名を変更。 2026-10-24 モニター料金を廃止（2026-10-10 銀行振込・8日以内の全額返金を追加）
 MONTHLY_TERMS_VERSION = '2026-10-10'
 MONTHLY_SLUG = 'm3-7hx2q'  # 他の人に見せない専用ページの名前（apply/ と terms/ の下）
 # 契約成立のときに Worker がメールに添付する PDF（3か月モニター ご利用約款）。名前に版を入れる。Worker の MONTHLY.pdf と合わせる
@@ -212,11 +212,11 @@ def build_apply(src):
 <form id="f" novalidate>
 <div class="row"><span class="lb">コース<span class="req">必須</span></span>
 <div class="choices">
-<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">減らす</span><span class="d"><br>3ヶ月・月1回90分（全3回）。減らすものを、一緒に決めます。決めたことは、判断基準の1枚にします。</span><span class="p js-price" data-r="99,000" data-m="49,500"><br>99,000円（税込）</span></span></label>
-<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">減らす＆整える</span><span class="d"><br>3ヶ月・月2回90分（全6回）。減らして、残した仕事を型（手順書・定型文・マニュアル）にします。型にするときに私が実際に使っているプロンプトも、そのままお渡しします。</span><span class="p js-price" data-r="198,000" data-m="99,000"><br>198,000円（税込）</span></span></label>
-<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">止まらない</span><span class="d"><br>6ヶ月・月2回90分（全12回）。減らして、整えて、人とAIに渡します。あなたの事業用に「めんどくさがり屋さんのCS」（申込から入金・顧客管理・面談のあとまで回る仕組み）を一緒に作ります。仕事を AI に任せるときに私が実際に使っているプロンプトも、そのままお渡しします。SoloCast と私のAIエージェントも使えます。</span><span class="p js-price" data-r="396,000" data-m="198,000"><br>396,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">事業戦略</span><span class="d"><br>3ヶ月・月1回90分（全3回）。叶えたい未来から逆算して、やめることとやることを決めます。決めたことは、事業戦略の1枚にします。</span><span class="p js-price" data-r="99,000" data-m="49,500"><br>99,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">事業戦略＋仕組み化（おすすめ）</span><span class="d"><br>3ヶ月・月2回90分（全6回）。事業戦略を決めて、残した仕事を型（手順書・定型文・マニュアル）にします。AIプロンプト「芯の20本」も、そのままお渡しします。</span><span class="p js-price" data-r="198,000" data-m="99,000"><br>198,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">事業戦略＋仕組み化＋AIに渡す</span><span class="d"><br>6ヶ月・月2回90分（全12回）。事業戦略を決めて、型にして、人とAIに渡します。あなたの事業用に「めんどくさがり屋さんのCS」（申込から入金・顧客管理・面談のあとまで回る仕組み）を一緒に作ります。AIプロンプト「全部」（更新1年）も、そのままお渡しします。SoloCast と私のAIエージェントも使えます。</span><span class="p js-price" data-r="396,000" data-m="198,000"><br>396,000円（税込）</span></span></label>
 </div>
-<p class="hint">どのコースにも、LINEでのご質問（回数の制限なし）、毎回の議事録（宿題・次回つき）、e-learning（指示文と動画のプロンプトライブラリー。コースに合わせたページ）、受講生用グループチャットが付きます。AI に仕事を渡すところは「止まらない」の内容です。</p>
+<p class="hint">どのコースにも、LINEでのご質問（回数の制限なし）、毎回の議事録（宿題・次回つき）、e-learning（AIプロンプトと動画のプロンプトライブラリー。コースに合わせたページ）、受講生用グループチャットが付きます。AI に仕事を渡すところは「事業戦略＋仕組み化＋AIに渡す」の内容です。</p>
 </div>
 
 <input type="hidden" name="price_type" value="regular">

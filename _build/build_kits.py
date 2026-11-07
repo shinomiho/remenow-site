@@ -3,7 +3,9 @@
    python3 _build/build_kits.py → kit/<key>/index.html（販売ページ）・terms/（規約と特商法）・thanks/（買ったあと）
    買う口は shinomiho-line の /kit/<key>/（line-worker/src/kit.js）。値段はそちらの vars KIT_<KEY>_AMOUNT。空なら「準備中」と出る。
    どのキットも、こちらのサーバーでは何も作らない（お客さまの AI とブラウザで作る）。出力の HTML は直接直さず、ここを直して作り直す。"""
-import os, html
+import os, html, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import art_prompt as ART
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://shinomiho-line.remeops.workers.dev/kit'
@@ -142,7 +144,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
 .badge small{display:block;font-size:11.5px;font-weight:700;line-height:1.3;color:var(--ink-soft)}
 .badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
-.hero h1{font-weight:900;font-size:52px;line-height:1.3;margin-top:22px}@media (max-width:600px){.hero h1{font-size:40px}}
+.hero h1{font-weight:900;font-size:52px;line-height:1.3;margin-top:22px}@media (max-width:600px){.hero h1{font-size:40px}.hero h1 .h1s{font-size:.78em}}.nw{display:inline-block}
 .hero .sub{font-size:18px;line-height:1.85;margin-top:18px;font-weight:700}@media (max-width:600px){.hero .sub{font-size:16px}}
 .what{margin-top:26px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:5px 5px 0 var(--ink)}
 .what li{position:relative;padding:7px 0 7px 30px;font-size:16px;line-height:1.6;border-bottom:2px dashed var(--line)}.what li:last-child{border-bottom:0}
@@ -175,6 +177,8 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .pcard .n{font-weight:900;font-size:20px;line-height:1.35}.pcard .l{font-size:14px;margin-top:4px;color:var(--ink-soft)}
 .pcard ul{margin:12px 0 0;padding:0 0 0 1.1em;font-size:14px;line-height:1.75}.pcard .yen{font-weight:900;font-size:30px;margin:14px 0 10px;margin-top:auto;padding-top:14px}.pcard .yen small{font-size:13px;font-weight:700;margin-left:4px}.pcard .btn{text-align:center}
 .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:24px}
+.pic{margin-top:24px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#fff}
+.media svg{margin-bottom:8px}.sart{max-width:200px;margin-top:8px}
 .media div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px}.media b{display:block;font-weight:900}.media span{font-size:13.5px;color:var(--ink-soft)}
 .box{margin-top:22px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 20px}
 .box li{position:relative;padding:5px 0 5px 22px;font-size:15.5px;line-height:1.7}.box li::before{content:"・";position:absolute;left:4px}
@@ -198,20 +202,18 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 </style>'''
 
 KITS['prompt'] = dict(
+  sample_html='<div class="cta"><a class="btn" href="https://koza.remenow.tokyo/sample" target="_blank" rel="noopener">中身を少し見てみる →</a><p class="btn-note">1本は全文、ほかは書き出しをお試しいただけます。登録はいりません。</p></div>',
   name='そのまま使えるAIプロンプト',
   kind='AIプロンプト集',
-  title='そのまま使えるAIプロンプト｜私が作ってきたものを、あなたの AI で',
-  desc='セミナー資料、配信、診断ツール、申込から入金までの仕組み。事業のために作ってきたものを、ご自身の AI に貼れば同じ種類のものが作れる AIプロンプトにしました。芯の20本と全部の2つから選べます。',
+  title='そのまま使えるAIプロンプト｜作業は AI に。お客さまとの時間は、あなたに。',
+  desc='セミナー資料、配信、診断ツール、申込から入金までの仕組み。作業は AI に渡して、お客さまとの時間を増やす、貼って使える AIプロンプトです。芯の20本と全部の2つから選べます。',
   terms_version='2026-11-07',
   theme={'cream': '#EEF2FB', 'cream-2': '#DEE6F7', 'yellow': '#A9BEEE', 'coral': '#3457C8', 'line': '#D3DCF0', 'mint': '#3457C8', 'ng': '#C0392B'},
-  h1='私が作ってきた<br>ものを、<br><span class="mk">あなたの AI で。</span>',
-  sub='セミナー資料、配信、診断ツール、申込から入金までの仕組み。<br>ご自身の AI に貼れば、同じ種類のものが作れる AIプロンプトです。',
+  h1='作業は AI に。<br><span class="mk h1s">お客さまとの時間は、<br>あなたに。</span>',
+  sub='手順書、定型文、判断基準、告知文。<br>貼って、聞かれたことに答えるだけで、<span class="nw">AI に渡せる形になります。</span><br>空いた時間は、<span class="nw">個別面談の準備とふり返りに。</span>',
   cta_note='お支払いのあと、すぐ使えます',
-  visual='''<div class="pmock" role="img" aria-label="AIプロンプトの画面の例。コピー、Claude で開く、ChatGPT で開くのボタンが並んでいる">
-    <p class="pm-t">1つの業務を手順書にする</p>
-    <p class="pm-b">あなたの仕事の進め方を聞きながら、<br>ほかの人が同じようにできる手順書にします。<br>1問ずつ聞くので、答えてください。</p>
-    <div class="pm-btns"><span>コピー</span><span>Claude で開く</span><span>ChatGPT で開く</span></div>
-  </div>''',
+  visual='<div class="pic" style="background:#DEE6F7">' + ART.hero() + '</div>',
+  pains_art=ART.nayami(),
   what=['<b>貼るだけ</b>：ボタンを押せば、いつもの AI で始められる',
         '<b>聞かれて答える</b>：AI が1つずつ確かめながら進む',
         '<b>あなたの事業の形に</b>：答えた内容で、自分のものができる'],
@@ -224,9 +226,12 @@ KITS['prompt'] = dict(
          ('AI に貼る', 'ボタンを押すと、Claude や ChatGPT が開きます。ファイルを作る本は、Claude Code や Codex で使います。'),
          ('聞かれたことに答える', 'AI が確かめながら進めます。できたものを読んで直せば、ご自身の事業の形になります。')],
   media_tag='作れるもの',
-  media_h='決めるところから、<br>任せるところまで。',
-  media=[('決める', '仕事の線引き、判断基準シート'), ('型にする', '手順書、定型文集、1枚の提案書'), ('広める', '告知文、SNS の投稿、音声番組'),
-         ('売る', '診断ツール、サービスの LP、申込から入金まで'), ('任せる', '毎週30分の型、AI分身、AI社員の会社'), ('最初に', '土台のプロンプトを1本')],
+  media_h='まずチャットで。<br>慣れたら、その先まで。',
+  media=[('決める', '仕事の線引き、判断基準シート'), ('型にする', '手順書、定型文集、1枚の提案書'), ('広める', '告知文、投稿の文章、媒体ごとの書き分け'),
+         ('回す', '毎週30分の型、メモから1ページまとめ'), ('売る［Code］', '診断ツール、サービスの LP、セミナー資料。Claude Code などを使う方に'), ('つなぐ［接続］', 'LINE 配信、SNS 自動投稿、申込から入金まで。外部サービスとの連携が要ります')],
+  media_art=[ART.s_kijun(), ART.s_tejun(), ART.s_post(), ART.s_ai(), ART.s_shindan(), ART.s_line()],
+  media_note='画像はできあがりの例です。印のないものはチャットの AI だけで動きます。［Code］は Claude Code など、ファイルを作れる AI が必要です。［接続］はさらに外部サービスとの連携が必要です。全95本のうち、チャットだけで動くのは32本です。',
+  steps_art=[ART.step_pick(), ART.step_paste(), ART.step_answer(), ART.step_done()],
   extra_h='いつもの AI で動きます。',
   extra='AIプロンプトは Claude Code／Codex、またはチャットの AI で動きます。本ごとに、どの AI で使うかの印が付いています。こちらのサーバーは通らないので、あなたの事業の内容は、あなたの AI の中だけで扱えます。',
   need=['AI のアカウント（Claude・ChatGPT など。利用料はお客さまのご契約です）', '［Code］の印の本は、ファイルを作れる AI（Claude Code・Codex など）', 'パソコンのブラウザ'],
@@ -234,10 +239,10 @@ KITS['prompt'] = dict(
   ng=['作るのも直すのも、誰かに代わりにやってほしい', '個別に質問しながら進めたい', 'AI を使ったことがまだ一度もない'],
   buy_note='クレジットカードでお支払いいただけます（税込）。',
   plans=[dict(name='芯の20本', price='33,000', lead='まず、自分の決め方を紙に出したい方に',
-              items=['引き受ける仕事の線引き、判断基準シート', '手順書、定型文集、1枚の提案書', 'セミナー資料、告知文', 'SNS 毎朝の自動投稿', '7問の診断ツール、サービスの LP', '毎週30分の型、AI分身'],
+              items=['引き受ける仕事の線引き、判断基準シート', '手順書、定型文集、1枚の提案書', '告知文', 'セミナー資料［Code］', 'SNS 毎朝の自動投稿［接続］', '7問の診断ツール、サービスの LP［Code］', '毎週30分の型、AI分身［Code］'],
               url='https://buy.stripe.com/aFabJ06Sh6laekcezA0gw04', btn='芯の20本を申し込む'),
          dict(name='全部（95本）＋更新1年', price='66,000', lead='配信・商品・事務まで、仕組みにしたい方に', main=True,
-              items=['芯の20本のすべて', '自分の声の動画、音声番組', '公式LINE のキーワード返信と配信', '申込から入金までの自動化、月次の数字', 'AI社員の会社', 'この先1年、足した分もそのまま届く'],
+              items=['芯の20本のすべて', '自分の声の動画、音声番組［Code］', '公式LINE のキーワード返信と配信［接続］', '申込から入金までの自動化、月次の数字［接続］', 'AI社員の会社［接続］', 'この先1年、足した分もそのまま届く'],
               url='https://buy.stripe.com/fZufZg4K938Yb802QS0gw05', btn='全部を申し込む')],
   plans_after='本数は2026年11月時点です。お買い上げから3か月以内にコンサルティング「人生100年時代の、事業の続け方」へお申し込みの方は、この金額を差し引きます。',
   faq=[('ChatGPT でも使えますか？', 'チャットで使う本は使えます。ファイルを作る本は、Claude Code や Codex など、ファイルを作れる AI で使います。本ごとに印が付いています。'),
@@ -301,8 +306,11 @@ def foot(k):
 
 def lp(k, c):
     li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
-    steps = ''.join(f'<div class="step"><b>{e(t)}</b><p>{e(d)}</p></div>' for t, d in c['steps'])
-    media = ''.join(f'<div><b>{e(n)}</b><span>{e(d)}</span></div>' for n, d in c['media'])
+    sarts = c.get('steps_art') or [''] * len(c['steps'])
+    steps = ''.join(f'<div class="step"><b>{e(t)}</b><p>{e(d)}</p><div class="sart">{a}</div></div>' if a else f'<div class="step"><b>{e(t)}</b><p>{e(d)}</p></div>' for a, (t, d) in zip(sarts, c['steps']))
+    arts = c.get('media_art') or [''] * len(c['media'])
+    media = ''.join(f'<div>{a}<b>{e(n)}</b><span>{e(d)}</span></div>' for a, (n, d) in zip(arts, c['media']))
+    media_note = f'<p class="note">{e(c["media_note"])}</p>' if c.get('media_note') else ''
     faq = ''.join(f'<dt>{e(q)}</dt><dd>{e(a)}</dd>' for q, a in c['faq'])
     buy_html = f'''<section class="white" id="buy"><div class="wrap">
   <span class="tag">お申込み</span>
@@ -388,6 +396,7 @@ def lp(k, c):
 <section class="white"><div class="wrap">
   <span class="tag">あるある</span>
   <h2 class="h2">{c.get('pains_h', '告知のたびに、<br>こうなっていませんか。')}</h2>
+  {('<div class="pic" style="background:#DEE6F7">' + c['pains_art'] + '</div>') if c.get('pains_art') else ''}
   <ul class="todo">{li(c['pains'])}</ul>
   <p class="big">{c['big']}</p>
 </div></section>
@@ -402,6 +411,7 @@ def lp(k, c):
   <span class="tag">{c.get('media_tag', '作れるもの')}</span>
   <h2 class="h2">{c.get('media_h', '媒体ごとの、<br>正しいサイズで。')}</h2>
   <div class="media">{media}</div>
+  {media_note}
   <h3 class="h2" style="font-size:22px;margin-top:34px">{e(c['extra_h'])}</h3>
   <p class="lead">{e(c['extra'])}</p>
 </div></section>
@@ -414,6 +424,7 @@ def lp(k, c):
     <div class="ok"><p class="h">向いています</p><ul>{li([e(x) for x in c['ok']])}</ul></div>
     <div class="ng"><p class="h">向いていません</p><ul>{li([e(x) for x in c['ng']])}</ul></div>
   </div>
+  {c.get('sample_html','')}
 </div></section>
 
 {buy_html}
