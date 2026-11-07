@@ -189,6 +189,7 @@ pages['service.html'] = (
       <figure><img class="frame" src="assets/mock_dashboard.svg" alt="ダッシュボードのイメージ"><figcaption><strong>経営・人事</strong>　5指標・推移・部署別。集計値のみ。回答者5名未満の区分は表示しません。</figcaption></figure>
     </div>
     <p class="src">画面イメージ。数値は表示例です。</p>
+    <p style="margin-top:16px"><a href="/reme/sample/" class="btn btn-secondary">サンプルレポートを見る</a></p>
   </div>
 </section>
 <section id="factors">
