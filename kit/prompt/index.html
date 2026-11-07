@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ9HFMXHJV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQ9HFMXHJV');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>そのまま使えるAIプロンプト｜私が作ってきたものを、あなたの AI で</title>
+<meta name="description" content="セミナー資料、配信、診断ツール、申込から入金までの仕組み。事業のために作ってきたものを、ご自身の AI に貼れば同じ種類のものが作れる AIプロンプトにしました。芯の20本と全部の2つから選べます。">
+<link rel="canonical" href="https://remenow.tokyo/kit/prompt/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://remenow.tokyo/kit/prompt/">
+<meta property="og:title" content="そのまま使えるAIプロンプト｜私が作ってきたものを、あなたの AI で"><meta property="og:description" content="セミナー資料、配信、診断ツール、申込から入金までの仕組み。事業のために作ってきたものを、ご自身の AI に貼れば同じ種類のものが作れる AIプロンプトにしました。芯の20本と全部の2つから選べます。">
+<meta property="og:image" content="https://remenow.tokyo/ogp.jpg"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8E7;--cream-2:#FFF1CC;--yellow:#FFC93C;--coral:#FF7A59;--ink:#1F2A44;--ink-soft:#4A5470;--white:#FFFFFF;--line:#F0DFAF;--mint:#2E9D74;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:17px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding-inline:20px}
+section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .1em}
+.tag{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:900;font-size:13px;letter-spacing:.08em;padding:4px 14px;border-radius:999px;transform:rotate(-2deg)}
+.h2{font-weight:900;font-size:32px;line-height:1.45;margin-top:14px;text-wrap:balance}@media (max-width:600px){.h2{font-size:26px}}
+.lead{font-size:17px;line-height:2;color:var(--ink-soft);margin-top:18px}
+.hero{padding-block:40px 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.badge small{display:block;font-size:11.5px;font-weight:700;line-height:1.3;color:var(--ink-soft)}
+.badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
+.hero h1{font-weight:900;font-size:52px;line-height:1.3;margin-top:22px}@media (max-width:600px){.hero h1{font-size:40px}}
+.hero .sub{font-size:18px;line-height:1.85;margin-top:18px;font-weight:700}@media (max-width:600px){.hero .sub{font-size:16px}}
+.what{margin-top:26px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:5px 5px 0 var(--ink)}
+.what li{position:relative;padding:7px 0 7px 30px;font-size:16px;line-height:1.6;border-bottom:2px dashed var(--line)}.what li:last-child{border-bottom:0}
+.what li::before{content:"✓";position:absolute;left:2px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.flow{margin:26px 0 0}.flow .cap{font-weight:900;font-size:15px;margin-bottom:8px}
+.flow .sheet,.flow .phone{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink)}
+.flow table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}.flow th,.flow td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap}.flow th{background:var(--cream-2);font-weight:900}.flow td:last-child{width:100%;white-space:normal}
+.flow .arrow{text-align:center;color:var(--coral);font-size:22px;line-height:1;padding:12px 0 8px}
+.talk{border-radius:14px;overflow:hidden;border:2px solid var(--ink)}.talk-h{background:var(--ink);color:#fff;font-weight:900;font-size:13.5px;padding:7px 12px}
+.talk-b{background:#9BB5D6;padding:10px 12px 14px}.talk-b .day{width:max-content;margin:0 auto 10px;background:rgba(0,0,0,.28);color:#fff;font-size:12px;line-height:1.4;padding:2px 12px;border-radius:999px}
+.talk-b .msg{display:flex;align-items:flex-end;gap:7px}.talk-b .msg i{flex:none;align-self:flex-start;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--ink)}.talk-b .msg p{background:#fff;border-radius:14px;padding:9px 12px;font-size:14.5px;line-height:1.65;color:#222}.talk-b time{flex:none;font-size:11px;line-height:1.4;color:#fff}
+.flow figcaption{margin-top:12px;text-align:center;font-size:12.5px;color:var(--ink-soft)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;margin:0 auto;padding:18px 20px;background:var(--coral);color:#fff;font:inherit;font-weight:900;font-size:18px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.btn:disabled{background:#B9B2A3;cursor:default}
+.btn-note{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:12px}.cta{margin-top:30px}
+.white{background:var(--white);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.todo{margin-top:26px;background:var(--cream-2);border:2.5px solid var(--ink);border-radius:20px;padding:16px 22px;transform:rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
+.todo li{position:relative;padding:9px 0 9px 32px;font-weight:700;font-size:16.5px;border-bottom:1.5px dashed var(--line)}.todo li:last-child{border-bottom:0}
+.todo li::before{content:"";position:absolute;left:2px;top:50%;margin-top:-10px;width:20px;height:20px;border:2.5px solid var(--ink);border-radius:6px;background:#fff}
+.big{font-weight:900;font-size:28px;line-height:1.55;margin-top:34px;text-align:center}@media (max-width:600px){.big{font-size:23px}}
+.steps{display:grid;gap:16px;margin-top:28px;counter-reset:s}
+.step{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 18px 16px 70px;position:relative;box-shadow:4px 4px 0 var(--ink)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-weight:900;font-size:17.5px;line-height:1.5}.step p{font-size:15px;color:var(--ink-soft);line-height:1.8;margin-top:4px}
+.pmock{background:#14213D;color:#fff;border-radius:16px;padding:16px 18px;margin:18px 0 6px;box-shadow:0 10px 26px rgba(20,33,61,.18)}
+.pmock .pm-t{font-weight:900;font-size:15px;color:#fff}.pmock .pm-b{font-size:14px;line-height:1.8;color:#D6DEF0;margin-top:8px}
+.pm-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.pm-btns span{background:var(--coral);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:5px 11px}.pm-btns span:first-child{background:#fff;color:#14213D}
+.pcards{display:grid;gap:14px;margin-top:22px}@media (min-width:640px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-width:0}.pcard.main{box-shadow:4px 4px 0 var(--coral);border-color:var(--coral)}
+.pcard .n{font-weight:900;font-size:20px;line-height:1.35}.pcard .l{font-size:14px;margin-top:4px;color:var(--ink-soft)}
+.pcard ul{margin:12px 0 0;padding:0 0 0 1.1em;font-size:14px;line-height:1.75}.pcard .yen{font-weight:900;font-size:30px;margin:14px 0 10px;margin-top:auto;padding-top:14px}.pcard .yen small{font-size:13px;font-weight:700;margin-left:4px}.pcard .btn{text-align:center}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:24px}
+.media div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px}.media b{display:block;font-weight:900}.media span{font-size:13.5px;color:var(--ink-soft)}
+.box{margin-top:22px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 20px}
+.box li{position:relative;padding:5px 0 5px 22px;font-size:15.5px;line-height:1.7}.box li::before{content:"・";position:absolute;left:4px}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}@media (max-width:600px){.fit{grid-template-columns:1fr}}
+.fit>div{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px}.fit .h{font-weight:900;margin-bottom:6px}.fit .ok .h{color:var(--mint)}.fit .ng .h{color:var(--ng,var(--coral))}
+.fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
+.buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
+.price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
+[hidden]{display:none !important}
+.payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
+.buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
+.agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
+.err{color:#C0392B;font-weight:700;font-size:14px;min-height:1.2em;margin-top:10px;text-align:center}
+.hp{position:absolute;left:-9999px}
+.faq dt{font-weight:900;margin-top:20px}.faq dd{margin:4px 0 0;color:var(--ink-soft);font-size:15.5px}
+footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:center}footer a{margin:0 8px}
+.doc h1{font-weight:900;font-size:28px;line-height:1.5;margin-top:10px}.doc h2{font-weight:900;font-size:19px;margin-top:30px}
+.doc ol{list-style:decimal;padding-left:1.4em}.doc li{margin:4px 0;font-size:15.5px}
+.doc table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;background:#fff}.doc th,.doc td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.doc th{width:32%;background:var(--cream-2)}
+</style><style>:root{--cream:#EEF2FB;--cream-2:#DEE6F7;--yellow:#A9BEEE;--coral:#3457C8;--line:#D3DCF0;--mint:#3457C8;--ng:#C0392B}</style>
+</head>
+<body>
+<section class="hero"><div class="wrap">
+  <span class="badge"><i>★</i><span><small>AIプロンプト集</small>そのまま使えるAIプロンプト</span></span>
+  <h1>私が作ってきた<br>ものを、<br><span class="mk">あなたの AI で。</span></h1>
+  <p class="sub">セミナー資料、配信、診断ツール、申込から入金までの仕組み。<br>ご自身の AI に貼れば、同じ種類のものが作れる AIプロンプトです。</p>
+  <div class="pmock" role="img" aria-label="AIプロンプトの画面の例。コピー、Claude で開く、ChatGPT で開くのボタンが並んでいる">
+    <p class="pm-t">1つの業務を手順書にする</p>
+    <p class="pm-b">あなたの仕事の進め方を聞きながら、<br>ほかの人が同じようにできる手順書にします。<br>1問ずつ聞くので、答えてください。</p>
+    <div class="pm-btns"><span>コピー</span><span>Claude で開く</span><span>ChatGPT で開く</span></div>
+  </div>
+  <ul class="what"><li><b>貼るだけ</b>：ボタンを押せば、いつもの AI で始められる</li><li><b>聞かれて答える</b>：AI が1つずつ確かめながら進む</li><li><b>あなたの事業の形に</b>：答えた内容で、自分のものができる</li></ul>
+  <div class="cta"><a class="btn" href="#buy">申し込む ↓</a><p class="btn-note">お支払いのあと、すぐ使えます</p></div>
+</div></section>
+
+<section class="white"><div class="wrap">
+  <span class="tag">あるある</span>
+  <h2 class="h2">AI を使っているのに、<br>こうなっていませんか。</h2>
+  <ul class="todo"><li>AI に何をどう頼めばいいか、毎回ゼロから考えている</li><li>ネットのプロンプトを試しても、自分の仕事に合わない</li><li>新しいツールが出るたびに、覚えることが増える</li><li>作りたいものはあるのに、人に頼むほどでもない</li></ul>
+  <p class="big">ツールを覚えるのではなく、<br><span class="mk">決め方を書いて、AI に渡す。</span></p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">使い方</span>
+  <h2 class="h2">ご自身の AI に、<br>貼るだけ。</h2>
+  <div class="steps"><div class="step"><b>専用ページを開く</b><p>お支払いのあと、AIプロンプトが並んだページの URL と合言葉をお渡しします。</p></div><div class="step"><b>作りたいものを選ぶ</b><p>「手順書」「告知文」「診断ツール」など、作りたいものの名前から選びます。</p></div><div class="step"><b>AI に貼る</b><p>ボタンを押すと、Claude や ChatGPT が開きます。ファイルを作る本は、Claude Code や Codex で使います。</p></div><div class="step"><b>聞かれたことに答える</b><p>AI が確かめながら進めます。できたものを読んで直せば、ご自身の事業の形になります。</p></div></div>
+</div></section>
+
+<section class="white"><div class="wrap">
+  <span class="tag">作れるもの</span>
+  <h2 class="h2">決めるところから、<br>任せるところまで。</h2>
+  <div class="media"><div><b>決める</b><span>仕事の線引き、判断基準シート</span></div><div><b>型にする</b><span>手順書、定型文集、1枚の提案書</span></div><div><b>広める</b><span>告知文、SNS の投稿、音声番組</span></div><div><b>売る</b><span>診断ツール、サービスの LP、申込から入金まで</span></div><div><b>任せる</b><span>毎週30分の型、AI分身、AI社員の会社</span></div><div><b>最初に</b><span>土台のプロンプトを1本</span></div></div>
+  <h3 class="h2" style="font-size:22px;margin-top:34px">いつもの AI で動きます。</h3>
+  <p class="lead">AIプロンプトは Claude Code／Codex、またはチャットの AI で動きます。本ごとに、どの AI で使うかの印が付いています。こちらのサーバーは通らないので、あなたの事業の内容は、あなたの AI の中だけで扱えます。</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">いちおう、確認</span>
+  <h2 class="h2">用意するもの</h2>
+  <ul class="box"><li>AI のアカウント（Claude・ChatGPT など。利用料はお客さまのご契約です）</li><li>［Code］の印の本は、ファイルを作れる AI（Claude Code・Codex など）</li><li>パソコンのブラウザ</li></ul>
+  <div class="fit">
+    <div class="ok"><p class="h">向いています</p><ul><li>自分の決め方や仕事を、AI で形にしたい</li><li>コンサルは受けず、自分のペースで進めたい</li><li>ツールの月額を、増やしたくない</li></ul></div>
+    <div class="ng"><p class="h">向いていません</p><ul><li>作るのも直すのも、誰かに代わりにやってほしい</li><li>個別に質問しながら進めたい</li><li>AI を使ったことがまだ一度もない</li></ul></div>
+  </div>
+</div></section>
+
+<section class="white" id="buy"><div class="wrap">
+  <span class="tag">お申込み</span>
+  <h2 class="h2">2つから選べます</h2>
+  <div class="pcards"><div class="pcard"><p class="n">芯の20本</p><p class="l">まず、自分の決め方を紙に出したい方に</p><ul><li>引き受ける仕事の線引き、判断基準シート</li><li>手順書、定型文集、1枚の提案書</li><li>セミナー資料、告知文</li><li>SNS 毎朝の自動投稿</li><li>7問の診断ツール、サービスの LP</li><li>毎週30分の型、AI分身</li></ul><p class="yen">33,000円<small>税込</small></p><a class="btn" href="https://buy.stripe.com/aFabJ06Sh6laekcezA0gw04" target="_blank" rel="noopener">芯の20本を申し込む →</a></div><div class="pcard main"><p class="n">全部（95本）＋更新1年</p><p class="l">配信・商品・事務まで、仕組みにしたい方に</p><ul><li>芯の20本のすべて</li><li>自分の声の動画、音声番組</li><li>公式LINE のキーワード返信と配信</li><li>申込から入金までの自動化、月次の数字</li><li>AI社員の会社</li><li>この先1年、足した分もそのまま届く</li></ul><p class="yen">66,000円<small>税込</small></p><a class="btn" href="https://buy.stripe.com/fZufZg4K938Yb802QS0gw05" target="_blank" rel="noopener">全部を申し込む →</a></div></div>
+  <p class="btn-note">クレジットカードでお支払いいただけます（税込）。お申込みをもって<a href="/kit/prompt/terms/" target="_blank" rel="noopener">ご利用規約（2026-11-07 版）</a>に同意いただいたものとします。デジタル商品のため、お渡し後の返金はできません。</p>
+  <p class="btn-note">本数は2026年11月時点です。お買い上げから3か月以内にコンサルティング「人生100年時代の、事業の続け方」へお申し込みの方は、この金額を差し引きます。</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">よくある質問</span>
+  <dl class="faq"><dt>ChatGPT でも使えますか？</dt><dd>チャットで使う本は使えます。ファイルを作る本は、Claude Code や Codex など、ファイルを作れる AI で使います。本ごとに印が付いています。</dd><dt>届いたら、どう使いますか？</dt><dd>専用ページで作りたいものを選び、ボタンを押して AI に貼ります。あとは AI に聞かれたことに答えてください。</dd><dt>使い方を質問できますか？</dt><dd>個別のサポートは付いていません。分からないところは「それ、やめてもいいかも？」を探す会（無料）で聞いてください。</dd><dt>コンサルとの違いは？</dt><dd>これは、ご自身で進める方のための商品です。一緒に決めて形にしたい方は、コンサルティングをご覧ください。コンサルの上位コースには、このAIプロンプトが込みになっています。</dd><dt>返金はできますか？</dt><dd>デジタル商品のため、ページの URL と合言葉をお渡ししたあとの返金はできません。</dd></dl>
+  <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
+</div></section>
+<script>(function(){try{var q=new URLSearchParams(location.search),r=(q.get('ref')||q.get('utm_source')||'').replace(/[^A-Za-z0-9_-]/g,'');if(r)document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){a.href+='?client_reference_id='+r;});}catch(e){}})();</script>
+<footer><div class="wrap">
+  <p>© <a href="https://remenow.tokyo/">株式会社リミー</a></p>
+  <p><a href="/kit/prompt/terms/">ご利用規約・特定商取引法に基づく表記</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">お問い合わせ</a><a href="/shien.html">個人事業のご支援</a></p>
+</div></footer>
+</body>
+</html>

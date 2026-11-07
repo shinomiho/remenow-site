@@ -167,6 +167,13 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .step{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 18px 16px 70px;position:relative;box-shadow:4px 4px 0 var(--ink)}
 .step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
 .step b{display:block;font-weight:900;font-size:17.5px;line-height:1.5}.step p{font-size:15px;color:var(--ink-soft);line-height:1.8;margin-top:4px}
+.pmock{background:#14213D;color:#fff;border-radius:16px;padding:16px 18px;margin:18px 0 6px;box-shadow:0 10px 26px rgba(20,33,61,.18)}
+.pmock .pm-t{font-weight:900;font-size:15px;color:#fff}.pmock .pm-b{font-size:14px;line-height:1.8;color:#D6DEF0;margin-top:8px}
+.pm-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.pm-btns span{background:var(--coral);color:#fff;font-size:12.5px;font-weight:700;border-radius:99px;padding:5px 11px}.pm-btns span:first-child{background:#fff;color:#14213D}
+.pcards{display:grid;gap:14px;margin-top:22px}@media (min-width:640px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-width:0}.pcard.main{box-shadow:4px 4px 0 var(--coral);border-color:var(--coral)}
+.pcard .n{font-weight:900;font-size:20px;line-height:1.35}.pcard .l{font-size:14px;margin-top:4px;color:var(--ink-soft)}
+.pcard ul{margin:12px 0 0;padding:0 0 0 1.1em;font-size:14px;line-height:1.75}.pcard .yen{font-weight:900;font-size:30px;margin:14px 0 10px;margin-top:auto;padding-top:14px}.pcard .yen small{font-size:13px;font-weight:700;margin-left:4px}.pcard .btn{text-align:center}
 .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:24px}
 .media div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px}.media b{display:block;font-weight:900}.media span{font-size:13.5px;color:var(--ink-soft)}
 .box{margin-top:22px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 20px}
@@ -189,6 +196,70 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 .doc ol{list-style:decimal;padding-left:1.4em}.doc li{margin:4px 0;font-size:15.5px}
 .doc table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;background:#fff}.doc th,.doc td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.doc th{width:32%;background:var(--cream-2)}
 </style>'''
+
+KITS['prompt'] = dict(
+  name='そのまま使えるAIプロンプト',
+  kind='AIプロンプト集',
+  title='そのまま使えるAIプロンプト｜私が作ってきたものを、あなたの AI で',
+  desc='セミナー資料、配信、診断ツール、申込から入金までの仕組み。事業のために作ってきたものを、ご自身の AI に貼れば同じ種類のものが作れる AIプロンプトにしました。芯の20本と全部の2つから選べます。',
+  terms_version='2026-11-07',
+  theme={'cream': '#EEF2FB', 'cream-2': '#DEE6F7', 'yellow': '#A9BEEE', 'coral': '#3457C8', 'line': '#D3DCF0', 'mint': '#3457C8', 'ng': '#C0392B'},
+  h1='私が作ってきた<br>ものを、<br><span class="mk">あなたの AI で。</span>',
+  sub='セミナー資料、配信、診断ツール、申込から入金までの仕組み。<br>ご自身の AI に貼れば、同じ種類のものが作れる AIプロンプトです。',
+  cta_note='お支払いのあと、すぐ使えます',
+  visual='''<div class="pmock" role="img" aria-label="AIプロンプトの画面の例。コピー、Claude で開く、ChatGPT で開くのボタンが並んでいる">
+    <p class="pm-t">1つの業務を手順書にする</p>
+    <p class="pm-b">あなたの仕事の進め方を聞きながら、<br>ほかの人が同じようにできる手順書にします。<br>1問ずつ聞くので、答えてください。</p>
+    <div class="pm-btns"><span>コピー</span><span>Claude で開く</span><span>ChatGPT で開く</span></div>
+  </div>''',
+  what=['<b>貼るだけ</b>：ボタンを押せば、いつもの AI で始められる',
+        '<b>聞かれて答える</b>：AI が1つずつ確かめながら進む',
+        '<b>あなたの事業の形に</b>：答えた内容で、自分のものができる'],
+  pains_h='AI を使っているのに、<br>こうなっていませんか。',
+  pains=['AI に何をどう頼めばいいか、毎回ゼロから考えている', 'ネットのプロンプトを試しても、自分の仕事に合わない', '新しいツールが出るたびに、覚えることが増える', '作りたいものはあるのに、人に頼むほどでもない'],
+  big='ツールを覚えるのではなく、<br><span class="mk">決め方を書いて、AI に渡す。</span>',
+  steps_h='ご自身の AI に、<br>貼るだけ。',
+  steps=[('専用ページを開く', 'お支払いのあと、AIプロンプトが並んだページの URL と合言葉をお渡しします。'),
+         ('作りたいものを選ぶ', '「手順書」「告知文」「診断ツール」など、作りたいものの名前から選びます。'),
+         ('AI に貼る', 'ボタンを押すと、Claude や ChatGPT が開きます。ファイルを作る本は、Claude Code や Codex で使います。'),
+         ('聞かれたことに答える', 'AI が確かめながら進めます。できたものを読んで直せば、ご自身の事業の形になります。')],
+  media_tag='作れるもの',
+  media_h='決めるところから、<br>任せるところまで。',
+  media=[('決める', '仕事の線引き、判断基準シート'), ('型にする', '手順書、定型文集、1枚の提案書'), ('広める', '告知文、SNS の投稿、音声番組'),
+         ('売る', '診断ツール、サービスの LP、申込から入金まで'), ('任せる', '毎週30分の型、AI分身、AI社員の会社'), ('最初に', '土台のプロンプトを1本')],
+  extra_h='いつもの AI で動きます。',
+  extra='AIプロンプトは Claude Code／Codex、またはチャットの AI で動きます。本ごとに、どの AI で使うかの印が付いています。こちらのサーバーは通らないので、あなたの事業の内容は、あなたの AI の中だけで扱えます。',
+  need=['AI のアカウント（Claude・ChatGPT など。利用料はお客さまのご契約です）', '［Code］の印の本は、ファイルを作れる AI（Claude Code・Codex など）', 'パソコンのブラウザ'],
+  ok=['自分の決め方や仕事を、AI で形にしたい', 'コンサルは受けず、自分のペースで進めたい', 'ツールの月額を、増やしたくない'],
+  ng=['作るのも直すのも、誰かに代わりにやってほしい', '個別に質問しながら進めたい', 'AI を使ったことがまだ一度もない'],
+  buy_note='クレジットカードでお支払いいただけます（税込）。',
+  plans=[dict(name='芯の20本', price='33,000', lead='まず、自分の決め方を紙に出したい方に',
+              items=['引き受ける仕事の線引き、判断基準シート', '手順書、定型文集、1枚の提案書', 'セミナー資料、告知文', 'SNS 毎朝の自動投稿', '7問の診断ツール、サービスの LP', '毎週30分の型、AI分身'],
+              url='https://buy.stripe.com/aFabJ06Sh6laekcezA0gw04', btn='芯の20本を申し込む'),
+         dict(name='全部（95本）＋更新1年', price='66,000', lead='配信・商品・事務まで、仕組みにしたい方に', main=True,
+              items=['芯の20本のすべて', '自分の声の動画、音声番組', '公式LINE のキーワード返信と配信', '申込から入金までの自動化、月次の数字', 'AI社員の会社', 'この先1年、足した分もそのまま届く'],
+              url='https://buy.stripe.com/fZufZg4K938Yb802QS0gw05', btn='全部を申し込む')],
+  plans_after='本数は2026年11月時点です。お買い上げから3か月以内にコンサルティング「人生100年時代の、事業の続け方」へお申し込みの方は、この金額を差し引きます。',
+  faq=[('ChatGPT でも使えますか？', 'チャットで使う本は使えます。ファイルを作る本は、Claude Code や Codex など、ファイルを作れる AI で使います。本ごとに印が付いています。'),
+       ('届いたら、どう使いますか？', '専用ページで作りたいものを選び、ボタンを押して AI に貼ります。あとは AI に聞かれたことに答えてください。'),
+       ('使い方を質問できますか？', '個別のサポートは付いていません。分からないところは「それ、やめてもいいかも？」を探す会（無料）で聞いてください。'),
+       ('コンサルとの違いは？', 'これは、ご自身で進める方のための商品です。一緒に決めて形にしたい方は、コンサルティングをご覧ください。コンサルの上位コースには、このAIプロンプトが込みになっています。'),
+       ('返金はできますか？', 'デジタル商品のため、ページの URL と合言葉をお渡ししたあとの返金はできません。')],
+  t_content=['本キットは、お客さまご自身の AI に貼って使う指示書（AIプロンプト）を、ウェブページでご覧いただく商品です。「芯の20本」と「全部」の2つがあります。',
+             'お渡しは、お支払いの完了後に、専用ページの URL と合言葉をご案内する方法で行います。',
+             '本キットは「作り方」をお渡しするものであり、当社が資料・仕組みなどを作ること、設定や公開を行うことは含みません。',
+             '「全部」は、ご購入から1年の間に足したAIプロンプトも、同じページでご覧いただけます。'],
+  t_need=['AI（Claude・ChatGPT・Claude Code・Codex など）のアカウントは、お客さまご自身でご用意・ご契約ください。その利用料はお客さまのご負担です。',
+          'AIプロンプトで作ったものに使う外部サービスのアカウントと操作は、お客さまご自身で行ってください。'],
+  t_free='ご自身の事業のために作ったものは、自由にお使いいただけます。',
+  t_liab='本キットをもとに作ったものの内容と、その利用の結果（成果、外部サービスの仕様変更、第三者との権利の問題などを含む）について、当社は責任を負いません。AI の出力は、お客さまご自身で確認してください。',
+  t_extra_cost='インターネット接続の通信料。AI（Claude・ChatGPT など）の利用料（お客さまのご契約）',
+  t_env='最新のWebブラウザ（Chrome・Safari・Firefox・Edge）と、AI のチャットまたは Claude Code・Codex',
+  t_pay='クレジットカード（Stripe）', t_time='ご購入時に決済されます',
+  t_deliver='決済の完了後、ただちに専用ページの URL と合言葉をご案内します',
+  t_refund='デジタル商品のため、URL と合言葉をお渡ししたあとの返品・返金はできません（当社の都合でお渡しできない場合は全額返金）',
+  no_thanks=True,
+)
 
 def theme(k):
     t = KITS[k].get('theme')
@@ -233,47 +304,7 @@ def lp(k, c):
     steps = ''.join(f'<div class="step"><b>{e(t)}</b><p>{e(d)}</p></div>' for t, d in c['steps'])
     media = ''.join(f'<div><b>{e(n)}</b><span>{e(d)}</span></div>' for n, d in c['media'])
     faq = ''.join(f'<dt>{e(q)}</dt><dd>{e(a)}</dd>' for q, a in c['faq'])
-    body = f'''<section class="hero"><div class="wrap">
-  <span class="badge"><i>★</i><span><small>{e(c['kind'])}</small>{e(c['name'])}</span></span>
-  <h1>{c['h1']}</h1>
-  <p class="sub">{c['sub']}</p>
-  {c.get('visual', '')}
-  <ul class="what">{li(c['what'])}</ul>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↓</a><p class="btn-note">買い切り・何回でも使えます</p></div>
-</div></section>
-
-<section class="white"><div class="wrap">
-  <span class="tag">あるある</span>
-  <h2 class="h2">{c.get('pains_h', '告知のたびに、<br>こうなっていませんか。')}</h2>
-  <ul class="todo">{li(c['pains'])}</ul>
-  <p class="big">{c['big']}</p>
-</div></section>
-
-<section><div class="wrap">
-  <span class="tag">使い方</span>
-  <h2 class="h2">{c.get('steps_h', 'あなたの AI に、<br>貼るだけ。')}</h2>
-  <div class="steps">{steps}</div>
-</div></section>
-
-<section class="white"><div class="wrap">
-  <span class="tag">{c.get('media_tag', '作れるもの')}</span>
-  <h2 class="h2">{c.get('media_h', '媒体ごとの、<br>正しいサイズで。')}</h2>
-  <div class="media">{media}</div>
-  <h3 class="h2" style="font-size:22px;margin-top:34px">{e(c['extra_h'])}</h3>
-  <p class="lead">{e(c['extra'])}</p>
-</div></section>
-
-<section><div class="wrap">
-  <span class="tag">いちおう、確認</span>
-  <h2 class="h2">用意するもの</h2>
-  <ul class="box">{li([e(x) for x in c['need']])}</ul>
-  <div class="fit">
-    <div class="ok"><p class="h">向いています</p><ul>{li([e(x) for x in c['ok']])}</ul></div>
-    <div class="ng"><p class="h">向いていません</p><ul>{li([e(x) for x in c['ng']])}</ul></div>
-  </div>
-</div></section>
-
-<section class="white" id="buy"><div class="wrap">
+    buy_html = f'''<section class="white" id="buy"><div class="wrap">
   <span class="tag">お申込み</span>
   <h2 class="h2">{e(c['name'])}</h2>
   <form class="buy" id="buyForm" novalidate>
@@ -293,12 +324,10 @@ def lp(k, c):
   </form>
 </div></section>
 
-<section><div class="wrap">
-  <span class="tag">よくある質問</span>
-  <dl class="faq">{faq}</dl>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="{LINE_URL}" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
-</div></section>
-<script>
+'''
+    script_html = ''
+    if not c.get('plans'):
+        script_html = f'''<script>
 (function(){{
   var API = "{API}/{k}";
   var btn = document.getElementById('buyBtn'), err = document.getElementById('err');
@@ -335,6 +364,66 @@ def lp(k, c):
 }})();
 </script>
 '''
+    if c.get('plans'):
+        cards = ''.join(f'''<div class="pcard{' main' if x.get('main') else ''}"><p class="n">{e(x['name'])}</p><p class="l">{e(x['lead'])}</p><ul>{li([e(i) for i in x['items']])}</ul><p class="yen">{x['price']}円<small>税込</small></p><a class="btn" href="{x['url']}" target="_blank" rel="noopener">{e(x['btn'])} →</a></div>''' for x in c['plans'])
+        buy_html = f'''<section class="white" id="buy"><div class="wrap">
+  <span class="tag">お申込み</span>
+  <h2 class="h2">2つから選べます</h2>
+  <div class="pcards">{cards}</div>
+  <p class="btn-note">{e(c['buy_note'])}お申込みをもって<a href="/kit/{k}/terms/" target="_blank" rel="noopener">ご利用規約（{c['terms_version']} 版）</a>に同意いただいたものとします。デジタル商品のため、お渡し後の返金はできません。</p>
+  <p class="btn-note">{e(c['plans_after'])}</p>
+</div></section>'''
+        # 紹介元（?ref= か ?utm_source=）を Stripe の決済に印として渡す
+        script_html = '''<script>(function(){try{var q=new URLSearchParams(location.search),r=(q.get('ref')||q.get('utm_source')||'').replace(/[^A-Za-z0-9_-]/g,'');if(r)document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){a.href+='?client_reference_id='+r;});}catch(e){}})();</script>
+'''
+    body = f'''<section class="hero"><div class="wrap">
+  <span class="badge"><i>★</i><span><small>{e(c['kind'])}</small>{e(c['name'])}</span></span>
+  <h1>{c['h1']}</h1>
+  <p class="sub">{c['sub']}</p>
+  {c.get('visual', '')}
+  <ul class="what">{li(c['what'])}</ul>
+  <div class="cta"><a class="btn" href="#buy">申し込む ↓</a><p class="btn-note">{c.get('cta_note', '買い切り・何回でも使えます')}</p></div>
+</div></section>
+
+<section class="white"><div class="wrap">
+  <span class="tag">あるある</span>
+  <h2 class="h2">{c.get('pains_h', '告知のたびに、<br>こうなっていませんか。')}</h2>
+  <ul class="todo">{li(c['pains'])}</ul>
+  <p class="big">{c['big']}</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">使い方</span>
+  <h2 class="h2">{c.get('steps_h', 'あなたの AI に、<br>貼るだけ。')}</h2>
+  <div class="steps">{steps}</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+  <span class="tag">{c.get('media_tag', '作れるもの')}</span>
+  <h2 class="h2">{c.get('media_h', '媒体ごとの、<br>正しいサイズで。')}</h2>
+  <div class="media">{media}</div>
+  <h3 class="h2" style="font-size:22px;margin-top:34px">{e(c['extra_h'])}</h3>
+  <p class="lead">{e(c['extra'])}</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="tag">いちおう、確認</span>
+  <h2 class="h2">用意するもの</h2>
+  <ul class="box">{li([e(x) for x in c['need']])}</ul>
+  <div class="fit">
+    <div class="ok"><p class="h">向いています</p><ul>{li([e(x) for x in c['ok']])}</ul></div>
+    <div class="ng"><p class="h">向いていません</p><ul>{li([e(x) for x in c['ng']])}</ul></div>
+  </div>
+</div></section>
+
+{buy_html}
+
+<section><div class="wrap">
+  <span class="tag">よくある質問</span>
+  <dl class="faq">{faq}</dl>
+  <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="{LINE_URL}" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
+</div></section>
+{script_html}'''
     return head(k, c['title'], c['desc'], '') + body + foot(k)
 
 def terms(k, c):
@@ -342,9 +431,9 @@ def terms(k, c):
     rows = [('販売事業者', '株式会社リミー'), ('代表者', '代表取締役 四戸美穂'), ('所在地', '〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206'),
             ('連絡先', 'miho.shinohe@remenow.com／<a href="/contact.html">お問い合わせフォーム</a>（通常2〜3営業日以内にご返答します）'),
             ('商品名', e(c['name'])), ('販売価格', '購入ページに表示（税込）'), ('商品代金以外の必要料金', e(c['t_extra_cost'])),
-            ('支払方法', 'クレジットカード（Stripe）／銀行振込（振込手数料はお客さまのご負担）'), ('支払時期', 'クレジットカードはご購入時に決済されます。銀行振込はお申込みから7日以内にお支払いください（期限を過ぎてご入金がない場合、お申込みを取り消すことがあります）'),
-            ('引渡時期', 'クレジットカードは決済の完了後、ただちに専用リンクをメールでお送りします（通常数分以内。遅くとも翌日まで）。銀行振込は入金の確認後にお送りします（通常1〜2営業日ほど）'),
-            ('返品・返金', 'デジタル商品のため、専用リンクをお送りしたあとの返品・返金はできません（当社の都合でお渡しできない場合は全額返金）'),
+            ('支払方法', c.get('t_pay', 'クレジットカード（Stripe）／銀行振込（振込手数料はお客さまのご負担）')), ('支払時期', c.get('t_time', 'クレジットカードはご購入時に決済されます。銀行振込はお申込みから7日以内にお支払いください（期限を過ぎてご入金がない場合、お申込みを取り消すことがあります）')),
+            ('引渡時期', c.get('t_deliver', 'クレジットカードは決済の完了後、ただちに専用リンクをメールでお送りします（通常数分以内。遅くとも翌日まで）。銀行振込は入金の確認後にお送りします（通常1〜2営業日ほど）')),
+            ('返品・返金', c.get('t_refund', 'デジタル商品のため、専用リンクをお送りしたあとの返品・返金はできません（当社の都合でお渡しできない場合は全額返金）')),
             ('動作環境', e(c['t_env']))]
     table = '<table>' + ''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in rows) + '</table>'
     n = c['name']
@@ -394,8 +483,11 @@ def thanks(k, c):
     return head(k, f'お買い上げありがとうございます｜{c["name"]}', 'お買い上げありがとうございます。', 'thanks/', index=False) + body + foot(k)
 
 if __name__ == '__main__':
+    import sys
     for k, c in KITS.items():
-        for sub, fn in (('', lp), ('terms', terms), ('thanks', thanks)):
+        if len(sys.argv) > 1 and k not in sys.argv[1:]:
+            continue  # 例：python3 _build/build_kits.py prompt
+        for sub, fn in (('', lp), ('terms', terms)) + (() if c.get('no_thanks') else (('thanks', thanks),)):
             d = os.path.join(ROOT, 'kit', k, sub)
             os.makedirs(d, exist_ok=True)
             out = os.path.join(d, 'index.html')
