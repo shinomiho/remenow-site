@@ -9,6 +9,7 @@
 
   post/partner/<PARTNER_SLUG>/            … 覚書の全文＋同意して登録（パートナーにだけ渡す。どこからもリンクしない）
   post/partner/<PARTNER_SLUG>/oboegaki/   … 覚書だけ（PDF の元）
+  post/partner/<PARTNER_SLUG>/doui/       … 登録済みの人が新しい版に同意し直す（?t=本人用の合言葉。メールで渡す）
   post/terms/                             … お客さま向け ご利用規約（＋PDF）
   post/apply/                             … お客さまの申込（?ref=紹介コード）。2026-11-03 から LP の「申し込む」からリンクする
   post/apply/thanks/                      … 決済のあと
@@ -439,6 +440,53 @@ def build_manual():
 </body></html>"""
 
 
+def build_reagree(src):
+    """登録済みのパートナーが、新しい版の覚書に同意し直すページ（2026-11-07）。?t=本人用の合言葉 で開く。受け口は Worker の /post/partner/reagree"""
+    memo = md_to_html(section(src, '第1部'))
+    body = f'''<header class="top"><div class="wrap"><p class="eyebrow">PARTNER ／ {PARTNER_VERSION} 版</p>
+<h1>覚書の更新の<br>ご確認</h1>
+<p class="lead">販売パートナーの覚書を新しくしました。内容をご確認のうえ、同意をお願いします。</p></div></header>
+<main><div class="wrap">
+<div id="formbox">
+<h2>変わったところ</h2>
+<ul>
+<li>料金：お客さまは、月額プラン（初期 19,800円＋月 4,980円）と買い切りプラン（50,000円）から選びます（いずれも税込）</li>
+<li>報酬：お客さまの最初のお支払いに対して、1人につき1回（月額プラン＝50％で<b>12,390円</b>・買い切りプラン＝25％で<b>12,500円</b>）</li>
+<li>新しい版への乗り換え・買い直しは、報酬の対象外です</li>
+<li>自動投稿に使う外部サービスは Buffer になりました（インスタと Threads）</li>
+</ul>
+<h2 id="memo">覚書の全文</h2>
+<div class="card">{memo}</div>
+<p class="hint">PDF：<a href="../oboegaki_{PARTNER_VERSION}.pdf" target="_blank" rel="noopener">覚書（{PARTNER_VERSION} 版）</a></p>
+<form id="f" novalidate>
+<div class="row"><label class="agree"><input type="checkbox" id="agree"><span>上の「リミーPost 販売パートナー（モニター）に関する覚書」（{PARTNER_VERSION} 版）を読み、同意します。</span></label></div>
+<button class="go" type="submit" id="go">同意する</button>
+<p class="msg" id="msg" role="alert"></p>
+</form>
+</div>
+<div id="done" class="card" hidden>
+<h2 style="margin-top:0">ありがとうございます</h2>
+<p>覚書（{PARTNER_VERSION} 版）への同意を受け付けました。控えのご案内をメールでお送りします。</p>
+</div>
+</div></main>'''
+    script = '''<script>
+(function(){''' + COMMON_JS + '''
+  var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var t = new URLSearchParams(location.search).get('t') || '';
+  if (!t) { msg.textContent = 'このページは、メールのボタンから開いてください。'; go.disabled = true; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); msg.textContent = '';
+    if (!document.getElementById('agree').checked) { msg.textContent = '同意のチェックを入れてください。'; return; }
+    go.disabled = true; go.textContent = '送信しています…';
+    post('/post/partner/reagree', {t: t, agree: true}).then(function(){
+      document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
+    }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '同意する'; });
+  });
+})();
+</script>'''
+    return page('覚書の更新のご確認｜リミーPost', 'リミーPost 販売パートナー覚書の更新', body, script, depth=4, footer=False)
+
+
 def build_memo_only(src):
     memo = md_to_html(section(src, '第1部'))
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">MEMORANDUM ／ {PARTNER_VERSION} 版</p>
@@ -579,6 +627,7 @@ def main():
     pages = {
         f'post/partner/{PARTNER_SLUG}': build_partner(src),
         f'post/partner/{PARTNER_SLUG}/oboegaki': build_memo_only(src),
+        f'post/partner/{PARTNER_SLUG}/doui': build_reagree(src),
         f'post/partner/{PARTNER_SLUG}/kansou': build_feedback(),
         f'post/partner/{PARTNER_SLUG}/manual': build_manual(),
         'post/kansou': build_feedback(CUSTOMER_SURVEY, '止まらない投稿<br>使い心地のアンケート', '選ぶだけ・3分ほどです。答えられるところだけで大丈夫です。いただいた声で、マニュアルと仕組みを直していきます。', '/post/feedback', 2),
