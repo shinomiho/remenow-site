@@ -96,6 +96,17 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 .urlbox code{font-size:15px;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:6px;user-select:all;word-break:break-all;min-width:0}
 @media (max-width:860px){.howto{padding:16px}}
 
+/* 1本ずつ独立の告知と、各本の「困りごと → できるようになる」 */
+.solo{margin:0 0 20px;border-left:5px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;padding:14px 18px}
+.solo-h{margin:0 0 4px;font-weight:700;font-size:17px;color:var(--accent)}
+.solo p{margin:0}
+.kd{display:grid;gap:6px;margin:4px 0 14px}
+.kd-row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:baseline;background:var(--blank-bg);border-radius:8px;padding:8px 12px;font-size:14.5px;line-height:1.6}
+.kd-row.ok{background:var(--accent-soft)}
+.kd-h{font-size:12.5px;font-weight:700;color:var(--blank)}
+.kd-row.ok .kd-h{color:var(--accent)}
+@media (max-width:860px){.kd-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
 .fig{margin:22px 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .fig figcaption{font-weight:700;margin:0 0 14px;line-height:1.6}
 .fig-k{display:inline-block;background:var(--accent);color:var(--card);font-size:12px;padding:1px 8px;border-radius:4px;margin-right:8px;vertical-align:2px}
@@ -148,6 +159,9 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 .pk-h.sub{margin-top:10px;color:var(--sub)}
 .pk{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.5}
 .pk:hover{border-color:var(--accent);background:var(--accent-soft)}
+.pk-w{display:flex;flex-direction:column;gap:2px}
+.pk-k{font-weight:700}
+.pk-d{font-size:13px;color:var(--accent)}
 .pk-c{flex:none;font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--card);background:var(--accent);border-radius:4px;padding:1px 8px}
 .pk-note{margin:14px 0 0;font-size:13.5px;color:var(--sub);line-height:1.7}
 @media (max-width:860px){
@@ -168,7 +182,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="shell">
 <nav class="side" id="side" aria-label="目次">
   <a class="side-top" href="#top">はじめに</a>
-  <a class="side-top" href="#pick">やりたいことから選ぶ</a>
+  <a class="side-top" href="#pick">困りごとから選ぶ</a>
   <p class="nav-h">共通 ── 最初に貼る</p><a href="#c01"><span class="nc">C01</span>土台の指示文（毎回、最初に貼る）</a><a href="#c16"><span class="nc">C16</span>毎回貼らずに済ませる：カスタム指示に入れる短い版</a><p class="nav-h">第1部 まず、自分の職場で（商工会議所の職員の方へ）</p><a href="#t01"><span class="nc">T01</span>自分の仕事を棚卸しして、Copilot に任せるものを選ぶ</a><a href="#t02"><span class="nc">T02</span>会員企業の相談・訪問の記録を、決まった形の1枚にする</a><a href="#t03"><span class="nc">T03</span>セミナー・イベントの企画書（上に出す1枚）</a><a href="#t04"><span class="nc">T04</span>セミナーの案内メール一式（告知・申込のお礼・前日・終わったあと）</a><a href="#t05"><span class="nc">T05</span>セミナーのアンケートを集計して、報告の1枚にする</a><a href="#t06"><span class="nc">T06</span>制度・補助金を、会員企業にやさしい言葉で案内する</a><a href="#t07"><span class="nc">T07</span>上司への報告（週・月の活動報告、出来事の報告）</a><p class="nav-h">共通 ── どちらの部でも使う</p><a href="#c02"><span class="nc">C02</span>会議メモから1ページのまとめ</a><a href="#c03"><span class="nc">C03</span>1つの業務を手順書にする</a><a href="#c04"><span class="nc">C04</span>お客さまへの返事を定型文集にする</a><a href="#c15"><span class="nc">C15</span>Copilot の答えを確かめる（数字・事実・言い過ぎ）</a><p class="nav-h">第2部 会員企業の方へ（セミナー・窓口で使う）</p><a href="#c05"><span class="nc">C05</span>届いたメールへの返信案</a><a href="#c06"><span class="nc">C06</span>社内で通す1枚（稟議・提案）</a><a href="#c07"><span class="nc">C07</span>判断基準シート（金額・日程・断り方を1枚に）</a><a href="#c08"><span class="nc">C08</span>引き受ける仕事の線引き</a><a href="#c09"><span class="nc">C09</span>毎週30分の振り返り</a><a href="#c10"><span class="nc">C10</span>告知文を媒体ごとに</a><a href="#c11"><span class="nc">C11</span>相手が社内で通しやすい見積りの出し方</a><a href="#c12"><span class="nc">C12</span>商品を細かく聞かれたときの答え方カード</a><a href="#c13"><span class="nc">C13</span>Excel の表を壊さずに集計・確認する</a><a href="#c14"><span class="nc">C14</span>社内説明のスライドを、骨子から作る</a>
   <a class="side-top" href="#howto-h">Copilot の開き方</a>
 </nav>
@@ -180,10 +194,11 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
   <div class="steps">
     <div><b>1</b><span>新しいチャットを開く</span></div>
     <div><b>2</b><span>C01 を貼る</span></div>
-    <div><b>3</b><span>目的に合う本を1本貼る（<a href="#pick">選び方</a>）</span></div>
+    <div><b>3</b><span>困りごとに合う本を1本だけ貼る（<a href="#pick">選び方</a>）</span></div>
     <div><b>4</b><span>出す前に C15</span></div>
   </div>
 </header>
+<div class="solo"><p class="solo-h">本は全部、1本ずつ独立しています</p><p>T01 から順にやるものではありません。<strong>今の困りごとに当てはまる1本だけ</strong>を使います。どれを使うかは <a href="#pick">図5 困りごとから選ぶ</a> で探せます。各本の一番上にも「こんな困りごとに／できるようになる」を書いています。</p></div>
 <section class="howto" aria-labelledby="howto-h">
   <h2 id="howto-h">Copilot の開き方</h2>
   <p class="howto-lede">このページはどのブラウザでも読めます。<strong>Copilot は、会社のアカウントで入っているブラウザで開いてください</strong>（会社のパソコンでは Microsoft Edge のことが多いです）。個人のブラウザや自宅の Chrome で開くと、会社の Copilot になりません。</p>
@@ -214,8 +229,9 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <ul><li>よく使う本は、Copilot のプロンプトを保存する機能に入れておくと、次から選ぶだけで使えます</li><li>C01 の土台は、Copilot の「エージェント」を作れる会社なら、エージェントの指示に入れておくと毎回貼らなくて済みます（作ってよいかは、社内の担当の方に先に確かめてください）</li></ul>
 <h3>守ってほしいこと</h3>
 <ul><li>パスワード・口座番号・マイナンバー・お客さまの連絡先を、指示文にも Copilot にも入れない</li><li>メールの送信・投稿・予定の登録は、必ず人が押す</li><li>自分の会社の実績・数字・体験談を Copilot に作らせない。空欄で渡して、人が書く</li></ul></section>
-<figure class="fig fig-map" aria-label="図4 この指示文集の道順"><figcaption><span class="fig-k">図4</span>この指示文集の道順 ── まず自分の職場で、次に会員企業へ</figcaption><div class="map"><a class="mp base" href="#c01"><span class="mp-k">はじめに</span><b>C01 土台</b><span>毎回、最初に貼る</span><span>（C16 で設定に入れれば貼らずに済む）</span></a><div class="mp-arrow" aria-hidden="true">→</div><a class="mp p1" href="#t01"><span class="mp-k">第1部　自分の職場で</span><b>T01〜T07</b><span>棚卸し・相談の記録・セミナーの企画と案内・アンケート・制度の案内・報告</span><span class="mp-x">目的に合う1本を選んで使う（図5）</span></a><div class="mp-arrow" aria-hidden="true">→<small>手ごたえを<br>確かめてから</small></div><a class="mp p2" href="#c05"><span class="mp-k">第2部　会員企業の方へ</span><b>C05〜C14</b><span>メール返信・社内で通す1枚・判断基準・見積り・告知・Excel・スライド など</span><span class="mp-x">こちらも1本ずつ独立</span></a><a class="mp both" href="#c02"><span class="mp-k">どちらの部でも</span><b>C02 会議のまとめ／C03 手順書／C04 返事の定型文／C15 確かめる</b></a></div></figure><figure class="fig" id="pick" aria-label="図5 やりたいことから選ぶ"><figcaption><span class="fig-k">図5</span>やりたいことから選ぶ ── 本は1本ずつ独立しています。今の仕事に合う1本だけを使います</figcaption><p class="pk-lede">順番に全部やる必要はありません。毎回「C01（または設定に入れた C16）→ 選んだ1本」の2つだけです。押すとその本へ飛びます。</p><div class="pick"><div class="pk-g"><p class="pk-h">第1部　自分の職場で</p><a class="pk" href="#t01"><span class="pk-w">何から Copilot に任せるか決めたい（最初の1回だけ）</span><span class="pk-c">T01</span></a><a class="pk" href="#t02"><span class="pk-w">相談・訪問のメモを記録の1枚にしたい</span><span class="pk-c">T02</span></a><a class="pk" href="#t03"><span class="pk-w">セミナーの企画書を上に出したい</span><span class="pk-c">T03</span></a><a class="pk" href="#t04"><span class="pk-w">セミナーの案内メール4通を作りたい</span><span class="pk-c">T04</span></a><a class="pk" href="#t05"><span class="pk-w">アンケートを集計して報告にしたい</span><span class="pk-c">T05</span></a><a class="pk" href="#t06"><span class="pk-w">制度・補助金をやさしい案内文にしたい</span><span class="pk-c">T06</span></a><a class="pk" href="#t07"><span class="pk-w">週・月の報告を上司に出したい</span><span class="pk-c">T07</span></a><p class="pk-h sub">どちらの部でも</p><a class="pk" href="#c02"><span class="pk-w">会議のメモを1ページにまとめたい</span><span class="pk-c">C02</span></a><a class="pk" href="#c03"><span class="pk-w">1つの業務を手順書にしたい</span><span class="pk-c">C03</span></a><a class="pk" href="#c04"><span class="pk-w">毎回書いている返事を定型文にしたい</span><span class="pk-c">C04</span></a></div><div class="pk-g"><p class="pk-h">第2部　会員企業の方へ</p><a class="pk" href="#c05"><span class="pk-w">届いたメールに返信したい</span><span class="pk-c">C05</span></a><a class="pk" href="#c06"><span class="pk-w">稟議・提案を社内で通したい</span><span class="pk-c">C06</span></a><a class="pk" href="#c07"><span class="pk-w">金額・日程・断り方の基準を決めたい</span><span class="pk-c">C07</span></a><a class="pk" href="#c08"><span class="pk-w">受ける仕事・断る仕事の線を引きたい</span><span class="pk-c">C08</span></a><a class="pk" href="#c09"><span class="pk-w">毎週30分で振り返りたい</span><span class="pk-c">C09</span></a><a class="pk" href="#c10"><span class="pk-w">告知文を媒体ごとに作りたい</span><span class="pk-c">C10</span></a><a class="pk" href="#c11"><span class="pk-w">通しやすい見積りを出したい</span><span class="pk-c">C11</span></a><a class="pk" href="#c12"><span class="pk-w">商品を細かく聞かれたときの答えを用意したい</span><span class="pk-c">C12</span></a><a class="pk" href="#c13"><span class="pk-w">Excel の表を壊さずに集計したい</span><span class="pk-c">C13</span></a><a class="pk" href="#c14"><span class="pk-w">社内説明のスライドを作りたい</span><span class="pk-c">C14</span></a></div></div><p class="pk-note">セミナーの仕事なら T03（企画）→ T04（案内）→ T05（アンケート）の順に出番が来ますが、本どうしはつながっていません。案内メールだけ欲しいときは T04 だけで動きます。<br>どの本でも、<strong>外に出す前は <a href="#c15">C15 答えを確かめる</a></strong> を通します。</p></figure><h2 class="part">共通 ── 最初に貼る</h2><section class="prompt" id="c01">
+<figure class="fig fig-map" aria-label="図4 この指示文集の道順"><figcaption><span class="fig-k">図4</span>この指示文集の道順 ── まず自分の職場で、次に会員企業へ</figcaption><div class="map"><a class="mp base" href="#c01"><span class="mp-k">はじめに</span><b>C01 土台</b><span>毎回、最初に貼る</span><span>（C16 で設定に入れれば貼らずに済む）</span></a><div class="mp-arrow" aria-hidden="true">→</div><a class="mp p1" href="#t01"><span class="mp-k">第1部　自分の職場で</span><b>T01〜T07</b><span>棚卸し・相談の記録・セミナーの企画と案内・アンケート・制度の案内・報告</span><span class="mp-x">困りごとに合う1本だけ使う（図5）</span></a><div class="mp-arrow" aria-hidden="true">→<small>手ごたえを<br>確かめてから</small></div><a class="mp p2" href="#c05"><span class="mp-k">第2部　会員企業の方へ</span><b>C05〜C14</b><span>メール返信・社内で通す1枚・判断基準・見積り・告知・Excel・スライド など</span><span class="mp-x">こちらも1本ずつ独立</span></a><a class="mp both" href="#c02"><span class="mp-k">どちらの部でも</span><b>C02 会議のまとめ／C03 手順書／C04 返事の定型文／C15 確かめる</b></a></div></figure><figure class="fig" id="pick" aria-label="図5 困りごとから選ぶ"><figcaption><span class="fig-k">図5</span>困りごとから選ぶ ── 当てはまる困りごとの1本だけを使います</figcaption><p class="pk-lede">上の行が「今の困りごと」、→ の行が「その本でできるようになること」です。<strong>1から順にやるものではありません。</strong>毎回「C01（または設定に入れた C16）→ 選んだ1本」の2つだけです。押すとその本へ飛びます。</p><div class="pick"><div class="pk-g"><p class="pk-h">第1部　自分の職場で</p><a class="pk" href="#t01"><span class="pk-w"><span class="pk-k">Copilot が使えるのに、自分の仕事のどこに使えばいいか分からない</span><span class="pk-d">→ 1週間の仕事が一覧になり、任せられる仕事と、使う本と、最初に試す1つが決まる</span></span><span class="pk-c">T01</span></a><a class="pk" href="#t02"><span class="pk-w"><span class="pk-k">相談や訪問の記録が人によってばらばらで、担当が変わると引き継げない</span><span class="pk-d">→ 走り書きのメモから、だれが読んでも分かる決まった形の記録が1枚できる</span></span><span class="pk-c">T02</span></a><a class="pk" href="#t03"><span class="pk-w"><span class="pk-k">セミナーの企画書を書くのに時間がかかる。何が決まっていないかが見えない</span><span class="pk-d">→ 上に出す A4 1枚の企画書ができ、決めていない所が【空欄】で一目で分かる</span></span><span class="pk-c">T03</span></a><a class="pk" href="#t04"><span class="pk-w"><span class="pk-k">セミナーのたびに案内メールを4通書いている。日時や URL の書き漏れが起きる</span><span class="pk-d">→ 告知・申込のお礼・前日・終わったあとの4通と、送る前のチェック表が一度にそろう</span></span><span class="pk-c">T04</span></a><a class="pk" href="#t05"><span class="pk-w"><span class="pk-k">アンケートの集計と報告書づくりに手間がかかる。自由記述をまとめきれない</span><span class="pk-d">→ 集計の表と、そのままの言葉を添えた自由記述の分類と、報告の1枚ができる</span></span><span class="pk-c">T05</span></a><a class="pk" href="#t06"><span class="pk-w"><span class="pk-k">公募要領が難しく、会員企業にやさしく伝えるのが大変。まちがった案内が怖い</span><span class="pk-d">→ 原文にあることだけで書いた案内文と、原文との照らし合わせの表ができる</span></span><span class="pk-c">T06</span></a><a class="pk" href="#t07"><span class="pk-w"><span class="pk-k">報告を書くのに時間がかかる。上司に「で、結論は？」と聞かれる</span><span class="pk-d">→ メモや予定表から、結論が先の、1分で読める報告ができる</span></span><span class="pk-c">T07</span></a><p class="pk-h sub">どちらの部でも</p><a class="pk" href="#c02"><span class="pk-w"><span class="pk-k">会議のメモが人によってばらばら。欠席した人や上司に、何が決まったか伝わらない</span><span class="pk-d">→ 走り書きや文字起こしから、毎回同じ形の1ページ（決まったこと・やること・未決）が作れる</span></span><span class="pk-c">C02</span></a><a class="pk" href="#c03"><span class="pk-w"><span class="pk-k">「あの人が休むと止まる仕事」がある。やり方がその人の頭の中にしかない</span><span class="pk-d">→ 口で説明するだけで、初めての人が読んでできる手順書が1枚できる</span></span><span class="pk-c">C03</span></a><a class="pk" href="#c04"><span class="pk-w"><span class="pk-k">同じような返事を、毎回ゼロから書いている。人によって言い方が違う</span><span class="pk-d">→ 自分たちの言葉のまま、場面ごとの定型文集ができ、新しい人にも渡せる</span></span><span class="pk-c">C04</span></a></div><div class="pk-g"><p class="pk-h">第2部　会員企業の方へ</p><a class="pk" href="#c05"><span class="pk-w"><span class="pk-k">メールの返信に時間がかかる。聞かれていないことまで書いたり、金額を先に約束してしまったりする</span><span class="pk-d">→ 聞かれたことだけに答える返信案と、自分で決めるべき所の一覧が出る</span></span><span class="pk-c">C05</span></a><a class="pk" href="#c06"><span class="pk-w"><span class="pk-k">提案や稟議が「何を決めてほしいのか」分からず、通らない・差し戻される</span><span class="pk-d">→ 決めてほしいことがはっきりした A4 1枚ができる</span></span><span class="pk-c">C06</span></a><a class="pk" href="#c07"><span class="pk-w"><span class="pk-k">金額・日程・断り方を、社長や特定の人しか決められない。その人に質問が集中する</span><span class="pk-d">→ 判断の決め方が1枚の表になり、ほかの人が答えても同じ答えになる</span></span><span class="pk-c">C07</span></a><a class="pk" href="#c08"><span class="pk-w"><span class="pk-k">来た依頼をつい全部受けてしまう。断る基準がない</span><span class="pk-d">→ 会社の線引き（やらないこと・受ける条件）ができ、依頼ごとに受ける／受けないを判断できる</span></span><span class="pk-c">C08</span></a><a class="pk" href="#c09"><span class="pk-w"><span class="pk-k">毎週忙しいのに、何が前に進んだか分からない。振り返る時間が取れない</span><span class="pk-d">→ 週30分で「今週の1つ」を決め、翌週にできたかを確かめる習慣が回る</span></span><span class="pk-c">C09</span></a><a class="pk" href="#c10"><span class="pk-w"><span class="pk-k">告知文を媒体ごとに書き直すのが大変。言いたいことがぼやける</span><span class="pk-d">→ 伝えたい一文を先に決め、媒体ごとの長さの告知文がそろう</span></span><span class="pk-c">C10</span></a><a class="pk" href="#c11"><span class="pk-w"><span class="pk-k">見積りが「大きな金額1つ」になり、相手が社内で通せず止まる</span><span class="pk-d">→ 値引きせずに、見せ方を変えた2〜3案と見積書の書き方ができる</span></span><span class="pk-c">C11</span></a><a class="pk" href="#c12"><span class="pk-w"><span class="pk-k">商品を細かく聞かれると、話しすぎたり、ごまかしたりしてしまう</span><span class="pk-d">→ 話すこと・話さないことを決めた、担当者の手元用の答え方カードができる</span></span><span class="pk-c">C12</span></a><a class="pk" href="#c13"><span class="pk-w"><span class="pk-k">Excel を Copilot に渡すと、数式や書式が壊れる・数字が合っているか分からない</span><span class="pk-d">→ 元の表を壊さずに集計でき、どう計算したかを人が確かめられる</span></span><span class="pk-c">C13</span></a><a class="pk" href="#c14"><span class="pk-w"><span class="pk-k">スライド作りに時間がかかる。枚数ばかり増えて、言いたいことが伝わらない</span><span class="pk-d">→ 先に「1枚1メッセージ」の骨子を決めてから、10枚前後のスライドと話す原稿ができる</span></span><span class="pk-c">C14</span></a></div></div><p class="pk-note">セミナーの仕事なら T03（企画）→ T04（案内）→ T05（アンケート）の順に出番が来ますが、本どうしはつながっていません。案内メールだけ欲しいときは T04 だけで動きます。<br>どの本でも、<strong>外に出す前は <a href="#c15">C15 答えを確かめる</a></strong> を通します。</p></figure><h2 class="part">共通 ── 最初に貼る</h2><section class="prompt" id="c01">
 <header class="ph"><span class="code">C01</span><h2>土台の指示文（毎回、最初に貼る）</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>Copilot が、材料にない数字や名前をそれらしく足したり、聞いてもいないのに整えたりする</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>その会話の中で「推測で埋めない・空欄を残す・外に出す前に止まる」動き方になる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>新しい会話を始めたら、最初にこれを貼る。そのあとで使いたい本を貼る。</dd></div><div class="meta-row"><dt>効く範囲</dt><dd>貼ったその会話の中だけです。新しいチャットを開くと忘れます。毎回貼らずに済ませたいときは、C16 の短い版を Copilot の設定（カスタム指示）に入れます。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>Copilot の作法がそろう。返事は「了解しました。最初の依頼をどうぞ。」の一行だけ。</dd></div><div class="meta-row"><dt>文字数</dt><dd>約1,000字（どの本も、貼る部分は1,200字以内。Copilot の文字数の上限に引っかかりにくい長さです。上限は会社の環境で違うので、最初の1回は貼れたかを確かめてください）。</dd></div><div class="meta-row"><dt>言葉の意味</dt><dd><span class="blank">【空欄】</span>＝Copilot が書かずに残した所で、あなたが決めて埋めます。（推測）＝材料にないのに Copilot が補った所で、必ず確かめます。</dd></div><div class="meta-row"><dt>ライセンスがあり、エージェントを作れる会社</dt><dd>この「ここから貼る」から下を、最初の1文（「この会話の間、…一行だけにしてください。」）を除いて、エージェントの指示に入れておくと毎回貼らなくて済みます。</dd></div></dl>
 
 <div class="paste">
@@ -252,6 +268,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>一行ではなく長い説明が返ってきた</td><td>問題ありません。そのまま次の本を貼ってください</td></tr><tr><td>途中から作法を守らなくなった</td><td>会話が長くなっています。「新しいチャット」を押し、C01 から貼り直します</td></tr><tr><td>勝手に Web を調べ始めた</td><td>「Web の情報は使わないで。貼った文だけで」と一言返します。Web の切り替えボタンがある画面なら、切っておきます</td></tr></tbody></table></div>
 </section><section class="prompt" id="c16">
 <header class="ph"><span class="code">C16</span><h2>毎回貼らずに済ませる：カスタム指示に入れる短い版</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>C01 を毎回貼るのが手間。新しいチャットを開くと決まりを忘れる</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>設定に一度入れるだけで、どの会話も最初から同じ決まりで動く</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>C01 は貼ったその会話の中でしか効きません。Copilot の設定にある「カスタム指示」にこの短い版を入れておくと、新しい会話を開くたびに最初から効きます。一度入れれば、毎回 C01 を貼らなくて済みます。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>どの会話でも「推測で埋めない・勝手に送らない・空欄を残す」で動く Copilot。</dd></div><div class="meta-row"><dt>ライセンス</dt><dd>有料のライセンスがなくても使えます（Microsoft の説明による）。ただし、会社の管理者がこの機能を止めていると、設定を変えられません。その場合は、これまでどおり毎回 C01 を貼ります。</dd></div></dl><figure class="fig" aria-label="図6 C01 と C16 の効く範囲"><figcaption><span class="fig-k">図6</span>C01 と C16 の効く範囲</figcaption><div class="scope"><div class="sc"><p class="sc-h">C01 を貼る</p><div class="sc-chat on"><span>きょうのチャット</span><b>C01 が効く</b></div><div class="sc-chat off"><span>新しいチャット</span><b>忘れている → また貼る</b></div><p class="sc-n">効くのは、貼ったその会話の中だけ</p></div><div class="sc"><p class="sc-h">C16 を設定に入れる</p><div class="sc-set">設定 → パーソナライズ → カスタム指示</div><div class="sc-down" aria-hidden="true">↓ どの会話にも最初から効く</div><div class="sc-row"><div class="sc-chat on"><span>チャット1</span><b>効く</b></div><div class="sc-chat on"><span>チャット2</span><b>効く</b></div><div class="sc-chat on"><span>チャット3</span><b>効く</b></div></div><p class="sc-n">一度入れれば、毎回貼らなくてよい。お客さまに出す文を作るときは C01 も貼ると確実</p></div></div></figure>
 <p><strong>入れ方</strong>（画面の名前と場所は、会社の設定と時期で変わります）：</p>
 <ol><li>会社のアカウントで Copilot Chat を開く（このページの「Copilot の開き方」）</li><li>画面の右上、または左下の自分の名前・「…」から「設定」を開く</li><li>「パーソナライズ」の中の「カスタム指示」をオンにする</li><li>下の「コピー」を押し、カスタム指示の欄に貼って保存する</li><li>「新しいチャット」を開き、「あなたが守る決まりを3つ教えて」と聞く。下の決まりが返ってくれば効いています</li></ol>
@@ -275,6 +292,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>「カスタム指示」が見つからない・オンにできない</td><td>会社で止められている可能性があります。社内の担当の方に確かめ、それまでは毎回 C01 を貼ります</td></tr><tr><td>入れたのに効いていないように見える</td><td>新しい会話を開き直して試します。それでも効かなければ、その会話の最初に C01 を貼ります</td></tr><tr><td>長すぎて保存できない</td><td>下から1行ずつ消して保存します。「材料は貼った文だけ」「数字を作らない」「送信しない」の3行は残します</td></tr></tbody></table></div>
 </section><h2 class="part">第1部 まず、自分の職場で（商工会議所の職員の方へ）</h2><section class="prompt" id="t01">
 <header class="ph"><span class="code">T01</span><h2>自分の仕事を棚卸しして、Copilot に任せるものを選ぶ</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>Copilot が使えるのに、自分の仕事のどこに使えばいいか分からない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>1週間の仕事が一覧になり、任せられる仕事と、使う本と、最初に試す1つが決まる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>最初の1回。自分の1週間の仕事を書き出し、「Copilot に下書きを任せられるもの」「人がやるもの」に分ける。どの本から使えばよいかも分かる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>仕事の一覧表（仕事｜頻度｜1回の時間｜任せられるか｜使う本）と、最初に試す1つ。</dd></div><div class="meta-row"><dt>かかる時間</dt><dd>答えながら15〜20分。</dd></div></dl>
 
 <div class="paste">
@@ -318,6 +336,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>4つまとめて聞いてきた</td><td>「1回に1つずつ聞いて」と返す</td></tr><tr><td>表の「使う本」が全部「なし」</td><td>仕事の名前を、もう少し具体的に答え直す（例：「書類作成」→「セミナーの報告書」）</td></tr></tbody></table></div>
 </section><section class="prompt" id="t02">
 <header class="ph"><span class="code">T02</span><h2>会員企業の相談・訪問の記録を、決まった形の1枚にする</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>相談や訪問の記録が人によってばらばらで、担当が変わると引き継げない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>走り書きのメモから、だれが読んでも分かる決まった形の記録が1枚できる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>会員企業を訪問したあと、経営相談を受けたあとに、走り書きや話したメモを、だれが読んでも分かる記録にする。担当が変わっても引き継げる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>相談・訪問の記録1枚（相手の状況／相談の中身／こちらが案内したこと／次にやること／確かめること）。</dd></div><div class="meta-row"><dt>注意</dt><dd>会社名・お名前は、最初から「A社」「Bさん」に置き換えて貼ります。実名や売上などの数字を貼ってよいかは、職場の決まり（分からなければ上司）に確かめてからにします。</dd></div></dl>
 
 <div class="paste">
@@ -361,6 +380,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>補助金の説明を勝手に足した</td><td>「制度の説明は消して、名前だけに」と返す</td></tr><tr><td>相手の気持ちを書いた（「不安を感じている」など）</td><td>「メモにない気持ちは消して」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="t03">
 <header class="ph"><span class="code">T03</span><h2>セミナー・イベントの企画書（上に出す1枚）</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Word</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>セミナーの企画書を書くのに時間がかかる。何が決まっていないかが見えない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>上に出す A4 1枚の企画書ができ、決めていない所が【空欄】で一目で分かる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>セミナーや交流会を企画して、上の人や部会に出す1枚を作る。決まっていない所は空欄のまま返ってくるので、何を決めればよいかが分かる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>A4 1枚の企画書（ねらい・対象・内容・日時と会場・講師・集客・費用・決めてほしいこと）。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>骨組みで止まるやり取りがあるので、Copilot Chat で作ってから Word に貼るのが確実です。</dd></div></dl>
 
 <div class="paste">
@@ -403,6 +423,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>参加見込み数や金額が入った</td><td>「入力にない数字は<span class="blank">【空欄】</span>に戻して」と返す</td></tr><tr><td>ねらいがふわっとしている</td><td>「終わったあと参加者が持ち帰るものを1つに決めて、ねらいを書き直して」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="t04">
 <header class="ph"><span class="code">T04</span><h2>セミナーの案内メール一式（告知・申込のお礼・前日・終わったあと）</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Outlook</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>セミナーのたびに案内メールを4通書いている。日時や URL の書き漏れが起きる</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>告知・申込のお礼・前日・終わったあとの4通と、送る前のチェック表が一度にそろう</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>1つのセミナーで、毎回書いている4通をまとめて作る。日時・URL・持ち物の書き漏れが減る。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>4通の文面（①告知 ②申込のお礼と当日の案内 ③前日のご案内 ④終わったあとのお礼とアンケートのお願い）と、送る前のチェック表。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>Copilot Chat で作り、できた文を Outlook に写すのが確実です。</dd></div><div class="meta-row"><dt>注意</dt><dd>送信は必ず自分で押します。参加者のメールアドレスは Copilot に貼らないでください。</dd></div></dl>
 
 <div class="paste">
@@ -441,6 +462,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>4通で日時の書き方がばらばら</td><td>「日時は①と同じ書き方にそろえて」と返す</td></tr><tr><td>当日の様子を作って書いた</td><td>「④の感想と様子は消して、<span class="blank">【空欄】</span>に」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="t05">
 <header class="ph"><span class="code">T05</span><h2>セミナーのアンケートを集計して、報告の1枚にする</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Excel</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>アンケートの集計と報告書づくりに手間がかかる。自由記述をまとめきれない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>集計の表と、そのままの言葉を添えた自由記述の分類と、報告の1枚ができる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>セミナーのアンケート（Microsoft Forms や紙を Excel にしたもの）を集計し、満足度・よかった点・要望・次の企画のヒントを1枚にまとめる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>集計の表、自由記述の分類（そのままの言葉を添えて）、報告の1枚。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>Excel で開いて Excel の Copilot に貼るか、ファイルを Copilot Chat に添付します。</dd></div><div class="meta-row"><dt>ライセンスがないとき</dt><dd>Excel の表をコピーして貼るか、ファイルを添付します。数は必ず Excel でも数えて確かめてください。</dd></div><div class="meta-row"><dt>注意</dt><dd>回答者の名前・会社名・メールアドレスの列は、消してから渡してください。自由記述の中に書かれた名前は、Copilot が「◯◯」に置き換えます。</dd></div></dl>
 
 <div class="paste">
@@ -479,6 +501,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>割合や人数が手で数えたものと違う</td><td>Excel で COUNTIF（条件に合う数を数える関数）で数え直し、違えば Copilot の数は使わない</td></tr><tr><td>自由記述がきれいな言葉に言い換えられた</td><td>「例は回答の言葉そのままに戻して」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="t06">
 <header class="ph"><span class="code">T06</span><h2>制度・補助金を、会員企業にやさしい言葉で案内する</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>公募要領が難しく、会員企業にやさしく伝えるのが大変。まちがった案内が怖い</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>原文にあることだけで書いた案内文と、原文との照らし合わせの表ができる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>国や都の制度・補助金の公募要領やお知らせを、会員企業向けの案内文（会報・メール・窓口での説明）にする。原文に書いてあることだけを使うので、まちがった案内を防げる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>やさしい案内文（だれが・何に・いくら・いつまで・どうやって）と、原文との照らし合わせの表、窓口で聞かれそうな質問。</dd></div><div class="meta-row"><dt>注意</dt><dd>原文は、必ず最新の公募要領・公式のページから取ります。Copilot に「調べて」と頼まず、原文を貼るか添付してください。</dd></div></dl>
 
 <div class="paste">
@@ -516,6 +539,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>原文にない金額や締切が入った</td><td>「照らし合わせの表で、原文にない行を挙げて消して」と返す</td></tr><tr><td>原文が長くて貼れない</td><td>PDF をそのまま添付する。添付できなければ、対象・金額・期間・申請方法の所だけ貼る</td></tr></tbody></table></div>
 </section><section class="prompt" id="t07">
 <header class="ph"><span class="code">T07</span><h2>上司への報告（週・月の活動報告、出来事の報告）</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Word</span><span class="tag">Outlook</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>報告を書くのに時間がかかる。上司に「で、結論は？」と聞かれる</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>メモや予定表から、結論が先の、1分で読める報告ができる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>1週間・1か月の活動や、起きたこと（トラブル・相談・決まったこと）を、上の人が1分で読める報告にする。メモや予定表の書き写しから作れる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>結論が先の報告（結論／やったこと／数字／困っていること／決めてほしいこと）。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>Copilot Chat で作り、Word や Outlook に写すのが確実です。</dd></div><div class="meta-row"><dt>注意</dt><dd>会員企業の名前・個人名は「A社」「Bさん」に置き換えて貼ります。苦情や事故の報告は特に気をつけます。</dd></div></dl>
 
 <div class="paste">
@@ -554,6 +578,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>長い</td><td>「400字以内に。やったことを3つに削って」と返す</td></tr><tr><td>結論がない・ぼんやりしている</td><td>「上の人に一番伝えたいことを1つ選んで、結論を書き直して」と返す</td></tr></tbody></table></div>
 </section><h2 class="part">共通 ── どちらの部でも使う</h2><section class="prompt" id="c02">
 <header class="ph"><span class="code">C02</span><h2>会議メモから1ページのまとめ</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Teams</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>会議のメモが人によってばらばら。欠席した人や上司に、何が決まったか伝わらない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>走り書きや文字起こしから、毎回同じ形の1ページ（決まったこと・やること・未決）が作れる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>会議の走り書き・Teams の文字起こし・音声メモを、決まった形の1ページにする。毎回同じ形なので、上司や欠席者に渡しやすい。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>400〜600字のまとめ（結論・決まったこと・やること・未決・数字・確認したいこと）。</dd></div><div class="meta-row"><dt>ライセンスがないとき</dt><dd>文字起こしやメモを Copilot Chat に貼れば動きます。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>Teams の会議の Copilot に貼っても使えます。ただし、文字起こしにない内容は答えられません。</dd></div></dl>
 
 <div class="paste">
@@ -598,6 +623,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>担当や期限を勝手に入れた</td><td>「メモにない担当と期限は消して<span class="blank">【空欄】</span>に」と返す</td></tr><tr><td>型の見出しが消えた</td><td>「型の見出しを全部残して、もう一度」と返す</td></tr><tr><td>長すぎる</td><td>「600字以内に。数字・事実から削って」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="c03">
 <header class="ph"><span class="code">C03</span><h2>1つの業務を手順書にする</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Word</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>「あの人が休むと止まる仕事」がある。やり方がその人の頭の中にしかない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>口で説明するだけで、初めての人が読んでできる手順書が1枚できる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>「あの人が休むと止まる仕事」を、初めての人が読んでできる手順書にする。話し言葉で説明すれば、Copilot が形に整える。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>業務1つにつき1枚の手順書（表＋番号付きの手順＋止まる所＋困ったとき）。</dd></div><div class="meta-row"><dt>ライセンスがないとき</dt><dd>Copilot Chat で作り、できた文を Word に貼ります。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>質問のやり取りがあるので、Copilot Chat で作ってから Word に貼るのが確実です。Word の中の Copilot の下書き欄は1回きりの入力なので、この本には向きません。</dd></div></dl>
 
 <div class="paste">
@@ -639,6 +665,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>7つまとめて聞いてきた</td><td>「1回に1つずつ聞いて」と返す</td></tr><tr><td>1枚に収まらない</td><td>「2つの業務に分けて、1つ目だけ先に」と返す</td></tr><tr><td>それらしい手順を足した</td><td>「私が言っていない手順は消して」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="c04">
 <header class="ph"><span class="code">C04</span><h2>お客さまへの返事を定型文集にする</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Outlook</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>同じような返事を、毎回ゼロから書いている。人によって言い方が違う</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>自分たちの言葉のまま、場面ごとの定型文集ができ、新しい人にも渡せる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>毎回ゼロから書いている返事（問い合わせ・予約・見積の送付・お断り・前日のご案内・お礼）を、自分たちの言葉のまま定型文にする。新しく入った人にも渡せる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>場面ごとの定型文集。変わる所だけ【 】の空欄。</dd></div><div class="meta-row"><dt>ライセンスがないとき</dt><dd>実際に送ったメールを Copilot Chat に貼って作ります。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>Outlook の Copilot でも使えますが、メールを1通ずつ選ぶより、Copilot Chat にまとめて貼るほうが癖をつかみやすいです。</dd></div><div class="meta-row"><dt>注意</dt><dd>貼る前に、お客さまの名前・電話番号・メールアドレスを消すか「A様」に置き換えてください。</dd></div></dl>
 
 <div class="paste">
@@ -670,6 +697,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>きれいな文に書き直された</td><td>「貼った文の言い回しに戻して。直したのは【 】の所だけに」と返す</td></tr><tr><td>貼りきれない</td><td>1つの場面ずつ、別のメッセージで貼る</td></tr></tbody></table></div>
 </section><section class="prompt" id="c15">
 <header class="ph"><span class="code">C15</span><h2>Copilot の答えを確かめる（数字・事実・言い過ぎ）</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>Copilot が作った文をそのまま出してよいか不安。数字や言い過ぎに気づけない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>外に出す前に、どこが・なぜ・どう危ないかの一覧が出て、人が直せる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>Copilot が作った文（メール・提案・告知・見積り・まとめ）を、外に出す前に確かめる。<strong>できれば新しい会話で</strong>使う（作った会話の中で確かめると、自分の答えをかばうことがあるため）。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>確かめた結果の表（どこが・なぜ・どう直すか）。直した文は作らせず、人が直す。</dd></div></dl>
 
 <div class="paste">
@@ -703,6 +731,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <ul><li>材料と確かめる文の両方が長いときは、指示文だけ先に送り、「次に材料、その次に確かめる文を貼ります」と書いてから2回に分けて貼ります</li><li>「材料：なし」で点検すると、項目1は確かめられません。表にそう書かれます</li><li>計算は、ここで「問題なし」となっても、見積り・請求に使う数字は Excel か電卓でもう一度確かめます</li></ul>
 </section><h2 class="part">第2部 会員企業の方へ（セミナー・窓口で使う）</h2><section class="prompt" id="c05">
 <header class="ph"><span class="code">C05</span><h2>届いたメールへの返信案</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Outlook</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>メールの返信に時間がかかる。聞かれていないことまで書いたり、金額を先に約束してしまったりする</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>聞かれたことだけに答える返信案と、自分で決めるべき所の一覧が出る</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>届いたメールに、聞かれたことだけに答える返信案を作る。金額・日程・お受けできるかは空欄で返ってくるので、担当が決めて入れる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>返信案1通（件名・本文）と「決めてほしい所」の一覧。</dd></div><div class="meta-row"><dt>ライセンスがないとき</dt><dd>届いたメールの本文を Copilot Chat に貼ります。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>Outlook の Copilot の下書き欄は1回きりの入力で、文字数も少なめです。この本は Copilot Chat で使い、できた返信案を Outlook に写すのが確実です。</dd></div><div class="meta-row"><dt>注意</dt><dd>送信は必ず自分で押します。C04 の定型文集がある場合は、一緒に貼ると自社の言い回しになります。</dd></div></dl>
 
 <div class="paste">
@@ -744,6 +773,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>日程や金額を勝手に書いた</td><td>「私が書いていない日程と金額は<span class="blank">【空欄】</span>に戻して」と返す</td></tr><tr><td>丁寧すぎて長い</td><td>「相手のメールと同じ長さに。あいさつは1行に」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="c06">
 <header class="ph"><span class="code">C06</span><h2>社内で通す1枚（稟議・提案）</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Word</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>提案や稟議が「何を決めてほしいのか」分からず、通らない・差し戻される</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>決めてほしいことがはっきりした A4 1枚ができる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>上の人や会議で「やる・やらない」を決めてもらうための1枚。または、商談のあとにお客さまへ送る1枚の提案。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>A4 1枚の文書。金額・納期は空欄のまま返ってくるので、担当が入れる。</dd></div><div class="meta-row"><dt>ライセンスがないとき</dt><dd>Copilot Chat で作り、Word に貼ります。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>骨組みで止まるやり取りがあるので、Copilot Chat で作ってから Word に貼るのが確実です。</dd></div></dl>
 
 <div class="paste">
@@ -786,6 +816,7 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>2枚以上になった</td><td>「A4 1枚に。こちらがやることを3行に削って」と返す</td></tr><tr><td>それらしい数字が入った</td><td>C15 を貼って、数字の出どころを確かめる</td></tr></tbody></table></div>
 </section><section class="prompt" id="c07">
 <header class="ph"><span class="code">C07</span><h2>判断基準シート（金額・日程・断り方を1枚に）</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>金額・日程・断り方を、社長や特定の人しか決められない。その人に質問が集中する</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>判断の決め方が1枚の表になり、ほかの人が答えても同じ答えになる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>「社長（または担当の◯◯さん）でないと決められない」と思われている判断を、1枚に出す。この1枚があれば、ほかの人が答えても同じ答えになる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>表1枚（場面｜決め方｜実際に使う文｜例外）と、「もう任せられる所／まだ本人にしか決められない所」。</dd></div><div class="meta-row"><dt>かかる時間</dt><dd>答える人が話しながら20〜30分。</dd></div></dl>
 
 <div class="paste">
@@ -836,6 +867,7 @@ C 引き受け方
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>途中で質問が止まった・飛んだ</td><td>「次は◯問目から聞いて」と返す</td></tr><tr><td>私の言葉が丁寧語に直された</td><td>「実際に使う文は、私が言ったとおりに戻して」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="c08">
 <header class="ph"><span class="code">C08</span><h2>引き受ける仕事の線引き</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>来た依頼をつい全部受けてしまう。断る基準がない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>会社の線引き（やらないこと・受ける条件）ができ、依頼ごとに受ける／受けないを判断できる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>新しい依頼・相談が来たとき、受けるか断るかを、会社で決めた線引きで判断する。初回は線引きを作るところから。2回目からは、作った線引きと依頼を貼るだけ。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>初回は「やらないことリスト」と「受ける条件5つ」。2回目からは、依頼ごとの判断（受ける／受けない／条件付き）と、お断りの文の案。</dd></div></dl>
 
 <div class="paste">
@@ -875,6 +907,7 @@ C 引き受け方
 <ul><li>初回にできた「やらないこと」と「受ける条件」は、Word などに保存しておき、次からは上の空欄に貼ります</li><li>半年に1回、C08 の「線引きが空欄のとき」の5問をやり直すと、線引きが古くなりません</li></ul>
 </section><section class="prompt" id="c09">
 <header class="ph"><span class="code">C09</span><h2>毎週30分の振り返り</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>毎週忙しいのに、何が前に進んだか分からない。振り返る時間が取れない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>週30分で「今週の1つ」を決め、翌週にできたかを確かめる習慣が回る</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>毎週同じ曜日の30分だけ、数字を見て「今週やめる・整える・任せる」を1つ決める。翌週に、できたかを確かめる。部署やチームの定例にも使える。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>週の1枚（先週の1つの結果／今週の数字3つ／今週の1つ／今週やらないこと）。</dd></div><div class="meta-row"><dt>続けるコツ</dt><dd>できた1枚は、毎週同じ Word（または OneNote）の先頭に貼り足していく。翌週は、先週の1枚を一緒に貼る。</dd></div></dl>
 
 <div class="paste">
@@ -916,6 +949,7 @@ C 引き受け方
 
 </section><section class="prompt" id="c10">
 <header class="ph"><span class="code">C10</span><h2>告知文を媒体ごとに</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>告知文を媒体ごとに書き直すのが大変。言いたいことがぼやける</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>伝えたい一文を先に決め、媒体ごとの長さの告知文がそろう</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>セミナー・イベント・新しい商品やサービスのお知らせを、伝えたい一文を1つ決めてから、媒体ごとの長さに合わせて書く。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>選んだ媒体の分の告知文（例：ホームページのお知らせ／メール／チラシの文／Facebook／Instagram／LINE）。</dd></div><div class="meta-row"><dt>注意</dt><dd>日時・場所・申込先は、決まっている分だけ入れます。未定のものは「近日ご案内」と書かれます。</dd></div></dl>
 
 <div class="paste">
@@ -956,6 +990,7 @@ C 引き受け方
 
 </section><section class="prompt" id="c11">
 <header class="ph"><span class="code">C11</span><h2>相手が社内で通しやすい見積りの出し方</h2><div class="tags"><span class="tag">Chat</span><span class="tag">Excel</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>見積りが「大きな金額1つ」になり、相手が社内で通せず止まる</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>値引きせずに、見せ方を変えた2〜3案と見積書の書き方ができる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>料金表どおりに計算すると「大きな金額1つ」になり、相手が予算や範囲で迷っているとき。値引きはせず、見せ方だけを変えて2〜3案にする。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>2〜3案の比較表（おすすめ1つ・1回あたり・1人あたり）、計算式、見積書の明細の書き方、送る前のチェック。</dd></div><div class="meta-row"><dt>注意</dt><dd>計算は必ず人が電卓か Excel で確かめます（C15 も使えます）。Copilot の計算をそのまま見積書にしないでください。</dd></div></dl>
 
 <div class="paste">
@@ -993,6 +1028,7 @@ C 引き受け方
 
 </section><section class="prompt" id="c12">
 <header class="ph"><span class="code">C12</span><h2>商品を細かく聞かれたときの答え方カード</h2><div class="tags"><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>商品を細かく聞かれると、話しすぎたり、ごまかしたりしてしまう</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>話すこと・話さないことを決めた、担当者の手元用の答え方カードができる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>お客さまから、商品・サービスの仕組みや中身を細かく聞かれたとき。全部は明かさず、でもごまかさずに答えるための、担当者の手元用の1枚。新しく入った営業担当にも渡せる。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>手元用の1枚（まず話す説明／話すこと・話さないこと／質問ごとの答え／言わない言葉／持ち帰り方）。お客さまには渡しません。</dd></div></dl>
 
 <div class="paste">
@@ -1029,6 +1065,7 @@ C 引き受け方
 
 </section><section class="prompt" id="c13">
 <header class="ph"><span class="code">C13</span><h2>Excel の表を壊さずに集計・確認する</h2><div class="tags"><span class="tag">Excel</span><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>Excel を Copilot に渡すと、数式や書式が壊れる・数字が合っているか分からない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>元の表を壊さずに集計でき、どう計算したかを人が確かめられる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>Excel の表を Copilot に集計・確認してもらうとき。元の表の数式や書式を壊さず、答えの数字を人が確かめられる形で返してもらう。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>集計の結果と、その出し方（どの列をどう計算したか）、人が確かめる手順。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>ファイルを OneDrive か SharePoint に置き、自動保存をオンにしてから、Excel の Copilot に貼ります。表は1行目が見出しの「テーブル」にしておくと正しく読まれます（範囲を選んで「挿入」→「テーブル」）。Copilot の答えに出る「挿入」「適用」のボタンは押さず、会話の答えだけを使います。</dd></div><div class="meta-row"><dt>ライセンスがないとき</dt><dd>表の必要な所だけをコピーして Copilot Chat に貼るか、ファイルを添付します。結果の数字は、必ず Excel の関数で確かめてください。</dd></div><div class="meta-row"><dt>大事</dt><dd>元のファイルは、先に「名前を付けて保存」でコピーを作ってから使います。</dd></div></dl>
 
 <div class="paste">
@@ -1062,6 +1099,7 @@ C 引き受け方
 <div class="tablewrap"><table><thead><tr><th>こうなった</th><th>こうする</th></tr></thead><tbody><tr><td>「データを読めません」と言われる</td><td>表の範囲を選び「テーブル」にしてから、もう一度。ファイルが OneDrive・SharePoint にあるかも確かめる</td></tr><tr><td>合計が手で計算した数字と違う</td><td>Copilot が出した Excel の式を、空いているセルに入れて比べる。違えば、Copilot の数字は使わない</td></tr><tr><td>勝手に列が増えた</td><td>「元に戻す」で戻し、「列を足さないで、答えだけ会話で返して」と返す</td></tr></tbody></table></div>
 </section><section class="prompt" id="c14">
 <header class="ph"><span class="code">C14</span><h2>社内説明のスライドを、骨子から作る</h2><div class="tags"><span class="tag">PowerPoint</span><span class="tag">Chat</span></div></header>
+<div class="kd"><div class="kd-row"><span class="kd-h">こんな困りごとに</span><span>スライド作りに時間がかかる。枚数ばかり増えて、言いたいことが伝わらない</span></div><div class="kd-row ok"><span class="kd-h">できるようになる</span><span>先に「1枚1メッセージ」の骨子を決めてから、10枚前後のスライドと話す原稿ができる</span></div></div>
 <dl class="meta"><div class="meta-row"><dt>使いどころ</dt><dd>社内の説明会・朝礼・会議で使う10枚前後のスライド。いきなりスライドを作らせず、先に「1枚1メッセージ」の骨子を決めて、それからスライドにする。</dd></div><div class="meta-row"><dt>できあがるもの</dt><dd>骨子（1枚ごとの見出し・言いたい一文・中身）と、話す原稿。ライセンスがあれば PowerPoint のスライドの下書き。</dd></div><div class="meta-row"><dt>ライセンスがないとき</dt><dd>手順1〜2を Copilot Chat でやり、できた骨子を自分で PowerPoint に写します。</dd></div><div class="meta-row"><dt>ライセンスがあるとき</dt><dd>手順1〜2を Copilot Chat でやり、できた骨子を Word に貼り、1枚ごとの見出しに「見出し1」のスタイルを付けて、OneDrive か SharePoint に保存します。それを PowerPoint の Copilot で「ファイルからプレゼンテーションを作成」に使います（ボタンの名前は時期で変わります）。</dd></div></dl>
 
 <div class="paste">
