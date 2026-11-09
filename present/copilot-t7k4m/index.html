@@ -86,13 +86,22 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 }
 
 .part{font-family:var(--f-disp);font-size:20px;margin:18px 0 -8px;padding-left:12px;border-left:5px solid var(--accent);text-wrap:balance;line-height:1.5}
+
+.howto{background:var(--accent-soft);border:2px solid var(--accent);border-radius:10px;padding:20px 24px}
+.howto h2{font-family:var(--f-disp);font-size:20px;margin:0 0 6px}
+.howto-lede,.howto-note{margin:0;max-width:46em}
+.howto-note{font-size:13.5px;color:var(--sub);margin-top:8px}
+.howto-steps{margin:10px 0 0;padding-left:1.4em;display:grid;gap:6px}
+.urlbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.urlbox code{font-size:15px;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:6px;user-select:all;word-break:break-all;min-width:0}
+@media (max-width:860px){.howto{padding:16px}}
 </style>
 </head><body><button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">目次</button>
 <div class="shell">
 <nav class="side" id="side" aria-label="目次">
   <a class="side-top" href="#top">はじめに</a>
   <p class="nav-h">共通 ── 最初に貼る</p><a href="#c01"><span class="nc">C01</span>土台の指示文（毎回、最初に貼る）</a><p class="nav-h">第1部 まず、自分の職場で（商工会議所の職員の方へ）</p><a href="#t01"><span class="nc">T01</span>自分の仕事を棚卸しして、Copilot に任せるものを選ぶ</a><a href="#t02"><span class="nc">T02</span>会員企業の相談・訪問の記録を、決まった形の1枚にする</a><a href="#t03"><span class="nc">T03</span>セミナー・イベントの企画書（上に出す1枚）</a><a href="#t04"><span class="nc">T04</span>セミナーの案内メール一式（告知・申込のお礼・前日・終わったあと）</a><a href="#t05"><span class="nc">T05</span>セミナーのアンケートを集計して、報告の1枚にする</a><a href="#t06"><span class="nc">T06</span>制度・補助金を、会員企業にやさしい言葉で案内する</a><a href="#t07"><span class="nc">T07</span>上司への報告（週・月の活動報告、出来事の報告）</a><p class="nav-h">共通 ── どちらの部でも使う</p><a href="#c02"><span class="nc">C02</span>会議メモから1ページのまとめ</a><a href="#c03"><span class="nc">C03</span>1つの業務を手順書にする</a><a href="#c04"><span class="nc">C04</span>お客さまへの返事を定型文集にする</a><a href="#c15"><span class="nc">C15</span>Copilot の答えを確かめる（数字・事実・言い過ぎ）</a><p class="nav-h">第2部 会員企業の方へ（セミナー・窓口で使う）</p><a href="#c05"><span class="nc">C05</span>届いたメールへの返信案</a><a href="#c06"><span class="nc">C06</span>社内で通す1枚（稟議・提案）</a><a href="#c07"><span class="nc">C07</span>判断基準シート（金額・日程・断り方を1枚に）</a><a href="#c08"><span class="nc">C08</span>引き受ける仕事の線引き</a><a href="#c09"><span class="nc">C09</span>毎週30分の振り返り</a><a href="#c10"><span class="nc">C10</span>告知文を媒体ごとに</a><a href="#c11"><span class="nc">C11</span>相手が社内で通しやすい見積りの出し方</a><a href="#c12"><span class="nc">C12</span>商品を細かく聞かれたときの答え方カード</a><a href="#c13"><span class="nc">C13</span>Excel の表を壊さずに集計・確認する</a><a href="#c14"><span class="nc">C14</span>社内説明のスライドを、骨子から作る</a>
-  <a class="open-copilot" href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">Copilot Chat を開く</a>
+  <a class="side-top" href="#howto-h">Copilot の開き方</a>
 </nav>
 <main>
 <header class="hero" id="top">
@@ -106,6 +115,19 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
     <div><b>4</b><span>出す前に C15</span></div>
   </div>
 </header>
+<section class="howto" aria-labelledby="howto-h">
+  <h2 id="howto-h">Copilot の開き方</h2>
+  <p class="howto-lede">このページはどのブラウザでも読めます。<strong>Copilot は、会社のアカウントで入っているブラウザで開いてください</strong>（会社のパソコンでは Microsoft Edge のことが多いです）。個人のブラウザや自宅の Chrome で開くと、会社の Copilot になりません。</p>
+  <ol class="howto-steps">
+    <li>会社のパソコンで、いつも会社のメールや Teams を使っているブラウザを開く</li>
+    <li>アドレス欄に次の URL を貼って開く
+      <div class="urlbox"><code id="copilot-url">https://m365.cloud.microsoft/chat</code><button type="button" class="btn primary" data-copytext="copilot-url">URL をコピー</button></div>
+    </li>
+    <li>画面の右上に、自分の会社のアカウント（会社のメールアドレス）が出ていることを確かめる</li>
+    <li>このページに戻り、C01 の「コピー」を押して、Copilot の入力欄に貼る</li>
+  </ol>
+  <p class="howto-note">開けないとき：Teams の左の列にある「Copilot」から開くか、Edge の右上の Copilot のボタンから「職場」に切り替えます。それでも出ないときは、会社で Copilot が使えるか、社内の担当の方に確かめてください。画面の名前や場所は、会社の設定と時期で変わります。</p>
+</section>
 <section class="intro"><h3>これは何か</h3>
 <p>会社で Copilot が使えるのに「何を聞けばいいか分からない」「聞いても、それらしい文が返ってくるだけ」という方のための指示文集です。<br>2つの部に分けてあります。<strong>第1部は、商工会議所の職員の方が自分の仕事で使う7本</strong>（相談の記録・セミナーの企画と案内・アンケートの集計・制度の案内・報告）。<strong>第2部は、会員の中小企業の社員の方が使う本</strong>です。まず第1部を職場で使って手ごたえを確かめてから、第2部を会員企業向けのセミナーや窓口で使う、という順番を想定しています。共通の C01（土台）・C02（会議のまとめ）・C03（手順書）・C04（返事の定型文集）・C15（確かめる）は、どちらの部でも使えます。<br>1本ずつ、<strong>貼る → 空欄を埋める → Copilot が聞いてくる → 答える → 1枚ができる</strong> の順で動くように書いてあります。</p>
 <h3>最初の5分（ここだけは必ず）</h3>
@@ -1002,6 +1024,14 @@ C 引き受け方
       var done=function(){ say('コピーしました。Copilot の入力欄に貼り付けてください'); };
       var fallback=function(){ ta.focus(); ta.select(); try{ document.execCommand('copy'); done(); }catch(err){ say('文字を選んだ状態にしました。Ctrl＋C でコピーしてください'); } };
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done,fallback); } else { fallback(); }
+      return;
+    }
+    var ct=e.target.closest('[data-copytext]');
+    if(ct){
+      var el=document.getElementById(ct.getAttribute('data-copytext')), txt=el.textContent;
+      var ok=function(){ say('URL をコピーしました。会社のアカウントのブラウザのアドレス欄に貼ってください'); };
+      var sel=function(){ var r2=document.createRange(); r2.selectNodeContents(el); var s2=getSelection(); s2.removeAllRanges(); s2.addRange(r2); say('URL を選んだ状態にしました。Ctrl＋C でコピーしてください'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,sel); } else { sel(); }
       return;
     }
     var r=e.target.closest('[data-reset]');
