@@ -107,6 +107,13 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 .kd-row.ok .kd-h{color:var(--accent)}
 @media (max-width:860px){.kd-row{grid-template-columns:minmax(0,1fr);gap:2px}}
 
+/* ヒーローの「こんなお悩み」 */
+.pain{margin:14px 0 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blank);border-radius:0 10px 10px 0;padding:14px 18px;max-width:46em}
+.pain-h{margin:0 0 4px;font-weight:700;color:var(--blank)}
+.pain ul{margin:0 0 10px;padding-left:1.3em}
+.pain li{margin:2px 0}
+.pain-a{margin:0;padding-top:10px;border-top:1px dashed var(--line)}
+
 .fig{margin:22px 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .fig figcaption{font-weight:700;margin:0 0 14px;line-height:1.6}
 .fig-k{display:inline-block;background:var(--accent);color:var(--card);font-size:12px;padding:1px 8px;border-radius:4px;margin-right:8px;vertical-align:2px}
@@ -190,7 +197,16 @@ pre.sample{background:var(--code-bg);border:1px solid var(--line);border-radius:
 <header class="hero" id="top">
   <p class="eyebrow">株式会社リミー　Copilot 指示文集</p>
   <h1>会社の Copilot で、<br>そのまま使える指示文</h1>
-  <p class="lede">貼る → 空欄を埋める → Copilot が聞いてくる → 答える → 1枚ができる。初めての方でも、この順で動くように書いてあります。</p>
+  <div class="pain">
+    <p class="pain-h">こんなお悩みはありませんか</p>
+    <ul>
+      <li>会社に Copilot があるのに、何を頼めばいいか分からない</li>
+      <li>頼んでも、それらしい文が返ってくるだけで、仕事に使えない</li>
+      <li>数字や日付、会場を勝手に書かれて、そのまま出すのが怖い</li>
+    </ul>
+    <p class="pain-a">この指示文集は、<strong>仕事の困りごとごとに1本</strong>。貼るだけで、Copilot が足りないことを1つずつ聞いてきて、上司や会員企業に出す1枚の下書きに仕上がります。分からない所は勝手に埋めず、【空欄】のまま返ってきます。</p>
+  </div>
+  <p class="lede">使い方は、<strong>貼る → 空欄を埋める → Copilot が聞いてくる → 答える → 1枚ができる</strong>。初めての方でも、この順で動くように書いてあります。</p>
   <div class="steps">
     <div><b>1</b><span>新しいチャットを開く</span></div>
     <div><b>2</b><span>C01 を貼る</span></div>
