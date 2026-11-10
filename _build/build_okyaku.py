@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
-"""お客さま専用ページ（to-C コンサル）を作る。2026-11-10〜
+"""お客さま専用ページ（to-C コンサル）を作って、Worker（shinomiho-line）に置く。2026-11-10〜
 
-1人1ページ。事業戦略・週ごとの計画・見直しの基準・宿題・渡した指示文・毎週の記録を、全部ここで見られる。
-URL は推測されにくい文字列にして、noindex・どこからもリンクしない・sitemap に載せない。
-中身が変わったら、下の CUSTOMERS を直して `python3 _build/build_okyaku.py` → 対象の index.html だけ commit → 公開（git archive＋除外リスト）。
-URL は変えない（お客さまの手元のリンクがそのまま最新になる）。
+流れ（2026-11-10 社長決定）：契約成立でページの URL が自動で発行され、スターターキットの STEP 4 で届く
+（そのあいだは「準備中」のページ）→ 初回の面談のあと、社長が事業戦略（または取り組むこと）と ToDo を練る →
+下の CUSTOMERS に1件足して `python3 _build/build_okyaku.py` → ページが入り、毎週の記録の見張りが始まる。
+面談のたびに中身を直して、もう一度実行する。URL は変わらない。
 
-毎週の記録は、お客さまのブラウザに保存し、「LINE用にコピー」で しのみほ に送ってもらう形。
+URL：https://shinomiho-line.remeops.workers.dev/p/<slug>（slug は契約成立のときに Worker が作る。/admin のカルテの「専用ページ」に出る）
+毎週の記録は Worker に保存され、書かれると社長にメール。7日書かれていないと、お客さまと社長にお知らせ（line-worker/src/okyaku.js）。
+記録の項目はお客さまごとに record_fields で決める。
+
+使い方：python3 _build/build_okyaku.py [slug ...]   （slug を渡すとその人だけ。--dry で KV に置かずに _build/okyaku_out/ に書くだけ）
+  中身を入れるだけでは、お客さまには知らせない・見張りも動かない（2026-11-10 社長「私が出してと言ったら出して」）。
+  社長が「出して」と言ったら --release を付けて実行 → active になり、7日見張りが始まる。URL と合言葉のご案内は Claude が送る。
+  合言葉は Worker の secret OKYAKU_PASS（ここには書かない）。ページは合言葉を入れないと開かない。
 """
-import html, os, re
+import html, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROMPTS = os.path.expanduser('~/remenow-docs/ai-prompt-shu')
+WORKER = os.path.expanduser('~/belong-diagnosis/reme-brand-2026-09/line-worker')
+NS = 'c465a69867004591a6c58d541ddaf86a'  # Worker の KV（SENT）
+OUT = os.path.join(ROOT, '_build', 'okyaku_out')
 
 def prompt_body(fname):
     md = open(os.path.join(PROMPTS, fname), encoding='utf-8').read()
@@ -19,16 +29,29 @@ def prompt_body(fname):
 
 E = html.escape
 
+WEB_FIELDS = [
+ ('週（いつからいつ）', '例：11/13〜11/19', False), ('作った本数（LP・バナー）', '例：LP 1本・バナー 3枚', False),
+ ('1本にかかった時間', '例：LP 4時間', False), ('出品・集客でやったこと', '例：ココナラに出品・交流会1回', False),
+ ('問い合わせ・受注の数', '例：問い合わせ2・受注1', False), ('売上（手取り）', '例：8,000円', False),
+ ('うまくいったこと・困ったこと', '', True), ('来週変えること（1つ）', '', True),
+]
+WORK_FIELDS = [
+ ('週（いつからいつ）', '例：11/15〜11/21', False), ('やったこと', '例：注文受け書3枚で名前付けを試した', False),
+ ('できたこと・減った手間', '例：保管が1件5分→1分', False), ('つまずいたこと', '例：取引先名が読み取れない', False),
+ ('相談したいこと', '', True), ('来週やること（1つ）', '', True),
+]
+
 CUSTOMERS = [
  {
-  'slug': 'web-x00no',
-  'name': '大野木 暁子',
-  'title': '大野木さんの、3か月の事業戦略',
+  'slug': 'web-x00no', 'appId': '20261110-d8e5d28f',
+  'name': 'エウリカ',
+  'title': 'エウリカさんの、3か月の事業戦略',
   'updated': '2026-11-10',
   'course': '事業戦略＋仕組み化（3か月・全6回）',
   'next': '11月13日（金）13:30〜15:00　1回目：3か月後までの事業戦略を一緒に立てる',
   'goals': [('12月はじめまで', 'AIで作れる', True), ('12月', '集客を始める', False), ('3か月後（2月）', '月30万円', False), ('1年後', '月100万円', False)],
   'goal_note': '12月から集客を始めるには、11月中に「AIで、見本になるものを作れる」状態になっていることが前提です。最初の3週間は、勉強ではなく「作って出す」に時間を使います。',
+  'first_title': '最初の面談（11/10）で話したこと',
   'heard': [
    '<b>Webデザインを軸に</b>、事業として収入にしていきたい',
    'はじめは<b>バナー制作</b>などから。先々は<b>LP など単価の高い制作</b>を受けたい',
@@ -42,6 +65,7 @@ CUSTOMERS = [
    '<b>週ごとに振り返り</b>、反応を見て、伝え方・商品・やり方を直していく',
    'Web制作の販売が思うようにいかなければ、たとえば<b>1か月半</b>で、向いているものに切り替える',
   ],
+  'strategy_title': '事業戦略：月30万円の組み合わせ',
   'combos': [
    ('A　バナー中心', 'バナー 1枚 5,000円 × 月20枚 ＋ 簡単なLP 5万円 × 4本', '30万円', 'はじめ（実績づくり）'),
    ('B　LP 中心', 'LP 10万円 × 2本 ＋ バナー 1万円 × 10枚', '30万円', '実績が3〜5件できたら'),
@@ -64,6 +88,7 @@ CUSTOMERS = [
    ('2月', '3か月後', 'LP の単価を上げる／「作ったあとの更新」を月額で提案する', '<b>月30万円</b>', '月の売上（手取り）／続けられる量か'),
   ],
   'review_day': 'Web制作で続けるか、向いているものに切り替えるかを決める（集客を始めてから約1か月半）',
+  'weekly': '①今週作ったもの・やったこと　②数字（作った本数・かかった時間・問い合わせ・受注・売上）　③来週変えること1つ',
   'judge': [
    ('受注がある', '続ける。売れた商品に絞り、単価を上げる'),
    ('問い合わせはあるが決まらない', '続ける。値段・見本・説明の言葉を直す（商品ではなく見せ方の問題）'),
@@ -86,14 +111,46 @@ CUSTOMERS = [
       'デスクトップなどに作業用のフォルダを1つ作る（例：<code>web-seisaku</code>）',
       'そのフォルダで Claude Code を開き、「指示文をコピー」を押して貼る',
       'Claude が作ったものの一覧を見せて止まります。読んで「OK」と返すと次へ進みます'])],
-  'log': [],  # 面談の記録（しのみほが足す）：('11/13', '1回目', '決まったこと')
+  'record_fields': WEB_FIELDS,
+  'log': [('11/10', '初回の相談', '目標（3か月後に月30万円・1年後に月100万円）と進め方を共有。今日のメモと戦略表のたたき台をお渡し')],
+ },
+ {
+  # Chizuさん：事業戦略ではなく、会社の仕事の自動化に取り組む（2026-11-10 社長「事業戦略ないからどうしよう」→「取り組むこと」で組む）
+  'slug': 'q7hmegye8y', 'appId': '20261010-4eaa8800',
+  'name': '鈴木 千寿子',
+  'title': 'Chizuさんの、注文書まわりの自動化',
+  'updated': '2026-11-10',
+  'course': '3か月モニター（全6回）　2 / 6 回済み',
+  'next': '11月15日（日）10:00〜　3回目：注文受け書の自動化の決めごとと、Copilot エージェントが使えるか',
+  'goals': [('いま', '注文書の保管・名前付けは手作業', False), ('ゴール', '受け取ったら自動で名前を付けて保管', True), ('その先', '船便のトラッキングも自動に', False)],
+  'goal_note': '使える道具（Copilot エージェントか Power Automate か）は会社の環境しだいです。使える方で組みます。',
+  'focus_title': '取り組むこと',
+  'focus': [
+   '<b>注文受け書（PDF）の名前付けと保管を自動にする</b>：11/7 にいただいた PDF 3枚で確認済み。取引先名だけ条件つきで、ほぼ全部自動にできる見込み',
+   '<b>Copilot エージェントが会社で使えるか</b>を確かめる。使えれば、注文書の自動化と船便のトラッキングをエージェントで',
+   '使えない場合は、<b>Power Automate</b> で組む。ファイルはしのみほが Claude Code で作ってお渡しし、Chizuさんが Copilot 経由で Power Automate を動かす形',
+  ],
+  'weekly': '①今週やったこと　②できたこと・減った手間　③つまずいたこと・来週やること1つ',
+  'homework': ['Copilot エージェントが会社で使えるかを確かめて、分かったら LINE で連絡'],
+  'decide': [
+   'ファイル名に入れる<b>注文番号</b>はどちらを使うか',
+   'ファイル名の<b>日付</b>の形',
+   '<b>取引先名</b>の書き方（略し方をそろえる）',
+   'Copilot エージェントを使うか、Power Automate で組むか',
+  ],
+  'prompts': [],
+  'record_fields': WORK_FIELDS,
+  'log': [
+   ('10/10', '初回面談', '困っていることと進め方を共有'),
+   ('10/23', '1回目', '注文書の保管を Power Automate で。ファイル名の自動付けは未完'),
+   ('11/2', '2回目', 'Power Automate は難しく、Copilot エージェントが会社で使えるかもしれないと分かった。使えない場合に備えて Power Automate 前提の形も用意する'),
+   ('11/7', '—', '注文受け書の PDF を受け取り、確認（取引先名だけ条件つきで、ほぼ全部自動の見込み）'),
+  ],
  },
 ]
 
 CSS = '''
-:root{--bg:#FFF3EE;--card:#fff;--ink:#1F2A44;--sub:#4A5470;--line:#F6D3C8;--accent:#FF7A59;--hl:#FFB199;--soft:#FFE4DB;--ok:#2E9D74}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171B2A;--card:#20263A;--ink:#EEF0F6;--sub:#B4BACB;--line:#353D57;--accent:#FF9C80;--hl:#7A4535;--soft:#2B3047;--ok:#7FD8A6;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171B2A;--card:#20263A;--ink:#EEF0F6;--sub:#B4BACB;--line:#353D57;--accent:#FF9C80;--hl:#7A4535;--soft:#2B3047;--ok:#7FD8A6;color-scheme:dark}
+:root{--bg:#FBF6EC;--card:#fff;--ink:#1F2A44;--sub:#4A5470;--line:#EADFC8;--accent:#FF7A59;--hl:#FFB199;--soft:#F6EBD3;--ok:#2E9D74;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-size:16px;line-height:1.85;padding:0 16px 60px}
@@ -151,39 +208,73 @@ footer{margin-top:20px;font-size:12.5px;color:var(--sub)}
 '''
 
 JS = r'''
-const F=['week','made','time','shuu','juchu','uri','memo','next'],L={week:'週',made:'作った本数',time:'1本の時間',shuu:'出品・集客',juchu:'問い合わせ・受注',uri:'売上（手取り）',memo:'うまくいった・困った',next:'来週変えること'};
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return []}};
-const val=()=>Object.fromEntries(F.map(k=>[k,document.getElementById('f_'+k).value.trim()]));
-const txt=o=>'【毎週の記録】\n'+F.filter(k=>o[k]).map(k=>L[k]+'：'+o[k]).join('\n');
-function draw(){const l=load(),box=document.getElementById('log');box.textContent='';l.slice().reverse().forEach(o=>{const d=document.createElement('div');d.className='e';d.textContent=txt(o);box.appendChild(d)})}
+const API=location.pathname.replace(/\/$/,'')+'/log';
+const fields=[...document.querySelectorAll('[data-f]')];
+const items=()=>fields.map(el=>[el.dataset.f,el.value.trim()]).filter(x=>x[1]);
+const txt=it=>'【毎週の記録】\n'+it.map(x=>x[0]+'：'+x[1]).join('\n');
+const jst=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()};
+function draw(logs){const box=document.getElementById('log');box.textContent='';logs.slice().reverse().forEach(o=>{const d=document.createElement('div');d.className='e';d.textContent=jst(o.at)+' に記録\n'+(o.items||[]).map(x=>x[0]+'：'+x[1]).join('\n');box.appendChild(d)});document.getElementById('cnt').textContent=logs.length?('これまでの記録 '+logs.length+'件'):'まだ記録はありません'}
 function copy(t,b,lab){const ok=()=>{b.textContent='コピーしました';b.classList.add('done');setTimeout(()=>{b.textContent=lab;b.classList.remove('done')},1600)};try{navigator.clipboard.writeText(t).then(ok,()=>prompt('コピーしてください',t))}catch(_){prompt('コピーしてください',t)}}
-document.getElementById('save').onclick=e=>{const o=val();if(!F.some(k=>o[k]))return;const l=load();l.push(o);try{localStorage.setItem(KEY,JSON.stringify(l))}catch(_){}F.forEach(k=>document.getElementById('f_'+k).value='');draw();e.target.textContent='保存しました';setTimeout(()=>e.target.textContent='保存',1500)};
-document.getElementById('line').onclick=e=>{const o=val(),l=load();copy(txt(F.some(k=>o[k])?o:(l[l.length-1]||{})),e.target,'LINE用にコピー')};
+fetch(API).then(r=>r.json()).then(d=>draw(d.logs||[])).catch(()=>{document.getElementById('cnt').textContent='記録を読み込めませんでした。時間をおいて開き直してください'});
+document.getElementById('save').onclick=async e=>{const it=items();if(!it.length)return;const b=e.target;b.disabled=true;b.textContent='送っています…';
+ try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:it})});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);fields.forEach(el=>el.value='');draw(d.logs);b.textContent='記録しました（しのみほに届きます）'}
+ catch(err){b.textContent='送れませんでした。もう一度押してください'}finally{b.disabled=false;setTimeout(()=>b.textContent='記録する',2500)}};
+document.getElementById('line').onclick=e=>{const it=items();if(it.length)copy(txt(it),e.target,'LINE用にコピー')};
 document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copy(document.getElementById(b.dataset.cp).textContent,b,'指示文をコピー'));
-draw();
 '''
 
 def ck(items):
     return '<ul class="ck">' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
 def build(c):
+    nav, body = [('next', '次回'), ('goal', 'ゴール')], []
+    body.append(f'<h2 id="next">次回の面談</h2>\n<div class="card next"><b>{E(c["next"])}</b></div>')
     goals = ''.join(f'<div class="{"hot" if h else ""}"><small>{E(a)}</small><b>{E(b)}</b></div>' for a, b, h in c['goals'])
-    combos = ''.join(f'<tr><td class="m">{E(a)}</td><td>{E(b)}</td><td><b>{E(m)}</b></td><td>{E(w)}</td></tr>' for a, b, m, w in c['combos'])
-    plan = ''
-    for a, d, do, made, chk in c['plan']:
-        if do is None:
-            plan += f'<tr class="rv"><td class="m">{E(a)}<small>{E(d)}</small></td><td colspan="3"><b>{E(c["review_day"])}</b></td></tr>'
-        else:
-            plan += f'<tr><td class="m">{E(a)}<small>{E(d)}</small></td><td>{do}</td><td>{made}</td><td>{chk}</td></tr>'
-    judge = ''.join(f'<tr><td class="m">{E(a)}</td><td>{b}</td></tr>' for a, b in c['judge'])
-    prompts = ''
-    for i, (t, f, steps) in enumerate(c['prompts']):
-        pid = f'p{i}'
-        prompts += f'''<div class="card"><h3>{E(t)}</h3><ol>{''.join(f"<li>{s}</li>" for s in steps)}</ol>
-<div class="bar" style="margin-top:12px"><span class="small">指示文（全部コピーして貼る）</span><button type="button" data-cp="{pid}">指示文をコピー</button></div>
-<pre id="{pid}">{E(prompt_body(f))}</pre></div>'''
+    cols = min(4, len(c['goals']))
+    body.append(f'<h2 id="goal">ゴール</h2>\n<div class="goals" style="grid-template-columns:repeat({cols},minmax(0,1fr))">{goals}</div>\n<p class="small">{E(c["goal_note"])}</p>')
+    if c.get('heard') or c.get('talked'):
+        nav.append(('memo', '最初の面談'))
+        body.append(f'<h2 id="memo">{E(c["first_title"])}</h2>' + (f'<div class="card"><h3>うかがったこと</h3>{ck(c["heard"])}</div>' if c.get('heard') else '') + (f'<div class="card"><h3>お話ししたこと</h3>{ck(c["talked"])}</div>' if c.get('talked') else ''))
+    if c.get('combos'):
+        nav.append(('senryaku', '事業戦略'))
+        combos = ''.join(f'<tr><td class="m">{E(a)}</td><td>{E(b)}</td><td><b>{E(m)}</b></td><td>{E(w)}</td></tr>' for a, b, m, w in c['combos'])
+        body.append(f'<h2 id="senryaku">{E(c["strategy_title"])}</h2>\n<div class="card"><div class="tbl"><table><tr><th>組み合わせ</th><th>中身</th><th>月の売上</th><th>向いている時期</th></tr>{combos}</table></div>\n<p class="small" style="margin-top:8px">{E(c.get("combo_note", ""))}</p></div>' + (f'<div class="card"><h3>考え方</h3>{ck(c["think"])}</div>' if c.get('think') else ''))
+    if c.get('focus'):
+        nav.append(('focus', c['focus_title']))
+        body.append(f'<h2 id="focus">{E(c["focus_title"])}</h2>\n<div class="card">{ck(c["focus"])}</div>')
+    if c.get('plan'):
+        nav.append(('plan', '週ごとの計画'))
+        plan = ''
+        for a, d, do, made, chk in c['plan']:
+            if do is None:
+                plan += f'<tr class="rv"><td class="m">{E(a)}<small>{E(d)}</small></td><td colspan="3"><b>{E(c["review_day"])}</b></td></tr>'
+            else:
+                plan += f'<tr><td class="m">{E(a)}<small>{E(d)}</small></td><td>{do}</td><td>{made}</td><td>{chk}</td></tr>'
+        body.append(f'<h2 id="plan">週ごとの計画</h2>\n<div class="card"><div class="tbl"><table><tr><th>いつ</th><th>やること</th><th>できあがるもの</th><th>確かめること</th></tr>{plan}</table></div></div>')
+    body.append(f'<div class="card"><h3>毎週の振り返り（15分・毎週同じ曜日）</h3><p>{E(c["weekly"])}。書く場所は下の「<a href="#kiroku">毎週の記録</a>」です。</p></div>')
+    if c.get('judge'):
+        nav.append(('judge', '見直し'))
+        judge = ''.join(f'<tr><td class="m">{E(a)}</td><td>{b}</td></tr>' for a, b in c['judge'])
+        body.append(f'<h2 id="judge">見直しの日の決め方</h2>\n<div class="card"><div class="tbl"><table style="min-width:0"><tr><th style="width:36%">そのときの状態</th><th>次にやること</th></tr>{judge}</table></div></div>')
+    nav.append(('homework', '宿題'))
+    body.append(f'<h2 id="homework">次回までの宿題</h2>\n<div class="card">{ck(c["homework"])}</div>' + (f'<div class="card"><h3>次回、一緒に決めること</h3>{ck(c["decide"])}</div>' if c.get('decide') else ''))
+    if c.get('prompts'):
+        nav.append(('prompt', '指示文'))
+        ps = ''
+        for i, (t, f, steps) in enumerate(c['prompts']):
+            ps += f'''<div class="card"><h3>{E(t)}</h3><ol>{''.join(f"<li>{s}</li>" for s in steps)}</ol>
+<div class="bar" style="margin-top:12px"><span class="small">指示文（全部コピーして貼る）</span><button type="button" data-cp="p{i}">指示文をコピー</button></div>
+<pre id="p{i}">{E(prompt_body(f))}</pre></div>'''
+        body.append(f'<h2 id="prompt">お渡しした指示文</h2>\n{ps}')
+    nav += [('kiroku', '毎週の記録'), ('mendan', '面談の記録')]
+    flds = ''.join(f'<label class="{"w" if w else ""}">{E(l)}{"<textarea" if w else "<input"} data-f="{E(l)}"{f" placeholder=\"{E(ph)}\"" if ph else ""}>{"</textarea>" if w else ""}</label>' for l, ph, w in c['record_fields'])
+    body.append(f'''<h2 id="kiroku">毎週の記録（実績メモ）</h2>
+<div class="card"><p class="small">毎週の振り返りのあとに書いて「記録する」を押してください。しのみほに届き、ここに残ります。<b>7日書かれていないと、お知らせのメールが届きます。</b>書けない週は「今週は進めなかった」の一言だけでも大丈夫です。</p>
+<div class="rec">{flds}</div>
+<div class="row2"><button type="button" id="save">記録する</button><button type="button" class="ghost" id="line">LINE用にコピー</button></div>
+<p class="small" id="cnt" style="margin-top:12px"></p><div class="log" id="log"></div></div>''')
     logs = ''.join(f'<tr><td class="m">{E(d)}</td><td>{E(n)}</td><td>{E(t)}</td></tr>' for d, n, t in c['log']) or '<tr><td colspan="3" class="sub">面談のたびに、決まったことをここに足していきます。</td></tr>'
-    nav = [('next', '次回'), ('goal', 'ゴール'), ('memo', '最初の面談'), ('senryaku', '事業戦略'), ('plan', '週ごとの計画'), ('judge', '見直し'), ('homework', '宿題'), ('prompt', '指示文'), ('kiroku', '毎週の記録'), ('mendan', '面談の記録')]
+    body.append(f'<h2 id="mendan">面談の記録</h2>\n<div class="card"><div class="tbl"><table style="min-width:0"><tr><th>日付</th><th>回</th><th>決まったこと</th></tr>{logs}</table></div></div>')
     return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>{E(c["title"])}</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -191,65 +282,63 @@ def build(c):
 <div class="wrap">
 <header><p class="to">{E(c["name"])} さま 専用ページ</p>
 <h1><span class="mk">{E(c["title"])}</span></h1>
-<p class="meta">{E(c["course"])}　／　最終更新 {E(c["updated"])}（変わったら、このページを直していきます。URL はこのままです）</p></header>
+<p class="meta">{E(c["course"])}　／　最終更新 {E(c["updated"])}（面談のたびに、このページを直していきます。URL はこのままです）</p></header>
 <nav aria-label="このページの目次">{''.join(f'<a href="#{k}">{E(v)}</a>' for k, v in nav)}</nav>
-
-<h2 id="next">次回の面談</h2>
-<div class="card next"><b>{E(c["next"])}</b></div>
-
-<h2 id="goal">ゴール</h2>
-<div class="goals">{goals}</div>
-<p class="small">{E(c["goal_note"])}</p>
-
-<h2 id="memo">最初の面談（11/10）で話したこと</h2>
-<div class="card"><h3>うかがったこと</h3>{ck(c["heard"])}</div>
-<div class="card"><h3>お話ししたこと</h3>{ck(c["talked"])}</div>
-
-<h2 id="senryaku">事業戦略：月30万円の組み合わせ</h2>
-<div class="card"><div class="tbl"><table><tr><th>組み合わせ</th><th>中身</th><th>月の売上</th><th>向いている時期</th></tr>{combos}</table></div>
-<p class="small" style="margin-top:8px">{E(c["combo_note"])}</p></div>
-<div class="card"><h3>考え方</h3>{ck(c["think"])}</div>
-
-<h2 id="plan">週ごとの計画</h2>
-<div class="card"><div class="tbl"><table><tr><th>いつ</th><th>やること</th><th>できあがるもの</th><th>確かめること</th></tr>{plan}</table></div></div>
-<div class="card"><h3>毎週の振り返り（15分・毎週同じ曜日）</h3><p>①今週作ったもの・やったこと　②数字（作った本数・かかった時間・問い合わせ・受注・売上）　③来週変えること1つ。書く場所は下の「<a href="#kiroku">毎週の記録</a>」です。</p></div>
-
-<h2 id="judge">見直しの日の決め方</h2>
-<div class="card"><div class="tbl"><table style="min-width:0"><tr><th style="width:36%">そのときの状態</th><th>次にやること</th></tr>{judge}</table></div></div>
-
-<h2 id="homework">次回までの宿題</h2>
-<div class="card">{ck(c["homework"])}</div>
-<div class="card"><h3>次回、一緒に決めること</h3>{ck(c["decide"])}</div>
-
-<h2 id="prompt">お渡しした指示文</h2>
-{prompts}
-
-<h2 id="kiroku">毎週の記録（実績メモ）</h2>
-<div class="card"><p class="small">毎週の振り返りのあとに書きます。「保存」でこの端末に残り、「LINE用にコピー」で しのみほ に送れます。保存はこの端末のブラウザの中だけなので、送った分は LINE にも残しておいてください。</p>
-<div class="rec">
-<label>週（いつからいつ）<input id="f_week" placeholder="例：11/13〜11/19"></label>
-<label>作った本数（LP・バナー）<input id="f_made" placeholder="例：LP 1本・バナー 3枚"></label>
-<label>1本にかかった時間<input id="f_time" placeholder="例：LP 4時間"></label>
-<label>出品・集客でやったこと<input id="f_shuu" placeholder="例：ココナラに出品・交流会1回"></label>
-<label>問い合わせ・受注の数<input id="f_juchu" placeholder="例：問い合わせ2・受注1"></label>
-<label>売上（手取り）<input id="f_uri" placeholder="例：8,000円"></label>
-<label class="w">うまくいったこと・困ったこと<textarea id="f_memo"></textarea></label>
-<label class="w">来週変えること（1つ）<input id="f_next"></label>
-</div>
-<div class="row2"><button type="button" id="save">保存</button><button type="button" class="ghost" id="line">LINE用にコピー</button></div>
-<div class="log" id="log"></div></div>
-
-<h2 id="mendan">面談の記録</h2>
-<div class="card"><div class="tbl"><table style="min-width:0"><tr><th>日付</th><th>回</th><th>決まったこと</th></tr>{logs}</table></div></div>
-
+{chr(10).join(body)}
 <footer>このページは {E(c["name"])} さま専用です。ほかの方には渡さないでください。／しのみほ（四戸美穂）・株式会社リミー</footer>
 </div>
-<script>const KEY='okyaku-{c["slug"]}-log';{JS}</script>
+<script>{JS}</script>
 </body></html>'''
 
+def kv(*args, input=None):
+    r = subprocess.run(['npx', 'wrangler', 'kv', 'key', *args, '--namespace-id', NS, '--remote'], cwd=WORKER, capture_output=True, text=True, input=input)
+    if r.returncode != 0:
+        raise SystemExit('wrangler: ' + (r.stderr or r.stdout)[-500:])
+    return r.stdout
+
+def kv_json(key):
+    r = subprocess.run(['npx', 'wrangler', 'kv', 'key', 'get', key, '--namespace-id', NS, '--remote'], cwd=WORKER, capture_output=True, text=True)
+    if r.returncode != 0:
+        if '404' in (r.stderr + r.stdout): return None
+        raise SystemExit('wrangler: ' + (r.stderr or r.stdout)[-500:])
+    out = r.stdout
+    try: return json.loads(out)
+    except ValueError: return None
+
+def kv_put_file(key, path):
+    kv('put', key, '--path', path)
+
+def ensure_slug(c):
+    """申込に okyakuSlug があればそれを使う。無ければ c['slug']（無ければ作る）で登録して、申込にもつなぐ。"""
+    app = kv_json(f'app:{c["appId"]}')
+    if not app: raise SystemExit(f'申込 {c["appId"]} が見つかりません')
+    slug = app.get('okyakuSlug') or c.get('slug')
+    if not slug:
+        import secrets
+        a = 'abcdefghijkmnpqrstuvwxyz23456789'
+        slug = ''.join(secrets.choice(a) for _ in range(10))
+        print(f'  新しい slug：{slug}（CUSTOMERS の slug に書いておく）')
+    if app.get('okyakuSlug') != slug:
+        app['okyakuSlug'] = slug
+        tmp = os.path.join(OUT, f'_app_{slug}.json'); json.dump(app, open(tmp, 'w'), ensure_ascii=False); kv_put_file(f'app:{c["appId"]}', tmp); os.remove(tmp)
+    return slug, app
+
 if __name__ == '__main__':
+    from datetime import datetime, timezone
+    dry = '--dry' in sys.argv
+    only = [a for a in sys.argv[1:] if not a.startswith('--')]
+    os.makedirs(OUT, exist_ok=True)
     for c in CUSTOMERS:
-        d = os.path.join(ROOT, 'present', c['slug'])
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(build(c))
-        print('wrote present/%s/index.html' % c['slug'])
+        if only and c.get('slug') not in only: continue
+        page = build(c)
+        if dry:
+            p = os.path.join(OUT, f'{c.get("slug") or c["appId"]}.html'); open(p, 'w', encoding='utf-8').write(page); print('wrote', p); continue
+        slug, app = ensure_slug(c)
+        p = os.path.join(OUT, f'{slug}.html'); open(p, 'w', encoding='utf-8').write(page)
+        kv_put_file(f'okyaku:{slug}:html', p)
+        m = kv_json(f'okyaku:{slug}') or {'slug': slug, 'appId': c['appId'], 'name': app.get('name', c['name']), 'createdAt': datetime.now(timezone.utc).isoformat()}
+        if '--release' in sys.argv and not m.get('active'):
+            m['active'] = True; m['activatedAt'] = datetime.now(timezone.utc).isoformat()
+        m['updatedAt'] = datetime.now(timezone.utc).isoformat()
+        mp = os.path.join(OUT, f'_meta_{slug}.json'); json.dump(m, open(mp, 'w'), ensure_ascii=False); kv_put_file(f'okyaku:{slug}', mp); os.remove(mp)
+        print(f'{c["name"]}：https://shinomiho-line.remeops.workers.dev/p/{slug}　' + ('公開中（見張りあり）' if m.get('active') else 'まだ出していない（社長の「出して」待ち）'))
