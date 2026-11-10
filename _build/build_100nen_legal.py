@@ -212,9 +212,9 @@ def build_apply(src):
 <form id="f" novalidate>
 <div class="row"><span class="lb">コース<span class="req">必須</span></span>
 <div class="choices">
-<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">事業戦略</span><span class="d"><br>3ヶ月・月1回90分（全3回）。叶えたい未来から逆算して、やめることとやることを決めます。決めたことは、事業戦略の1枚にします。</span><span class="p js-price" data-r="99,000" data-m="49,500"><br>99,000円（税込）</span></span></label>
-<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">事業戦略＋仕組み化（おすすめ）</span><span class="d"><br>3ヶ月・月2回90分（全6回）。事業戦略を決めて、残した仕事を型（手順書・定型文・マニュアル）にします。AIプロンプト「芯の20本」も、そのままお渡しします。</span><span class="p js-price" data-r="198,000" data-m="99,000"><br>198,000円（税込）</span></span></label>
-<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">事業戦略＋仕組み化＋AIに渡す</span><span class="d"><br>6ヶ月・月2回90分（全12回）。事業戦略を決めて、型にして、人とAIに渡します。あなたの事業用に「めんどくさがり屋さんのCS」（申込から入金・顧客管理・面談のあとまで回る仕組み）を一緒に作ります。AIプロンプト「全部」（更新1年）も、そのままお渡しします。SoloCast と私のAIエージェントも使えます。</span><span class="p js-price" data-r="396,000" data-m="198,000"><br>396,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">事業戦略</span><span class="d"><br>3ヶ月・月1回60分（全3回）。叶えたい未来から逆算して、やめることとやることを決めます。決めたことは、事業戦略の1枚にします。</span><span class="p js-price" data-r="99,000" data-m="49,500"><br>99,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">事業戦略＋仕組み化（おすすめ）</span><span class="d"><br>3ヶ月・月2回60分（全6回）。事業戦略を決めて、残した仕事を型（手順書・定型文・マニュアル）にします。AIプロンプト「芯の20本」も、そのままお渡しします。</span><span class="p js-price" data-r="198,000" data-m="99,000"><br>198,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">事業戦略＋仕組み化＋AIに渡す</span><span class="d"><br>6ヶ月・月2回60分（全12回）。事業戦略を決めて、型にして、人とAIに渡します。あなたの事業用に「めんどくさがり屋さんのCS」（申込から入金・顧客管理・面談のあとまで回る仕組み）を一緒に作ります。AIプロンプト「全部」（更新1年）も、そのままお渡しします。SoloCast と私のAIエージェントも使えます。</span><span class="p js-price" data-r="396,000" data-m="198,000"><br>396,000円（税込）</span></span></label>
 </div>
 <p class="hint">どのコースにも、LINEでのご質問（回数の制限なし）、毎回の議事録（宿題・次回つき）、e-learning（AIプロンプトと動画のプロンプトライブラリー。コースに合わせたページ）、受講生用グループチャットが付きます。AI に仕事を渡すところは「事業戦略＋仕組み化＋AIに渡す」の内容です。</p>
 </div>
@@ -257,9 +257,9 @@ def build_apply(src):
 <li class="pay-bank" hidden><strong>控えとお振込先</strong>：お振込先・金額・期限を、控えのメールでお送りしました（届いていなければ迷惑メールもご確認ください）</li>
 <li class="pay-bank" hidden><strong>お振込み</strong>：お申込みから7日以内に<span class="pay-split" hidden>1回目を（2回目・3回目は1か月後・2か月後。期限の7日前にメールでご案内します）</span><span class="pay-once">全額を</span>お振込みください。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義で振り込む場合は、先にメールでお知らせください</li>
 <li class="pay-bank" hidden><strong>ご契約成立とスターターキット</strong>：最初のご入金を確認した時点でご契約が成り立ち（<a href="../terms/">ご利用約款</a> 第3条）、スターターキット（公式LINE・初回面談の予約・プロンプトライブラリー）をメールでお送りします</li>
-<li><strong>初回面談の予約</strong>：スターターキットの予約ページ（Googleカレンダー）から、まず1回目だけご予約ください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
+<li><strong>初回面談の予約</strong>：スターターキットの予約ページ（Googleカレンダー）から、まず1回目だけご予約ください。<strong>※予約の枠は30分単位です。1回60分なので、続けて2枠ご予約ください</strong></li>
 <li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします。<strong>友だち追加のあと、この画面の受付番号をトークで1回送ってください</strong>（お申込みと LINE がつながります）</li>
-<li><strong>面談</strong>：お申込みのコースの回数で進めます（1回90分・オンライン）</li>
+<li><strong>面談</strong>：お申込みのコースの回数で進めます（1回60分・オンライン）</li>
 </ol>
 <p style="margin:14px 0 4px"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
 
@@ -347,7 +347,7 @@ def build_apply_monthly(src):
 <p style="margin:0 0 6px"><strong style="font-family:var(--serif);color:var(--navy);font-size:18px">3か月モニター（減らす＆整える）</strong></p>
 <p style="margin:0 0 10px"><strong style="font-size:20px;color:var(--navy)">9,900円</strong><span style="color:var(--ink-soft)">（税込）　銀行振込で、一括か 3,300円×3回</span></p>
 <ul style="margin:0 0 10px">
-<li>面談はオンライン（Zoom 等）で、<strong>月2回×3か月＝全6回</strong>・1回90分。減らすものを一緒に決め、残した仕事を型にします。</li>
+<li>面談はオンライン（Zoom 等）で、<strong>月2回×3か月＝全6回</strong>・1回60分。減らすものを一緒に決め、残した仕事を型にします。</li>
 <li>LINE でのご質問（回数の制限なし）、毎回のトリセツ、手順書・トリセツAI が付きます。</li>
 <li>お支払いは銀行振込（振込手数料はご負担ください）。お申込みのあと、申込内容の控え・お振込先・ご利用約款の PDF がメールで届きます。<strong>お申込みから7日以内</strong>に最初のお振込み（一括なら全額、分割なら1回目）をお願いします。入金を確認した時点でご契約が成り立ち、その旨をメールでお知らせします。</li>
 <li>分割の2回目・3回目は、開始日の1か月後・2か月後が期限です。期限の7日前までにメールでご案内します。</li>
@@ -391,9 +391,9 @@ def build_apply_monthly(src):
 <ol>
 <li><strong>お振込み</strong>：お申込みから7日以内に、最初のお振込みをお願いします（振込先はメールに記載）。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義（ご家族・屋号・会社名など）で振り込む場合は、先にメールでお知らせください</li>
 <li><strong>ご契約成立</strong>：入金を確認した時点でご契約が成り立ち（<a href="../../terms/{MONTHLY_SLUG}/">3か月モニター ご利用約款</a> 第4条）、メールでお知らせします</li>
-<li><strong>初回面談の予約</strong>：ご契約成立のメールに届く予約ページ（Googleカレンダー）から、ご予約をお入れください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
+<li><strong>初回面談の予約</strong>：ご契約成立のメールに届く予約ページ（Googleカレンダー）から、ご予約をお入れください。<strong>※予約の枠は30分単位です。1回60分なので、続けて2枠ご予約ください</strong></li>
 <li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします。<strong>友だち追加のあと、この画面の受付番号をトークで1回送ってください</strong>（お申込みと LINE がつながります）</li>
-<li><strong>面談</strong>：月2回×3か月＝全6回（1回90分・オンライン）。6回の期限は開始から6か月</li>
+<li><strong>面談</strong>：月2回×3か月＝全6回（1回60分・オンライン）。6回の期限は開始から6か月</li>
 </ol>
 <p style="margin:14px 0 4px"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
 
