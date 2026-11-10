@@ -1,0 +1,145 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Web制作の作業場所づくり</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF3EE;--card:#fff;--ink:#1F2A44;--sub:#4A5470;--line:#F6D3C8;--accent:#FF7A59;--soft:#FFE4DB;--ok:#2E9D74}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171B2A;--card:#20263A;--ink:#EEF0F6;--sub:#B4BACB;--line:#353D57;--accent:#FF9C80;--soft:#2B3047;--ok:#7FD8A6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171B2A;--card:#20263A;--ink:#EEF0F6;--sub:#B4BACB;--line:#353D57;--accent:#FF9C80;--soft:#2B3047;--ok:#7FD8A6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-size:16px;line-height:1.85;padding:32px 16px 60px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:clamp(24px,5vw,32px);font-weight:900;line-height:1.4;margin:0}
+.lead{color:var(--sub);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{font-size:18px;font-weight:900;margin:0 0 8px}
+ol{margin:0;padding-left:1.4em} li+li{margin-top:6px}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:900;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 18px;cursor:pointer}
+button.done{background:var(--ok)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+pre{margin:12px 0 0;background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.7;max-height:60vh;overflow:auto;font-family:ui-monospace,Menlo,monospace}
+.small{font-size:13px;color:var(--sub)}
+.rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.rec label{display:flex;flex-direction:column;gap:3px;font-size:13.5px;font-weight:700;color:var(--sub)}
+.rec label.w{grid-column:1/-1}
+.rec input,.rec textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.rec textarea{min-height:64px;resize:vertical}
+.log{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.log .e{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.sub{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media (max-width:520px){.rec{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="wrap">
+<p class="small">大野木 暁子 さまへ（しのみほより）</p>
+<h1>Web制作の作業場所を、Claude Code に作る</h1>
+<p class="lead">下の指示文を Claude Code に貼るだけで、依頼の聞き取り → LP → バナー → 納品前の確認 まで進められる作業フォルダができます。</p>
+<div class="card"><h2>使い方</h2><ol>
+<li>Mac に Claude Code を入れる（Claude の有料プランが必要です。入れ方は 13日に一緒に）</li>
+<li>デスクトップなどに作業用のフォルダを1つ作る（例：<code>web-seisaku</code>）</li>
+<li>そのフォルダで Claude Code を開き、下の「指示文をコピー」を押して貼る</li>
+<li>Claude が作ったものの一覧を見せて止まります。読んで「OK」と返すと次へ進みます</li>
+</ol></div>
+<div class="card"><div class="bar"><h2 style="margin:0">指示文</h2><button type="button" id="cp">指示文をコピー</button></div>
+<pre id="p">これから、Web制作（LP とバナー）の仕事を受けるための作業場所を、このフォルダに作ってください。私はデザインもコードも詳しくありません。私が日本語で指示するだけで進められる形にしてください。
+
+## 1. 最初に作るもの（作ったら一覧を見せて止まる）
+
+1. `CLAUDE.md`：このフォルダで毎回守る作法（下の「4. 作法」をそのまま書く）
+2. `_型/聞き取りシート.md`：お客さまに聞くこと（下の「2.」）
+3. `_型/納品前チェック.md`：納品前に確かめること（下の「3.」）
+4. `案件/` フォルダ：1案件1フォルダ（例：`案件/2026-12_〇〇カフェ_LP/`）
+5. `見本/` フォルダ：販売前の見本（架空のお客さま）を置く場所
+6. `作品集/index.html`：見本を並べる1ページ（最初は空の枠だけ）
+
+## 2. 聞き取りシート（案件を始めるとき、まずこれを埋める）
+
+- 誰の、何のページか（業種・お店や事業の名前）
+- 見てほしい人（年代・立場・困りごと）
+- 見た人にしてほしいこと1つ（予約・問い合わせ・購入・LINE 登録 など）と、その行き先の URL
+- 伝えたいこと3つ（お客さまの言葉で）
+- 料金・営業時間・場所など、決まっている事実
+- 載せてよい実績・お客さまの声（もらったものだけ）
+- 色やフォントの好み、参考にしたいサイト（あれば）
+- 写真や画像（あるもの・ないもの）
+- 納期と、直しの回数（例：2回まで）
+- バナーの場合：使う場所（Instagram・広告・サイト）、サイズ、入れる文字
+
+空いているところは推測で埋めず、【空欄】のまま残して、「お客さまに聞くこと」として一覧にしてください。
+
+## 3. 納品前チェック
+
+- スマホ（幅 375px）と パソコン（幅 1280px）で崩れていないか（画面を撮って私に見せる）
+- ボタンの行き先がすべて正しいか（「#」のまま残っていないか）
+- 聞き取りシートにない事実（実績・人数・お客さまの声・「No.1」など）が入っていないか
+- 誤字・電話番号・住所・料金を、聞き取りシートと突き合わせたか
+- `&lt;title&gt;`・説明文（meta description）・共有したときの画像の欄があるか
+- 画像の重さ（1枚 500KB 以下を目安）
+- バナー：指定のサイズちょうどか、文字が小さすぎないか（スマホで読めるか）
+
+## 4. 作法（CLAUDE.md に書く）
+
+### 進め方（止まる場所）
+1. 案件は必ず聞き取りシートから始める。埋まっていなければ、作り始めずに足りない項目を聞く。
+2. LP は **①構成（見出しの並びだけ）→ ②文言 → ③見た目** の順に作り、それぞれ私の「OK」で次へ進む。一度に全部作らない。
+3. 直しは、私が言った所だけ直す。丸ごと作り直さない。
+4. お客さまに送る・公開する・メールする・お金が動く操作はしない。ファイルを作って止まる。送るのは私。
+
+### LP の作り方
+- HTML 1ファイル（CSS もファイルの中）。外から読み込むのは Google Fonts だけ。
+- スマホで読む前提の縦1列。本文 16px 以上。
+- 色は3色まで（地・文字・差し色）。フォントは見出しと本文の2つまで。
+- 構成の基本（業種に合わせて足し引きしてよい）：最初の画面（誰の何か・一文・ボタン）→ こんな方へ → 選ばれる理由3つ → 内容・料金 → 流れ → よくある質問 → 最後のボタン。
+- 「してほしいこと」のボタンは上・中・下の3か所。
+- 写真がないところは `&lt;!-- ここに写真：〇〇の写真 --&gt;` の印だけ置く。
+
+### バナーの作り方
+- HTML で指定のサイズちょうどに組み、PNG に書き出す（ブラウザの自動操作で書き出せるようにする。やり方は私に分かる言葉で一度だけ説明する）。
+- 文字は大きく、少なく（見出し1つ＋補足1行＋ボタン風の一言まで）。
+- 1つの依頼につき、色や配置を変えた案を3つ出して並べて見せる。
+
+### 時間と値段の記録
+- 案件ごとに `記録.md` を作り、始めた時刻・終わった時刻・直しの回数を書く。
+- 1本にかかった時間が分かるようにする（値段を決める材料にする）。
+
+### 最後に必ず
+- やったことを3行で
+- できたファイルの場所
+- 次にお客さまに確認すること
+
+## 5. 最初の練習（作業場所ができたら）
+
+架空のお客さまを3つ（例：駅前のカフェ、整体院、子ども向けの教室）用意して、`見本/` に1つずつ、聞き取りシート → LP → バナー3案 まで作ります。まず1つ目の聞き取りシートを、架空の内容で私と一緒に埋めるところから始めてください。</pre></div>
+<div class="card" id="kiroku"><h2>毎週の記録（実績メモ）</h2>
+<p class="small" style="margin:0">毎週の振り返りのあとに書きます。「保存」でこの端末に残り、「LINE用にコピー」で しのみほ に送れます。（この端末のブラウザにだけ保存されます。消えても困らないよう、送った分は LINE に残ります）</p>
+<div class="rec">
+<label>週（いつからいつ）<input id="f_week" placeholder="例：11/13〜11/19"></label>
+<label>作った本数（LP・バナー）<input id="f_made" placeholder="例：LP 1本・バナー 3枚"></label>
+<label>1本にかかった時間<input id="f_time" placeholder="例：LP 4時間"></label>
+<label>出品・集客でやったこと<input id="f_shuu" placeholder="例：ココナラに出品・交流会1回"></label>
+<label>問い合わせ・受注の数<input id="f_juchu" placeholder="例：問い合わせ2・受注1"></label>
+<label>売上（手取り）<input id="f_uri" placeholder="例：8,000円"></label>
+<label class="w">うまくいったこと・困ったこと<textarea id="f_memo"></textarea></label>
+<label class="w">来週変えること（1つ）<input id="f_next"></label>
+</div>
+<div class="row2"><button type="button" id="save">保存</button><button type="button" class="sub" id="line">LINE用にコピー</button></div>
+<div class="log" id="log"></div></div>
+<p class="small">このページは大野木さん専用です。ほかの方には渡さないでください。株式会社リミー</p>
+</div>
+<script>
+const b=document.getElementById('cp'),t=document.getElementById('p').textContent;
+const done=()=>{b.textContent='コピーしました';b.classList.add('done');setTimeout(()=>{b.textContent='指示文をコピー';b.classList.remove('done')},1800)};
+b.addEventListener('click',()=>{try{navigator.clipboard.writeText(t).then(done,fb)}catch(_){fb()}});
+function fb(){const r=document.createRange();r.selectNodeContents(document.getElementById('p'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done()}catch(_){}}
+</script>
+<script>
+const F=['week','made','time','shuu','juchu','uri','memo','next'],L={week:'週',made:'作った本数',time:'1本の時間',shuu:'出品・集客',juchu:'問い合わせ・受注',uri:'売上（手取り）',memo:'うまくいった・困った',next:'来週変えること'};
+const KEY='web-x00no-log';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return []}};
+const val=()=>Object.fromEntries(F.map(k=>[k,document.getElementById('f_'+k).value.trim()]));
+const txt=o=>'【毎週の記録】\n'+F.filter(k=>o[k]).map(k=>L[k]+'：'+o[k]).join('\n');
+function draw(){const l=load();document.getElementById('log').innerHTML=l.slice().reverse().map(o=>'<div class="e"></div>').join('');[...document.querySelectorAll('#log .e')].forEach((e,i)=>e.textContent=txt(l[l.length-1-i]))}
+document.getElementById('save').onclick=e=>{const o=val();if(!F.some(k=>o[k]))return;const l=load();l.push(o);try{localStorage.setItem(KEY,JSON.stringify(l))}catch(_){}F.forEach(k=>document.getElementById('f_'+k).value='');draw();e.target.textContent='保存しました';setTimeout(()=>e.target.textContent='保存',1500)};
+document.getElementById('line').onclick=e=>{const o=val();const l=load();const t=txt(F.some(k=>o[k])?o:(l[l.length-1]||{}));const ok=()=>{e.target.textContent='コピーしました';setTimeout(()=>e.target.textContent='LINE用にコピー',1500)};try{navigator.clipboard.writeText(t).then(ok,()=>prompt('コピーしてください',t))}catch(_){prompt('コピーしてください',t)}};
+draw();
+</script></body></html>
