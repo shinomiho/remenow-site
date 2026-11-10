@@ -112,6 +112,7 @@ CUSTOMERS = [
       'そのフォルダで Claude Code を開き、「指示文をコピー」を押して貼る',
       'Claude が作ったものの一覧を見せて止まります。読んで「OK」と返すと次へ進みます'])],
   'record_fields': WEB_FIELDS,
+  'weeks': ('2026-11-09', 14),  # 11/9 の週から2月なかばまで
   'log': [('11/10', '初回の相談', '目標（3か月後に月30万円・1年後に月100万円）と進め方を共有。今日のメモと戦略表のたたき台をお渡し')],
  },
  {
@@ -140,6 +141,7 @@ CUSTOMERS = [
   ],
   'prompts': [],
   'record_fields': WORK_FIELDS,
+  'weeks': ('2026-11-09', 13),
   'log': [
    ('10/10', '初回面談', '困っていることと進め方を共有'),
    ('10/23', '1回目', '注文書の保管を Power Automate で。ファイル名の自動付けは未完'),
@@ -195,36 +197,42 @@ button.done{background:var(--ok)}
 button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 pre{margin:12px 0 0;background:var(--soft);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.7;max-height:55vh;overflow:auto;font-family:ui-monospace,Menlo,monospace}
-.rec{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.rec label{display:grid;grid-template-columns:13em minmax(0,1fr);align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--sub)}
-.rec label.w{align-items:start}.rec label.w span{padding-top:8px}
-.rec .wk input{font-weight:700;background:var(--soft)}
-.rec input,.rec textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
-.rec textarea{min-height:64px;resize:vertical}
-.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.log{margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.log .e{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap}
+.kg{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+.kg table{min-width:0;width:max-content;font-size:13.5px}
+.kg th,.kg td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px;vertical-align:top}
+.kg thead th{background:var(--soft);font-size:12.5px;color:var(--sub);white-space:normal;width:150px;min-width:150px}
+.kg thead th:first-child{width:auto;min-width:0}
+.kg tbody th{position:sticky;left:0;z-index:1;background:var(--card);font-size:13px;white-space:nowrap;padding:8px 10px}
+.kg tbody th small{display:block;color:var(--accent);font-weight:900}
+.kg thead th:first-child{position:sticky;left:0;z-index:2}
+.kg textarea{font:inherit;font-size:15px;width:100%;min-height:58px;box-sizing:border-box;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);padding:6px;resize:vertical}
+.kg textarea:hover,.kg textarea:focus{border-color:var(--line);background:var(--bg)}
+.kg tr.now th,.kg tr.now td{background:#FFF8E1}
+.kg tr.future th,.kg tr.future td{opacity:.45}
+.kg tr.done th{color:var(--ok)}
+.kg td.b{white-space:nowrap}.kg td.b button{font-size:13px;padding:6px 12px}
 footer{margin-top:20px;font-size:12.5px;color:var(--sub)}
-@media (max-width:600px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.rec label{grid-template-columns:7.5em minmax(0,1fr);gap:8px}}
+@media (max-width:600px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.kg thead th{width:130px;min-width:130px}}
 '''
 
 JS = r'''
+// 毎週の記録：縦が週・横が項目の表（2026-11-10 社長「週が縦軸、ほかの項目が横軸」）。保存は1週1行、同じ週は最後の記録を出す
 const API=location.pathname.replace(/\/$/,'')+'/log';
-const WD='日月火水木金土';
-function thisWeek(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()),mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const sun=new Date(mon);sun.setDate(mon.getDate()+6);const f=x=>(x.getMonth()+1)+'/'+x.getDate()+'（'+WD[x.getDay()]+'）';return f(mon)+'〜'+f(sun)}
-const wk=document.getElementById('wk');wk.value=thisWeek();
-const fields=[...document.querySelectorAll('[data-f]')];
-const items=()=>fields.map(el=>[el.dataset.f,el.value.trim()]).filter(x=>x[1]);
-const filled=it=>it.some(x=>x[0]!=='週');
-const txt=it=>'【毎週の記録】\n'+it.map(x=>x[0]+'：'+x[1]).join('\n');
-const jst=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()};
-function draw(logs){const box=document.getElementById('log');box.textContent='';logs.slice().reverse().forEach(o=>{const d=document.createElement('div');d.className='e';d.textContent=jst(o.at)+' に記録\n'+(o.items||[]).map(x=>x[0]+'：'+x[1]).join('\n');box.appendChild(d)});document.getElementById('cnt').textContent=logs.length?('これまでの記録 '+logs.length+'件'):'まだ記録はありません'}
+const pad=n=>String(n).padStart(2,'0');
+const today=new Date(),t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());t0.setDate(t0.getDate()-((t0.getDay()+6)%7));
+const curMon=t0.getFullYear()+'-'+pad(t0.getMonth()+1)+'-'+pad(t0.getDate());
+const rows=[...document.querySelectorAll('#kg tbody tr')];
+rows.forEach(tr=>{const m=tr.dataset.mon;if(m===curMon){tr.classList.add('now');tr.querySelector('th').insertAdjacentHTML('beforeend','<small>今週</small>')}else if(m>curMon){tr.classList.add('future');tr.querySelectorAll('textarea,button').forEach(x=>x.disabled=true)}});
+const rowItems=tr=>[['週',tr.dataset.wk],...[...tr.querySelectorAll('textarea')].map(el=>[el.dataset.f,el.value.trim()]).filter(x=>x[1])];
+function fill(logs){const last={};(logs||[]).forEach(o=>{const w=(o.items||[]).find(x=>x[0]==='週');if(w)last[w[1]]=o});
+ let n=0;rows.forEach(tr=>{const o=last[tr.dataset.wk];if(!o)return;n++;const m=Object.fromEntries(o.items);tr.classList.add('done');tr.querySelectorAll('textarea').forEach(el=>{el.value=m[el.dataset.f]||''})});
+ document.getElementById('cnt').textContent=n?('記録した週 '+n+'週'):'まだ記録はありません'}
+fetch(API).then(r=>r.json()).then(d=>fill(d.logs)).catch(()=>{document.getElementById('cnt').textContent='記録を読み込めませんでした。時間をおいて開き直してください'});
+document.getElementById('kg').addEventListener('click',async e=>{const b=e.target.closest('button[data-save]');if(!b)return;const tr=b.closest('tr');const it=rowItems(tr);if(it.length<2){b.textContent='何か書いてから';setTimeout(()=>b.textContent='記録する',1600);return}
+ b.disabled=true;b.textContent='送っています…';
+ try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:it})});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);fill(d.logs);b.textContent='記録しました'}
+ catch(err){b.textContent='送れませんでした'}finally{b.disabled=false;setTimeout(()=>b.textContent='記録する',2500)}});
 function copy(t,b,lab){const ok=()=>{b.textContent='コピーしました';b.classList.add('done');setTimeout(()=>{b.textContent=lab;b.classList.remove('done')},1600)};try{navigator.clipboard.writeText(t).then(ok,()=>prompt('コピーしてください',t))}catch(_){prompt('コピーしてください',t)}}
-fetch(API).then(r=>r.json()).then(d=>draw(d.logs||[])).catch(()=>{document.getElementById('cnt').textContent='記録を読み込めませんでした。時間をおいて開き直してください'});
-document.getElementById('save').onclick=async e=>{const it=items();if(!filled(it))return;const b=e.target;b.disabled=true;b.textContent='送っています…';
- try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:it})});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);fields.forEach(el=>el.value='');wk.value=thisWeek();draw(d.logs);b.textContent='記録しました（しのみほに届きます）'}
- catch(err){b.textContent='送れませんでした。もう一度押してください'}finally{b.disabled=false;setTimeout(()=>b.textContent='記録する',2500)}};
-document.getElementById('line').onclick=e=>{const it=items();if(filled(it))copy(txt(it),e.target,'LINE用にコピー')};
 document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copy(document.getElementById(b.dataset.cp).textContent,b,'指示文をコピー'));
 '''
 
@@ -272,12 +280,20 @@ def build(c):
 <pre id="p{i}">{E(prompt_body(f))}</pre></div>'''
         body.append(f'<h2 id="prompt">お渡しした指示文</h2>\n{ps}')
     nav += [('kiroku', '毎週の記録'), ('mendan', '面談の記録')]
-    flds = '<label class="wk"><span>週</span><input data-f="週" id="wk"></label>' + ''.join(f'<label class="{"w" if w else ""}"><span>{E(l)}</span>{"<textarea" if w else "<input"} data-f="{E(l)}"{f" placeholder=\"{E(ph)}\"" if ph else ""}>{"</textarea>" if w else ""}</label>' for l, ph, w in c['record_fields'])
+    from datetime import date, timedelta
+    WD = '月火水木金土日'
+    start, n = c['weeks']; mon0 = date.fromisoformat(start)
+    head = '<th>週</th>' + ''.join(f'<th>{E(l)}</th>' for l, ph, w in c['record_fields']) + '<th></th>'
+    rows = ''
+    for i in range(n):
+        m = mon0 + timedelta(weeks=i); su = m + timedelta(days=6)
+        wk = f'{m.month}/{m.day}（月）〜{su.month}/{su.day}（日）'
+        cells = ''.join(f'<td><textarea data-f="{E(l)}" aria-label="{E(wk)} {E(l)}"' + (f' placeholder="{E(ph)}"' if ph and i == 0 else '') + '></textarea></td>' for l, ph, w in c['record_fields'])
+        rows += f'<tr data-mon="{m.isoformat()}" data-wk="{E(wk)}"><th>{m.month}/{m.day}〜{su.month}/{su.day}</th>{cells}<td class="b"><button type="button" data-save>記録する</button></td></tr>'
     body.append(f'''<h2 id="kiroku">毎週の記録（実績メモ）</h2>
-<div class="card"><p class="small">毎週の振り返りのあとに書いて「記録する」を押してください。しのみほに届き、ここに残ります。<b>7日書かれていないと、お知らせのメールが届きます。</b>書けない週は「今週は進めなかった」の一言だけでも大丈夫です。</p>
-<div class="rec">{flds}</div>
-<div class="row2"><button type="button" id="save">記録する</button><button type="button" class="ghost" id="line">LINE用にコピー</button></div>
-<p class="small" id="cnt" style="margin-top:12px"></p><div class="log" id="log"></div></div>''')
+<div class="card"><p class="small">縦が週、横が項目です。<b>今週の行</b>（色のついた行）に書いて、右はしの「記録する」を押してください。しのみほに届き、ここに残ります。書き忘れた週は、あとから書いても大丈夫です。<b>7日書かれていないと、お知らせのメールが届きます。</b>書けない週は「今週は進めなかった」の一言だけでも大丈夫です。</p>
+<div class="kg"><table id="kg"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>
+<p class="small" id="cnt" style="margin-top:10px"></p></div>''')
     logs = ''.join(f'<tr><td class="m">{E(d)}</td><td>{E(n)}</td><td>{E(t)}</td></tr>' for d, n, t in c['log']) or '<tr><td colspan="3" class="sub">面談のたびに、決まったことをここに足していきます。</td></tr>'
     body.append(f'<h2 id="mendan">面談の記録</h2>\n<div class="card"><div class="tbl"><table style="min-width:0"><tr><th>日付</th><th>回</th><th>決まったこと</th></tr>{logs}</table></div></div>')
     return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
