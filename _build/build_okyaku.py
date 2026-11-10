@@ -12,7 +12,8 @@ URL：https://shinomiho-line.remeops.workers.dev/p/<slug>（slug は契約成立
 
 使い方：python3 _build/build_okyaku.py [slug ...]   （slug を渡すとその人だけ。--dry で KV に置かずに _build/okyaku_out/ に書くだけ）
   中身を入れるだけでは、お客さまには知らせない・見張りも動かない（2026-11-10 社長「私が出してと言ったら出して」）。
-  社長が「出して」と言ったら --release を付けて実行 → active になり、7日見張りが始まる。URL と合言葉のご案内は Claude が送る。
+  release_on（面談の日）を書いておくと、その日の朝8時に Worker が公開してご案内メールを1通送る（2026-11-10〜。社長「いきなりいろいろ送るといっぱいいっぱいになる」）。
+  すぐ出すときは --release を付けて実行 → active になり、7日見張りが始まる。URL と合言葉のご案内は Claude が送る。
   合言葉は Worker の secret OKYAKU_PASS（ここには書かない）。ページは合言葉を入れないと開かない。
 """
 import html, json, os, subprocess, sys
@@ -111,6 +112,7 @@ CUSTOMERS = [
       'デスクトップなどに作業用のフォルダを1つ作る（例：<code>web-seisaku</code>）',
       'そのフォルダで Claude Code を開き、「指示文をコピー」を押して貼る',
       'Claude が作ったものの一覧を見せて止まります。読んで「OK」と返すと次へ進みます'])],
+  'release_on': '2026-11-13',  # 1回目の当日の朝8時に公開＋ご案内（社長「当日でいい」）
   'record_fields': WEB_FIELDS,
   'weeks': ('2026-11-09', 14),  # 11/9 の週から2月なかばまで
   'log': [('11/10', '初回の相談', '目標（3か月後に月30万円・1年後に月100万円）と進め方を共有。今日のメモと戦略表のたたき台をお渡し')],
@@ -140,6 +142,7 @@ CUSTOMERS = [
    'Copilot エージェントを使うか、Power Automate で組むか',
   ],
   'prompts': [],
+  'release_on': '2026-11-15',  # 3回目の当日
   'record_fields': WORK_FIELDS,
   'weeks': ('2026-11-09', 13),
   'log': [
@@ -345,7 +348,7 @@ def ensure_slug(c):
     return slug, app
 
 if __name__ == '__main__':
-    from datetime import datetime, timezone
+    from datetime import datetime, timezone, timedelta
     dry = '--dry' in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith('--')]
     os.makedirs(OUT, exist_ok=True)
@@ -358,8 +361,13 @@ if __name__ == '__main__':
         p = os.path.join(OUT, f'{slug}.html'); open(p, 'w', encoding='utf-8').write(page)
         kv_put_file(f'okyaku:{slug}:html', p)
         m = kv_json(f'okyaku:{slug}') or {'slug': slug, 'appId': c['appId'], 'name': app.get('name', c['name']), 'createdAt': datetime.now(timezone.utc).isoformat()}
+        today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+        if c.get('release_on'):
+            m['releaseOn'] = c['release_on']
+            if c['release_on'] > today and m.get('active'):  # 当日まで出さない（2026-11-10 社長）
+                m['active'] = False; m.pop('activatedAt', None); m.pop('lastAlertAt', None)
         if '--release' in sys.argv and not m.get('active'):
             m['active'] = True; m['activatedAt'] = datetime.now(timezone.utc).isoformat()
         m['updatedAt'] = datetime.now(timezone.utc).isoformat()
         mp = os.path.join(OUT, f'_meta_{slug}.json'); json.dump(m, open(mp, 'w'), ensure_ascii=False); kv_put_file(f'okyaku:{slug}', mp); os.remove(mp)
-        print(f'{c["name"]}：https://shinomiho-line.remeops.workers.dev/p/{slug}　' + ('公開中（見張りあり）' if m.get('active') else 'まだ出していない（社長の「出して」待ち）'))
+        print(f'{c["name"]}：https://shinomiho-line.remeops.workers.dev/p/{slug}　' + ('公開中（見張りあり）' if m.get('active') else (f'{m["releaseOn"]} の朝8時に公開＋ご案内メール' if m.get('releaseOn') else 'まだ出していない（社長の「出して」待ち）')))
