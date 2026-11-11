@@ -122,25 +122,24 @@ CUSTOMERS = [
   'slug': 'q7hmegye8y', 'appId': '20261010-4eaa8800',
   'name': '鈴木 千寿子',
   'title': 'Chizuさんの、注文書まわりの自動化',
-  'updated': '2026-11-10',
+  'updated': '2026-11-11',
   'course': '3か月モニター（全6回）　2 / 6 回済み',
-  'next': '11月15日（日）10:00〜　3回目：決めごと3つを決めて、Copilot エージェントを一緒に作り、PDF 3枚で試す',
+  'next': '11月15日（日）10:00〜　3回目：決めごとを決めて、Copilot エージェントを一緒に作り、PDF 3枚で試す',
   'goals': [('いま', '注文書の保管・名前付けは手作業', False), ('ゴール', '受け取ったら自動で名前を付けて保管', True), ('その先', '船便のトラッキングも自動に', False)],
-  'goal_note': '使える道具（Copilot エージェントか Power Automate か）は会社の環境しだいです。使える方で組みます。',
+  'goal_note': '会社で Copilot エージェントが使えると分かりました（11/11）。Copilot エージェントで組みます。',
   'focus_title': '取り組むこと',
   'focus': [
    '<b>注文受け書（PDF）の名前付けと保管を、Copilot エージェントで</b>：PDF を添付して「名前を作って」と言うと、<code>日付_取引先名_注文番号.pdf</code> の名前と、<b>会社の共有フォルダのどこに保管するか</b>（例：注文請書／2026／07）、記録の1行が返ってくる形。11/7 にいただいた3枚では、この決まりで3枚とも正しい名前になりました',
    '<b>段階1</b>：エージェントが名前と保管先を出し、Chizuさんがその名前に変えて共有フォルダへ移す（1枚30秒ほど）。<b>段階2</b>：共有フォルダが SharePoint・Teams なら、Copilot Studio で、受付のフォルダに入れるだけで名前付けから共有フォルダへの保管まで自動に。社内サーバーの共有フォルダなら、保管の所は Power Automate デスクトップで。まず段階1から始めます',
-   'Copilot エージェントが使えない場合は、<b>Power Automate</b> で組みます（前回の形）',
    'その先：<b>船便のトラッキング</b>もエージェントで',
   ],
   'weekly': '①今週やったこと　②できたこと・減った手間　③つまずいたこと・来週やること1つ',
-  'homework': ['Copilot エージェントが会社で使えるかを確かめて、分かったら LINE で連絡', '15日は、会社の Copilot の画面を共有できるパソコンでご参加ください（注文請書の PDF を何枚か手元に）'],
+  'homework': ['（済）Copilot エージェントが会社で使えるかを確かめる → 使えると分かりました。ありがとうございます', 'できれば15日までに、下の「お渡しした指示文」の1つ目でエージェントを作り、PDF を1枚試してみる（つまずいたら、そこで止めて大丈夫です。15日に一緒にやります）', '15日は、会社の Copilot の画面を共有できるパソコンでご参加ください（注文請書の PDF を何枚か手元に）'],
   'decide': [
    'ファイル名に入れる<b>注文番号</b>はどちらを使うか',
    'ファイル名の<b>日付</b>の形',
    '<b>取引先名</b>の書き方（略し方をそろえる）',
-   '会社の Copilot で<b>エージェントを作れるか</b>（段階1）、<b>Copilot Studio</b> が使えるか（段階2）',
+   '<b>Copilot Studio</b> も使えるか（段階2：フォルダに入れるだけで保管まで自動にする所）',
    '保管する<b>共有フォルダ</b>の場所（SharePoint・Teams か、社内サーバーか）と、フォルダの分け方（年／月か、得意先ごとか）',
    '得意先の一覧を会社のシステムから出せるか（取引先の対応表の元になります）',
   ],
@@ -175,7 +174,8 @@ CUSTOMERS = [
    ('【毎日の仕事に】外に出す前に、Copilot の答えを確かめる', 'copilot/C15_答えを確かめる.md',
      ['できればもう1つ「新しいチャット」を開き、下の指示文と、確かめたい文（メールの案など）を貼る',
       'おかしい所・推測で埋めた所が表で返ってきます。直すのは自分です'])],
-  'release_on': '2026-11-15',  # 3回目の当日
+  'release_on': '2026-11-11',  # 2026-11-11 社長「今日出して」（Copilot エージェントが使えると分かった）。当日20時に Worker が公開＋ご案内
+  'release_intro': 'Copilot エージェントが会社で使えると伺い、うれしいです。15日の面談の前に、先に「あなた専用のページ」をお送りします。\n注文請書の名前付けエージェントの指示文と作り方、毎日の仕事に使える Copilot の指示文6本が入っています。15日までに試していただいても、当日一緒に作るのでも大丈夫です。',
   'record_fields': WORK_FIELDS,
   'weeks': ('2026-11-09', 13),
   'log': [
@@ -184,6 +184,7 @@ CUSTOMERS = [
    ('11/2', '2回目', 'Power Automate は難しく、Copilot エージェントが会社で使えるかもしれないと分かった。使えない場合に備えて Power Automate 前提の形も用意する'),
    ('11/7', '—', '注文受け書の PDF を受け取り、確認（取引先名だけ条件つきで、ほぼ全部自動の見込み）'),
    ('11/10', '—', 'Copilot エージェントの指示文と作り方を用意（このページの「お渡しした指示文」）'),
+   ('11/11', '—', '会社で Copilot エージェントが使えると分かった。Copilot エージェントで組むことに'),
   ],
  },
 ]
@@ -398,10 +399,12 @@ if __name__ == '__main__':
         today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
         if c.get('release_on'):
             m['releaseOn'] = c['release_on']
+            if c.get('release_intro'): m['releaseIntro'] = c['release_intro']
+            else: m.pop('releaseIntro', None)
             if c['release_on'] > today and m.get('active'):  # 当日まで出さない（2026-11-10 社長）
                 m['active'] = False; m.pop('activatedAt', None); m.pop('lastAlertAt', None)
         if '--release' in sys.argv and not m.get('active'):
             m['active'] = True; m['activatedAt'] = datetime.now(timezone.utc).isoformat()
         m['updatedAt'] = datetime.now(timezone.utc).isoformat()
         mp = os.path.join(OUT, f'_meta_{slug}.json'); json.dump(m, open(mp, 'w'), ensure_ascii=False); kv_put_file(f'okyaku:{slug}', mp); os.remove(mp)
-        print(f'{c["name"]}：https://shinomiho-line.remeops.workers.dev/p/{slug}　' + ('公開中（見張りあり）' if m.get('active') else (f'{m["releaseOn"]} の朝8時に公開＋ご案内メール' if m.get('releaseOn') else 'まだ出していない（社長の「出して」待ち）')))
+        print(f'{c["name"]}：https://shinomiho-line.remeops.workers.dev/p/{slug}　' + ('公開中（見張りあり）' if m.get('active') else (f'{m["releaseOn"]} の朝8時（当日に入れたら夜20時）に公開＋ご案内メール' if m.get('releaseOn') else 'まだ出していない（社長の「出して」待ち）')))
