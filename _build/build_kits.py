@@ -10,7 +10,7 @@ import art_prompt as ART
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://shinomiho-line.remeops.workers.dev/kit'
 LINE_URL = 'https://lin.ee/qdIdyeF'
-SODAN_KITS = ('kokuchi', 'line', 'douga', 'meishi', 'nyumon')  # 公式LINEの相談 bot（line-worker/src/sodan.js）が答えるキット
+SODAN_KITS = ('kokuchi', 'line', 'douga', 'meishi', 'nyumon', 'set3')  # 公式LINEの相談 bot（line-worker/src/sodan.js）が答えるキット
 e = html.escape
 
 KITS = {
@@ -475,6 +475,82 @@ KITS['nyumon'] = dict(
   thanks_first='メールのリンクを開いて、第1話から順にご覧ください。',
 )
 
+# 止まらない3点セット（2026-11-13 社長「チャートを買うような流れに…3個セットとかでも」→「その3点で作る」）。
+#   申込の口は line-worker の KITS.set3（KIT_SET3_AMOUNT）。渡すのはプロンプトライブラリーのコース set3（配信・動画のページ＋おまけ114、道具は /tools/set3.html）。
+#   ばらの合計は、いまそれぞれ買える値段（投稿 買い切り 50,000・配信 39,800・動画 39,800）。どれかの値段を変えたら SET3_PARTS と price_note を直す（景表法：実際に売っている値段とだけ比べる）
+SET3_PARTS = [('止まらない投稿', '買い切りプラン', 50000, '/post/', '/assets/shien/post.jpg', '#E1306C', 'インスタ・Threads に、月1回話すだけで投稿が出る'),
+              ('止まらない配信', '買い切り', 39800, '/kit/line/', '/assets/shien/kit-line.jpg', '#12A150', 'LINE の配信を1か月分作って、書いた日時に届ける'),
+              ('止まらない動画', '買い切り', 39800, '/kit/douga/', '/assets/shien/kit-douga.jpg', '#6A4BC4', '話したいことから、声と図解アニメの動画を作る')]
+SET3_SUM = sum(p[2] for p in SET3_PARTS)
+KITS['set3'] = dict(
+  name='止まらない3点セット',
+  kind='投稿・配信・動画をまとめて',
+  title='止まらない3点セット｜インスタの投稿・LINE の配信・動画を、1本のネタから',
+  desc='止まらない投稿・止まらない配信・止まらない動画の3つをまとめて。設定が1回で済む分、ばらで買うより安く。おまけは「1本のネタから、投稿・配信・動画を全部出す」手順。買い切り・回数無制限。',
+  terms_version='2026-11-13',
+  h1='投稿も、配信も、動画も。<br><span class="mk">1本のネタから</span><br>止まらない。',
+  sub='インスタ・LINE・動画の3つを、まとめて。<br>月に1回話したことが、3つの場所に出ていきます。',
+  visual='<div class="set3v">' + ''.join(f'<a href="{u}" target="_blank" rel="noopener" style="border-color:{c}"><img src="{img}" alt="{n}のページ" width="780" height="585" loading="lazy"><i><b style="color:{c}">{n}</b><span>{d}</span></i></a>' for n, _, _, u, img, c, d in SET3_PARTS) + '</div>',
+  what=[f'<b>{n}</b>（{pl} {y:,}円）' for n, pl, y, *_ in SET3_PARTS]
+       + [f'<b>3つまとめて 99,800円</b>（ばらで買うと合計 {SET3_SUM:,}円・いずれも税込）',
+          '<b>おまけ</b>：1本のネタから、投稿・配信・動画を全部出す手順'],
+  pains_h='発信、<br>こうなっていませんか。',
+  pains=['インスタ・LINE・動画で、毎回ちがうネタを考えている', 'どれか1つを頑張ると、ほかが止まる', '同じ話を、媒体ごとに書き直している', 'ツールを1つずつ調べて、設定で疲れる'],
+  big='ネタは月に1本。<br><span class="mk">出す場所は、3つ。</span>',
+  steps_h='設定は1回。<br>あとは、月に1回話すだけ。',
+  steps=[('3つの道具を受け取る', 'メールで届く専用リンクから、止まらない投稿の手順書・配信のスプレッドシート・動画のキットを受け取ります。'),
+         ('それぞれ、あなたの AI に案内してもらう', 'どれも、指示文を AI に貼ると1つずつ案内してくれます。迷ったら「投稿 → 配信 → 動画」の順に。'),
+         ('毎月、ネタを1本だけ話す', 'おまけの指示文で、今月伝えたいことを AI に話すと、投稿の答え・配信の材料・動画のメモが1枚にまとまります。'),
+         ('3つの場所に出ていく', 'インスタと Threads は決まった日時に投稿、LINE は書いた日時に配信、動画は台本・声・図解までできあがります。')],
+  media_tag='セットの中身',
+  media_h='3つと、<br>おまけ1つ。',
+  media=[(f'{n}', f'{d}（単品 {pl} {y:,}円）') for n, pl, y, _, _, _, d in SET3_PARTS] + [('おまけ', '1本のネタから、投稿・配信・動画を全部出す手順（このセットだけ）')],
+  media_note=f'ばらで買うと合計 {SET3_SUM:,}円（税込）。3つまとめると、設定が1回で済む分、99,800円（税込）です。',
+  extra_h='1つずつ買っても、あとから足せます。',
+  extra='まず1つから試したい方は、それぞれのページから単品でお求めいただけます（止まらない投稿は月額プランもあります）。すでに1つお持ちの方のセットへの切り替えは、いまは受け付けていません。',
+  need=['パソコン（最初の設定のとき。動画はパソコンで作ります）', 'Google アカウント・インスタ（プロアカウント）・Buffer（無料）・LINE 公式アカウント', 'AI：Claude がいちばん確実です（動画は Claude のデスクトップアプリの Code を使います）', '声のサービス（動画の声を AI で作る場合。自分で録音するなら不要）'],
+  ok=['インスタ・LINE・動画の発信を、ひとりで続けたい', '話すことはあるのに、書く・作る時間がない', 'AI に貼って進めることに、抵抗がない', '外部サービスの利用料（下の目安）を、自分で払える'],
+  ng=['どれか1つしか使う予定がない（単品の方が安く済みます）', '設定も作成も、誰かに代わりにやってほしい', 'パソコンを一度も使わずに始めたい'],
+  price_note=f'税込・買い切り・3つとも何回でも（ばらで買うと合計 {SET3_SUM:,}円）',
+  cta_note=f'3つまとめて 99,800円（ばらで {SET3_SUM:,}円）・買い切り',
+  cost=[('LINE 公式アカウント', '0円（無料プランは月200通まで）。超えると有料プラン（月5,000円＋税〜）'),
+        ('Buffer・インスタ・Threads', '0円（無料の範囲で動きます）'),
+        ('AI（Claude）', '月20ドル・約3,000円＋税〜（動画を作るには Claude の有料プランが必要です。投稿・配信は無料の範囲でも作れます）'),
+        ('動画の声（どれか1つ）', 'AI の既製の声（Google）0円〜／自分で録音 0円／自分の声のクローン（ElevenLabs）月6ドル前後・約1,000円〜')],
+  faq=[('ばらで買うのと、何がちがいますか？', f'中身は、止まらない投稿（買い切りプラン）・止まらない配信・止まらない動画と同じです。そこに、おまけの「1本のネタから、投稿・配信・動画を全部出す」手順が付きます。ばらの合計 {SET3_SUM:,}円が、3つまとめると 99,800円です（いずれも税込）。'),
+       ('月額はかかりますか？', 'セットの月額はかかりません。LINE 公式アカウントの有料プラン・AI の有料プラン・声のサービスは、使う量に応じてお客さまのご契約でかかります（購入欄に目安を載せています）。'),
+       ('3つ全部、すぐに設定しないといけませんか？', 'いいえ。1つずつ、好きな順に始められます。専用リンクはずっと使えます。'),
+       ('止まらない投稿の「直し」は付きますか？', '買い切りプランと同じく、お支払いから3か月の間にインスタや Buffer の仕様が変わって投稿できなくなったときは、直した版を追加の料金なしでお渡しします。'),
+       ('すでに1つ持っています。差額でセットにできますか？', 'いまは受け付けていません。足りない分は、単品でお求めください。'),
+       ('使い方を質問できますか？', 'つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI が手順書をもとに次にすることをお答えします。AI で解決しないときは、お支払いから30日以内なら、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。'),
+       ('返金はできますか？', 'デジタル商品のため、専用リンクをお送りしたあとの返金はできません。')],
+  t_extra_cost='インターネット接続の通信料。LINE 公式アカウントの料金・AI（Claude・ChatGPT など）の利用料・声のサービス（Google・ElevenLabs）の利用料（いずれもお客さまのご契約。購入ページに目安を表示）。従業員4名以上の会社で動画をお作りの場合の Remotion の会社向けライセンス料',
+  t_env='パソコン（Mac・Windows）、Google アカウント、インスタ（プロアカウント）と Buffer、LINE 公式アカウント、AI（動画は Claude のデスクトップアプリの Code）、インターネット',
+  t_content=['本セットは、当社が販売する「止まらない投稿」（買い切りプラン）・「止まらない配信」・「止まらない動画」の3つと、おまけの指示書「1本のネタから、投稿・配信・動画を全部出す」をまとめたものです。',
+             'お渡しは、お客さま専用のリンク（プロンプトライブラリー）をメールでお送りする方法で行います。止まらない投稿は、そのリンクから公開の手順書をご案内します。',
+             '3つそれぞれの内容・使い方・お客さまにご用意いただくものは、各商品のご利用規約（止まらない投稿 https://remenow.tokyo/post/terms/ ・止まらない配信 https://remenow.tokyo/kit/line/terms/ ・止まらない動画 https://remenow.tokyo/kit/douga/terms/ ）の定めによります。この規約と各商品の規約が異なるときは、この規約が優先します。',
+             '止まらない投稿は、買い切りプランと同じく、お支払いから3か月の間にインスタや Buffer の仕様が変わって投稿できなくなったときは、直した版を追加の料金なしでお渡しします。',
+             '本セットは「作り方」と「仕組み」をお渡しするものであり、当社が設定を代行すること、投稿・配信文・台本・音声・動画を作ること、投稿や配信を行うことは含みません。',
+             '本セットは3つまとめての販売です。一部だけの返品・返金、すでにお持ちの商品との差額での切り替えはお受けしていません。'],
+  t_need=['パソコン、Google アカウント、インスタ・Threads・Buffer、LINE 公式アカウント、AI、声のサービスのアカウントは、お客さまご自身でご用意・ご契約ください。その利用料は、お客さまのご負担です。',
+          'トークン・API キー・鍵は、お客さまご自身で管理してください。AI のチャットや他の人に渡さないでください。',
+          '声のクローンに使えるのは、お客さまご自身の声、または本人から書面で同意を得た声だけです。',
+          '投稿・配信・動画の内容は、お客さまの責任で確認し、各プラットフォームの規約と法令（特定商取引法・景品表示法・著作権法など）を守ってください。'],
+  t_free='ご自身の事業の発信のために作り、使うことは自由です（作った投稿・配信文・動画は、お客さまのものです）。',
+  t_liab='本セットをもとに作った投稿・配信文・動画の内容と、その利用の結果（集客の成果、外部サービスの仕様変更、第三者との権利の問題などを含む）について、当社は責任を負いません。',
+  buy_label='セットを買う',
+  thanks_first='メールのリンクを開いて、「3つの道具を受け取る」から始めてください。パソコンで開くのがおすすめです。',
+)
+SET3_CSS = '''<style>
+.set3v{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.set3v a{display:flex;flex-direction:column;background:#fff;border:3px solid;border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.set3v img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.set3v i{font-style:normal;display:block;padding:8px 10px 10px}
+.set3v b{display:block;font-weight:900;font-size:15px;line-height:1.4}.set3v span{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-top:2px}
+@media (max-width:600px){.set3v{grid-template-columns:1fr}.set3v a{flex-direction:row;align-items:center}.set3v img{width:40%;flex:none;border-right:2px solid var(--ink)}}
+</style>'''
+KITS['set3']['visual'] = SET3_CSS + KITS['set3']['visual']
+
 def theme(k):
     t = KITS[k].get('theme')
     return '<style>:root{' + ';'.join(f'--{a}:{b}' for a, b in t.items()) + '}</style>' if t else ''
@@ -550,7 +626,7 @@ def lp(k, c):
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
     <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
-  </form>
+  </form>{('<p class="btn-note" style="margin-top:18px;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;background:#fff">インスタの投稿・LINE の配信・動画をまとめて始めるなら、<a href="/kit/set3/"><b>止まらない3点セット</b></a>（投稿・配信・動画で 99,800円・税込）もあります。</p>') if k in ('line', 'douga') else ''}
 </div></section>
 
 '''
@@ -562,7 +638,7 @@ def lp(k, c):
   var btn = document.getElementById('buyBtn'), err = document.getElementById('err');
   var form = document.getElementById('buyForm');
   var isBank = function(){{ return form.pay.value === 'bank'; }};
-  var label = function(){{ return isBank() ? '銀行振込で申し込む →' : 'キットを買う（カード払い）→'; }};
+  var label = function(){{ return isBank() ? '銀行振込で申し込む →' : '{c.get('buy_label', 'キットを買う')}（カード払い）→'; }};
   form.querySelectorAll('input[name=pay]').forEach(function(x){{ x.addEventListener('change', function(){{
     document.getElementById('kanaRow').hidden = !isBank();
     if (!btn.disabled) btn.textContent = label();

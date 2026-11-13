@@ -716,6 +716,7 @@ _cards = ''.join(f"""      <a class="biz-card has-shot" href="{href}" style="bor
         <span class="go">{go}</span>
       </a>
 """ for href, col, kind, name, copy, desc, go in SHIEN)
+from build_kits import SET3_SUM as _SET3_SUM  # 止まらない3点セットの「ばらの合計」（実際に売っている値段の合計）
 pages['shien.html'] = (
  '個人事業のご支援｜株式会社リミー',
  '個人事業主・小さな会社のためのご支援。事業の続け方のコンサルティング、顧客管理を勝手に回す仕組み、インスタ投稿の自動化、告知文と SNS 画像をそろえるキットから選べます。',
@@ -724,6 +725,12 @@ pages['shien.html'] = (
     <p style="margin:0 0 22px;"><a class="btn btn-secondary" href="erabu.html">迷ったら → どれから始める？チャート（悩みに印を付けるだけ）</a></p>
     <div class="biz">
 {_cards}    </div>
+    <a href="kit/set3/" style="display:block;margin-top:24px;padding:18px 20px;border:2px dashed #1F2A44;border-radius:14px;background:#FFF1CC;color:#1F2A44;text-decoration:none">
+      <span style="display:inline-block;background:#1F2A44;color:#FFC93C;font-size:12.5px;font-weight:700;padding:2px 12px;border-radius:999px">まとめて始めたい方へ</span>
+      <b style="display:block;font-size:19px;margin-top:8px">止まらない3点セット（投稿・配信・動画）</b>
+      <span style="display:block;font-size:15px;line-height:1.8;margin-top:4px">止まらない投稿・止まらない配信・止まらない動画を、まとめて 99,800円（税込・買い切り。ばらで買うと合計 {_SET3_SUM:,}円）。設定が1回で済む分、ばらより安く。おまけ付き。</span>
+      <span style="display:block;font-weight:700;margin-top:6px">セットを見る →</span>
+    </a>
     <p class="lead" style="margin-top:28px;">どれが合うか迷ったら、当てはまる悩みに印を付けるだけで、向いているものが分かります。</p>
     <a class="btn btn-primary" href="erabu.html">どれから始める？チャート</a>
 </div></section>
@@ -818,13 +825,18 @@ main{padding-bottom:56px}
 .pick .acts .btn{padding:12px 22px;font-size:15px}
 .pick .more{font-size:14px;font-weight:700;color:var(--ink-soft)}
 @media (min-width:720px){.picks.many{grid-template-columns:1fr 1fr}.picks.many .pick:first-child{grid-column:1/-1}}
+.setbox{margin-top:26px;background:var(--cream-2);border:3px dashed var(--ink);border-radius:22px;padding:20px 18px;position:relative}
+.setbox .first{position:static;display:inline-block;background:var(--ink);color:var(--yellow);font-size:13px;font-weight:900;padding:4px 14px;border-radius:999px;transform:rotate(-2deg)}
+.setbox .n{font-size:21px;font-weight:900;line-height:1.4;margin-top:10px}.setbox .c{font-size:15px;font-weight:700;line-height:1.7;margin-top:4px}
+.setbox .pr{margin-top:8px;font-size:17px;font-weight:900}.setbox .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.setbox .more{font-size:14px;font-weight:700;color:var(--ink-soft)}
 .row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:center}
 footer a{margin:0 8px}
 """
 _ERABU_JS = """
 (function(){
-var D = __D__, W = __W__, B = __B__, LINE = 'https://lin.ee/qdIdyeF', API = 'https://shinomiho-line.remeops.workers.dev/kit/';
+var D = __D__, W = __W__, B = __B__, SET = __S__, LINE = 'https://lin.ee/qdIdyeF', API = 'https://shinomiho-line.remeops.workers.dev/kit/';
 var el = document.getElementById('chart'), picked = [];
 function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
 function step1(){
@@ -850,6 +862,12 @@ function step2(){
   };
   el.scrollIntoView({block:'start'});
 }
+// 止まらない3点セット（2026-11-13）：投稿・配信・動画のうち2つ以上がおすすめに入ったら、まとめ買いの枠を出す
+function setBox(order){
+  var inSet=SET.parts.filter(function(h){ return order.indexOf(h)>=0; });
+  if(inSet.length<2) return '';
+  return '<div class="setbox"><span class="first">まとめて始めたい方へ</span><p class="n">止まらない3点セット（投稿・配信・動画）</p><p class="c">'+(inSet.length===3?'おすすめに入った3つを、まとめて。':'おすすめに入った「'+inSet.map(function(h){return esc(D[h].name);}).join('」「')+'」に、「'+esc(D[SET.parts.filter(function(h){return inSet.indexOf(h)<0;})[0]].name)+'」を足した3つを、まとめて。')+'設定が1回で済む分、ばらで買うより安くなります。おまけは「1本のネタから、投稿・配信・動画を全部出す」手順。</p><p class="pr" data-api="set3" data-unit="（税込・買い切り。ばらで買うと合計 '+SET.sum.toLocaleString('ja-JP')+'円）" data-soon="ただいま準備中です"></p><div class="acts"><a class="btn" href="kit/set3/#buy">セットで申し込む →</a><a class="more" href="kit/set3/">セットの中身を見る</a></div></div>';
+}
 function result(way){
   var hit={}, why={}, order=[];
   picked.forEach(function(i){ var h=W[i][1]; if(!(h in hit)){hit[h]=0; why[h]=[]; order.push(h);} hit[h]++; why[h].push(W[i][0]); });
@@ -859,7 +877,7 @@ function result(way){
   var n=order.length;
   el.innerHTML='<div class="res"><p class="lead2">あなたに向いているのは、'+(n>1?'この '+n+' つです。':'これです。')+'</p><p class="lead3">'+(n>1?'上から、おすすめの順です。全部を一度に始めなくて大丈夫。まずは、いちばんのおすすめ1つから。':'ページで中身と値段をご確認ください。')+'</p><div class="picks'+(n>2?' many':'')+'">'+
     order.map(function(h,i){ var x=D[h], b=B[h]; return '<div class="pick" style="border-top-color:'+x.col+'">'+(n>1?'<span class="first">'+(i===0?'いちばんのおすすめ':(i+1)+'番目のおすすめ')+'</span>':'')+'<a class="im" href="'+h+'"><img src="'+x.img+'" alt="'+esc(x.name)+'のページの最初の画面"></a><div class="tx"><span class="why">選んだこと：'+why[h].map(esc).join('／')+'</span><span class="k" style="color:'+x.col+'">'+esc(x.kind)+'</span><span class="n">'+esc(x.name)+'</span><span class="c">'+esc(x.copy)+'</span>'+(i===0?'<span class="d">'+esc(x.desc)+'</span>':'')+'<span class="pr" data-api="'+(b.api||'')+'" data-unit="'+esc(b.unit||'')+'" data-soon="'+esc(b.soon||'')+'">'+esc(b.price||'')+'</span><div class="acts"><a class="btn'+(i===0?'':' sub')+'" href="'+b.href+'">'+esc(b.cta)+'</a><a class="more" href="'+h+'">くわしく見る</a></div></div></div>'; }).join('')+
-    '</div><div class="row2"><button class="btn sub" id="again">選び直す</button><a class="btn sub" href="shien.html">9つ全部を見る</a><a class="btn line" href="'+LINE+'" target="_blank" rel="noopener">迷ったら公式LINEで相談</a></div></div>';
+    '</div>'+setBox(order)+'<div class="row2"><button class="btn sub" id="again">選び直す</button><a class="btn sub" href="shien.html">9つ全部を見る</a><a class="btn line" href="'+LINE+'" target="_blank" rel="noopener">迷ったら公式LINEで相談</a></div></div>';
   document.getElementById('again').onclick=function(){ step1(); el.scrollIntoView({block:'start'}); };
   el.querySelectorAll('.pr[data-api]').forEach(function(p){ var k=p.dataset.api; if(!k) return;
     fetch(API+k+'/info').then(function(r){return r.json();}).then(function(d){
@@ -870,7 +888,7 @@ function result(way){
 }
 step1();
 })();
-""".replace('__D__', _ERABU_DATA).replace('__W__', json.dumps(ERABU_W, ensure_ascii=False)).replace('__B__', json.dumps(ERABU_BUY, ensure_ascii=False))
+""".replace('__D__', _ERABU_DATA).replace('__W__', json.dumps(ERABU_W, ensure_ascii=False)).replace('__B__', json.dumps(ERABU_BUY, ensure_ascii=False)).replace('__S__', json.dumps(dict(parts=['post/', 'kit/line/', 'kit/douga/'], sum=_SET3_SUM)))
 _ERABU_TITLE = 'どれから始める？チャート｜個人事業のご支援｜株式会社リミー'
 _ERABU_DESC = '個人事業のご支援が多くて迷ったら。当てはまる悩みに印を付けるだけで、いまのあなたに向いているものが分かります。'
 #   リミー本体（会社サイト）の head・NAV・FOOTER は使わず、個人向けの見た目の単独ページとして書く（下の __main__ で書き出す）
