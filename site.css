@@ -119,6 +119,10 @@ details p { margin-top: 10px; font-size: 15px; color: var(--muted); }
 .biz-card .desc { font-size: 14px; color: var(--muted); line-height: 1.8; }
 .biz-card .note { font-size: 12.5px; color: var(--muted); background: var(--soft); border-radius: 6px; padding: 8px 10px; line-height: 1.7; }
 .biz-card .go { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 700; color: var(--navy); }
+.biz-card.has-shot { padding-top: 0; overflow: hidden; }
+.biz-card .shot { display: block; margin: 0 -24px 8px; border-bottom: 1px solid var(--line); background: var(--soft); aspect-ratio: 4 / 3; overflow: hidden; }
+.biz-card .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .35s; }
+.biz-card.has-shot:hover .shot img { transform: scale(1.03); }
 .biz-card.mei { border-top-color: #111214; }
 .biz-card.mei .name { color: #111214; }
 .biz-card.mei .copy { background: linear-gradient(transparent 60%, #c9f24a 60%); align-self: flex-start; }
