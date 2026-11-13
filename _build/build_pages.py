@@ -721,12 +721,96 @@ pages['shien.html'] = (
  '個人事業主・小さな会社のためのご支援。事業の続け方のコンサルティング、顧客管理を勝手に回す仕組み、インスタ投稿の自動化、告知文と SNS 画像をそろえるキットから選べます。',
  hero('SUPPORT', '個人事業のご支援', '個人事業主・小さな会社の方へ。いまのお困りごとに合わせて選べます。') + f"""
 <section><div class="wrap">
+    <p style="margin:0 0 22px;"><a class="btn btn-secondary" href="erabu.html">迷ったら → どれから始める？チャート（質問2〜3個）</a></p>
     <div class="biz">
 {_cards}    </div>
-    <p class="lead" style="margin-top:28px;">どれが合うか迷ったら、お気軽にご相談ください。</p>
-    <a class="btn btn-primary" href="contact.html">お問い合わせ</a>
+    <p class="lead" style="margin-top:28px;">どれが合うか迷ったら、2〜3個の質問に答えるだけで、向いているものが分かります。</p>
+    <a class="btn btn-primary" href="erabu.html">どれから始める？チャート</a>
 </div></section>
 """)
+
+# ───────────────────────── どれから始める？チャート（/erabu。/shien の9つから、質問に答えて選ぶ）2026-11-13
+#   チラシ（remenow-docs/flyer-shien）の QR の行き先。結果の画像・名前・説明は SHIEN から取る。値段は書かない（LP で見る）
+#   質問と行き先（どの答えでどれを勧めるか）は下の ERABU_Q。商品を足したら、ここにも行き先を足す
+_ERABU_DATA = json.dumps({href: dict(col=col, kind=kind, name=name, copy=copy, desc=desc, go=go,
+                                     img='assets/shien/' + href.strip('/').replace('/', '-') + '.jpg')
+                          for href, col, kind, name, copy, desc, go in SHIEN}, ensure_ascii=False)
+ERABU_Q = {
+ 'start': {'h': 'いま、いちばん困っていることは？', 'o': [
+  {'t': 'やることが多すぎて、何をやめて何を残すか決められない', 's': '事業そのものの整理', 'go': 'decide'},
+  {'t': '発信（SNS・LINE・動画・告知）が続かない', 's': 'インスタ、LINE、動画、イベントの告知など', 'go': 'media'},
+  {'t': '申込・契約・入金・名刺の管理が手作業で大変', 's': 'お客さままわりの事務', 'go': 'office'},
+  {'t': 'AI を、自分で仕事に使えるようになりたい', 's': 'ChatGPT や Claude は少し使っている', 'go': 'ai'}]},
+ 'decide': {'h': '決めるのは、どちらが合いますか？', 'o': [
+  {'t': '人と話しながら、一緒に決めたい', 's': '代表の四戸が伴走します', 'to': ['100nen/', 'kit/prompt/']},
+  {'t': '自分のペースで、AI と一緒に決めたい', 's': '貼って使う指示文で進めます', 'to': ['kit/prompt/', '100nen/']}]},
+ 'media': {'h': 'いちばん止まっているのは、どれですか？', 'o': [
+  {'t': 'インスタ・Threads の投稿', 'to': ['post/', 'kit/kokuchi/']},
+  {'t': '公式LINE の配信', 'to': ['kit/line/', 'post/']},
+  {'t': '動画（録音や編集で止まる）', 'to': ['kit/douga/', 'post/']},
+  {'t': 'イベントや募集の告知を作るのに1日かかる', 'to': ['kit/kokuchi/', 'kit/line/']}]},
+ 'office': {'h': 'どちらに近いですか？', 'o': [
+  {'t': '申込から契約、入金チェック、顧客管理まで手作業', 's': 'サービスを売っている方', 'to': ['cs/', 'kit/meishi/']},
+  {'t': 'もらった名刺がたまって、お礼や連絡が遅れる', 's': '交流会や商談が多い方', 'to': ['kit/meishi/', 'cs/']}]},
+ 'ai': {'h': 'いまの AI の使い方に近いのは？', 'o': [
+  {'t': 'チャットで質問するくらい。AIエージェントは何から始めればいいか分からない', 'to': ['kit/nyumon/', 'kit/prompt/']},
+  {'t': 'もう使っている。作業ごと AI に渡したい', 'to': ['kit/prompt/', 'kit/nyumon/']}]},
+}
+_hrefs = {h for h, *_ in SHIEN}
+assert all(t in _hrefs for q in ERABU_Q.values() for o in q['o'] for t in o.get('to', [])), 'ERABU_Q の行き先が SHIEN に無い'
+_ERABU_CSS = """
+.chart{max-width:720px;margin:0 auto;scroll-margin-top:96px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px}
+.q .step{font-size:12.5px;font-weight:700;color:var(--muted)}
+.q h2{font-size:21px;line-height:1.5;margin:6px 0 16px;color:var(--navy)}
+.q .opts{display:grid;gap:10px}
+.q button.opt{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:2px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15.5px;font-weight:700;line-height:1.55;background:#fff;color:var(--ink)}
+.q button.opt:hover,.q button.opt:focus-visible{border-color:var(--navy);background:var(--soft)}
+.q button.opt small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+.back{all:unset;cursor:pointer;display:inline-block;margin-top:14px;font-size:13.5px;color:var(--muted);text-decoration:underline}
+.res .lead2{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.pick{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:12px;overflow:hidden}
+.pick img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.pick .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.pick .k{font-size:12.5px;font-weight:700}.pick .n{font-size:21px;font-weight:700;color:var(--navy)}
+.pick .c{font-size:15px;font-weight:700;line-height:1.6}.pick .d{font-size:14px;color:var(--muted);line-height:1.8}
+.pick .g{margin-top:6px;font-size:14.5px;font-weight:700;color:var(--navy)}
+.also{margin-top:18px}.also p{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.also a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.also img{width:96px;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:6px;flex:none}
+.also b{display:block;color:var(--navy)}.also span{font-size:13px;color:var(--muted)}
+.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.row2 button{font-family:inherit;cursor:pointer}
+"""
+_ERABU_JS = """
+(function(){
+var D = __D__, Q = __Q__, LINE = 'https://lin.ee/qdIdyeF';
+var el = document.getElementById('chart'), hist = [];
+function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function card(h){ var x=D[h]; return '<a class="pick" href="'+h+'" style="border-top-color:'+x.col+'"><img src="'+x.img+'" alt="'+esc(x.name)+'のページの最初の画面"><div class="tx"><span class="k" style="color:'+x.col+'">'+esc(x.kind)+'</span><span class="n">'+esc(x.name)+'</span><span class="c">'+esc(x.copy)+'</span><span class="d">'+esc(x.desc)+'</span><span class="g">'+esc(x.go)+'</span></div></a>'; }
+function small(h){ var x=D[h]; return '<a href="'+h+'"><img src="'+x.img+'" alt=""><div><b>'+esc(x.name)+'</b><span>'+esc(x.copy)+'</span></div></a>'; }
+function show(k){
+  var q=Q[k];
+  el.innerHTML='<div class="q"><div class="step">質問 '+(hist.length+1)+'</div><h2>'+esc(q.h)+'</h2><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o.t)+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</button>';}).join('')+'</div>'+(hist.length?'<button class="back" id="bk">← ひとつ前に戻る</button>':'')+'</div>';
+  el.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ var o=q.o[+b.dataset.i]; hist.push(k); if(o.go) show(o.go); else result(o.to); }; });
+  var bk=document.getElementById('bk'); if(bk) bk.onclick=function(){ show(hist.pop()); };
+}
+function result(to){
+  el.innerHTML='<div class="res"><p class="lead2">いまのあなたに向いているのは、これです。</p>'+card(to[0])+(to.length>1?'<div class="also"><p>あわせて見ておきたいもの</p>'+to.slice(1).map(small).join('')+'</div>':'')+
+  '<div class="row2"><button class="btn btn-secondary" id="again">最初からやり直す</button><a class="btn btn-secondary" href="shien.html">9つ全部を見る</a><a class="btn btn-primary" href="'+LINE+'" target="_blank" rel="noopener">迷ったら公式LINEで相談</a></div></div>';
+  document.getElementById('again').onclick=function(){ hist=[]; show('start'); el.scrollIntoView({block:'start'}); };
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+show('start');
+})();
+""".replace('__D__', _ERABU_DATA).replace('__Q__', json.dumps(ERABU_Q, ensure_ascii=False))
+pages['erabu.html'] = (
+ 'どれから始める？チャート｜個人事業のご支援｜株式会社リミー',
+ '個人事業のご支援が多くて迷ったら。2〜3個の質問に答えるだけで、いまのあなたに向いているものが分かります。',
+ hero('CHART', 'どれから始める？', '個人事業のご支援が多くて迷ったら。2〜3個の質問に答えるだけで、いまのあなたに向いているものが分かります。')
+ + '<style>' + _ERABU_CSS + '</style>\n<section><div class="wrap"><div class="chart" id="chart" aria-live="polite"></div>\n'
+ + '<noscript><p class="lead">この画面は JavaScript を使います。<a href="shien.html">ご支援の一覧</a>からお選びください。</p></noscript>\n</div></section>\n'
+ + '<script>' + _ERABU_JS + '</script>\n')
 
 if __name__ == '__main__':
     for fname, (title, desc, body) in pages.items():
