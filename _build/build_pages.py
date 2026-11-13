@@ -751,36 +751,59 @@ ERABU_W = [  # (悩み, 合うもの)
 _hrefs = {h for h, *_ in SHIEN}
 assert all(h in _hrefs for _, h in ERABU_W), 'ERABU_W の行き先が SHIEN に無い'
 _ERABU_CSS = """
-.chart{max-width:720px;margin:0 auto;scroll-margin-top:96px}
-.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px}
-.q .step{font-size:12.5px;font-weight:700;color:var(--muted)}
-.q h2{font-size:21px;line-height:1.5;margin:6px 0 4px;color:var(--navy)}
-.q .hint{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+/* 個人事業のご支援の見た目（キットの LP と同じ：丸ゴシック・クリーム地・太い黒枠と影）2026-11-13 社長「リミーのデザインになっているので個人支援のデザインに」 */
+:root{--cream:#FFF8E7;--cream-2:#FFF1CC;--yellow:#FFC93C;--coral:#FF7A59;--ink:#1F2A44;--ink-soft:#4A5470;--line:#F0DFAF}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:500;font-size:16px;line-height:1.8;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+h1,h2,p{margin:0}a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding-inline:20px}
+.topbar{background:var(--ink);color:#fff;font-size:12.5px;font-weight:700}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:12px}
+.topbar a{color:#fff;text-decoration:none;white-space:nowrap}.topbar a.r{color:var(--yellow)}
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .1em}
+.hero{padding-block:36px 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
+.hero h1{font-weight:900;font-size:44px;line-height:1.3;margin-top:20px}
+.hero .sub{font-size:17px;line-height:1.85;margin-top:14px;font-weight:700}
+@media (max-width:600px){.hero h1{font-size:36px}.hero .sub{font-size:15.5px}}
+main{padding-bottom:56px}
+.chart{max-width:720px;margin:0 auto;scroll-margin-top:16px}
+.q{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:22px 20px;box-shadow:5px 5px 0 var(--ink)}
+.q .step{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:900;font-size:12.5px;padding:3px 12px;border-radius:999px;transform:rotate(-2deg)}
+.q h2{font-size:23px;font-weight:900;line-height:1.5;margin:12px 0 4px}
+.q .hint{font-size:14px;color:var(--ink-soft);margin-bottom:14px}
 .q .opts{display:grid;gap:10px}
-.q label.opt{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:13px 14px;font-size:15.5px;font-weight:700;line-height:1.55;background:#fff}
-.q label.opt:hover{border-color:var(--navy)}
-.q label.opt:has(input:checked){border-color:var(--navy);background:var(--soft)}
-.q label.opt input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--navy)}
-.q label.opt small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
-.q .next{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.q .next .btn{font-family:inherit;cursor:pointer;border:0}
-.q .next .btn[disabled]{opacity:.4;cursor:default}
-.q .err{font-size:13.5px;color:#B3261E}
-.back{all:unset;cursor:pointer;font-size:13.5px;color:var(--muted);text-decoration:underline}
-.res .lead2{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px}
-.res .lead3{font-size:13.5px;color:var(--muted);margin-bottom:14px}
-.picks{display:grid;gap:16px}
-.pick{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:12px;overflow:hidden;position:relative}
-.pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
-.pick .first{position:absolute;top:12px;left:12px;background:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.18);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px}
-.pick .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px}
-.pick .why{font-size:12.5px;font-weight:700;color:var(--muted)}
-.pick .k{font-size:12.5px;font-weight:700}.pick .n{font-size:20px;font-weight:700;color:var(--navy)}
-.pick .c{font-size:15px;font-weight:700;line-height:1.6}.pick .d{font-size:14px;color:var(--muted);line-height:1.8}
-.pick .g{margin-top:4px;font-size:14.5px;font-weight:700;color:var(--navy)}
+.q label.opt{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:15.5px;font-weight:700;line-height:1.55;background:#fff;transition:background .15s}
+.q label.opt:hover{background:var(--cream)}
+.q label.opt:has(input:checked){background:var(--cream-2);box-shadow:3px 3px 0 var(--ink)}
+.q label.opt input{width:21px;height:21px;margin-top:2px;flex:none;accent-color:var(--coral)}
+.q label.opt small{display:block;font-size:13px;font-weight:500;color:var(--ink-soft);margin-top:2px}
+.q .next{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;background:var(--coral);color:#fff;font:inherit;font-weight:900;font-size:16px;border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.sub{background:#fff;color:var(--ink)}.btn.line{background:#06C755}
+.q .err{font-size:14px;color:#C2410C;font-weight:700}
+.back{all:unset;cursor:pointer;font-size:14px;color:var(--ink-soft);text-decoration:underline}
+.res .lead2{font-size:24px;font-weight:900;line-height:1.5}
+.res .lead3{font-size:15px;color:var(--ink-soft);margin:6px 0 18px}
+.picks{display:grid;gap:18px}
+.pick{display:block;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden;position:relative;box-shadow:5px 5px 0 var(--ink)}
+.pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:3px solid var(--ink)}
+.pick .first{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--yellow);font-size:13px;font-weight:900;padding:4px 14px;border-radius:999px;transform:rotate(-2deg)}
+.pick:first-child .first{background:var(--coral);color:#fff;border:2px solid var(--ink);font-size:14px}
+.pick .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.pick .why{font-size:12.5px;font-weight:700;color:var(--ink-soft);background:var(--cream);border-radius:8px;padding:4px 10px;align-self:flex-start}
+.pick .k{font-size:13px;font-weight:900;margin-top:4px}.pick .n{font-size:22px;font-weight:900;line-height:1.35}
+.pick .c{font-size:15px;font-weight:700;line-height:1.6}.pick .d{font-size:14px;color:var(--ink-soft);line-height:1.8}
+.pick .g{margin-top:6px;font-size:15px;font-weight:900;color:var(--coral)}
 @media (min-width:720px){.picks.many{grid-template-columns:1fr 1fr}.picks.many .pick:first-child{grid-column:1/-1}}
-.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.row2 button{font-family:inherit;cursor:pointer}
+.row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:center}
+footer a{margin:0 8px}
 """
 _ERABU_JS = """
 (function(){
@@ -790,7 +813,7 @@ function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.
 function step1(){
   el.innerHTML='<div class="q"><div class="step">質問 1／2</div><h2>当てはまるものに、いくつでも印を付けてください。</h2><p class="hint">いま困っていること・やりたいことを選びます。</p><div class="opts">'+
     W.map(function(w,i){ return '<label class="opt"><input type="checkbox" value="'+i+'"'+(picked.indexOf(i)>=0?' checked':'')+'><span>'+esc(w[0])+'</span></label>'; }).join('')+
-    '</div><div class="next"><button class="btn btn-primary" id="go1">次へ →</button><span class="err" id="er"></span></div></div>';
+    '</div><div class="next"><button class="btn" id="go1">次へ →</button><span class="err" id="er"></span></div></div>';
   document.getElementById('go1').onclick=function(){
     picked=[].map.call(el.querySelectorAll('input:checked'),function(c){return +c.value;});
     if(!picked.length){ document.getElementById('er').textContent='1つ以上選んでください'; return; }
@@ -801,7 +824,7 @@ function step2(){
   el.innerHTML='<div class="q"><div class="step">質問 2／2</div><h2>進め方は、どちらが合いますか？</h2><p class="hint">どちらでも大丈夫です。おすすめの順番が変わります。</p><div class="opts">'+
     '<label class="opt"><input type="radio" name="way" value="hito"><span>人と話しながら、一緒に決めたい<small>代表の四戸が伴走するコンサルティングを先にご案内します</small></span></label>'+
     '<label class="opt"><input type="radio" name="way" value="self"><span>自分のペースで、AI と進めたい<small>買い切りのキットを先にご案内します</small></span></label>'+
-    '</div><div class="next"><button class="btn btn-primary" id="go2">結果を見る →</button><button class="back" id="bk">← ひとつ前に戻る</button><span class="err" id="er"></span></div></div>';
+    '</div><div class="next"><button class="btn" id="go2">結果を見る →</button><button class="back" id="bk">← ひとつ前に戻る</button><span class="err" id="er"></span></div></div>';
   document.getElementById('bk').onclick=step1;
   document.getElementById('go2').onclick=function(){
     var w=el.querySelector('input[name=way]:checked');
@@ -819,20 +842,48 @@ function result(way){
   var n=order.length;
   el.innerHTML='<div class="res"><p class="lead2">あなたに向いているのは、'+(n>1?'この '+n+' つです。':'これです。')+'</p><p class="lead3">'+(n>1?'上から、おすすめの順です。全部を一度に始めなくて大丈夫。いちばんのおすすめから、ひとつずつ。':'ページで中身と値段をご確認ください。')+'</p><div class="picks'+(n>2?' many':'')+'">'+
     order.map(function(h,i){ var x=D[h]; return '<a class="pick" href="'+h+'" style="border-top-color:'+x.col+'">'+(n>1?'<span class="first">'+(i===0?'いちばんのおすすめ':(i+1)+'番目のおすすめ')+'</span>':'')+'<img src="'+x.img+'" alt="'+esc(x.name)+'のページの最初の画面"><div class="tx"><span class="why">選んだこと：'+why[h].map(esc).join('／')+'</span><span class="k" style="color:'+x.col+'">'+esc(x.kind)+'</span><span class="n">'+esc(x.name)+'</span><span class="c">'+esc(x.copy)+'</span>'+(i===0?'<span class="d">'+esc(x.desc)+'</span>':'')+'<span class="g">'+esc(x.go)+'</span></div></a>'; }).join('')+
-    '</div><div class="row2"><button class="btn btn-secondary" id="again">選び直す</button><a class="btn btn-secondary" href="shien.html">9つ全部を見る</a><a class="btn btn-primary" href="'+LINE+'" target="_blank" rel="noopener">迷ったら公式LINEで相談</a></div></div>';
+    '</div><div class="row2"><button class="btn sub" id="again">選び直す</button><a class="btn sub" href="shien.html">9つ全部を見る</a><a class="btn line" href="'+LINE+'" target="_blank" rel="noopener">迷ったら公式LINEで相談</a></div></div>';
   document.getElementById('again').onclick=function(){ step1(); el.scrollIntoView({block:'start'}); };
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 step1();
 })();
 """.replace('__D__', _ERABU_DATA).replace('__W__', json.dumps(ERABU_W, ensure_ascii=False))
-pages['erabu.html'] = (
- 'どれから始める？チャート｜個人事業のご支援｜株式会社リミー',
- '個人事業のご支援が多くて迷ったら。当てはまる悩みに印を付けるだけで、いまのあなたに向いているものが分かります。',
- hero('CHART', 'どれから始める？', '個人事業のご支援が多くて迷ったら。当てはまる悩みに印を付けて、進め方を選ぶだけ。いまのあなたに向いているものを、おすすめの順にご案内します。')
- + '<style>' + _ERABU_CSS + '</style>\n<section><div class="wrap"><div class="chart" id="chart" aria-live="polite"></div>\n'
- + '<noscript><p class="lead">この画面は JavaScript を使います。<a href="shien.html">ご支援の一覧</a>からお選びください。</p></noscript>\n</div></section>\n'
- + '<script>' + _ERABU_JS + '</script>\n')
+_ERABU_TITLE = 'どれから始める？チャート｜個人事業のご支援｜株式会社リミー'
+_ERABU_DESC = '個人事業のご支援が多くて迷ったら。当てはまる悩みに印を付けるだけで、いまのあなたに向いているものが分かります。'
+#   リミー本体（会社サイト）の head・NAV・FOOTER は使わず、個人向けの見た目の単独ページとして書く（下の __main__ で書き出す）
+ERABU_HTML = f'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+{GA}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{_ERABU_TITLE}</title>
+<meta name="description" content="{_ERABU_DESC}">
+<link rel="canonical" href="{canon('erabu.html')}">
+<meta property="og:type" content="website"><meta property="og:url" content="{canon('erabu.html')}">
+<meta property="og:title" content="{_ERABU_TITLE}"><meta property="og:description" content="{_ERABU_DESC}">
+<meta property="og:image" content="https://remenow.tokyo/ogp.jpg"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>{_ERABU_CSS}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a href="./">株式会社リミー</a><a class="r" href="shien.html">個人事業のご支援 →</a></div></div>
+<section class="hero"><div class="wrap">
+  <span class="badge"><i>★</i>個人事業のご支援</span>
+  <h1>どれから<br><span class="mk">始める？</span></h1>
+  <p class="sub">迷ったら、当てはまる悩みに印を付けるだけ。<br>いまのあなたに向いているものを、おすすめの順にご案内します。</p>
+</div></section>
+<main><div class="wrap"><div class="chart" id="chart" aria-live="polite"></div>
+<noscript><p>この画面は JavaScript を使います。<a href="shien.html">ご支援の一覧</a>からお選びください。</p></noscript>
+</div></main>
+<footer><div class="wrap"><p>© <a href="./">株式会社リミー</a></p><p><a href="shien.html">個人事業のご支援</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></p></div></footer>
+<script>{_ERABU_JS}</script>
+</body>
+</html>
+'''
 
 if __name__ == '__main__':
     for fname, (title, desc, body) in pages.items():
@@ -841,3 +892,6 @@ if __name__ == '__main__':
         with open(os.path.join(ROOT, fname), 'w', encoding='utf-8') as f:
             f.write(html)
         print('wrote', fname, len(html))
+    with open(os.path.join(ROOT, 'erabu.html'), 'w', encoding='utf-8') as f:
+        f.write(ERABU_HTML)
+    print('wrote erabu.html', len(ERABU_HTML))
