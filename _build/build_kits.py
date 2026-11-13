@@ -411,7 +411,7 @@ def _yt(k):
 _EP1 = _yt('k201')
 _EP1_HTML = (f'<figure style="margin:26px 0 8px"><div style="position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000">'
              f'<iframe src="https://www.youtube-nocookie.com/embed/{_EP1}" title="AIエージェントの入り口 第1話" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
-             '<figcaption style="font-size:13px;margin-top:8px;color:var(--ink-soft)">第1話「AIエージェントって、何？」（2分）。期間限定で、無料で公開しています。</figcaption></figure>') if _EP1 else ''
+             '<figcaption style="font-size:13px;margin-top:8px;color:var(--ink-soft)">第1話「AIエージェントって、何？」（3分）。チャットとの違い、どこで話しかけるのか（デスクトップ版の「コード」）、会でよく出る質問まで。期間限定で、無料で公開しています。</figcaption></figure>') if _EP1 else ''
 KITS['nyumon'] = dict(
   name='AIエージェントの入り口',
   kind='全10話の動画講座',
@@ -436,8 +436,8 @@ KITS['nyumon'] = dict(
          ('第7〜9話：うまく使う考え方', '使うほど事業を分かってくれる理由。完成形から頼むこと。「いつものセット」を約束すると、AI社員になること。'),
          ('第10話：全部、自分で作らなくていい', 'あるものを借りて、浮いた時間をお客さまと向き合う時間に。次の一歩を決めて終わります。')],
   media_tag='全10話',
-  media_h='1話2分、<br>全部で20分ほど。',
-  media=[('第1話', 'AIエージェントって、何？'), ('第2話', 'エージェントは「社員」。何を頼めるの？'), ('第3話', 'なぜ今、誰でもできる？できないことは？'),
+  media_h='1話2〜3分、<br>全部で20分あまり。',
+  media=[('第1話', 'AIエージェントって、何？チャットとの違いと、入り口（無料）'), ('第2話', 'エージェントは「社員」。何を頼めるの？'), ('第3話', 'なぜ今、誰でもできる？できないことは？'),
          ('第4話', 'どれを選ぶ？お金はいくら？'), ('第5話', 'アプリを入れる'), ('第6話', '「コード」を開いて、最初のひと言'),
          ('第7話', '使うほど、事業を分かってくれる'), ('第8話', '完成形から話す。分からなければ画面で聞く'), ('第9話', '「いつものセット」を約束すると、AI社員になる'),
          ('第10話', '全部、自分で作らなくていい')],
