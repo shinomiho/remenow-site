@@ -433,7 +433,7 @@ footer a:hover{text-decoration:underline}
       var u = new Date(d.earlyUntil); var md = (u.getMonth()+1) + '/' + u.getDate();
       p.innerHTML = '<span class="early">先行価格・' + md + '（' + '日月火水木金土'[u.getDay()] + '）23:59まで</span>' + y(d.early) + '<small>税込・買い切り（1年間の更新込み）</small><span class="reg">定価 <s>' + y(d.regular) + '</s></span>';
     } else {
-      p.innerHTML = y(d.amount) + '〜<small>自走のキットの値段です（税込・買い切り・1年間の更新込み）。人のサポート付きは内容によりお見積もり</small>';
+      p.innerHTML = y(d.amount) + '〜<small>税込・自走のキット（買い切り・1年間の更新込み）</small>';
     }
     btn.disabled = false; btn.textContent = 'キットを買う（カード払い）→';
   }).catch(function(){});
