@@ -81,7 +81,8 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
-.agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
+.agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}
+.cost{margin:20px 0 6px;padding:14px 16px;border:2px solid var(--coral);border-radius:14px;background:var(--cream)}.cost-h{font-weight:700;margin-bottom:6px}.cost table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7}.cost th,.cost td{text-align:left;vertical-align:top;padding:6px 0;border-top:1px solid var(--line)}.cost th{width:38%;padding-right:10px;font-weight:700}.cost-n{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.7}@media(max-width:520px){.cost th,.cost td{display:block;width:auto;padding:4px 0}.cost td{border-top:0;padding-bottom:8px}}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
 .err{color:#C0392B;font-weight:700;font-size:14px;min-height:1.2em;margin-top:10px;text-align:center}
 .hp{position:absolute;left:-9999px}
 .faq dt{font-weight:900;margin-top:20px}.faq dd{margin:4px 0 0;color:var(--ink-soft);font-size:15.5px}
@@ -160,7 +161,11 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     </fieldset>
     <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+    <div class="cost"><p class="cost-h">キット代とは別に、毎月かかる費用の目安</p>
+      <table><tr><th>LINE 公式アカウント</th><td>0円（無料プランは月200通まで）。超えると有料プラン（月5,000円＋税〜）</td></tr><tr><th>AI のチャット（Claude・ChatGPT など）</th><td>0円〜。無料の範囲でも作れます。たくさん作るなら有料プラン（月20ドル・約3,000円＋税）</td></tr></table>
+      <p class="cost-n">これらは、お客さまが各社と結ぶご契約の料金です（リミーへのお支払いではありません）。基本的に有料のサービスを使うので、<b>ご留意ください</b>。金額は2026年11月時点の目安で、各社が変えることがあります。</p></div>
     <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/line/terms/" target="_blank" rel="noopener">ご利用規約（2026-11-13 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
+    <label class="agree"><input type="checkbox" id="ag2"><span>キット代とは別に、上の外部サービスの利用料が、私の契約でかかることを理解しました（料金は各社が変えることがあります）。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
     <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
@@ -195,11 +200,12 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     ev.preventDefault(); err.textContent = '';
     var f = ev.target;
     if (!document.getElementById('ag').checked) { err.textContent = 'ご利用規約への同意にチェックを入れてください'; return; }
+    if (!document.getElementById('ag2').checked) { err.textContent = '外部サービスの利用料についての確認にチェックを入れてください'; return; }
     if (isBank() && !f.kana.value.trim()) { err.textContent = 'ふりがなを入力してください'; return; }
     btn.disabled = true; btn.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
     var src = ''; try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch(_) {}
     fetch(API + '/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, website: f.website.value, src: src }) })
+      body: JSON.stringify({ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, agreeCost: true, website: f.website.value, src: src }) })
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d.bank) { location.href = 'thanks/?bank=1&id=' + encodeURIComponent(d.id); return; }

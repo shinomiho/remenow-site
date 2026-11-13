@@ -53,6 +53,7 @@ KITS = {
   t_need=['告知文や画像を作る AI（Claude・ChatGPT など）のアカウントは、お客さまご自身でご用意・ご契約ください。その利用料は、お客さまのご負担です。',
           '作ったものを投稿・登録・公開する各サービス（SNS・Peatix・ホームページなど）のアカウントと操作は、お客さまご自身で行ってください。',
           '画像のデザインで他の方の投稿を参考にするときは、雰囲気だけを参考にし、ロゴ・写真・イラスト・文章などをそのまま使わないでください。お客さまが用意した写真・文言の権利は、お客さまご自身でご確認ください。'],
+  cost=[('AI のチャット（Claude・ChatGPT など）', '0円〜。文章だけなら無料の範囲でも。画像のデザインまで安定して作るなら、Claude の有料プラン（月20ドル・約3,000円＋税）')],
   t_extra_cost='インターネット接続の通信料。AI（Claude・ChatGPT など）の利用料（お客さまのご契約）',
   t_env='最新のWebブラウザ（Chrome・Safari・Firefox・Edge）と、AI のチャット（画像のデザインは Claude を推奨）',
   thanks_first='メールのリンクを開いて、1ページ目「告知の素」から始めてください。',
@@ -118,6 +119,7 @@ KITS = {
           'LINE 公式アカウントの通数は、お客さまのご契約のプランの範囲で使われます。配信先の友だちの人数によっては、有料プランが必要になります。',
           'トークンは、お客さまご自身で管理してください。AI のチャットや他の人に渡さないでください。',
           '配信の内容は、お客さまの責任で確認し、LINE の利用規約・ガイドラインと法令（特定商取引法・景品表示法・著作権法など）を守ってください。'],
+  cost=[('LINE 公式アカウント', '0円（無料プランは月200通まで）。超えると有料プラン（月5,000円＋税〜）'), ('AI のチャット（Claude・ChatGPT など）', '0円〜。無料の範囲でも作れます。たくさん作るなら有料プラン（月20ドル・約3,000円＋税）')],
   t_extra_cost='インターネット接続の通信料。LINE 公式アカウントの料金・AI（Claude・ChatGPT など）の利用料（いずれもお客さまのご契約）',
   t_env='Google スプレッドシートが使えるパソコン（最初の設定）、LINE 公式アカウント、AI のチャット',
   t_free='ご自身の事業の配信のために使うことは自由です（作った配信文は、お客さまのものです）。',
@@ -128,65 +130,68 @@ KITS = {
 
 KITS['douga'] = dict(
   name='止まらない動画',
-  kind='自分の声で動画',
-  title='止まらない動画｜台本を書くと、自分の声で喋る動画ができる',
-  desc='録音も、動画の編集もなし。台本を AI と作ると、あなたの声のクローンが読み上げ、字幕とスライドつきの動画・サムネ・YouTube のチャプターまでできます。あなたのパソコンと AI で動くキット。買い切り・何本でも。',
+  kind='声と図解の動画',
+  title='止まらない動画｜話したいことを渡すと、声と図解アニメの動画ができる',
+  desc='撮影も、動画の編集もなし。話したいことを AI に渡すと、台本ができ、声（AI の声・自分の録音・自分の声のクローンから選べる）が読み上げ、図解が動く字幕つきの動画・サムネ・YouTube のチャプターまでできます。あなたのパソコンで動くキット。買い切り・何本でも。',
   terms_version='2026-11-13',
   theme={'cream': '#F3EFFA', 'cream-2': '#E6DEF5', 'yellow': '#C9B8F0', 'coral': '#6A4BC4', 'line': '#E0D8F0', 'mint': '#6A4BC4', 'ng': '#C0392B'},
-  foot_note='ElevenLabs は Eleven Labs, Inc. の商標です。本キットは、Eleven Labs, Inc. が提供するものではありません。',
-  h1='録音しないのに、<br><span class="mk">自分の声</span>で<br>動画ができる。',
-  sub='台本は、あなたの AI と。読むのは、あなたの声のクローン。<br>字幕とスライドがついた動画が、マイクの前に座らずにできます。',
+  foot_note='ElevenLabs は Eleven Labs, Inc.、Remotion は Remotion AG の商標です。本キットは、各社が提供するものではありません。',
+  h1='話したいことを渡すと、<br><span class="mk">図解が動く</span><br>動画ができる。',
+  sub='台本は、あなたの AI と。声は3つから選べます。<br>字幕と図解アニメがついた動画が、撮影も編集もなしでできます。',
   visual='''<figure class="flow" aria-label="できあがる動画の画面の例">
-    <div class="pic" style="margin-top:0"><img src="/kit/douga/sample-slide.jpg" alt="動画の1場面。番組名、見出し「伝える三つの順番」、番号つきの3項目、下に話し手の名前と字幕" width="1200" height="675" style="display:block;width:100%;height:auto"></div>
-    <figcaption>動画の1場面。見出しと字幕は、台本に書いたとおりに出ます（架空の番組で作った例です）。</figcaption>
+    <div class="pic" style="margin-top:0"><img src="/kit/douga/sample-slide.jpg" alt="動画の1場面。番組名、見出し「今日話すこと」、印がつく3項目、下に字幕" width="1200" height="675" style="display:block;width:100%;height:auto"></div>
+    <figcaption>動画の1場面。項目が話に合わせて順に出て、印がつきます。字幕は台本どおり（架空の番組で作った例です）。</figcaption>
   </figure>''',
   what=['<b>動画の素</b>：AI が1問ずつ聞くので、答えるだけ',
         '<b>台本</b>：あなたの話し方で。読み間違えやすい言葉は、かなに直して',
-        '<b>あなたの声</b>：一度クローンすれば、録音はもう要らない',
-        '<b>動画・サムネ・チャプター</b>：字幕とスライドつきの動画（横長）と、YouTube にそのまま出せる一式',
-        '<b>音声番組にも</b>：同じ台本から、stand.fm や Podcast 用の音声だけも'],
+        '<b>声</b>：AI の既製の声・自分で録音・自分の声のクローンの3つから',
+        '<b>図解アニメ</b>：箇条書き・比べる・流れ・数字など、話に合わせて動く',
+        '<b>動画・サムネ・チャプター</b>：字幕つきの横長の動画と、YouTube にそのまま出せる一式'],
   pains_h='動画や音声の発信、<br>こうなっていませんか。',
-  pains=['話すのは得意なのに、録音と編集で止まる', '撮り直すたびに、1時間が消える', '顔を出すのは、まだちょっと', '動画の編集ツールの月額が、気になる'],
-  big='発信を止めないために、<br><span class="mk">マイクの前に座らない。</span>',
+  pains=['話すのは得意なのに、録音と編集で止まる', '撮り直すたびに、1時間が消える', '顔を出すのは、まだちょっと', '文字だけのスライドの動画は、見てもらえない'],
+  big='発信を止めないために、<br><span class="mk">撮らない・編集しない。</span>',
   steps_h='台本を作って、<br>OK を押すだけ。',
-  steps=[('最初の準備をする', 'キットを保存して、Claude Code など、ファイルを作れる AI で開きます。指示文を貼ると、声のクローン・番組の見た目・最初の1本まで、1つずつ案内してくれます。最初の1回だけです。'),
+  steps=[('最初の準備をする', 'キットを保存して、Claude のデスクトップアプリ（Code）で開き、「始めたい」と送るだけ。道具はキットのフォルダの中に入るので、パソコンのパスワードは要りません。番組の名前・色・声の作り方も、ここで決めます。最初の1回、10〜15分ほどです。'),
          ('AI に聞かれたことに答える', '別の指示文を貼ると、AI が1問ずつ聞いてきます。答え終わると、テーマ・話の柱・使ってよい体験談・読み方がまとまった「動画の素」が1枚できます。'),
-         ('台本を読んで、OK', '動画の素を渡すと、台本ができます。字幕・読む文・画面を表で確かめて、直したら OK。声を作る前に、ElevenLabs で何文字ぶんかかるかが出ます。'),
-         ('動画ができる', 'あなたの声で読み上げた、字幕とスライドつきの動画（mp4）・サムネ・YouTube のチャプターができます。字幕や画面だけの直しなら、声は作り直しません。')],
+         ('台本を読んで、OK', '動画の素を渡すと、台本ができます。読んで直したら OK。声ができたら耳で確かめて、直したい文だけ作り直せます。有料の声（ElevenLabs）は、作る前に何文字ぶんかかるかが出て、OK するまで作りません。'),
+         ('動画ができる', '話に合わせて図解が動き、字幕がついた動画（mp4）・サムネ・YouTube のチャプターができます。まず小さく書き出して確かめてから、本番を書き出します。画面だけの直しなら、声は作り直しません。')],
   media_tag='できるもの',
   media_h='YouTube にも、<br>音声番組にも。',
-  media=[('動画', '横長 1920×1080・字幕とスライドつき'), ('サムネイル', 'その回の題で、番組の色に'), ('チャプター', 'YouTube の説明欄にそのまま'),
-         ('音声', 'stand.fm・Podcast 用に、音声だけも'), ('音のロゴ', '番組の始まりと終わりの短い音'), ('声の記録', '誰の声を、いつの同意で使ったか')],
+  media=[('動画', '横長 1920×1080・字幕と図解アニメつき'), ('サムネイル', 'その回の題で、番組の色に'), ('チャプター', 'YouTube の説明欄にそのまま'),
+         ('図解の型', '箇条書き・比べる・流れ・数字など11種類'), ('番組の見た目', '名前・色・字の雰囲気を最初に決める'), ('声', '3つから選べて、回ごとに変えられる')],
   media_note='',
   extra_h='あなたのパソコンの中で、動きます。',
-  extra='キットはあなたのパソコンに保存して使います。台本も声も動画も、ElevenLabs の鍵も、リミーのサーバーは通りません。だから月額がかからず、リミーに何があっても、動画は作り続けられます。',
-  sample_html='''<div class="pic"><img src="/kit/douga/sample-thumb.jpg" alt="サムネイルの例。番組名「ひとり商いの10分」、第12回「値上げは、先に一言」" width="800" height="450" style="display:block;width:100%;height:auto"></div>
+  extra='キットはあなたのパソコンに保存して使います。台本も声も動画も、声のサービスの鍵も、リミーのサーバーは通りません。だから月額がかからず、リミーに何があっても、動画は作り続けられます。',
+  sample_html='''<div class="pic"><img src="/kit/douga/sample-thumb.jpg" alt="サムネイルの例。番組名「ひとり商いの10分」、第1回「この番組を、はじめます」" width="800" height="450" style="display:block;width:100%;height:auto"></div>
   <p class="btn-note">サムネイルの例（架空の番組で作ったもの）。色と番組名は、最初の準備で決めます。</p>''',
-  need=['パソコン（Mac・Windows）。スマホでは動きません', 'Claude のデスクトップアプリの「Code」（Claude の有料プランで使えます。ChatGPT などのチャットでは動きません）', '最初に、無料の道具（Python・ffmpeg など）をパソコンに入れます。AI が案内しますが、Mac では途中で一度、Mac にログインするときのパスワードをご自身で打つ場面があります', 'ElevenLabs のアカウント。声のクローンには有料プランが要ります', '声の料金の目安は、台本の1文字＝1クレジット（5分の動画で、およそ1,500文字）。ElevenLabs の利用料はご自身のご契約です', 'Google Chrome（無料）', 'キットは買い切りですが、Claude と ElevenLabs は、それぞれ月額のご契約です（料金は各社のページでご確認ください）'],
-  ok=['話すことはあるのに、録音と編集で止まっている', 'YouTube や音声番組を、ひとりで続けたい', '顔出しなしで、声で伝えたい', 'Claude Code などに、指示文を貼るくらいならできる'],
-  ng=['自分が映る、撮影した動画を作りたい', 'アニメーションや凝った演出の動画を作りたい', 'スマホだけで作りたい', '準備も台本も、誰かに代わりにやってほしい'],
+  need=['パソコン（Mac・Windows）。空き容量 5GB 以上。スマホでは動きません', 'Claude のデスクトップアプリの「Code」（Claude の有料プランで使えます。ChatGPT などのチャットでは動きません）', '道具（Node.js と動画の道具）は、キットのフォルダの中に入ります。パソコンのパスワードは要りません', '声は3つから：AI の既製の声（Google AI Studio の鍵。無料の範囲で使えます）／自分で録音（パソコンのマイクで可）／自分の声のクローン（ElevenLabs の有料プラン）', 'インターネット（字の読み込みと、AI の声に使います）'],
+  ok=['話すことはあるのに、録音と編集で止まっている', 'YouTube や音声番組を、ひとりで続けたい', '顔出しなしで、声で伝えたい', 'Claude のアプリに、ひと言送るくらいならできる'],
+  ng=['自分が映る、撮影した動画を作りたい', '自由に動くキャラクターや、凝った映像の編集をしたい', 'スマホだけで作りたい', '準備も台本も、誰かに代わりにやってほしい'],
   price_note='税込・買い切り・何本でも作れます',
   cta_note='買い切り・何本でも作れます',
-  faq=[('月額はかかりますか？', '本キットの月額はかかりません。声を作る ElevenLabs と、AI（Claude Code など）の利用料は、お客さまのご契約です。'),
-       ('ElevenLabs の料金は、どのくらいかかりますか？', '台本の1文字が、およそ1クレジットです。5分の動画で、およそ1,500文字です。声のクローンには有料プランが要ります。プランと料金は変わることがあるので、ElevenLabs のサイトでご確認ください。声を作る前に、何文字ぶんかかるかが必ず表示され、OK を押すまで作りません。'),
-       ('本当に、自分の声になりますか？', 'ElevenLabs のサイトで、あなたが1〜2分話した声から、声のクローンを作ります。抑揚や速さは設定で整えられます。冒頭で「この声は本人の声をもとにした AI 音声です」とひとこと入れる作りにしています。'),
-       ('ほかの人の声でも作れますか？', '本人の書面の同意がある場合だけです。キットには同意書のひな形が入っていて、誰の声か・同意した日を書かないと動かない作りです。有名人の声など、同意のない声では作れません。'),
-       ('パソコンが苦手でも使えますか？', '最初の準備は、AI が画面を見ながら1つずつ案内します。足りない道具の入れ方も AI が出します。ElevenLabs の登録と声のクローンは、ご自身でサイトの操作をしていただきます。'),
-       ('台本は AI 任せで大丈夫ですか？', '声を作る前に、あなたが台本を読んで直す手順にしています。経歴・実績・体験談は、あなたが話したことだけを使うように指示文で決めています。'),
-       ('使い方を質問できますか？', 'つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI がこのキットの手順書をもとに、次に押す場所をお答えします。AI で解決しないときは、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。'),
+  faq=[('月額はかかりますか？', '本キットの月額はかかりません。Claude の有料プランと、選んだ声のサービスの利用料は、お客さまのご契約です（購入欄に目安を載せています）。'),
+       ('声のお金は、どのくらいかかりますか？', 'AI の既製の声（Google）は、無料の範囲で使えます。自分で録音すれば0円です。自分の声のクローン（ElevenLabs）は有料プランが要り、台本の1文字がおよそ1クレジット、5分の動画でおよそ1,500文字です。ElevenLabs は、声を作る前に何文字ぶんかかるかが必ず表示され、OK するまで作りません。'),
+       ('どんな動画になりますか？', '話に合わせて、箇条書きに印がつく・左右で比べる・手順が流れる・数字が数え上がる、などの図解が動きます。番組の名前と色は最初に決めます。人物やキャラクターは出ません。'),
+       ('パソコンが苦手でも使えますか？', 'Claude のアプリに「始めたい」と送れば、AI が1つずつ進めます。道具はキットのフォルダの中に入るので、パソコンのパスワードは要りません。止まったときは、キットが点検して直し方を出し、AI がそのとおりに直します。お客さまにお願いするのは、鍵を貼る・マイクを許可する・料金の確認など、ご本人にしかできないことだけです。'),
+       ('ほかの人の声でも作れますか？', '自分の声のクローンを使うのは、ご本人の声か、本人の書面の同意がある場合だけです。有名人の声など、同意のない声では作れません。'),
+       ('会社で使えますか？', '動画の書き出しに Remotion という道具を使います。個人・従業員3名以下の会社は無料で使えます。従業員4名以上の会社でお使いの場合は、Remotion の会社向けライセンス（有料）が別に必要です。'),
+       ('台本は AI 任せで大丈夫ですか？', '声を作る前に、あなたが台本を読んで直す手順にしています。経歴・実績・体験談は、あなたが話したことだけを使うように決めています。'),
+       ('使い方を質問できますか？', 'つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI がこのキットの手順書をもとに、次にすることをお答えします。AI で解決しないときは、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。'),
        ('返金はできますか？', 'デジタル商品のため、専用リンクをお送りしたあとの返金はできません。')],
-  t_content=['本キットは、お客さまご自身の AI（Claude Code など、ファイルを作れる AI）に、台本づくりと動画づくりを進めさせるための指示書（ウェブページ）と、台本から音声と動画を作るプログラム一式（お客さまのパソコンに保存して使うもの）です。',
+  t_content=['本キットは、お客さまご自身の AI（Claude のデスクトップアプリの Code）に、台本づくりと動画づくりを進めさせるための指示書（ウェブページ）と、台本から音声と動画を作るプログラム一式（お客さまのパソコンに保存して使うもの）です。',
              'お渡しは、お客さま専用のリンク（プロンプトライブラリー）をメールでお送りし、そのページからプログラム一式を保存していただく方法で行います。',
-             '本キットは「作り方」と「道具」をお渡しするものであり、当社が設定を代行すること、台本・音声・動画を作ること、声のクローンを作ることは含みません。音声は、お客さまの ElevenLabs のアカウントで作られます。当社は台本・音声・動画・鍵を受け取りません。',
+             '本キットは「作り方」と「道具」をお渡しするものであり、当社が設定を代行すること、台本・音声・動画を作ること、声のクローンを作ることは含みません。音声は、お客さまが選んだ方法（お客さまの Google・ElevenLabs のアカウント、またはご自身の録音）で作られます。当社は台本・音声・動画・鍵を受け取りません。',
              '本数・長さの上限なく、何度でもお使いいただけます。指示書とプログラムの追加・修正（更新）は、同じリンクでご覧いただけます。保存済みのプログラムは自動では更新されません。新しい版は、同じリンクから保存し直してお使いいただけます。'],
-  t_need=['パソコン、AI（Claude Code など）、ElevenLabs のアカウントは、お客さまご自身でご用意・ご契約ください。その利用料は、お客さまのご負担です。',
-          '声のクローンに使えるのは、お客さまご自身の声、または本人から書面で同意を得た声だけです。他人の声を同意なくクローンすることはできません。誰の声か・同意を得た日の記録を、本キットの決まりどおりに残してください。',
-          'ElevenLabs の鍵（API キー）は、お客さまご自身で管理してください。AI のチャットや他の人に渡さないでください。',
+  t_need=['パソコン、AI（Claude のデスクトップアプリ）、選んだ声のサービス（Google AI Studio・ElevenLabs）のアカウントは、お客さまご自身でご用意・ご契約ください。その利用料は、お客さまのご負担です。',
+          '声のクローンに使えるのは、お客さまご自身の声、または本人から書面で同意を得た声だけです。他人の声を同意なくクローンすることはできません。',
+          '声のサービスの鍵（API キー）は、お客さまご自身で管理してください。AI のチャットや他の人に渡さないでください。',
+          '本キットは、動画の書き出しに Remotion（Remotion AG のソフトウェア）を使います。個人・従業員3名以下の会社・非営利団体は無料で使えます。従業員4名以上の会社でお使いの場合は、Remotion の会社向けライセンスを、お客さまご自身でご契約ください。',
           '作った動画・音声の内容は、お客さまの責任で確認し、各プラットフォームの規約と法令（著作権法・景品表示法・特定商取引法など）を守ってください。AI 音声であることを、聞き手に分かる形で示すことをおすすめします。'],
-  t_extra_cost='インターネット接続の通信料。ElevenLabs の利用料・AI（Claude Code など）の利用料（いずれもお客さまのご契約）',
-  t_env='パソコン（Mac・Windows）、Google Chrome、Python と ffmpeg（無料。入れ方は AI が案内します）、Claude Code など、ファイルを作れる AI、ElevenLabs のアカウント',
+  cost=[('Claude（デスクトップアプリの Code）', '月20ドル・約3,000円＋税〜（Claude の有料プランが必要です）'), ('声（どれか1つ）：AI の既製の声（Google）', '0円〜（無料の範囲。有料の設定でも、5分の動画で数円〜十数円）'), ('声：自分で録音', '0円'), ('声：自分の声のクローン（ElevenLabs）', '月6ドル前後・約1,000円〜（有料プランが必要です）')],
+  t_extra_cost='インターネット接続の通信料。AI（Claude）の利用料・声のサービス（Google・ElevenLabs）の利用料（いずれもお客さまのご契約。購入ページに目安を表示）。従業員4名以上の会社でお使いの場合の Remotion の会社向けライセンス料',
+  t_env='パソコン（Mac：Apple シリコン／Intel、Windows 10・11）・空き容量 5GB 以上、Claude のデスクトップアプリ（Code）、インターネット。声を AI で作る場合は Google AI Studio か ElevenLabs のアカウント',
   t_free='ご自身の事業の発信のために使うことは自由です（作った台本・音声・動画・画像は、お客さまのものです）。',
-  t_liab='本キットをもとに作った台本・音声・動画の内容と、その利用の結果（集客の成果、ElevenLabs・AI・動画の公開先の仕様変更・料金改定・障害、アカウントの停止、声や第三者との権利の問題などを含む）について、当社は責任を負いません。',
+  t_liab='本キットをもとに作った台本・音声・動画の内容と、その利用の結果（集客の成果、声のサービス・AI・動画の公開先の仕様変更・料金改定・障害、アカウントの停止、声や第三者との権利の問題などを含む）について、当社は責任を負いません。',
   thanks_first='メールのリンクを開いて、「キットを受け取る」から始めてください。パソコンで開くのがおすすめです。',
 )
 
@@ -256,7 +261,8 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
-.agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
+.agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}
+.cost{margin:20px 0 6px;padding:14px 16px;border:2px solid var(--coral);border-radius:14px;background:var(--cream)}.cost-h{font-weight:700;margin-bottom:6px}.cost table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7}.cost th,.cost td{text-align:left;vertical-align:top;padding:6px 0;border-top:1px solid var(--line)}.cost th{width:38%;padding-right:10px;font-weight:700}.cost-n{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.7}@media(max-width:520px){.cost th,.cost td{display:block;width:auto;padding:4px 0}.cost td{border-top:0;padding-bottom:8px}}.agree input{margin-top:6px;width:20px;height:20px;flex:none}
 .err{color:#C0392B;font-weight:700;font-size:14px;min-height:1.2em;margin-top:10px;text-align:center}
 .hp{position:absolute;left:-9999px}
 .faq dt{font-weight:900;margin-top:20px}.faq dd{margin:4px 0 0;color:var(--ink-soft);font-size:15.5px}
@@ -328,6 +334,7 @@ KITS['meishi'] = dict(
           '名刺に載っている個人情報は、お客さまの責任で、個人情報保護法などの法令に沿って取り扱ってください。読み取りのため、名刺の画像はお客さまが選んだ AI の提供元に送られます。その取り扱いは各提供元の規約によります（Gemini の無料の範囲では、サービス改善に使われることがあります）。',
           'トークンと API キーは、お客さまご自身で管理してください。AI のチャットや他の人に渡さないでください。',
           'お礼メールの下書きは AI が作るものです。送る前に、お客さまご自身で内容を確かめてください。'],
+  cost=[('名刺を読む AI（Claude か Gemini の API）', 'Claude：名刺1枚あたり1〜2円（100枚で100〜200円）／Gemini：無料の範囲でも使えます'), ('LINE 公式アカウント', '0円（名刺への返事は通数を使いません）'), ('AI のチャット（最初の設定の案内）', '0円〜（無料の範囲でも）')],
   t_extra_cost='インターネット接続の通信料。AI の API（Claude・Gemini）の利用料・LINE 公式アカウントの料金（いずれもお客さまのご契約）',
   t_env='Google スプレッドシートが使えるパソコン（最初の設定）、LINE 公式アカウント、AI の API キー（Claude か Gemini）、AI のチャット',
   t_free='ご自身の事業の名刺の管理のために使うことは自由です（記録した内容は、お客さまのものです）。',
@@ -460,6 +467,7 @@ KITS['nyumon'] = dict(
              '期間の区切りなく、何度でもご覧いただけます。内容の追加・修正（更新）は、同じリンクでご覧いただけます。'],
   t_need=['AI（Claude・ChatGPT など）のアカウントは、お客さまご自身でご用意・ご契約ください。その利用料は、お客さまのご負担です。',
           'AI のアプリを入れる・設定するなどの操作は、お客さまご自身の判断と責任で行ってください。'],
+  cost=[('AI のアカウント（Claude・ChatGPT など）', '見るだけなら0円。エージェントとして使うには、多くの場合 有料プラン（Claude は月20ドル・約3,000円＋税から）')],
   t_extra_cost='インターネット接続の通信料。AI（Claude・ChatGPT など）の利用料（お客さまのご契約）',
   t_env='最新のWebブラウザ（Chrome・Safari・Firefox・Edge）。AI のアプリを入れるには、Mac か Windows のパソコン',
   t_free='講座で学んだことを、ご自身の事業に使うことは自由です。',
@@ -505,6 +513,16 @@ def foot(k):
 </html>
 '''
 
+def cost_html(c):
+    """購入欄の「毎月かかる費用の目安」。キット代とは別にかかる外部サービスの料金（2026-11-13 社長指示）。"""
+    if not c.get('cost'):
+        return ''
+    rows = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in c['cost'])
+    return f'''<div class="cost"><p class="cost-h">キット代とは別に、毎月かかる費用の目安</p>
+      <table>{rows}</table>
+      <p class="cost-n">これらは、お客さまが各社と結ぶご契約の料金です（リミーへのお支払いではありません）。基本的に有料のサービスを使うので、<b>ご留意ください</b>。金額は2026年11月時点の目安で、各社が変えることがあります。</p></div>'''
+
+
 def lp(k, c):
     li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
     sarts = c.get('steps_art') or [''] * len(c['steps'])
@@ -526,7 +544,9 @@ def lp(k, c):
     </fieldset>
     <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+    {cost_html(c)}
     <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/{k}/terms/" target="_blank" rel="noopener">ご利用規約（{c['terms_version']} 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
+    <label class="agree"><input type="checkbox" id="ag2"><span>キット代とは別に、上の外部サービスの利用料が、私の契約でかかることを理解しました（料金は各社が変えることがあります）。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
     <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
@@ -557,11 +577,12 @@ def lp(k, c):
     ev.preventDefault(); err.textContent = '';
     var f = ev.target;
     if (!document.getElementById('ag').checked) {{ err.textContent = 'ご利用規約への同意にチェックを入れてください'; return; }}
+    if (!document.getElementById('ag2').checked) {{ err.textContent = '外部サービスの利用料についての確認にチェックを入れてください'; return; }}
     if (isBank() && !f.kana.value.trim()) {{ err.textContent = 'ふりがなを入力してください'; return; }}
     btn.disabled = true; btn.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
     var src = ''; try {{ src = new URLSearchParams(location.search).get('utm_source') || ''; }} catch(_) {{}}
     fetch(API + '/buy', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
-      body: JSON.stringify({{ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, website: f.website.value, src: src }}) }})
+      body: JSON.stringify({{ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, agreeCost: true, website: f.website.value, src: src }}) }})
       .then(function(r){{ return r.json(); }})
       .then(function(d){{
         if (d.bank) {{ location.href = 'thanks/?bank=1&id=' + encodeURIComponent(d.id); return; }}
@@ -654,7 +675,7 @@ def terms(k, c):
   <h1>ご利用規約</h1>
   <p class="lead" style="margin-top:6px">{c['terms_version']} 版　／　株式会社リミー</p>
   <h2>第1条（この規約について）</h2>
-  {ol([f'この規約は、株式会社リミー（以下「当社」）が販売する「{n}」（以下「本キット」）のご購入とご利用について定めます。', '購入ページで「同意します」にチェックしてお申込みいただいた時点で、この規約に同意いただいたものとします。同意の日時・版は、受付番号とともに当社が記録・保管します。'])}
+  {ol([f'この規約は、株式会社リミー（以下「当社」）が販売する「{n}」（以下「本キット」）のご購入とご利用について定めます。', '購入ページで「同意します」にチェックしてお申込みいただいた時点で、この規約に同意いただいたものとします。同意の日時・版は、受付番号とともに当社が記録・保管します。'] + (['本キットを使うには、キット代とは別に、第3条の外部サービスの利用料がかかります。購入ページに毎月の費用の目安を示し、お客さまにそのことを理解した旨のチェックをいただきます。'] if c.get('cost') else []))}
   <h2>第2条（本キットの内容）</h2>
   {ol(c['t_content'])}
   <h2>第3条（お客さまにご用意いただくもの）</h2>
