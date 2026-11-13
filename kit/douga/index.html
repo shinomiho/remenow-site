@@ -130,7 +130,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 <section><div class="wrap">
   <span class="tag">いちおう、確認</span>
   <h2 class="h2">用意するもの</h2>
-  <ul class="box"><li>パソコン（Mac・Windows）。スマホでは動きません</li><li>Claude Code など、ファイルを作れる AI（Claude Code は Claude の有料プランで使えます）</li><li>ElevenLabs のアカウント。声のクローンには有料プランが要ります</li><li>声の料金の目安は、台本の1文字＝1クレジット（5分の動画で、およそ1,500文字）。ElevenLabs の利用料はご自身のご契約です</li><li>Google Chrome（無料）</li></ul>
+  <ul class="box"><li>パソコン（Mac・Windows）。スマホでは動きません</li><li>Claude のデスクトップアプリの「Code」（Claude の有料プランで使えます。ChatGPT などのチャットでは動きません）</li><li>最初に、無料の道具（Python・ffmpeg など）をパソコンに入れます。AI が案内しますが、Mac では途中で一度、Mac にログインするときのパスワードをご自身で打つ場面があります</li><li>ElevenLabs のアカウント。声のクローンには有料プランが要ります</li><li>声の料金の目安は、台本の1文字＝1クレジット（5分の動画で、およそ1,500文字）。ElevenLabs の利用料はご自身のご契約です</li><li>Google Chrome（無料）</li><li>キットは買い切りですが、Claude と ElevenLabs は、それぞれ月額のご契約です（料金は各社のページでご確認ください）</li></ul>
   <div class="fit">
     <div class="ok"><p class="h">向いています</p><ul><li>話すことはあるのに、録音と編集で止まっている</li><li>YouTube や音声番組を、ひとりで続けたい</li><li>顔出しなしで、声で伝えたい</li><li>Claude Code などに、指示文を貼るくらいならできる</li></ul></div>
     <div class="ng"><p class="h">向いていません</p><ul><li>自分が映る、撮影した動画を作りたい</li><li>アニメーションや凝った演出の動画を作りたい</li><li>スマホだけで作りたい</li><li>準備も台本も、誰かに代わりにやってほしい</li></ul></div>
@@ -152,7 +152,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     </fieldset>
     <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
-    <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/douga/terms/" target="_blank" rel="noopener">ご利用規約（2026-11-09 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
+    <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/douga/terms/" target="_blank" rel="noopener">ご利用規約（2026-11-13 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
     <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
@@ -163,7 +163,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 
 <section><div class="wrap">
   <span class="tag">よくある質問</span>
-  <dl class="faq"><dt>月額はかかりますか？</dt><dd>本キットの月額はかかりません。声を作る ElevenLabs と、AI（Claude Code など）の利用料は、お客さまのご契約です。</dd><dt>ElevenLabs の料金は、どのくらいかかりますか？</dt><dd>台本の1文字が、およそ1クレジットです。5分の動画で、およそ1,500文字です。声のクローンには有料プランが要ります。プランと料金は変わることがあるので、ElevenLabs のサイトでご確認ください。声を作る前に、何文字ぶんかかるかが必ず表示され、OK を押すまで作りません。</dd><dt>本当に、自分の声になりますか？</dt><dd>ElevenLabs のサイトで、あなたが1〜2分話した声から、声のクローンを作ります。抑揚や速さは設定で整えられます。冒頭で「この声は本人の声をもとにした AI 音声です」とひとこと入れる作りにしています。</dd><dt>ほかの人の声でも作れますか？</dt><dd>本人の書面の同意がある場合だけです。キットには同意書のひな形が入っていて、誰の声か・同意した日を書かないと動かない作りです。有名人の声など、同意のない声では作れません。</dd><dt>パソコンが苦手でも使えますか？</dt><dd>最初の準備は、AI が画面を見ながら1つずつ案内します。足りない道具の入れ方も AI が出します。ElevenLabs の登録と声のクローンは、ご自身でサイトの操作をしていただきます。</dd><dt>台本は AI 任せで大丈夫ですか？</dt><dd>声を作る前に、あなたが台本を読んで直す手順にしています。経歴・実績・体験談は、あなたが話したことだけを使うように指示文で決めています。</dd><dt>使い方を質問できますか？</dt><dd>個別のサポート・設定代行は付いていません。止まったときは、出た文をそのまま AI に貼ると、直し方を案内します。専用リンクが届かない・開けないときは、お問い合わせからご連絡ください。</dd><dt>返金はできますか？</dt><dd>デジタル商品のため、専用リンクをお送りしたあとの返金はできません。</dd></dl>
+  <dl class="faq"><dt>月額はかかりますか？</dt><dd>本キットの月額はかかりません。声を作る ElevenLabs と、AI（Claude Code など）の利用料は、お客さまのご契約です。</dd><dt>ElevenLabs の料金は、どのくらいかかりますか？</dt><dd>台本の1文字が、およそ1クレジットです。5分の動画で、およそ1,500文字です。声のクローンには有料プランが要ります。プランと料金は変わることがあるので、ElevenLabs のサイトでご確認ください。声を作る前に、何文字ぶんかかるかが必ず表示され、OK を押すまで作りません。</dd><dt>本当に、自分の声になりますか？</dt><dd>ElevenLabs のサイトで、あなたが1〜2分話した声から、声のクローンを作ります。抑揚や速さは設定で整えられます。冒頭で「この声は本人の声をもとにした AI 音声です」とひとこと入れる作りにしています。</dd><dt>ほかの人の声でも作れますか？</dt><dd>本人の書面の同意がある場合だけです。キットには同意書のひな形が入っていて、誰の声か・同意した日を書かないと動かない作りです。有名人の声など、同意のない声では作れません。</dd><dt>パソコンが苦手でも使えますか？</dt><dd>最初の準備は、AI が画面を見ながら1つずつ案内します。足りない道具の入れ方も AI が出します。ElevenLabs の登録と声のクローンは、ご自身でサイトの操作をしていただきます。</dd><dt>台本は AI 任せで大丈夫ですか？</dt><dd>声を作る前に、あなたが台本を読んで直す手順にしています。経歴・実績・体験談は、あなたが話したことだけを使うように指示文で決めています。</dd><dt>使い方を質問できますか？</dt><dd>つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI がこのキットの手順書をもとに、次に押す場所をお答えします。AI で解決しないときは、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。</dd><dt>返金はできますか？</dt><dd>デジタル商品のため、専用リンクをお送りしたあとの返金はできません。</dd></dl>
   <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
 <script>
