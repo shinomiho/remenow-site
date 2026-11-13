@@ -748,8 +748,21 @@ ERABU_W = [  # (悩み, 合うもの)
  ('AIエージェントが気になるけど、何から始めればいいか分からない', 'kit/nyumon/'),
  ('資料・手順書・定型文づくりを、自分で AI に渡したい', 'kit/prompt/'),
 ]
+# 結果のカードの「申し込む」の行き先と値段。api＝申込の口（/info から今の値段と販売中かを読む。値段のずれを防ぐ）、price＝固定の表示
+ERABU_BUY = {
+ '100nen/': dict(href='100nen/#plans', cta='3つのコースを見る →', price='料金は、無料の「それ、やめてもいいかも？」を探す会でご説明'),
+ 'post/': dict(href='post/#price', cta='料金と申込 →', price='買い切り 50,000円（税込）／月額プランもあり'),
+ 'kit/prompt/': dict(href='kit/prompt/#buy', cta='申し込む →', price='芯の20本 33,000円／全部 66,000円（税込）'),
+ 'cs/': dict(href='cs/#buy', cta='申し込む →', api='cs', unit='〜 自走のキット・買い切り（税込）'),
+ 'kit/kokuchi/': dict(href='kit/kokuchi/#buy', cta='申し込む →', api='kokuchi', unit=' 買い切り・何回でも（税込）'),
+ 'kit/line/': dict(href='kit/line/#buy', cta='申し込む →', api='line', unit=' 買い切り・月額なし（税込）'),
+ 'kit/douga/': dict(href='kit/douga/#buy', cta='申し込む →', api='douga', unit=' 買い切り・何本でも（税込）'),
+ 'kit/meishi/': dict(href='kit/meishi/#buy', cta='申し込む →', api='meishi', unit=' 買い切り（税込）', soon='近日発売。ページで中身を先にご覧いただけます'),
+ 'kit/nyumon/': dict(href='kit/nyumon/', cta='第1話を無料で見る →', api='nyumon', unit=' 買い切り（税込）', soon='12/3 発売。第1話は無料で見られます'),
+}
 _hrefs = {h for h, *_ in SHIEN}
 assert all(h in _hrefs for _, h in ERABU_W), 'ERABU_W の行き先が SHIEN に無い'
+assert set(ERABU_BUY) == _hrefs, 'ERABU_BUY と SHIEN の商品が合っていない'
 _ERABU_CSS = """
 /* 個人事業のご支援の見た目（キットの LP と同じ：丸ゴシック・クリーム地・太い黒枠と影）2026-11-13 社長「リミーのデザインになっているので個人支援のデザインに」 */
 :root{--cream:#FFF8E7;--cream-2:#FFF1CC;--yellow:#FFC93C;--coral:#FF7A59;--ink:#1F2A44;--ink-soft:#4A5470;--line:#F0DFAF}
@@ -799,7 +812,11 @@ main{padding-bottom:56px}
 .pick .why{font-size:12.5px;font-weight:700;color:var(--ink-soft);background:var(--cream);border-radius:8px;padding:4px 10px;align-self:flex-start}
 .pick .k{font-size:13px;font-weight:900;margin-top:4px}.pick .n{font-size:22px;font-weight:900;line-height:1.35}
 .pick .c{font-size:15px;font-weight:700;line-height:1.6}.pick .d{font-size:14px;color:var(--ink-soft);line-height:1.8}
-.pick .g{margin-top:6px;font-size:15px;font-weight:900;color:var(--coral)}
+.pick .im{display:block}
+.pick .pr{margin-top:8px;font-size:16px;font-weight:900;min-height:1.6em}
+.pick .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+.pick .acts .btn{padding:12px 22px;font-size:15px}
+.pick .more{font-size:14px;font-weight:700;color:var(--ink-soft)}
 @media (min-width:720px){.picks.many{grid-template-columns:1fr 1fr}.picks.many .pick:first-child{grid-column:1/-1}}
 .row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:center}
@@ -807,7 +824,7 @@ footer a{margin:0 8px}
 """
 _ERABU_JS = """
 (function(){
-var D = __D__, W = __W__, LINE = 'https://lin.ee/qdIdyeF';
+var D = __D__, W = __W__, B = __B__, LINE = 'https://lin.ee/qdIdyeF', API = 'https://shinomiho-line.remeops.workers.dev/kit/';
 var el = document.getElementById('chart'), picked = [];
 function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
 function step1(){
@@ -840,15 +857,20 @@ function result(way){
   var pr=function(h){ return h==='100nen/' ? (way==='hito'?-10:5) : 0; };
   order.sort(function(a,b){ return (pr(a)-pr(b)) || (hit[b]-hit[a]); });
   var n=order.length;
-  el.innerHTML='<div class="res"><p class="lead2">あなたに向いているのは、'+(n>1?'この '+n+' つです。':'これです。')+'</p><p class="lead3">'+(n>1?'上から、おすすめの順です。全部を一度に始めなくて大丈夫。いちばんのおすすめから、ひとつずつ。':'ページで中身と値段をご確認ください。')+'</p><div class="picks'+(n>2?' many':'')+'">'+
-    order.map(function(h,i){ var x=D[h]; return '<a class="pick" href="'+h+'" style="border-top-color:'+x.col+'">'+(n>1?'<span class="first">'+(i===0?'いちばんのおすすめ':(i+1)+'番目のおすすめ')+'</span>':'')+'<img src="'+x.img+'" alt="'+esc(x.name)+'のページの最初の画面"><div class="tx"><span class="why">選んだこと：'+why[h].map(esc).join('／')+'</span><span class="k" style="color:'+x.col+'">'+esc(x.kind)+'</span><span class="n">'+esc(x.name)+'</span><span class="c">'+esc(x.copy)+'</span>'+(i===0?'<span class="d">'+esc(x.desc)+'</span>':'')+'<span class="g">'+esc(x.go)+'</span></div></a>'; }).join('')+
+  el.innerHTML='<div class="res"><p class="lead2">あなたに向いているのは、'+(n>1?'この '+n+' つです。':'これです。')+'</p><p class="lead3">'+(n>1?'上から、おすすめの順です。全部を一度に始めなくて大丈夫。まずは、いちばんのおすすめ1つから。':'ページで中身と値段をご確認ください。')+'</p><div class="picks'+(n>2?' many':'')+'">'+
+    order.map(function(h,i){ var x=D[h], b=B[h]; return '<div class="pick" style="border-top-color:'+x.col+'">'+(n>1?'<span class="first">'+(i===0?'いちばんのおすすめ':(i+1)+'番目のおすすめ')+'</span>':'')+'<a class="im" href="'+h+'"><img src="'+x.img+'" alt="'+esc(x.name)+'のページの最初の画面"></a><div class="tx"><span class="why">選んだこと：'+why[h].map(esc).join('／')+'</span><span class="k" style="color:'+x.col+'">'+esc(x.kind)+'</span><span class="n">'+esc(x.name)+'</span><span class="c">'+esc(x.copy)+'</span>'+(i===0?'<span class="d">'+esc(x.desc)+'</span>':'')+'<span class="pr" data-api="'+(b.api||'')+'" data-unit="'+esc(b.unit||'')+'" data-soon="'+esc(b.soon||'')+'">'+esc(b.price||'')+'</span><div class="acts"><a class="btn'+(i===0?'':' sub')+'" href="'+b.href+'">'+esc(b.cta)+'</a><a class="more" href="'+h+'">くわしく見る</a></div></div></div>'; }).join('')+
     '</div><div class="row2"><button class="btn sub" id="again">選び直す</button><a class="btn sub" href="shien.html">9つ全部を見る</a><a class="btn line" href="'+LINE+'" target="_blank" rel="noopener">迷ったら公式LINEで相談</a></div></div>';
   document.getElementById('again').onclick=function(){ step1(); el.scrollIntoView({block:'start'}); };
+  el.querySelectorAll('.pr[data-api]').forEach(function(p){ var k=p.dataset.api; if(!k) return;
+    fetch(API+k+'/info').then(function(r){return r.json();}).then(function(d){
+      if(d.open && d.amount){ p.textContent=d.amount.toLocaleString('ja-JP')+'円'+p.dataset.unit; }
+      else { p.textContent=p.dataset.soon||'ただいま準備中です'; var bt=p.parentNode.querySelector('.btn'); if(bt && !/無料/.test(bt.textContent)) bt.textContent='くわしく見る →'; }
+    }).catch(function(){ p.textContent=''; }); });
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 step1();
 })();
-""".replace('__D__', _ERABU_DATA).replace('__W__', json.dumps(ERABU_W, ensure_ascii=False))
+""".replace('__D__', _ERABU_DATA).replace('__W__', json.dumps(ERABU_W, ensure_ascii=False)).replace('__B__', json.dumps(ERABU_BUY, ensure_ascii=False))
 _ERABU_TITLE = 'どれから始める？チャート｜個人事業のご支援｜株式会社リミー'
 _ERABU_DESC = '個人事業のご支援が多くて迷ったら。当てはまる悩みに印を付けるだけで、いまのあなたに向いているものが分かります。'
 #   リミー本体（会社サイト）の head・NAV・FOOTER は使わず、個人向けの見た目の単独ページとして書く（下の __main__ で書き出す）
