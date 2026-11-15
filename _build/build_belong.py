@@ -250,6 +250,10 @@ p{margin:0 0 14px}
 .fplus{display:flex;align-items:center;font-size:28px;color:var(--g);font-weight:700}
 @media(max-width:700px){.ffig{flex-direction:column}.fplus{justify-content:center}}
 .cycle{display:flex;gap:0;margin:24px 0 6px;flex-wrap:wrap}
+.anytime{display:flex;align-items:stretch;margin:22px 0 0;border:2px solid var(--g);border-radius:12px;overflow:hidden;background:#fff}
+.anytime b{flex:none;width:104px;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.3;padding:10px 6px}
+.anytime b small{font-size:12px}
+.anytime p{margin:0;padding:12px 16px;font-size:15px;line-height:1.7}
 .cycle span{flex:1;min-width:120px;text-align:center;background:var(--g);color:#fff;font-weight:700;padding:12px 8px;position:relative;margin-right:14px;border-radius:6px}
 .cycle span:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:12px solid var(--g3)}
 @media(max-width:600px){.stats{gap:8px}.stats div{flex:1;min-width:0;padding:6px 4px}.stats b{font-size:24px}.stats span{font-size:11px;line-height:1.4;display:block}
@@ -402,6 +406,7 @@ def page():
       <p>最短90日ごとに再計測することで、施策を打った後に何が変わったのかを時系列で確認できます。最短90日のサイクルで「測る→見える化→決める→行動する」を回し、人材版伊藤レポート2.0が挙げる「社員エンゲージメントの定期的な把握」を仕組みにしています。</p>
       <div class="cycle" aria-label="最短90日のサイクル"><span>測る</span><span>見える化</span><span>決める</span><span>行動する</span></div>
       <p class="note">最短90日ごと〜最長180日ごとに、同じものさしで測り直します。</p>
+      <div class="anytime"><b>24時間<br><small>いつでも閲覧</small></b><p>企業ごとに専用のURLとパスワードを発行します。24時間いつでも、好きなタイミングでダッシュボード・診断結果をご覧いただけます。</p></div>
     </div>
     <div>
       <h3>6因子モデル［3Ps+WAT］</h3>
