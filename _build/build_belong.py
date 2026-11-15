@@ -62,8 +62,9 @@ def prep_images():
     from PIL import Image
     os.makedirs(IMG, exist_ok=True)
     crops = {  # 出力名: (元, 切り出し範囲 1920x1080 基準)
-        'shot-person.jpg': ('c-01-result-top.png', (600, 0, 1320, 1080)),
-        'shot-manager.jpg': ('c-06-manager-advice.png', (640, 0, 1280, 1080)),
+        # 製品のレーダーは日本語の因子名なので使わない（2026-11-15 社長「レーダーの表記が 3Ps+WAT になっていない」）。
+        # 本人向けは radar_svg() の図、管理者向けは「今の状態／次の2週間」の部分だけ切り出す。
+        'shot-manager-advice.jpg': ('c-06-manager-advice.png', (640, 760, 1280, 1060)),
         'shot-dashboard.jpg': ('b-01-summary.png', (420, 0, 1500, 1080)),
     }
     for out, (src, box) in crops.items():
@@ -79,6 +80,57 @@ def prep_images():
         dst = os.path.join(IMG if out.endswith('.jpg') else OUT, out)
         if not os.path.exists(dst):
             shutil.copyfile(os.path.join(FLYER, src), dst)
+
+
+def radar_svg(w=420):
+    """6因子［3Ps+WAT］のレーダー（フライヤーと同じ並び・目盛り1〜5の六角形・線は緑1色、前回は点線）。数値は見本"""
+    import math
+    cx, cy, R = 210, 200, 120
+    now = [3.2, 3.1, 3.4, 3.9, 3.7, 3.3]
+    prev = [2.9, 2.7, 3.3, 3.8, 3.5, 3.0]
+    lab = [('❶Purpose', 'パーパスの理解度'), ('❷Workload', '業務負荷'), ('❸Adaptability', '業務適応力'),
+           ('❹Psychological Safety', '心理的安全性'), ('❺Team Sharing', '組織との共有度'), ('❻Personal', 'Transformation 行動変容')]
+    col = [f[3] for f in FACTORS]
+    def pt(i, r):
+        a = -math.pi / 2 + i * math.pi / 3
+        return cx + r * math.cos(a), cy + r * math.sin(a)
+    poly = lambda vals: ' '.join('%.1f,%.1f' % pt(i, R * v / 5) for i, v in enumerate(vals))
+    rings = ''.join(f'<polygon points="{poly([k]*6)}" fill="none" stroke="#d5e2dd" stroke-width="1"/>' for k in range(1, 6))
+    spokes = ''.join('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f" stroke="#d5e2dd"/>' % ((cx, cy) + pt(i, R)) for i in range(6))
+    anchors = ['middle', 'start', 'start', 'middle', 'end', 'end']
+    labels = ''
+    for i, ((en, ja), anc) in enumerate(zip(lab, anchors)):
+        x, y = pt(i, R + 18)
+        dy = -14 if i == 0 else (16 if i == 3 else 0)
+        labels += (f'<text x="{x:.1f}" y="{y + dy:.1f}" text-anchor="{anc}" font-size="13" font-weight="700" fill="{col[i]}">{en}</text>'
+                   f'<text x="{x:.1f}" y="{y + dy + 15:.1f}" text-anchor="{anc}" font-size="11.5" fill="#5b6762">{ja}</text>')
+    return f'''<svg viewBox="0 0 420 420" width="{w}" role="img" aria-label="6因子［3Ps+WAT］のレーダーチャート（見本）：今回と前回">
+<rect width="420" height="420" fill="#fff"/>{rings}{spokes}
+<polygon points="{poly(prev)}" fill="none" stroke="#7a8a84" stroke-width="2" stroke-dasharray="5 4"/>
+<polygon points="{poly(now)}" fill="rgba(15,107,87,.15)" stroke="#0F6B57" stroke-width="3"/>
+{''.join('<circle cx="%.1f" cy="%.1f" r="4" fill="#0F6B57"/>' % pt(i, R * v / 5) for i, v in enumerate(now))}
+<text x="{cx}" y="{cy + 5}" text-anchor="middle" font-size="12" font-weight="700" fill="#0F6B57" opacity=".55">6因子［3Ps+WAT］</text>
+{labels}
+<g font-size="12" fill="#5b6762"><line x1="120" y1="400" x2="146" y2="400" stroke="#7a8a84" stroke-width="2" stroke-dasharray="5 4"/><text x="152" y="404">前回</text><line x1="220" y1="400" x2="246" y2="400" stroke="#0F6B57" stroke-width="3"/><text x="252" y="404">今回</text></g>
+</svg>'''
+
+
+FAQ = [
+    ('だれが対象ですか。一部の部署だけでも始められますか', '全従業員を対象に計測します。全社ではなく、1つの部門から始めることもできます。'),
+    ('社員や人事の手間はどのくらいですか', '社員は30問・約10分の回答だけです。計測の時期になると、本人専用の回答リンクがメールで自動で届き、終了の3日前には未回答の方へ自動で再送します。'),
+    ('どのくらいの間隔で測りますか', '最短90日ごと〜最長180日ごとです。回数はご契約（1回・年2回・年4回）に合わせて決まり、同じものさしで測り直すので、前回からの変化が分かります。'),
+    ('回答は会社（上司）に全部見られますか', 'いいえ。詳しい回答内容は本人に届くレポートにだけ含まれます。管理者に共有されるのは集計したスコアと傾向で、個人が特定されるような詳細は共有されません。'),
+    ('オルタナに回答データが渡りますか', '渡りません。be-long は株式会社オルタナが監修・販売、株式会社リミーが開発・運営しており、オルタナのスタッフは調査の回答データを見ることはできません。'),
+    ('いまのエンゲージメント調査と一緒に使えますか', '使えます。置き換えるものではありません。年1回の調査で全体を見て、be-long で90日ごとの変化を追う、という組み合わせができます。'),
+    ('人的資本の開示に使えますか', '6因子［3Ps+WAT］のスコア、前回との差、部署・組織ごとの傾向、有報記載用のテキストを毎回お出しします。有価証券報告書のサステナビリティ欄・統合報告書などの材料になります。開示する内容の最終判断は貴社で行ってください。'),
+    ('設問は何をもとに作られていますか', '働きやすさを決める「負担」と「支え」の理論（JD-Rモデル）と、働きがいの国際的なものさし（UWES）を参考に、人的資本経営に必要な視点で再構成した独自の30問です。'),
+    ('データはどこに、どのくらい保管されますか', '米国の事業者4社（Google・Cloudflare・Anthropic・Resend）のサービスで保管・処理し、運営者（リミー）が管理します。AI によるレポート作成に使った内容が AI の学習に使われることはありません。データは診断実施日から3年で削除し、ご利用終了後は6か月以内に削除します。'),
+    ('費用と申し込み方法は', '費用は従業員の人数に合わせて、個別相談（無料・30分）でご説明します。お申し込み・ご契約は be-long事務局（オルタナ総研内）が窓口です。'),
+]
+
+
+def faq_html():
+    return ''.join(f'<details><summary>{q.replace("be-long", LOGO)}</summary><p>{a.replace("be-long", LOGO)}</p></details>' for q, a in FAQ)
 
 
 def factor_fig():
@@ -238,6 +290,17 @@ table.cmp td.b{background:var(--g2);font-weight:700}
 .out .bd{padding:16px 18px}
 .out h3{margin:0 0 2px}.out .s{font-size:13.5px;color:var(--g);font-weight:700;margin:0 0 8px}
 .out ul{margin:0;padding-left:1.2em;font-size:14.5px;line-height:1.7}
+.out .ph.radar{display:flex;align-items:center;justify-content:center;background:#fff;padding:6px}
+.out .ph.radar svg{width:100%;height:100%;max-width:300px}
+table.cmp3{min-width:640px;table-layout:fixed}
+table.cmp3 thead th:first-child{width:18%}
+table.cmp3 tbody th{white-space:normal}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-top:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 26px 14px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";position:absolute;right:0;top:13px;color:var(--g);font-weight:900}
+.faq details[open] summary::after{content:"−"}
+.faq details p{font-size:15.5px}
 .event{background:#fff;border:2px solid var(--g);border-radius:14px;padding:24px 26px}
 .ev-tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:4px;margin-bottom:6px}
 .event dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:10px 0 14px;font-size:15px}
@@ -305,7 +368,7 @@ def page():
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="../assets/logo_belong.png" alt="be-long"></a>
-  <nav><a href="#about">特長</a><a href="#ito">伊藤レポート</a><a href="#outputs">アウトプット</a><a href="#event">説明会</a><a class="cta" href="#contact">お問い合わせ</a></nav>
+  <nav><a href="#about">特長</a><a href="#ito">伊藤レポート</a><a href="#outputs">アウトプット</a><a href="#faq">よくある質問</a><a href="#event">説明会</a><a class="cta" href="#contact">お問い合わせ</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -370,6 +433,19 @@ def page():
     </tbody>
   </table></div>
   <p class="note">※左の列は年1回の全社調査の一般的な使い方を示したものです。調査の内容や使い方は会社によって異なります。</p>
+  <h3 style="margin-top:34px">ほかのサーベイサービスとの比較</h3>
+  <p>組織の状態を測るサービスは、大きく2つの型に分かれます。{LOGO}は、人的資本を同じものさしで測り続け、施策の効果と開示につなげる型です。</p>
+  <div class="tablewrap"><table class="cmp cmp3">
+    <thead><tr><th></th><th>パルスサーベイ型<br><span style="font-weight:400">短い質問を、毎月など高い頻度で</span></th><th>組織診断型<br><span style="font-weight:400">部署や会社の課題を見る</span></th><th class="b">{LOGO}<br><span style="font-weight:400">6因子［3Ps+WAT］・30問</span></th></tr></thead>
+    <tbody>
+      <tr><th>得意なこと</th><td>一人ひとりの変化に気づく</td><td>組織の課題を見つけ、施策を考える</td><td class="b">組織の状態を同じものさしで測り続け、施策の効果を確かめる</td></tr>
+      <tr><th>測るもの</th><td>サービスごとの短い設問</td><td>サービスごとの組織診断の設問</td><td class="b">6因子［3Ps+WAT］（JD-Rモデルと UWES を参考に再構成）</td></tr>
+      <tr><th>結果が届く先</th><td>主に人事・管理者</td><td>主に人事・経営・部署の責任者</td><td class="b">本人・管理者・組織、それぞれにレポート</td></tr>
+      <tr><th>変化が出たら</th><td>アラートで知らせる</td><td>組織の施策につなげる</td><td class="b">管理者向けレポートで、1on1での対話やフォロー施策を提案</td></tr>
+      <tr><th>人材版伊藤レポート2.0・開示</th><td>サービスによって異なる</td><td>サービスによって異なる</td><td class="b">3つの視点と共通要素に連関。スコア・推移・有報記載用のテキストを毎回</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">※各社の公式サイトの記載をもとに、一般的な傾向を型として整理したものです。サービスの設定や使い方によって異なります。</p>
 </div></section>
 
 <section id="disclosure"><div class="wrap narrow">
@@ -388,11 +464,11 @@ def page():
   <p class="eyebrow">OUTPUTS</p>
   <h2>{LOGO}で得られる3つのアウトプット</h2>
   <div class="outs">
-    <div class="out"><div class="ph"><img src="img/shot-person.jpg" alt="本人向けレポートの画面" loading="lazy"></div><div class="bd"><h3>① 本人向けレポート</h3><p class="s">自己理解を深め、行動変容を促す</p><ul><li>6因子［3Ps+WAT］の状態をわかりやすく可視化</li><li>強み・伸ばすポイントを具体的に指示</li><li>行動のヒントで前向きな一歩に繋げる</li></ul></div></div>
-    <div class="out"><div class="ph"><img src="img/shot-manager.jpg" alt="管理者向けレポートの画面" loading="lazy"></div><div class="bd"><h3>② 管理者向けレポート</h3><p class="s">1on1・施策立案を支援</p><ul><li>部下との状態と変化を可視化</li><li>課題リスクや背景を早期に把握</li><li>1on1での対話やフォロー施策を提案</li></ul></div></div>
+    <div class="out"><div class="ph radar">{radar_svg()}</div><div class="bd"><h3>① 本人向けレポート</h3><p class="s">自己理解を深め、行動変容を促す</p><ul><li>6因子［3Ps+WAT］の状態をわかりやすく可視化</li><li>強み・伸ばすポイントを具体的に指示</li><li>行動のヒントで前向きな一歩に繋げる</li></ul></div></div>
+    <div class="out"><div class="ph"><img src="img/shot-manager-advice.jpg" alt="管理者向けレポートの「今の状態」と「次の2週間で」の画面" loading="lazy"></div><div class="bd"><h3>② 管理者向けレポート</h3><p class="s">1on1・施策立案を支援</p><ul><li>部下との状態と変化を可視化</li><li>課題リスクや背景を早期に把握</li><li>1on1での対話やフォロー施策を提案</li></ul></div></div>
     <div class="out"><div class="ph"><img src="img/shot-dashboard.jpg" alt="組織向けダッシュボードの画面" loading="lazy"></div><div class="bd"><h3>③ 組織向けダッシュボード</h3><p class="s">組織の状態をリアルタイムに把握</p><ul><li>組織全体のエンゲージメント推移</li><li>部門・属性別の比較・分析</li><li>施策の効果検証と改善サイクルを加速</li></ul></div></div>
   </div>
-  <p class="note" style="margin-top:12px">画面はイメージです。人名・数字は架空のものです。</p>
+  <p class="note" style="margin-top:12px">画面・図はイメージです。人名・数字は架空のものです。</p>
 </div></section>
 
 <section id="recs"><div class="wrap narrow">
@@ -421,7 +497,13 @@ def page():
   </div>
 </div></section>
 
-<section id="contact" style="padding-top:20px"><div class="wrap">
+<section class="soft" id="faq"><div class="wrap narrow">
+  <p class="eyebrow">FAQ</p>
+  <h2>よくあるご質問</h2>
+  <div class="faq">{faq_html()}</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
   <div class="contact">
     <div>
       <h2>お問い合わせ・個別相談</h2>
