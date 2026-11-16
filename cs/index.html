@@ -343,6 +343,7 @@ footer a:hover{text-decoration:underline}
     <h2 class="h2">指示書と動画で、<br>自分の AI に作らせる。</h2>
     <div class="buy-box">
       <p class="price tbd" id="price">ただいま準備中です</p>
+      <p data-ref-who hidden style="text-align:center;font-weight:700;border:2px dashed currentColor;border-radius:12px;padding:8px 12px;margin:0 0 12px"></p>
       <ul class="inc">
         <li>AI に貼るだけの指示書 <b>8ページ</b>（全体像とチェックリスト → 申込から支払い → はじめ方メール → 入金照合 → 経理の計上 → 顧客カルテ → 議事録 → 声かけ）</li>
         <li>各ページの<b>解説動画</b></li>
@@ -444,7 +445,7 @@ footer a:hover{text-decoration:underline}
     btn.disabled = true; btn.textContent = 'お支払い画面を開いています…';
     var src = ''; try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch(_) {}
     fetch(API + '/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name.value, email: f.email.value, agree: true, website: f.website.value, src: src }) })
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, agree: true, website: f.website.value, src: src, ref: (window.remeRef ? window.remeRef() : '') }) })
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d.checkoutUrl) { location.href = d.checkoutUrl; return; }
@@ -454,5 +455,6 @@ footer a:hover{text-decoration:underline}
       .catch(function(){ err.textContent = '通信できませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = 'キットを買う（カード払い）→'; });
   });
 </script>
+<script src="/kit/ref.js"></script>
 </body>
 </html>

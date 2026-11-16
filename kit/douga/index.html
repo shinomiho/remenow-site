@@ -76,6 +76,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .fit>div{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px}.fit .h{font-weight:900;margin-bottom:6px}.fit .ok .h{color:var(--mint)}.fit .ng .h{color:var(--ng,var(--coral))}
 .fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
 .buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
+.refwho{text-align:center;font-weight:700;background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:8px 12px;margin:0 0 12px}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
 [hidden]{display:none !important}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
@@ -145,6 +146,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
   <h2 class="h2">止まらない動画</h2>
   <form class="buy" id="buyForm" novalidate>
     <p class="price tbd" id="price">ただいま準備中です</p>
+    <p class="refwho" data-ref-who hidden></p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
     <fieldset class="payway"><legend>お支払い方法</legend>
@@ -152,6 +154,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
       <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
     </fieldset>
     <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
+    <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     <div class="cost"><p class="cost-h">キット代とは別に、毎月かかる費用の目安</p>
       <table><tr><th>Claude（デスクトップアプリの Code）</th><td>月20ドル・約3,000円＋税〜（Claude の有料プランが必要です）</td></tr><tr><th>声（どれか1つ）：AI の既製の声（Google）</th><td>0円〜（無料の範囲。有料の設定でも、5分の動画で数円〜十数円）</td></tr><tr><th>声：自分で録音</th><td>0円</td></tr><tr><th>声：自分の声のクローン（ElevenLabs）</th><td>月6ドル前後・約1,000円〜（有料プランが必要です）</td></tr></table>
@@ -171,6 +174,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
   <dl class="faq"><dt>月額はかかりますか？</dt><dd>本キットの月額はかかりません。Claude の有料プランと、選んだ声のサービスの利用料は、お客さまのご契約です（購入欄に目安を載せています）。</dd><dt>声のお金は、どのくらいかかりますか？</dt><dd>AI の既製の声（Google）は、無料の範囲で使えます。自分で録音すれば0円です。自分の声のクローン（ElevenLabs）は有料プランが要り、台本の1文字がおよそ1クレジット、5分の動画でおよそ1,500文字です。ElevenLabs は、声を作る前に何文字ぶんかかるかが必ず表示され、OK するまで作りません。</dd><dt>どんな動画になりますか？</dt><dd>話に合わせて、箇条書きに印がつく・左右で比べる・手順が流れる・数字が数え上がる、などの図解が動きます。番組の名前と色は最初に決めます。人物やキャラクターは出ません。</dd><dt>パソコンが苦手でも使えますか？</dt><dd>Claude のアプリに「始めたい」と送れば、AI が1つずつ進めます。道具はキットのフォルダの中に入るので、パソコンのパスワードは要りません。止まったときは、キットが点検して直し方を出し、AI がそのとおりに直します。お客さまにお願いするのは、鍵を貼る・マイクを許可する・料金の確認など、ご本人にしかできないことだけです。</dd><dt>ほかの人の声でも作れますか？</dt><dd>自分の声のクローンを使うのは、ご本人の声か、本人の書面の同意がある場合だけです。有名人の声など、同意のない声では作れません。</dd><dt>会社で使えますか？</dt><dd>動画の書き出しに Remotion という道具を使います。個人・従業員3名以下の会社は無料で使えます。従業員4名以上の会社でお使いの場合は、Remotion の会社向けライセンス（有料）が別に必要です。</dd><dt>台本は AI 任せで大丈夫ですか？</dt><dd>声を作る前に、あなたが台本を読んで直す手順にしています。経歴・実績・体験談は、あなたが話したことだけを使うように決めています。</dd><dt>使い方を質問できますか？</dt><dd>つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI がこのキットの手順書をもとに、次にすることをお答えします。AI で解決しないときは、お支払いから30日以内なら、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。</dd><dt>返金はできますか？</dt><dd>デジタル商品のため、専用リンクをお送りしたあとの返金はできません。</dd></dl>
   <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
+<script src="/kit/ref.js"></script>
 <script>
 (function(){
   var API = "https://shinomiho-line.remeops.workers.dev/kit/douga";
@@ -197,7 +201,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     btn.disabled = true; btn.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
     var src = ''; try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch(_) {}
     fetch(API + '/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, agreeCost: true, website: f.website.value, src: src }) })
+      body: JSON.stringify({ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, agreeCost: true, website: f.website.value, src: src, ref: (window.remeRef ? window.remeRef() : ''), referrer: f.referrer.value }) })
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d.bank) { location.href = 'thanks/?bank=1&id=' + encodeURIComponent(d.id); return; }

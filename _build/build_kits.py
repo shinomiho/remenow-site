@@ -256,6 +256,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .fit>div{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px}.fit .h{font-weight:900;margin-bottom:6px}.fit .ok .h{color:var(--mint)}.fit .ng .h{color:var(--ng,var(--coral))}
 .fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
 .buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
+.refwho{text-align:center;font-weight:700;background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:8px 12px;margin:0 0 12px}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
 [hidden]{display:none !important}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
@@ -612,6 +613,7 @@ def lp(k, c):
   <h2 class="h2">{e(c['name'])}</h2>
   <form class="buy" id="buyForm" novalidate>
     <p class="price tbd" id="price">ただいま準備中です</p>
+    <p class="refwho" data-ref-who hidden></p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
     <fieldset class="payway"><legend>お支払い方法</legend>
@@ -619,6 +621,7 @@ def lp(k, c):
       <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
     </fieldset>
     <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
+    <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     {cost_html(c)}
     <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/{k}/terms/" target="_blank" rel="noopener">ご利用規約（{c['terms_version']} 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>
@@ -658,7 +661,7 @@ def lp(k, c):
     btn.disabled = true; btn.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
     var src = ''; try {{ src = new URLSearchParams(location.search).get('utm_source') || ''; }} catch(_) {{}}
     fetch(API + '/buy', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
-      body: JSON.stringify({{ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, agreeCost: true, website: f.website.value, src: src }}) }})
+      body: JSON.stringify({{ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, agreeCost: true, website: f.website.value, src: src, ref: (window.remeRef ? window.remeRef() : ''), referrer: f.referrer.value }}) }})
       .then(function(r){{ return r.json(); }})
       .then(function(d){{
         if (d.bank) {{ location.href = 'thanks/?bank=1&id=' + encodeURIComponent(d.id); return; }}
@@ -680,8 +683,8 @@ def lp(k, c):
   <p class="btn-note">{e(c['plans_after'])}</p>
 </div></section>'''
         # 紹介元（?ref= か ?utm_source=）を Stripe の決済に印として渡す
-        script_html = '''<script>(function(){try{var q=new URLSearchParams(location.search),r=(q.get('ref')||q.get('utm_source')||'').replace(/[^A-Za-z0-9_-]/g,'');if(r)document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){a.href+='?client_reference_id='+r;});}catch(e){}})();</script>
-'''
+        # 紹介元（?ref= か ?utm_source=）を Stripe の決済に印として渡すのは /kit/ref.js（2026-11-16 から。全商品の販売パートナー）
+        script_html = ''
     body = f'''<section class="hero"><div class="wrap">
   <span class="badge"><i>★</i><span><small>{e(c['kind'])}</small>{e(c['name'])}</span></span>
   <h1>{c['h1']}</h1>
@@ -732,6 +735,7 @@ def lp(k, c):
   <dl class="faq">{faq}</dl>
   <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="{LINE_URL}" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
+<script src="/kit/ref.js"></script>
 {script_html}'''
     return head(k, c['title'], c['desc'], '') + body + foot(k)
 

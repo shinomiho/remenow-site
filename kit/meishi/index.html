@@ -76,6 +76,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .fit>div{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px}.fit .h{font-weight:900;margin-bottom:6px}.fit .ok .h{color:var(--mint)}.fit .ng .h{color:var(--ng,var(--coral))}
 .fit li{font-size:15px;line-height:1.7;padding:4px 0 4px 18px;position:relative}.fit li::before{content:"・";position:absolute;left:0}
 .buy{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);margin-top:26px}
+.refwho{text-align:center;font-weight:700;background:#fff;border:2px dashed var(--ink);border-radius:12px;padding:8px 12px;margin:0 0 12px}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
 [hidden]{display:none !important}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
@@ -154,6 +155,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
   <h2 class="h2">撮るだけ名刺帳</h2>
   <form class="buy" id="buyForm" novalidate>
     <p class="price tbd" id="price">ただいま準備中です</p>
+    <p class="refwho" data-ref-who hidden></p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
     <fieldset class="payway"><legend>お支払い方法</legend>
@@ -161,6 +163,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
       <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
     </fieldset>
     <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
+    <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     <div class="cost"><p class="cost-h">キット代とは別に、毎月かかる費用の目安</p>
       <table><tr><th>名刺を読む AI（Claude か Gemini の API）</th><td>Claude：名刺1枚あたり1〜2円（100枚で100〜200円）／Gemini：無料の範囲でも使えます</td></tr><tr><th>LINE 公式アカウント</th><td>0円（名刺への返事は通数を使いません）</td></tr><tr><th>AI のチャット（最初の設定の案内）</th><td>0円〜（無料の範囲でも）</td></tr></table>
@@ -180,6 +183,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
   <dl class="faq"><dt>月額はかかりますか？</dt><dd>本キットの月額はかかりません。名刺を読み取る AI の API（Claude か Gemini）の利用料は、お客さまのご契約です。Claude なら名刺1枚あたり1〜2円ほどです。</dd><dt>いま使っている LINE 公式アカウントで受け取れますか？</dt><dd>名刺専用に新しく1つ作ることをおすすめします（無料）。お客さまに配信しているアカウントや、ほかのツールとつないでいるアカウントを使うと、そのツールが止まります。</dd><dt>LINE の通数を使いますか？</dt><dd>名刺への返事（読み取り結果とボタン）は、通数を使いません。振り分け忘れのお知らせはメールで届きます。</dd><dt>相手の連絡先は、どこに置かれますか？</dt><dd>あなたのスプレッドシートと Google ドライブの中だけです。リミーには届きません。読み取りのときだけ、あなたが選んだ AI（Claude か Gemini）に画像が送られます。Gemini の無料の範囲では、画像が Google のサービス改善に使われることがあるため、気になる方は Claude か、Gemini の有料の設定をお使いください。</dd><dt>相手にメールが勝手に届きませんか？</dt><dd>届きません。お礼メールは Gmail の下書きになるだけで、送るのはあなたです。</dd><dt>使い方を質問できますか？</dt><dd>つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI がこのキットの手順書をもとに、次に押す場所をお答えします。AI で解決しないときは、お支払いから30日以内なら、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。</dd><dt>返金はできますか？</dt><dd>デジタル商品のため、専用リンクをお送りしたあとの返金はできません。</dd></dl>
   <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
+<script src="/kit/ref.js"></script>
 <script>
 (function(){
   var API = "https://shinomiho-line.remeops.workers.dev/kit/meishi";
@@ -206,7 +210,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     btn.disabled = true; btn.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
     var src = ''; try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch(_) {}
     fetch(API + '/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, agreeCost: true, website: f.website.value, src: src }) })
+      body: JSON.stringify({ name: f.name.value, kana: f.kana.value, email: f.email.value, pay: f.pay.value, agree: true, agreeCost: true, website: f.website.value, src: src, ref: (window.remeRef ? window.remeRef() : ''), referrer: f.referrer.value }) })
       .then(function(r){ return r.json(); })
       .then(function(d){
         if (d.bank) { location.href = 'thanks/?bank=1&id=' + encodeURIComponent(d.id); return; }
