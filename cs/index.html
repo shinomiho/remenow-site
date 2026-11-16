@@ -363,14 +363,8 @@ footer a:hover{text-decoration:underline}
       </div>
       <p style="font-size:13.5px;margin-top:10px">この値段は、ご自身で進める方（自走）向けのキットです。アカウントの作り方は、1ページ目のチェックリストで案内します。キットに人の個別サポートは付きません。</p>
       <div class="need" style="margin-top:10px"><b>人のサポート付きをご希望の方へ</b>設定を一緒に進めるなど、人のサポートを付けたプランもご用意できます。サポートの内容によって金額が変わるため、公式LINE「しのみほ」でご相談ください。ご相談のうえ、お見積もりをお出しします（このページからのお申込みは自走のキットです）。</div>
-      <form class="form" id="buyForm" novalidate>
-        <div><label for="nm">お名前</label><input type="text" id="nm" name="name" autocomplete="name" required></div>
-        <div><label for="em">メールアドレス（専用リンクをお送りします）</label><input type="email" id="em" name="email" autocomplete="email" required></div>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="agree"><input type="checkbox" id="ag"><span><a href="terms/" target="_blank" rel="noopener">ご利用規約・特定商取引法に基づく表記</a>を読み、同意します（デジタル商品のため、専用リンクをお送りしたあとの返品・返金はできません）</span></label>
-        <p class="err" id="err" role="alert"></p>
-        <button class="btn" type="submit" id="buyBtn" disabled>準備中です</button>
-      </form>
+      <a class="btn" id="buyBtn" href="/kit/bunkatsu-r4m8t/?item=cs">申込書を開く →</a>
+      <p style="font-size:13.5px;margin-top:10px;text-align:center">クレジットカードで、一括または2〜6回の分割払いを選べます。<!-- 2026-11-17 共通の申込書へ --></p>
     </div>
     <p class="consul-note">自分で作るのは、やっぱりめんどくさい……という方は、<a href="../100nen/">コンサルティング「止まらない」コース</a>の中で一緒に作ることもできます。</p>
   </div>
@@ -425,7 +419,7 @@ footer a:hover{text-decoration:underline}
   document.querySelectorAll('.js-line').forEach(function(a){ a.href = LINE_URL; a.target = '_blank'; a.rel = 'noopener'; });
   // 販売の口（shinomiho-line Worker）。値段は Worker の KIT_CS_AMOUNT。未設定なら「準備中」
   var API = "https://shinomiho-line.remeops.workers.dev/kit/cs";
-  var btn = document.getElementById('buyBtn'), err = document.getElementById('err');
+  var btn = document.getElementById('buyBtn');
   fetch(API + '/info').then(function(r){ return r.json(); }).then(function(d){
     if (!d.open || !d.amount) return;
     var p = document.getElementById('price'); p.classList.remove('tbd');
@@ -436,24 +430,8 @@ footer a:hover{text-decoration:underline}
     } else {
       p.innerHTML = y(d.amount) + '〜<small>税込・自走のキット（買い切り・1年間の更新込み）</small>';
     }
-    btn.disabled = false; btn.textContent = 'キットを買う（カード払い）→';
+    btn.textContent = '申込書を開く（一括・分割）→';
   }).catch(function(){});
-  document.getElementById('buyForm').addEventListener('submit', function(e){
-    e.preventDefault(); err.textContent = '';
-    var f = e.target;
-    if (!document.getElementById('ag').checked) { err.textContent = 'ご利用規約への同意にチェックを入れてください'; return; }
-    btn.disabled = true; btn.textContent = 'お支払い画面を開いています…';
-    var src = ''; try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch(_) {}
-    fetch(API + '/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name.value, email: f.email.value, agree: true, website: f.website.value, src: src, ref: (window.remeRef ? window.remeRef() : '') }) })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (d.checkoutUrl) { location.href = d.checkoutUrl; return; }
-        err.textContent = d.error || 'うまく送れませんでした。もう一度お試しください。';
-        btn.disabled = false; btn.textContent = 'キットを買う（カード払い）→';
-      })
-      .catch(function(){ err.textContent = '通信できませんでした。もう一度お試しください。'; btn.disabled = false; btn.textContent = 'キットを買う（カード払い）→'; });
-  });
 </script>
 <script src="/kit/ref.js"></script>
 </body>

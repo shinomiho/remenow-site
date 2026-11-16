@@ -80,6 +80,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
 [hidden]{display:none !important}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.bankbox{margin-top:18px}.bankbox summary{cursor:pointer;font-weight:700;text-decoration:underline}.bankbox .buy{margin-top:10px}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
 .agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}
@@ -107,7 +108,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 @media (max-width:600px){.set3v{grid-template-columns:1fr}.set3v a{flex-direction:row;align-items:center}.set3v img{width:40%;flex:none;border-right:2px solid var(--ink)}}
 </style><div class="set3v"><a href="/post/" target="_blank" rel="noopener" style="border-color:#E1306C"><img src="/assets/shien/post.jpg" alt="止まらない投稿のページ" width="780" height="585" loading="lazy"><i><b style="color:#E1306C">止まらない投稿</b><span>インスタ・Threads に、月1回話すだけで投稿が出る</span></i></a><a href="/kit/line/" target="_blank" rel="noopener" style="border-color:#12A150"><img src="/assets/shien/kit-line.jpg" alt="止まらない配信のページ" width="780" height="585" loading="lazy"><i><b style="color:#12A150">止まらない配信</b><span>LINE の配信を1か月分作って、書いた日時に届ける</span></i></a><a href="/kit/douga/" target="_blank" rel="noopener" style="border-color:#6A4BC4"><img src="/assets/shien/kit-douga.jpg" alt="止まらない動画のページ" width="780" height="585" loading="lazy"><i><b style="color:#6A4BC4">止まらない動画</b><span>話したいことから、声と図解アニメの動画を作る</span></i></a></div>
   <ul class="what"><li><b>止まらない投稿</b>（買い切りプラン 50,000円）</li><li><b>止まらない配信</b>（買い切り 39,800円）</li><li><b>止まらない動画</b>（買い切り 39,800円）</li><li><b>3つまとめて 99,800円</b>（ばらで買うと合計 129,600円・いずれも税込）</li><li><b>おまけ</b>：1本のネタから、投稿・配信・動画を全部出す手順</li></ul>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↓</a><p class="btn-note">3つまとめて 99,800円（ばらで 129,600円）・買い切り</p></div>
+  <div class="cta"><a class="btn" href="/kit/bunkatsu-r4m8t/?item=set3">申し込む →</a><p class="btn-note">3つまとめて 99,800円（ばらで 129,600円）・買い切り</p></div>
 </div></section>
 
 <section class="white"><div class="wrap">
@@ -147,16 +148,18 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 <section class="white" id="buy"><div class="wrap">
   <span class="tag">お申込み</span>
   <h2 class="h2">止まらない3点セット</h2>
+  <div class="buy" style="text-align:center"><p class="price tbd" id="price2">ただいま準備中です</p><p class="refwho" data-ref-who hidden></p><a class="btn" id="formBtn" href="/kit/bunkatsu-r4m8t/?item=set3" hidden>申込書を開く →</a><p class="btn-note" style="margin-top:12px">クレジットカードで、一括または2〜6回の分割払いを選べます。お支払いのあと、すぐにメールでお届けします。</p></div>
+  <details class="bankbox"><summary>銀行振込で申し込む方はこちら</summary>
   <form class="buy" id="buyForm" novalidate>
-    <p class="price tbd" id="price">ただいま準備中です</p>
+    <p class="price tbd" id="price" hidden>ただいま準備中です</p>
     <p class="refwho" data-ref-who hidden></p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
     <fieldset class="payway"><legend>お支払い方法</legend>
-      <label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
-      <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
+      <label hidden><input type="radio" name="pay" value="card"><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
+      <label><input type="radio" name="pay" value="bank" checked><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
     </fieldset>
-    <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
+    <label id="kanaRow">ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     <div class="cost"><p class="cost-h">キット代とは別に、毎月かかる費用の目安</p>
@@ -166,8 +169,8 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     <label class="agree"><input type="checkbox" id="ag2"><span>キット代とは別に、上の外部サービスの利用料が、私の契約でかかることを理解しました（料金は各社が変えることがあります）。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
-    <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
-  </form>
+    <p class="btn-note">銀行振込は、入金の確認後にお届けします。</p>
+  </form></details>
 </div></section>
 
 
@@ -175,7 +178,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 <section><div class="wrap">
   <span class="tag">よくある質問</span>
   <dl class="faq"><dt>ばらで買うのと、何がちがいますか？</dt><dd>中身は、止まらない投稿（買い切りプラン）・止まらない配信・止まらない動画と同じです。そこに、おまけの「1本のネタから、投稿・配信・動画を全部出す」手順が付きます。ばらの合計 129,600円が、3つまとめると 99,800円です（いずれも税込）。</dd><dt>月額はかかりますか？</dt><dd>セットの月額はかかりません。LINE 公式アカウントの有料プラン・AI の有料プラン・声のサービスは、使う量に応じてお客さまのご契約でかかります（購入欄に目安を載せています）。</dd><dt>3つ全部、すぐに設定しないといけませんか？</dt><dd>いいえ。1つずつ、好きな順に始められます。専用リンクはずっと使えます。</dd><dt>止まらない投稿の「直し」は付きますか？</dt><dd>買い切りプランと同じく、お支払いから3か月の間にインスタや Buffer の仕様が変わって投稿できなくなったときは、直した版を追加の料金なしでお渡しします。</dd><dt>すでに1つ持っています。差額でセットにできますか？</dt><dd>いまは受け付けていません。足りない分は、単品でお求めください。</dd><dt>使い方を質問できますか？</dt><dd>つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI が手順書をもとに次にすることをお答えします。AI で解決しないときは、お支払いから30日以内なら、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。</dd><dt>返金はできますか？</dt><dd>デジタル商品のため、専用リンクをお送りしたあとの返金はできません。</dd></dl>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
+  <div class="cta"><a class="btn" href="/kit/bunkatsu-r4m8t/?item=set3">申し込む →</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
 <script src="/kit/ref.js"></script>
 <script>
@@ -190,8 +193,9 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     if (!btn.disabled) btn.textContent = label();
   }); });
   fetch(API + '/info').then(function(r){ return r.json(); }).then(function(d){
-    if (!d.open || !d.amount) return;
-    var p = document.getElementById('price'); p.classList.remove('tbd');
+    if (!d.open || !d.amount) { document.querySelectorAll('a[href*="/kit/bunkatsu-r4m8t/"]').forEach(function(a){ a.href = '#buy'; }); return; }
+    var fb = document.getElementById('formBtn'); if (fb) fb.hidden = false;
+    var p = document.getElementById('price2') || document.getElementById('price'); p.classList.remove('tbd');
     p.innerHTML = d.amount.toLocaleString('ja-JP') + '円<small>税込・買い切り・3つとも何回でも（ばらで買うと合計 129,600円）</small>';
     btn.disabled = false; btn.textContent = label();
   }).catch(function(){});

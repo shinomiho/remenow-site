@@ -9,6 +9,10 @@
   var q = new URLSearchParams(location.search);
   var r = (q.get('ref') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   try { if (r) localStorage.setItem('rpRef', r); else r = (localStorage.getItem('rpRef') || '').replace(/[^a-z0-9]/g, ''); } catch (_) {}
+  // 2026-11-17：商品ページの「申し込む」は共通の申込書へ。紹介番号をリンクにも付けて引き継ぐ
+  if (r) document.querySelectorAll('a[href*="/kit/bunkatsu-r4m8t/"]').forEach(function (a) {
+    try { var u = new URL(a.href, location.href); u.searchParams.set('ref', r); a.href = u.toString(); } catch (_) {}
+  });
   var cur = '';
   window.remeRef = function () { return cur; };
   function mark(code) {

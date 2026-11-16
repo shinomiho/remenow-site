@@ -80,6 +80,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
 [hidden]{display:none !important}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.bankbox{margin-top:18px}.bankbox summary{cursor:pointer;font-weight:700;text-decoration:underline}.bankbox .buy{margin-top:10px}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
 .agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}
@@ -103,7 +104,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     <figcaption>動画の1場面。項目が話に合わせて順に出て、印がつきます。字幕は台本どおり（架空の番組で作った例です）。</figcaption>
   </figure>
   <ul class="what"><li><b>動画の素</b>：AI が1問ずつ聞くので、答えるだけ</li><li><b>台本</b>：あなたの話し方で。読み間違えやすい言葉は、かなに直して</li><li><b>声</b>：AI の既製の声・自分で録音・自分の声のクローンの3つから</li><li><b>図解アニメ</b>：箇条書き・比べる・流れ・数字など、話に合わせて動く</li><li><b>動画・サムネ・チャプター</b>：字幕つきの横長の動画と、YouTube にそのまま出せる一式</li></ul>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↓</a><p class="btn-note">買い切り・何本でも作れます</p></div>
+  <div class="cta"><a class="btn" href="/kit/bunkatsu-r4m8t/?item=douga">申し込む →</a><p class="btn-note">買い切り・何本でも作れます</p></div>
 </div></section>
 
 <section class="white"><div class="wrap">
@@ -144,16 +145,18 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 <section class="white" id="buy"><div class="wrap">
   <span class="tag">お申込み</span>
   <h2 class="h2">止まらない動画</h2>
+  <div class="buy" style="text-align:center"><p class="price tbd" id="price2">ただいま準備中です</p><p class="refwho" data-ref-who hidden></p><a class="btn" id="formBtn" href="/kit/bunkatsu-r4m8t/?item=douga" hidden>申込書を開く →</a><p class="btn-note" style="margin-top:12px">クレジットカードで、一括または2〜6回の分割払いを選べます。お支払いのあと、すぐにメールでお届けします。</p></div>
+  <details class="bankbox"><summary>銀行振込で申し込む方はこちら</summary>
   <form class="buy" id="buyForm" novalidate>
-    <p class="price tbd" id="price">ただいま準備中です</p>
+    <p class="price tbd" id="price" hidden>ただいま準備中です</p>
     <p class="refwho" data-ref-who hidden></p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
     <fieldset class="payway"><legend>お支払い方法</legend>
-      <label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
-      <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
+      <label hidden><input type="radio" name="pay" value="card"><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
+      <label><input type="radio" name="pay" value="bank" checked><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
     </fieldset>
-    <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
+    <label id="kanaRow">ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     <div class="cost"><p class="cost-h">キット代とは別に、毎月かかる費用の目安</p>
@@ -163,8 +166,8 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     <label class="agree"><input type="checkbox" id="ag2"><span>キット代とは別に、上の外部サービスの利用料が、私の契約でかかることを理解しました（料金は各社が変えることがあります）。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
-    <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
-  </form><p class="btn-note" style="margin-top:18px;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;background:#fff">インスタの投稿・LINE の配信・動画をまとめて始めるなら、<a href="/kit/set3/"><b>止まらない3点セット</b></a>（投稿・配信・動画で 99,800円・税込）もあります。</p>
+    <p class="btn-note">銀行振込は、入金の確認後にお届けします。</p>
+  </form></details><p class="btn-note" style="margin-top:18px;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;background:#fff">インスタの投稿・LINE の配信・動画をまとめて始めるなら、<a href="/kit/set3/"><b>止まらない3点セット</b></a>（投稿・配信・動画で 99,800円・税込）もあります。</p>
 </div></section>
 
 
@@ -172,7 +175,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 <section><div class="wrap">
   <span class="tag">よくある質問</span>
   <dl class="faq"><dt>月額はかかりますか？</dt><dd>本キットの月額はかかりません。Claude の有料プランと、選んだ声のサービスの利用料は、お客さまのご契約です（購入欄に目安を載せています）。</dd><dt>声のお金は、どのくらいかかりますか？</dt><dd>AI の既製の声（Google）は、無料の範囲で使えます。自分で録音すれば0円です。自分の声のクローン（ElevenLabs）は有料プランが要り、台本の1文字がおよそ1クレジット、5分の動画でおよそ1,500文字です。ElevenLabs は、声を作る前に何文字ぶんかかるかが必ず表示され、OK するまで作りません。</dd><dt>どんな動画になりますか？</dt><dd>話に合わせて、箇条書きに印がつく・左右で比べる・手順が流れる・数字が数え上がる、などの図解が動きます。番組の名前と色は最初に決めます。人物やキャラクターは出ません。</dd><dt>パソコンが苦手でも使えますか？</dt><dd>Claude のアプリに「始めたい」と送れば、AI が1つずつ進めます。道具はキットのフォルダの中に入るので、パソコンのパスワードは要りません。止まったときは、キットが点検して直し方を出し、AI がそのとおりに直します。お客さまにお願いするのは、鍵を貼る・マイクを許可する・料金の確認など、ご本人にしかできないことだけです。</dd><dt>ほかの人の声でも作れますか？</dt><dd>自分の声のクローンを使うのは、ご本人の声か、本人の書面の同意がある場合だけです。有名人の声など、同意のない声では作れません。</dd><dt>会社で使えますか？</dt><dd>動画の書き出しに Remotion という道具を使います。個人・従業員3名以下の会社は無料で使えます。従業員4名以上の会社でお使いの場合は、Remotion の会社向けライセンス（有料）が別に必要です。</dd><dt>台本は AI 任せで大丈夫ですか？</dt><dd>声を作る前に、あなたが台本を読んで直す手順にしています。経歴・実績・体験談は、あなたが話したことだけを使うように決めています。</dd><dt>使い方を質問できますか？</dt><dd>つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI がこのキットの手順書をもとに、次にすることをお答えします。AI で解決しないときは、お支払いから30日以内なら、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。</dd><dt>返金はできますか？</dt><dd>デジタル商品のため、専用リンクをお送りしたあとの返金はできません。</dd></dl>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
+  <div class="cta"><a class="btn" href="/kit/bunkatsu-r4m8t/?item=douga">申し込む →</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
 <script src="/kit/ref.js"></script>
 <script>
@@ -187,8 +190,9 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     if (!btn.disabled) btn.textContent = label();
   }); });
   fetch(API + '/info').then(function(r){ return r.json(); }).then(function(d){
-    if (!d.open || !d.amount) return;
-    var p = document.getElementById('price'); p.classList.remove('tbd');
+    if (!d.open || !d.amount) { document.querySelectorAll('a[href*="/kit/bunkatsu-r4m8t/"]').forEach(function(a){ a.href = '#buy'; }); return; }
+    var fb = document.getElementById('formBtn'); if (fb) fb.hidden = false;
+    var p = document.getElementById('price2') || document.getElementById('price'); p.classList.remove('tbd');
     p.innerHTML = d.amount.toLocaleString('ja-JP') + '円<small>税込・買い切り・何本でも作れます</small>';
     btn.disabled = false; btn.textContent = label();
   }).catch(function(){});

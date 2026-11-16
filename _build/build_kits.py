@@ -260,6 +260,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
 [hidden]{display:none !important}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.bankbox{margin-top:18px}.bankbox summary{cursor:pointer;font-weight:700;text-decoration:underline}.bankbox .buy{margin-top:10px}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
 .agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}
@@ -382,10 +383,10 @@ KITS['prompt'] = dict(
   buy_note='クレジットカードでお支払いいただけます（税込）。',
   plans=[dict(name='芯の20本', price='33,000', lead='まず、自分の決め方を紙に出したい方に',
               items=['引き受ける仕事の線引き、判断基準シート', '手順書、定型文集、1枚の提案書', '告知文', 'セミナー資料［Code］', 'SNS 毎朝の自動投稿［接続］', '7問の診断ツール、サービスの LP［Code］', '毎週30分の型、AI分身［Code］'],
-              url='https://buy.stripe.com/aFabJ06Sh6laekcezA0gw04', btn='芯の20本を申し込む'),
+              url='https://buy.stripe.com/aFabJ06Sh6laekcezA0gw04', form='prompt-core', btn='芯の20本を申し込む'),
          dict(name='全部（101本）＋更新1年', price='66,000', lead='配信・商品・事務まで、仕組みにしたい方に', main=True,
               items=['芯の20本のすべて', '自分の声の動画、音声番組［Code］', '公式LINE のキーワード返信と配信［接続］', '講座キット（全3回）', '聞かれても困らない答え方カード', 'この先1年、足した分もそのまま届く'],
-              url='https://buy.stripe.com/fZufZg4K938Yb802QS0gw05', btn='全部を申し込む')],
+              url='https://buy.stripe.com/fZufZg4K938Yb802QS0gw05', form='prompt-all', btn='全部を申し込む')],
   plans_after='本数は2026年11月時点です。',
   faq=[('ChatGPT でも使えますか？', 'チャットで使う本は使えます。ファイルを作る本は、Claude Code や Codex など、ファイルを作れる AI で使います。本ごとに印が付いています。'),
        ('届いたら、どう使いますか？', '専用ページで作りたいものを選び、ボタンを押して AI に貼ります。あとは AI に聞かれたことに答えてください。'),
@@ -590,6 +591,20 @@ def foot(k):
 </html>
 '''
 
+# 2026-11-17 社長「各商品の LP からの申し込みの時に、共通の申込書が開くべき」。
+#   カード（一括・2〜6回の分割）は共通の申込書 /kit/bunkatsu-r4m8t/?item=<商品>。紹介番号は /kit/ref.js が引き継ぐ。
+#   銀行振込はこのページの中（たたんだ欄）に残す。入門講座は 12/3 の発売まで今のまま（値段が入るまで申込書に出ないため）。
+#   値段が入っていない商品（名刺帳など販売前）は、ページを開いたときに申し込むボタンを購入欄（準備中）へ戻す。販売が始まれば自動で申込書へ。
+FORM = '/kit/bunkatsu-r4m8t/'
+uses_form = lambda k, c: k != 'nyumon' and not c.get('plans')
+form_url = lambda k, c: f'{FORM}?item={k}' if uses_form(k, c) else '#buy'
+def form_box(k, c):
+    if not uses_form(k, c): return ''
+    return (f'<div class="buy" style="text-align:center"><p class="price tbd" id="price2">ただいま準備中です</p>'
+            f'<p class="refwho" data-ref-who hidden></p>'
+            f'<a class="btn" id="formBtn" href="{form_url(k, c)}" hidden>申込書を開く →</a>'
+            f'<p class="btn-note" style="margin-top:12px">クレジットカードで、一括または2〜6回の分割払いを選べます。お支払いのあと、すぐにメールでお届けします。</p></div>')
+
 def cost_html(c):
     """購入欄の「毎月かかる費用の目安」。キット代とは別にかかる外部サービスの料金（2026-11-13 社長指示）。"""
     if not c.get('cost'):
@@ -611,16 +626,18 @@ def lp(k, c):
     buy_html = f'''<section class="white" id="buy"><div class="wrap">
   <span class="tag">お申込み</span>
   <h2 class="h2">{e(c['name'])}</h2>
+  {form_box(k, c)}
+  {'<details class="bankbox"><summary>銀行振込で申し込む方はこちら</summary>' if uses_form(k, c) else ''}
   <form class="buy" id="buyForm" novalidate>
-    <p class="price tbd" id="price">ただいま準備中です</p>
+    <p class="price tbd" id="price"{' hidden' if uses_form(k, c) else ''}>ただいま準備中です</p>
     <p class="refwho" data-ref-who hidden></p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
     <fieldset class="payway"><legend>お支払い方法</legend>
-      <label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
-      <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
+      <label{' hidden' if uses_form(k, c) else ''}><input type="radio" name="pay" value="card"{'' if uses_form(k, c) else ' checked'}><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
+      <label><input type="radio" name="pay" value="bank"{' checked' if uses_form(k, c) else ''}><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
     </fieldset>
-    <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
+    <label id="kanaRow"{'' if uses_form(k, c) else ' hidden'}>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     {cost_html(c)}
@@ -628,8 +645,8 @@ def lp(k, c):
     <label class="agree"><input type="checkbox" id="ag2"><span>キット代とは別に、上の外部サービスの利用料が、私の契約でかかることを理解しました（料金は各社が変えることがあります）。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
-    <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
-  </form>{('<p class="btn-note" style="margin-top:18px;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;background:#fff">インスタの投稿・LINE の配信・動画をまとめて始めるなら、<a href="/kit/set3/"><b>止まらない3点セット</b></a>（投稿・配信・動画で 99,800円・税込）もあります。</p>') if k in ('line', 'douga') else ''}
+    <p class="btn-note">{'銀行振込は、入金の確認後にお届けします。' if uses_form(k, c) else 'カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。'}</p>
+  </form>{'</details>' if uses_form(k, c) else ''}{('<p class="btn-note" style="margin-top:18px;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;background:#fff">インスタの投稿・LINE の配信・動画をまとめて始めるなら、<a href="/kit/set3/"><b>止まらない3点セット</b></a>（投稿・配信・動画で 99,800円・税込）もあります。</p>') if k in ('line', 'douga') else ''}
 </div></section>
 
 '''
@@ -647,8 +664,9 @@ def lp(k, c):
     if (!btn.disabled) btn.textContent = label();
   }}); }});
   fetch(API + '/info').then(function(r){{ return r.json(); }}).then(function(d){{
-    if (!d.open || !d.amount) return;
-    var p = document.getElementById('price'); p.classList.remove('tbd');
+    if (!d.open || !d.amount) {{ document.querySelectorAll('a[href*="/kit/bunkatsu-r4m8t/"]').forEach(function(a){{ a.href = '#buy'; }}); return; }}
+    var fb = document.getElementById('formBtn'); if (fb) fb.hidden = false;
+    var p = document.getElementById('price2') || document.getElementById('price'); p.classList.remove('tbd');
     p.innerHTML = d.amount.toLocaleString('ja-JP') + '円<small>{c['price_note']}</small>';
     btn.disabled = false; btn.textContent = label();
   }}).catch(function(){{}});
@@ -674,7 +692,7 @@ def lp(k, c):
 </script>
 '''
     if c.get('plans'):
-        cards = ''.join(f'''<div class="pcard{' main' if x.get('main') else ''}"><p class="n">{e(x['name'])}</p><p class="l">{e(x['lead'])}</p><ul>{li([e(i) for i in x['items']])}</ul><p class="yen">{x['price']}円<small>税込</small></p><a class="btn" href="{x['url']}" target="_blank" rel="noopener">{e(x['btn'])} →</a></div>''' for x in c['plans'])
+        cards = ''.join(f'''<div class="pcard{' main' if x.get('main') else ''}"><p class="n">{e(x['name'])}</p><p class="l">{e(x['lead'])}</p><ul>{li([e(i) for i in x['items']])}</ul><p class="yen">{x['price']}円<small>税込</small></p><a class="btn" href="{FORM + '?item=' + x['form'] if x.get('form') else x['url']}" {'' if x.get('form') else 'target="_blank" '}rel="noopener">{e(x['btn'])} →</a></div>''' for x in c['plans'])
         buy_html = f'''<section class="white" id="buy"><div class="wrap">
   <span class="tag">お申込み</span>
   <h2 class="h2">2つから選べます</h2>
@@ -691,7 +709,7 @@ def lp(k, c):
   <p class="sub">{c['sub']}</p>
   {c.get('visual', '')}
   <ul class="what">{li(c['what'])}</ul>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↓</a><p class="btn-note">{c.get('cta_note', '買い切り・何回でも使えます')}</p></div>
+  <div class="cta"><a class="btn" href="{form_url(k, c)}">申し込む {'→' if uses_form(k, c) else '↓'}</a><p class="btn-note">{c.get('cta_note', '買い切り・何回でも使えます')}</p></div>
 </div></section>
 
 <section class="white"><div class="wrap">
@@ -733,7 +751,7 @@ def lp(k, c):
 <section><div class="wrap">
   <span class="tag">よくある質問</span>
   <dl class="faq">{faq}</dl>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="{LINE_URL}" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
+  <div class="cta"><a class="btn" href="{form_url(k, c)}">申し込む {'→' if uses_form(k, c) else '↑'}</a><p class="btn-note">まだ早いかも、という方は <a href="{LINE_URL}" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
 <script src="/kit/ref.js"></script>
 {script_html}'''

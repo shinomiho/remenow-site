@@ -80,6 +80,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
 [hidden]{display:none !important}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.bankbox{margin-top:18px}.bankbox summary{cursor:pointer;font-weight:700;text-decoration:underline}.bankbox .buy{margin-top:10px}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
 .agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}
@@ -140,6 +141,8 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 <section class="white" id="buy"><div class="wrap">
   <span class="tag">お申込み</span>
   <h2 class="h2">AIエージェントの入り口</h2>
+  
+  
   <form class="buy" id="buyForm" novalidate>
     <p class="price tbd" id="price">ただいま準備中です</p>
     <p class="refwho" data-ref-who hidden></p>
@@ -183,8 +186,9 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     if (!btn.disabled) btn.textContent = label();
   }); });
   fetch(API + '/info').then(function(r){ return r.json(); }).then(function(d){
-    if (!d.open || !d.amount) return;
-    var p = document.getElementById('price'); p.classList.remove('tbd');
+    if (!d.open || !d.amount) { document.querySelectorAll('a[href*="/kit/bunkatsu-r4m8t/"]').forEach(function(a){ a.href = '#buy'; }); return; }
+    var fb = document.getElementById('formBtn'); if (fb) fb.hidden = false;
+    var p = document.getElementById('price2') || document.getElementById('price'); p.classList.remove('tbd');
     p.innerHTML = d.amount.toLocaleString('ja-JP') + '円<small>税込・買い切り・何度でも見られます</small>';
     btn.disabled = false; btn.textContent = label();
   }).catch(function(){});

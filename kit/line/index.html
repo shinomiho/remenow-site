@@ -80,6 +80,7 @@ section{padding-block:64px}@media (max-width:600px){section{padding-block:52px}}
 .price{text-align:center;font-weight:900;font-size:40px;line-height:1.3}.price small{display:block;font-size:14px;font-weight:700;color:var(--ink-soft)}.price.tbd{font-size:22px}
 [hidden]{display:none !important}
 .payway{border:2px solid var(--ink);border-radius:14px;margin:16px 0 0;padding:8px 14px 10px;min-width:0}.payway legend{font-weight:700;font-size:14.5px;padding:0 6px}.buy .payway label{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:500}.payway input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.bankbox{margin-top:18px}.bankbox summary{cursor:pointer;font-weight:700;text-decoration:underline}.bankbox .buy{margin-top:10px}
 .buy label{display:block;font-weight:700;font-size:14.5px;margin-top:14px}
 .buy input[type=text],.buy input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;margin-top:4px;background:#fff}
 .agree{display:flex !important;gap:10px;align-items:flex-start;font-weight:500 !important;line-height:1.7}
@@ -112,7 +113,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     <figcaption>画面はイメージです。文面は例です。</figcaption>
   </figure>
   <ul class="what"><li><b>配信の素</b>：AI が1問ずつ聞くので、答えるだけ</li><li><b>1か月分の配信文</b>：あなたの口調で、案内は4本に1本まで</li><li><b>好きなタイミングで配信</b>：日時も回数も、自分で決められる。週1回でも、毎日でも</li><li><b>自動で配信</b>：パソコンを閉じていても、書いた日時に届く</li><li><b>切らさない</b>：残りが2本になったら、通数が足りなくなりそうなら、メールで知らせる</li></ul>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↓</a><p class="btn-note">買い切り・何回でも使えます</p></div>
+  <div class="cta"><a class="btn" href="/kit/bunkatsu-r4m8t/?item=line">申し込む →</a><p class="btn-note">買い切り・何回でも使えます</p></div>
 </div></section>
 
 <section class="white"><div class="wrap">
@@ -152,16 +153,18 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 <section class="white" id="buy"><div class="wrap">
   <span class="tag">お申込み</span>
   <h2 class="h2">止まらない配信</h2>
+  <div class="buy" style="text-align:center"><p class="price tbd" id="price2">ただいま準備中です</p><p class="refwho" data-ref-who hidden></p><a class="btn" id="formBtn" href="/kit/bunkatsu-r4m8t/?item=line" hidden>申込書を開く →</a><p class="btn-note" style="margin-top:12px">クレジットカードで、一括または2〜6回の分割払いを選べます。お支払いのあと、すぐにメールでお届けします。</p></div>
+  <details class="bankbox"><summary>銀行振込で申し込む方はこちら</summary>
   <form class="buy" id="buyForm" novalidate>
-    <p class="price tbd" id="price">ただいま準備中です</p>
+    <p class="price tbd" id="price" hidden>ただいま準備中です</p>
     <p class="refwho" data-ref-who hidden></p>
     <label>お名前<input type="text" name="name" autocomplete="name" required></label>
     <label>メールアドレス<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">あなた専用のリンクを、このアドレスにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
     <fieldset class="payway"><legend>お支払い方法</legend>
-      <label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
-      <label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
+      <label hidden><input type="radio" name="pay" value="card"><span><b>クレジットカード</b>　お支払いのあと、すぐに届きます</span></label>
+      <label><input type="radio" name="pay" value="bank" checked><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
     </fieldset>
-    <label id="kanaRow" hidden>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
+    <label id="kanaRow">ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
     <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     <div class="cost"><p class="cost-h">キット代とは別に、毎月かかる費用の目安</p>
@@ -171,8 +174,8 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     <label class="agree"><input type="checkbox" id="ag2"><span>キット代とは別に、上の外部サービスの利用料が、私の契約でかかることを理解しました（料金は各社が変えることがあります）。</span></label>
     <div style="margin-top:20px"><button class="btn" id="buyBtn" type="submit" disabled>準備中</button></div>
     <p class="err" id="err"></p>
-    <p class="btn-note">カードは Stripe の画面でお支払いいただき、すぐにメールでお届けします。銀行振込は入金の確認後にお届けします。</p>
-  </form><p class="btn-note" style="margin-top:18px;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;background:#fff">インスタの投稿・LINE の配信・動画をまとめて始めるなら、<a href="/kit/set3/"><b>止まらない3点セット</b></a>（投稿・配信・動画で 99,800円・税込）もあります。</p>
+    <p class="btn-note">銀行振込は、入金の確認後にお届けします。</p>
+  </form></details><p class="btn-note" style="margin-top:18px;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;background:#fff">インスタの投稿・LINE の配信・動画をまとめて始めるなら、<a href="/kit/set3/"><b>止まらない3点セット</b></a>（投稿・配信・動画で 99,800円・税込）もあります。</p>
 </div></section>
 
 
@@ -180,7 +183,7 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
 <section><div class="wrap">
   <span class="tag">よくある質問</span>
   <dl class="faq"><dt>月額はかかりますか？</dt><dd>本キットの月額はかかりません。LINE 公式アカウントの通数が無料プランの月200通を超えるときは、LINE のプランの料金がかかります（お客さまのご契約です）。</dd><dt>いつ、何回配信できますか？</dt><dd>ご自身の好きなタイミングで配信できます。日時は1本ずつ決められ、回数にも決まりはありません。自動の確認は15分ごとなので、書いた時刻から15分ほど遅れて届くことがあります。回数を増やすほど、LINE の通数を使います。</dd><dt>何人に届きますか？</dt><dd>友だち全員に届きます。友だちを分けて送る機能はありません。</dd><dt>パソコンを閉じていても届きますか？</dt><dd>届きます。スプレッドシートの仕組みは Google の中で動くので、パソコンの電源は関係ありません。</dd><dt>すでに別の配信ツールを使っています。</dt><dd>そのツールと同じ LINE 公式アカウントに併用できる場合が多いですが、設定によります。トークンの「再発行」を押すと、そのツールが止まるのでご注意ください。</dd><dt>文章は AI 任せで大丈夫ですか？</dt><dd>配信の前に、あなたが読んで直す手順にしています。体験談や実績は、あなたが話したことだけを使うように指示文で決めています。</dd><dt>使い方を質問できますか？</dt><dd>つまずいたら、公式LINE「しのみほ」に「相談」と送ってください。止まった画面のスクショを送ると、AI がこのキットの手順書をもとに、次に押す場所をお答えします。AI で解決しないときは、お支払いから30日以内なら、担当の者がトークでお返事します（作成代行・設定代行は付いていません）。</dd><dt>返金はできますか？</dt><dd>デジタル商品のため、専用リンクをお送りしたあとの返金はできません。</dd></dl>
-  <div class="cta"><a class="btn" href="#buy">申し込む ↑</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
+  <div class="cta"><a class="btn" href="/kit/bunkatsu-r4m8t/?item=line">申し込む →</a><p class="btn-note">まだ早いかも、という方は <a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEでつながっておく</a></p></div>
 </div></section>
 <script src="/kit/ref.js"></script>
 <script>
@@ -195,8 +198,9 @@ footer{padding:30px 0 40px;font-size:13.5px;color:var(--ink-soft);text-align:cen
     if (!btn.disabled) btn.textContent = label();
   }); });
   fetch(API + '/info').then(function(r){ return r.json(); }).then(function(d){
-    if (!d.open || !d.amount) return;
-    var p = document.getElementById('price'); p.classList.remove('tbd');
+    if (!d.open || !d.amount) { document.querySelectorAll('a[href*="/kit/bunkatsu-r4m8t/"]').forEach(function(a){ a.href = '#buy'; }); return; }
+    var fb = document.getElementById('formBtn'); if (fb) fb.hidden = false;
+    var p = document.getElementById('price2') || document.getElementById('price'); p.classList.remove('tbd');
     p.innerHTML = d.amount.toLocaleString('ja-JP') + '円<small>税込・買い切り・何回でも使えます</small>';
     btn.disabled = false; btn.textContent = label();
   }).catch(function(){});
