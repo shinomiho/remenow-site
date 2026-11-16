@@ -12,7 +12,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://shinomiho-line.remeops.workers.dev/kit/split'
-PAGES = [('kit/bunkatsu-r4m8t', '', ''), ('kit/prompt/split-h7q3k', 'prompt-all', '2')]
+PAGES = [('kit/bunkatsu-r4m8t', '', ''), ('kit/prompt/split-h7q3k', '', '')]
 
 HTML = r'''<!doctype html>
 <html lang="ja">
@@ -77,7 +77,7 @@ a{color:#C2410C}
 <label>メールアドレス<span class="sub">ご案内をこちらにお送りします</span><input type="email" name="email" autocomplete="email" required></label>
 <label data-ref-row>ご紹介者<span class="sub">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
-<label class="chk"><input type="checkbox" name="agree"><span><a id="terms" href="#" target="_blank" rel="noopener">ご利用規約</a>に同意します</span></label>
+<label class="chk"><input type="checkbox" name="agree"><span id="termsRow">商品を選ぶと、その商品のご利用規約がここに出ます</span></label>
 <label class="chk" id="splitRow"><input type="checkbox" name="split"><span id="splitText">分割払いで、1回目を今日、2回目からは毎月同じカードから自動でお支払いすることに同意します（途中でやめても、残りのお支払いは必要です）</span></label>
 <label class="chk"><input type="checkbox" name="cost"><span>AI など外部サービスの利用料は、商品の代金とは別に、私の契約でかかることを理解しました</span></label>
 <button type="submit" id="go">カードのお支払いへ進む</button>
@@ -101,14 +101,14 @@ a{color:#C2410C}
   function cur(){ for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].key === selI.value) return ITEMS[i]; return null; }
   function draw(){
     var it = cur(), n = parseInt(selN.value, 10), t = document.getElementById('sched');
-    if (!it || !n) { t.innerHTML = ''; return; }
+    if (!it || !n) { t.innerHTML = ''; document.getElementById('termsRow').textContent = '商品を選ぶと、その商品のご利用規約がここに出ます'; document.getElementById('h1').textContent = 'お申込み'; return; }
     var each = Math.floor(it.total / n), first = it.total - each * (n - 1), rows = '';
     if (n === 1) rows = '<tr><td>一括（今日・お申込みのとき）</td><td>' + yen(it.total) + '</td></tr>';
     else for (var i = 1; i <= n; i++) rows += '<tr><td>' + i + '回目（' + (i === 1 ? '今日・お申込みのとき' : (i - 1) + 'か月後・自動') + '）</td><td>' + yen(i === 1 ? first : each) + '</td></tr>';
     document.getElementById('splitRow').hidden = n === 1;
     t.innerHTML = rows + '<tr class="sum"><td>合計（税込）</td><td>' + yen(it.total) + '</td></tr>';
     document.getElementById('schedNote').textContent = n === 1 ? '' : n + '回目のあとは自動で止まり、それ以上のお支払いはありません。一括でお支払いの場合と、中身も合計も同じです。';
-    document.getElementById('terms').href = it.terms;
+    document.getElementById('termsRow').innerHTML = '「' + it.name.replace(/[<>&]/g, '') + '」の<a href="' + it.terms + '" target="_blank" rel="noopener">ご利用規約（特定商取引法に基づく表記つき）</a>に同意します';
     document.getElementById('h1').textContent = it.name;
     document.getElementById('splitText').textContent = n + '回払いで、1回目 ' + yen(first) + ' を今日、2回目から毎月 ' + yen(each) + ' を同じカードから自動でお支払いすることに同意します（途中でやめても、残りのお支払いは必要です）';
   }
