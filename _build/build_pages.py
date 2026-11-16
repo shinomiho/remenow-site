@@ -155,6 +155,7 @@ FOOTER = f'''<footer class="site">
     <div class="foot-legal"><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><a href="tokushoho.html">特定商取引法に基づく表記</a><span>© 2026 {COMPANY}</span></div>
   </div>
 </footer>
+<script src="/kit/ref.js" defer></script>
 </body>
 </html>
 '''
@@ -922,6 +923,7 @@ ERABU_HTML = f'''<!DOCTYPE html>
 </div></main>
 <footer><div class="wrap"><p>© <a href="./">株式会社リミー</a></p><p><a href="shien.html">個人事業のご支援</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></p></div></footer>
 <script>{_ERABU_JS}</script>
+<script src="/kit/ref.js" defer></script>
 </body>
 </html>
 '''
