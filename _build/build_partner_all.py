@@ -36,6 +36,8 @@ LINKS = [
     ('めんどくさがり屋さんのCS', 'https://remenow.tokyo/cs/'),
     ('そのまま使えるAIプロンプト', 'https://remenow.tokyo/kit/prompt/'),
 ]
+# パートナーが送る申込書（全商品・一括も分割も。Worker の ALL_FORM と同じ）。上の LINKS は商品の説明ページ
+FORM = 'https://remenow.tokyo/kit/bunkatsu-r4m8t/'
 
 TITLE = 'リミー 販売パートナー'
 FOOT_FIX = lambda h: h.replace('<a href="../../post/">止まらない投稿</a><a href="../../post/terms/">ご利用規約</a>', '<a href="../../shien.html">個人事業のご支援</a>').replace('<a href="../../../post/">止まらない投稿</a><a href="../../../post/terms/">ご利用規約</a>', '<a href="../../../shien.html">個人事業のご支援</a>')
@@ -103,11 +105,13 @@ def build_join(memo):
 
 <div id="done" class="card" hidden>
 <h2 style="margin-top:0">ご登録ありがとうございます</h2>
-<p>覚書の控え（PDF）・申込書の控え・商品ごとの紹介リンクを、<b>1通のメールにまとめて</b>お送りしました。</p>
+<p>覚書の控え（PDF）・申込書の控え・あなた専用の申込書のリンクを、<b>1通のメールにまとめて</b>お送りしました。</p>
 <p class="refbox">メールは <b>post@mail.remenow.tokyo</b>（しのみほ（リミー））から届きます。数分たっても見当たらないときは、<b>迷惑メールのフォルダ</b>を見てください。</p>
-<h3>あなた専用の紹介リンク</h3>
+<h3>お客さまに送る申込書（これ1つ）</h3>
+<div id="form1"></div>
+<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選んで申し込みます。このリンクから申し込んだお客さまのお支払いの合計の30％が報酬になります。</p>
+<h3>商品の説明ページ（先に見せたいとき）</h3>
 <div id="links"></div>
-<p class="hint">このリンクから買ったお客さまの、最初のお支払いの30％が報酬になります。</p>
 <p><a id="manLink" href="manual/">販売パートナーマニュアル</a>（紹介文の例・よくある質問）</p>
 </div>
 </div></main>'''
@@ -127,6 +131,7 @@ def build_join(memo):
       document.getElementById('links').innerHTML = (j.links || []).map(function(x){
         return '<p style="margin:10px 0 2px;font-weight:700">' + esc(x[0]) + '</p><div class="link"><code>' + esc(x[1]) + '</code><button type="button" class="cpy">コピー</button></div>';
       }).join('');
+      if (j.form) document.getElementById('form1').innerHTML = '<div class="link"><code>' + esc(j.form) + '</code><button type="button" class="cpy">コピー</button></div>';
       if (j.manual) document.getElementById('manLink').href = j.manual;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '覚書に同意して登録する'; });
@@ -152,7 +157,10 @@ def build_manual(man):
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">PARTNER MANUAL</p><h1>リミー<br>販売パートナーマニュアル</h1>
 <p class="lead" id="who">登録メールのリンクから開くと、下の紹介リンクがあなた専用になります。</p></div></header>
 <main class="manual"><div class="wrap">
-<h2>商品ごとの紹介リンク</h2>
+<h2>お客さまに送る申込書（これ1つ）</h2>
+<ul><li><b>お申込み（全商品・一括も分割も）</b><br><a class="ulink" data-u="{FORM}" href="{FORM}" target="_blank" rel="noopener">{FORM}</a></li></ul>
+<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選びます。あなた専用のリンクから申し込むと、あなたのご紹介として自動で記録されます。分割でも、報酬は合計の30％（一括と同じ額）です。</p>
+<h2>商品の説明ページ（先に見せたいとき）</h2>
 <ul>{links}</ul>
 <p class="hint">リンクを長押し・右クリックでコピーして、お客さまに送れます。ご自身では買わないでください（ご自身のお買い物は報酬の対象外です）。</p>
 <h2>報酬</h2>

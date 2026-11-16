@@ -20,7 +20,7 @@ HTML = r'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>分割払いのお申込み｜株式会社リミー</title>
+<title>お申込み｜株式会社リミー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -56,13 +56,13 @@ a{color:#C2410C}
 </head>
 <body>
 <div class="wrap">
-<span class="tag">分割払いのお申込み</span>
-<h1 id="h1">分割払いのお申込み</h1>
-<p class="lead">一括と同じ金額を、カードで毎月に分けてお支払いいただけます。手数料はかかりません。1回目のお支払いのあと、すぐにお使いいただけます。</p>
+<span class="tag">お申込み</span>
+<h1 id="h1">お申込み</h1>
+<p class="lead">商品とお支払いの回数を選んでください。カードで一括、または毎月に分けて（2〜6回）お支払いいただけます。分割の手数料はかかりません。お支払いのあと、すぐにお使いいただけます。</p>
 
 <div id="done" class="card done" hidden>
 <p><b>お申込みありがとうございます。</b></p>
-<p>1回目のお支払いを確認しました。お使いいただくためのご案内を、メールでお送りしました。<br>届かないときは、迷惑メールのフォルダもご覧ください。</p>
+<p>お支払いを確認しました。お使いいただくためのご案内を、メールでお送りしました。<br>届かないときは、迷惑メールのフォルダもご覧ください。</p>
 </div>
 
 <div id="main">
@@ -78,7 +78,7 @@ a{color:#C2410C}
 <label data-ref-row>ご紹介者<span class="sub">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
 <label class="chk"><input type="checkbox" name="agree"><span><a id="terms" href="#" target="_blank" rel="noopener">ご利用規約</a>に同意します</span></label>
-<label class="chk"><input type="checkbox" name="split"><span id="splitText">分割払いで、1回目を今日、2回目からは毎月同じカードから自動でお支払いすることに同意します（途中でやめても、残りのお支払いは必要です）</span></label>
+<label class="chk" id="splitRow"><input type="checkbox" name="split"><span id="splitText">分割払いで、1回目を今日、2回目からは毎月同じカードから自動でお支払いすることに同意します（途中でやめても、残りのお支払いは必要です）</span></label>
 <label class="chk"><input type="checkbox" name="cost"><span>AI など外部サービスの利用料は、商品の代金とは別に、私の契約でかかることを理解しました</span></label>
 <button type="submit" id="go">カードのお支払いへ進む</button>
 <p class="err" id="err" hidden></p>
@@ -86,6 +86,7 @@ a{color:#C2410C}
 </form>
 </div>
 
+<p class="note" style="text-align:center">止まらない投稿（インスタ＆スレッズ 自動投稿）は、<a id="postLink" href="/post/apply/">専用の申込書</a>からお申し込みください。</p>
 <p class="foot">株式会社リミー</p>
 </div>
 <script src="/kit/ref.js"></script>
@@ -102,9 +103,11 @@ a{color:#C2410C}
     var it = cur(), n = parseInt(selN.value, 10), t = document.getElementById('sched');
     if (!it || !n) { t.innerHTML = ''; return; }
     var each = Math.floor(it.total / n), first = it.total - each * (n - 1), rows = '';
-    for (var i = 1; i <= n; i++) rows += '<tr><td>' + i + '回目（' + (i === 1 ? '今日・お申込みのとき' : (i - 1) + 'か月後・自動') + '）</td><td>' + yen(i === 1 ? first : each) + '</td></tr>';
+    if (n === 1) rows = '<tr><td>一括（今日・お申込みのとき）</td><td>' + yen(it.total) + '</td></tr>';
+    else for (var i = 1; i <= n; i++) rows += '<tr><td>' + i + '回目（' + (i === 1 ? '今日・お申込みのとき' : (i - 1) + 'か月後・自動') + '）</td><td>' + yen(i === 1 ? first : each) + '</td></tr>';
+    document.getElementById('splitRow').hidden = n === 1;
     t.innerHTML = rows + '<tr class="sum"><td>合計（税込）</td><td>' + yen(it.total) + '</td></tr>';
-    document.getElementById('schedNote').textContent = n + '回目のあとは自動で止まり、それ以上のお支払いはありません。一括でお支払いの場合と、中身も合計も同じです。';
+    document.getElementById('schedNote').textContent = n === 1 ? '' : n + '回目のあとは自動で止まり、それ以上のお支払いはありません。一括でお支払いの場合と、中身も合計も同じです。';
     document.getElementById('terms').href = it.terms;
     document.getElementById('h1').textContent = it.name;
     document.getElementById('splitText').textContent = n + '回払いで、1回目 ' + yen(first) + ' を今日、2回目から毎月 ' + yen(each) + ' を同じカードから自動でお支払いすることに同意します（途中でやめても、残りのお支払いは必要です）';
@@ -112,9 +115,10 @@ a{color:#C2410C}
   fetch(API + '/info').then(function(r){ return r.json(); }).then(function(d){
     ITEMS = d.items || [];
     selI.innerHTML = '<option value="">選んでください</option>' + ITEMS.map(function(i){ return '<option value="' + i.key + '">' + i.name + '（' + yen(i.total) + '）</option>'; }).join('');
-    var ns = ''; for (var k = d.min; k <= d.max; k++) ns += '<option value="' + k + '">' + k + '回</option>';
+    var ns = ''; for (var k = d.min; k <= d.max; k++) ns += '<option value="' + k + '">' + (k === 1 ? '1回（一括）' : k + '回（分割）') + '</option>';
     selN.innerHTML = ns;
-    var wi = q.get('item') || DEF_ITEM, wn = q.get('n') || DEF_N || '2';
+    var wi = q.get('item') || DEF_ITEM, wn = q.get('n') || DEF_N || '1';
+    try { var r = window.remeRef ? window.remeRef() : ''; if (r) document.getElementById('postLink').href = '/post/apply/?ref=' + encodeURIComponent(r); } catch (e) {}
     if (wi) selI.value = wi;
     if (wn) selN.value = wn;
     if (!selN.value) selN.value = String(d.min);
@@ -128,11 +132,11 @@ a{color:#C2410C}
     if (!f.name.value.trim()) return fail('「お名前」を入れてください');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) return fail('メールアドレスを確かめてください');
     if (!f.agree.checked) return fail('ご利用規約への同意にチェックを入れてください');
-    if (!f.split.checked) return fail('分割払いのお約束にチェックを入れてください');
+    if (parseInt(selN.value, 10) > 1 && !f.split.checked) return fail('分割払いのお約束にチェックを入れてください');
     if (!f.cost.checked) return fail('外部サービスの利用料の確認にチェックを入れてください');
     go.disabled = true; go.textContent = 'お支払いの画面を開いています…';
     fetch(API + '/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ item: selI.value, n: selN.value, name: f.name.value, email: f.email.value, agree: true, agreeSplit: true, agreeCost: true, website: f.website.value, ref: (window.remeRef ? window.remeRef() : ''), referrer: f.referrer.value, page: location.origin + location.pathname }) })
+      body: JSON.stringify({ item: selI.value, n: selN.value, name: f.name.value, email: f.email.value, agree: true, agreeSplit: f.split.checked, agreeCost: true, website: f.website.value, ref: (window.remeRef ? window.remeRef() : ''), referrer: f.referrer.value, page: location.origin + location.pathname }) })
       .then(function(r){ return r.json(); })
       .then(function(d){ if (d.checkoutUrl) location.href = d.checkoutUrl; else fail(d.error || 'うまく送れませんでした。もう一度お試しください。'); })
       .catch(function(){ fail('通信がうまくいきませんでした。もう一度お試しください。'); });

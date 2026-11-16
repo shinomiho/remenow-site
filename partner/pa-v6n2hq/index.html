@@ -161,11 +161,13 @@ footer a{margin-right:12px}
 
 <div id="done" class="card" hidden>
 <h2 style="margin-top:0">ご登録ありがとうございます</h2>
-<p>覚書の控え（PDF）・申込書の控え・商品ごとの紹介リンクを、<b>1通のメールにまとめて</b>お送りしました。</p>
+<p>覚書の控え（PDF）・申込書の控え・あなた専用の申込書のリンクを、<b>1通のメールにまとめて</b>お送りしました。</p>
 <p class="refbox">メールは <b>post@mail.remenow.tokyo</b>（しのみほ（リミー））から届きます。数分たっても見当たらないときは、<b>迷惑メールのフォルダ</b>を見てください。</p>
-<h3>あなた専用の紹介リンク</h3>
+<h3>お客さまに送る申込書（これ1つ）</h3>
+<div id="form1"></div>
+<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選んで申し込みます。このリンクから申し込んだお客さまのお支払いの合計の30％が報酬になります。</p>
+<h3>商品の説明ページ（先に見せたいとき）</h3>
 <div id="links"></div>
-<p class="hint">このリンクから買ったお客さまの、最初のお支払いの30％が報酬になります。</p>
 <p><a id="manLink" href="manual/">販売パートナーマニュアル</a>（紹介文の例・よくある質問）</p>
 </div>
 </div></main>
@@ -195,6 +197,7 @@ footer a{margin-right:12px}
       document.getElementById('links').innerHTML = (j.links || []).map(function(x){
         return '<p style="margin:10px 0 2px;font-weight:700">' + esc(x[0]) + '</p><div class="link"><code>' + esc(x[1]) + '</code><button type="button" class="cpy">コピー</button></div>';
       }).join('');
+      if (j.form) document.getElementById('form1').innerHTML = '<div class="link"><code>' + esc(j.form) + '</code><button type="button" class="cpy">コピー</button></div>';
       if (j.manual) document.getElementById('manLink').href = j.manual;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '覚書に同意して登録する'; });
