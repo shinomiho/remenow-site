@@ -197,6 +197,13 @@ def main():
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(content)
         print('生成:', f'{sub}/index.html')
+    # 2026-11-17 社長「パートナーに渡すのはご支援9つのチラシだけ。契約後のキットに含めて」：remenow-docs の flyer-shien の最新を、ここに写す
+    #   家庭用 chirashi.pdf（A4）と、ラクスルなど印刷所への入稿用 chirashi_nyuko.pdf（四方3mmの塗り足し）。チラシを作り直したらこれも走らせる
+    import shutil
+    for src_name, dst_name in (('flyer_flyer.pdf', 'chirashi.pdf'), ('flyer_flyer_nuritashi.pdf', 'chirashi_nyuko.pdf')):
+        f = os.path.expanduser(f'~/remenow-docs/flyer-shien/{src_name}')
+        if os.path.exists(f):
+            shutil.copyfile(f, os.path.join(ROOT, f'partner/{SLUG}', dst_name)); print('写し:', f'partner/{SLUG}/{dst_name}')
     pdf = os.path.join(ROOT, PDF)
     if os.path.exists(pdf):
         print('あり（同じ版なので作り直さない）:', PDF)
