@@ -56,7 +56,7 @@ def build_join(memo):
 <li>対象は、remenow.tokyo の販売ページから買える<b>個人向けの商品すべて</b>（これから出る商品も対象）</li>
 <li>報酬は、お客さまの最初のお支払いの<b>30％</b>。お客さま1人・1商品につき1回（例：39,800円のキットで <b>11,940円</b>、3点セット 99,800円で <b>29,940円</b>）</li>
 <li>支払いは、お客さまのお支払いを確認した月の<b>翌月末まで</b>に振込（手数料はリミー）</li>
-<li>お客さまの申込は<b>あなた専用の紹介リンク</b>から。ご契約と代金の受け取りはリミー</li>
+<li>お客さまの申込は、リミーの<b>共通の申込書</b>から（どの商品ページの「申し込む」からも開きます）。「ご紹介者」であなたを選んでもらうと、あなたのご紹介として記録されます。ご契約と代金の受け取りはリミー</li>
 <li>サポートはお支払いから<b>30日</b>。まずはお客さまを公式LINE「しのみほ」の<b>チャットボット</b>（「相談」）へご案内。どうしても解決しないときは少し相談に乗っていただき、それでも解決しなければ<b>リミーへつなぐ</b>だけ。設定の代行やノルマはありません</li>
 <li>ご自身のお買い物、2か月目以降の月額、乗り換え・買い直しは報酬の対象外</li>
 <li>やめたいときは、いつでもひと言で。やめる日までのお申込みの報酬はお支払い</li>
@@ -64,7 +64,7 @@ def build_join(memo):
 </div>
 <h2>いま紹介できる商品</h2>
 <ul>{links}</ul>
-<p class="hint">登録すると、商品ごとの「あなた専用の紹介リンク」がメールで届きます。</p>
+<p class="hint">登録すると、あなたのパートナー番号（No.001 など）と、お客さまへの案内のしかたがメールで届きます。</p>
 
 <h2 id="memo">覚書の全文</h2>
 <div class="legal">{memo}</div>
@@ -105,11 +105,11 @@ def build_join(memo):
 
 <div id="done" class="card" hidden>
 <h2 style="margin-top:0">ご登録ありがとうございます</h2>
-<p>覚書の控え（PDF）・申込書の控え・あなた専用の申込書のリンクを、<b>1通のメールにまとめて</b>お送りしました。</p>
+<p>覚書の控え（PDF）・申込書の控え・お客さまへの案内のしかたを、<b>1通のメールにまとめて</b>お送りしました。</p>
 <p class="refbox">メールは <b>post@mail.remenow.tokyo</b>（しのみほ（リミー））から届きます。数分たっても見当たらないときは、<b>迷惑メールのフォルダ</b>を見てください。</p>
 <h3>お客さまに送る申込書（これ1つ）</h3>
 <div id="form1"></div>
-<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選んで申し込みます。このリンクから申し込んだお客さまのお支払いの合計の30％が報酬になります。</p>
+<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選んで申し込みます。申込書の「ご紹介者」で <b id="mylabel">あなたのお名前</b> を選んでもらってください。お支払いの合計の30％が報酬になります。</p>
 <h3>商品の説明ページ（先に見せたいとき）</h3>
 <div id="links"></div>
 <p><a id="manLink" href="manual/">販売パートナーマニュアル</a>（紹介文の例・よくある質問）</p>
@@ -131,6 +131,7 @@ def build_join(memo):
       document.getElementById('links').innerHTML = (j.links || []).map(function(x){
         return '<p style="margin:10px 0 2px;font-weight:700">' + esc(x[0]) + '</p><div class="link"><code>' + esc(x[1]) + '</code><button type="button" class="cpy">コピー</button></div>';
       }).join('');
+      if (j.label) document.getElementById('mylabel').textContent = j.label;
       if (j.form) document.getElementById('form1').innerHTML = '<div class="link"><code>' + esc(j.form) + '</code><button type="button" class="cpy">コピー</button></div>';
       if (j.manual) document.getElementById('manLink').href = j.manual;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
@@ -155,16 +156,16 @@ def build_memo(memo):
 def build_manual(man):
     links = ''.join(f'<li><b>{n}</b><br><a class="ulink" data-u="{u}" href="{u}" target="_blank" rel="noopener">{u}</a></li>' for n, u in LINKS)
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">PARTNER MANUAL</p><h1>リミー<br>販売パートナーマニュアル</h1>
-<p class="lead" id="who">登録メールのリンクから開くと、下の紹介リンクがあなた専用になります。</p></div></header>
+<p class="lead" id="who">お客さまには、下の申込書か商品ページを送ってください。申込書の「ご紹介者」であなたを選んでもらうと、あなたのご紹介として記録されます。</p></div></header>
 <main class="manual"><div class="wrap">
 <h2>お客さまに送る申込書（これ1つ）</h2>
 <ul><li><b>お申込み（全商品・一括も分割も）</b><br><a class="ulink" data-u="{FORM}" href="{FORM}" target="_blank" rel="noopener">{FORM}</a></li></ul>
-<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選びます。あなた専用のリンクから申し込むと、あなたのご紹介として自動で記録されます。分割でも、報酬は合計の30％（一括と同じ額）です。</p>
+<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選びます。「ご紹介者」であなた（No.001 木名瀬さん のような名前）を選んでもらうと、あなたのご紹介として自動で記録されます。どのパートナーも、しのみほの直販も同じ申込書です。分割でも、報酬は合計の30％（一括と同じ額）です。</p>
 <h2>商品の説明ページ（先に見せたいとき）</h2>
 <ul>{links}</ul>
 <p class="hint">リンクを長押し・右クリックでコピーして、お客さまに送れます。ご自身では買わないでください（ご自身のお買い物は報酬の対象外です）。</p>
 <h2>報酬</h2>
-<p>紹介リンクから買ったお客さまの、最初のお支払いの <b>30％</b> を、お客さま1人・1商品につき1回、お支払いを確認した月の翌月末までに振り込みます。</p>
+<p>申込書の「ご紹介者」であなたが選ばれた（または、以前お渡しした紹介リンクから買った）お客さまの、最初のお支払いの <b>30％</b> を、お客さま1人・1商品につき1回、お支払いを確認した月の翌月末までに振り込みます。</p>
 {man}
 <p class="lead" style="font-size:14px;margin-top:24px">覚書の全文：<a href="../">販売パートナーのご案内と覚書</a>　連絡先：miho.shinohe@remenow.com（登録メールに返信でも届きます）</p>
 </div></main>'''
@@ -174,8 +175,7 @@ def build_manual(man):
   if (!c) return;
   fetch('https://shinomiho-line.remeops.workers.dev/post/ref?code=' + encodeURIComponent(c)).then(function(r){ return r.json(); }).then(function(j){
     if (!j.ok || !j.all) return;
-    document.getElementById('who').textContent = j.name + ' さん専用のマニュアルです。下の紹介リンクは、そのままお客さまに送れます。';
-    document.querySelectorAll('a.ulink').forEach(function(a){ var u = a.dataset.u + '?ref=' + c; a.href = u; a.textContent = u; });
+    document.getElementById('who').textContent = j.name + ' さんのマニュアルです。お客さまには下の申込書か商品ページを送り、申込書の「ご紹介者」で「' + (j.label ? j.label + ' ' : '') + j.name + 'さん」を選んでもらってください。';
   }).catch(function(){});
 })();
 </script>'''

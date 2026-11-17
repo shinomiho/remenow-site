@@ -638,7 +638,7 @@ def lp(k, c):
       <label><input type="radio" name="pay" value="bank"{' checked' if uses_form(k, c) else ''}><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に届きます（通常1〜2営業日ほど）</span></label>
     </fieldset>
     <label id="kanaRow"{'' if uses_form(k, c) else ' hidden'}>ふりがな<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">振込名義と同じカタカナで。入金の確認に使います</span><input type="text" name="kana" autocomplete="off"></label>
-    <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方のお名前を（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
+    <label data-ref-row>ご紹介者<span style="display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)">ご紹介でお知りになった方は、その方を選んでください（任意）</span><input type="text" name="referrer" autocomplete="off"></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
     {cost_html(c)}
     <label class="agree"><input type="checkbox" id="ag"><span><a href="/kit/{k}/terms/" target="_blank" rel="noopener">ご利用規約（{c['terms_version']} 版）</a>を読み、同意します。デジタル商品のため、お届け後の返金はできません。</span></label>

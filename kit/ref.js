@@ -20,6 +20,24 @@
       try { var u = new URL(a.href); if (code) u.searchParams.set('client_reference_id', code); a.href = u.toString(); } catch (_) {}
     });
   }
+  // 2026-11-17 社長「選ぶ形にする」：申込書の「ご紹介者」を、手で書く欄から選ぶ欄に（No.001 木名瀬さん など）。
+  //   値はパートナーの登録名。受け口（Worker）が名前で照らして紹介として記録する。書き間違いが起きない
+  function picker() {
+    document.querySelectorAll('input[name=referrer], input#referrer').forEach(function (inp) {
+      var scope = inp.getAttribute('data-ref-scope') || 'all';
+      fetch(API + '/post/partners?scope=' + scope).then(function (x) { return x.json(); }).then(function (j) {
+        if (!j.ok || !j.list || !j.list.length) return;
+        var sel = document.createElement('select');
+        if (inp.name) sel.name = inp.name; if (inp.id) sel.id = inp.id;
+        var cs = getComputedStyle(inp);
+        ['width', 'fontFamily', 'fontSize', 'padding', 'border', 'borderRadius', 'marginTop', 'backgroundColor', 'color', 'boxSizing', 'display'].forEach(function (k) { sel.style[k] = cs[k]; });
+        var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        sel.innerHTML = '<option value="">いない・わからない</option>' + j.list.map(function (p) { return '<option value="' + esc(p.name) + '">' + esc(p.label) + '</option>'; }).join('');
+        inp.parentNode.replaceChild(sel, inp);
+      }).catch(function () {});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', picker); else picker();
   var utm = (q.get('utm_source') || '').replace(/[^A-Za-z0-9_-]/g, '');
   if (utm) mark(utm);
   if (!r) return;

@@ -90,7 +90,7 @@ footer a{margin-right:12px}
 <li>対象は、remenow.tokyo の販売ページから買える<b>個人向けの商品すべて</b>（これから出る商品も対象）</li>
 <li>報酬は、お客さまの最初のお支払いの<b>30％</b>。お客さま1人・1商品につき1回（例：39,800円のキットで <b>11,940円</b>、3点セット 99,800円で <b>29,940円</b>）</li>
 <li>支払いは、お客さまのお支払いを確認した月の<b>翌月末まで</b>に振込（手数料はリミー）</li>
-<li>お客さまの申込は<b>あなた専用の紹介リンク</b>から。ご契約と代金の受け取りはリミー</li>
+<li>お客さまの申込は、リミーの<b>共通の申込書</b>から（どの商品ページの「申し込む」からも開きます）。「ご紹介者」であなたを選んでもらうと、あなたのご紹介として記録されます。ご契約と代金の受け取りはリミー</li>
 <li>サポートはお支払いから<b>30日</b>。まずはお客さまを公式LINE「しのみほ」の<b>チャットボット</b>（「相談」）へご案内。どうしても解決しないときは少し相談に乗っていただき、それでも解決しなければ<b>リミーへつなぐ</b>だけ。設定の代行やノルマはありません</li>
 <li>ご自身のお買い物、2か月目以降の月額、乗り換え・買い直しは報酬の対象外</li>
 <li>やめたいときは、いつでもひと言で。やめる日までのお申込みの報酬はお支払い</li>
@@ -98,7 +98,7 @@ footer a{margin-right:12px}
 </div>
 <h2>いま紹介できる商品</h2>
 <ul><li><a href="https://remenow.tokyo/post/" target="_blank" rel="noopener">止まらない投稿（インスタ＆スレッズ 自動投稿）</a></li><li><a href="https://remenow.tokyo/kit/line/" target="_blank" rel="noopener">止まらない配信（LINE 自動配信）</a></li><li><a href="https://remenow.tokyo/kit/douga/" target="_blank" rel="noopener">止まらない動画（自分の声で動画）</a></li><li><a href="https://remenow.tokyo/kit/kokuchi/" target="_blank" rel="noopener">まとめて告知</a></li><li><a href="https://remenow.tokyo/kit/set3/" target="_blank" rel="noopener">止まらない3点セット（投稿・配信・動画）</a></li><li><a href="https://remenow.tokyo/cs/" target="_blank" rel="noopener">めんどくさがり屋さんのCS</a></li><li><a href="https://remenow.tokyo/kit/prompt/" target="_blank" rel="noopener">そのまま使えるAIプロンプト</a></li></ul>
-<p class="hint">登録すると、商品ごとの「あなた専用の紹介リンク」がメールで届きます。</p>
+<p class="hint">登録すると、あなたのパートナー番号（No.001 など）と、お客さまへの案内のしかたがメールで届きます。</p>
 
 <h2 id="memo">覚書の全文</h2>
 <div class="legal"><h2>リミー 販売パートナーに関する覚書</h2>
@@ -161,11 +161,11 @@ footer a{margin-right:12px}
 
 <div id="done" class="card" hidden>
 <h2 style="margin-top:0">ご登録ありがとうございます</h2>
-<p>覚書の控え（PDF）・申込書の控え・あなた専用の申込書のリンクを、<b>1通のメールにまとめて</b>お送りしました。</p>
+<p>覚書の控え（PDF）・申込書の控え・お客さまへの案内のしかたを、<b>1通のメールにまとめて</b>お送りしました。</p>
 <p class="refbox">メールは <b>post@mail.remenow.tokyo</b>（しのみほ（リミー））から届きます。数分たっても見当たらないときは、<b>迷惑メールのフォルダ</b>を見てください。</p>
 <h3>お客さまに送る申込書（これ1つ）</h3>
 <div id="form1"></div>
-<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選んで申し込みます。このリンクから申し込んだお客さまのお支払いの合計の30％が報酬になります。</p>
+<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選んで申し込みます。申込書の「ご紹介者」で <b id="mylabel">あなたのお名前</b> を選んでもらってください。お支払いの合計の30％が報酬になります。</p>
 <h3>商品の説明ページ（先に見せたいとき）</h3>
 <div id="links"></div>
 <p><a id="manLink" href="manual/">販売パートナーマニュアル</a>（紹介文の例・よくある質問）</p>
@@ -197,6 +197,7 @@ footer a{margin-right:12px}
       document.getElementById('links').innerHTML = (j.links || []).map(function(x){
         return '<p style="margin:10px 0 2px;font-weight:700">' + esc(x[0]) + '</p><div class="link"><code>' + esc(x[1]) + '</code><button type="button" class="cpy">コピー</button></div>';
       }).join('');
+      if (j.label) document.getElementById('mylabel').textContent = j.label;
       if (j.form) document.getElementById('form1').innerHTML = '<div class="link"><code>' + esc(j.form) + '</code><button type="button" class="cpy">コピー</button></div>';
       if (j.manual) document.getElementById('manLink').href = j.manual;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);

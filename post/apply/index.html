@@ -121,7 +121,7 @@ footer a{margin-right:12px}
 <div class="row"><label class="lb" for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" autocomplete="email"><p class="hint">はじめかたのご案内と、ご利用規約の写し（PDF）をお送りします。</p></div>
 <div class="row"><label class="lb" for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" autocomplete="tel"></div>
 <div class="row"><label class="lb" for="instagram">インスタのアカウント<span class="opt">任意</span></label><input type="text" id="instagram" placeholder="@から"></div>
-<div class="row" id="refRow"><label class="lb" for="referrer">ご紹介者<span class="opt">いれば</span></label><input type="text" id="referrer" placeholder="紹介してくれた方のお名前"></div>
+<div class="row" id="refRow"><label class="lb" for="referrer">ご紹介者<span class="opt">いれば選んでください</span></label><input type="text" id="referrer" data-ref-scope="post" placeholder="紹介してくれた方のお名前"></div>
 <div class="row"><label class="lb" for="note">ひとこと<span class="opt">任意</span></label><textarea id="note" placeholder="どんなお仕事か、インスタで伝えたいことなど"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用規約（規約上の名称：リミーPost）</a>（月額プラン＝初期19,800円・月額4,980円、いつでも解約可／買い切りプラン＝50,000円／いずれも税込・お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
@@ -180,5 +180,6 @@ footer a{margin-right:12px}
   });
 })();
 </script>
+<script src="/kit/ref.js"></script>
 </body>
 </html>
