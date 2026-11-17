@@ -62,8 +62,8 @@ def build_join(memo):
 <li>やめたいときは、いつでもひと言で。やめる日までのお申込みの報酬はお支払い</li>
 </ul>
 </div>
-<h2>いま紹介できる商品</h2>
-<ul>{links}</ul>
+<h2>お客さまに渡すもの</h2>
+<p>チラシ「個人事業のご支援 9つ」（<a href="https://remenow.tokyo/shien" target="_blank" rel="noopener">同じ内容のページ</a>）。報酬の対象は、9つのうちコンサルティング（人生100年時代の、事業の続け方）を除いた商品です。</p>
 <p class="hint">登録すると、あなたのパートナー番号（No.001 など）と、お客さまへの案内のしかたがメールで届きます。</p>
 
 <h2 id="memo">覚書の全文</h2>
@@ -107,11 +107,9 @@ def build_join(memo):
 <h2 style="margin-top:0">ご登録ありがとうございます</h2>
 <p>覚書の控え（PDF）・申込書の控え・お客さまへの案内のしかたを、<b>1通のメールにまとめて</b>お送りしました。</p>
 <p class="refbox">メールは <b>post@mail.remenow.tokyo</b>（しのみほ（リミー））から届きます。数分たっても見当たらないときは、<b>迷惑メールのフォルダ</b>を見てください。</p>
-<h3>お客さまに送る申込書（これ1つ）</h3>
+<h3>お客さまに渡すもの（これだけ）</h3>
 <div id="form1"></div>
-<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選んで申し込みます。申込書の「ご紹介者」で <b id="mylabel">あなたのお名前</b> を選んでもらってください。お支払いの合計の30％が報酬になります。</p>
-<h3>商品の説明ページ（先に見せたいとき）</h3>
-<div id="links"></div>
+<p class="hint">チラシ「個人事業のご支援 9つ」を渡すか、同じ内容のページを送ってください。申し込むときに、申込書の「ご紹介者」で <b id="mylabel">あなたのお名前</b> を選んでもらってください。お支払いの30％が報酬になります。</p>
 <p><a id="manLink" href="manual/">販売パートナーマニュアル</a>（紹介文の例・よくある質問）</p>
 </div>
 </div></main>'''
@@ -128,11 +126,8 @@ def build_join(memo):
     if (!d.agree) { msg.textContent = '覚書への同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = '送信しています…';
     post('/post/partner/join', d).then(function(j){
-      document.getElementById('links').innerHTML = (j.links || []).map(function(x){
-        return '<p style="margin:10px 0 2px;font-weight:700">' + esc(x[0]) + '</p><div class="link"><code>' + esc(x[1]) + '</code><button type="button" class="cpy">コピー</button></div>';
-      }).join('');
-      if (j.label) document.getElementById('mylabel').textContent = j.label;
-      if (j.form) document.getElementById('form1').innerHTML = '<div class="link"><code>' + esc(j.form) + '</code><button type="button" class="cpy">コピー</button></div>';
+      var row = function(t, u){ return '<p style="margin:10px 0 2px;font-weight:700">' + esc(t) + '</p><div class="link"><code>' + esc(u) + '</code><button type="button" class="cpy">コピー</button></div>'; };
+      document.getElementById('form1').innerHTML = (j.flyer ? row('チラシ「個人事業のご支援 9つ」', j.flyer) : '') + (j.shien ? row('同じ内容のページ', j.shien) : '');
       if (j.manual) document.getElementById('manLink').href = j.manual;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '覚書に同意して登録する'; });
@@ -156,14 +151,12 @@ def build_memo(memo):
 def build_manual(man):
     links = ''.join(f'<li><b>{n}</b><br><a class="ulink" data-u="{u}" href="{u}" target="_blank" rel="noopener">{u}</a></li>' for n, u in LINKS)
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">PARTNER MANUAL</p><h1>リミー<br>販売パートナーマニュアル</h1>
-<p class="lead" id="who">お客さまには、下の申込書か商品ページを送ってください。申込書の「ご紹介者」であなたを選んでもらうと、あなたのご紹介として記録されます。</p></div></header>
+<p class="lead" id="who">お客さまに渡すのは「個人事業のご支援 9つ」だけです。申し込むときに、申込書の「ご紹介者」であなたを選んでもらってください。</p></div></header>
 <main class="manual"><div class="wrap">
-<h2>お客さまに送る申込書（これ1つ）</h2>
-<ul><li><b>お申込み（全商品・一括も分割も）</b><br><a class="ulink" data-u="{FORM}" href="{FORM}" target="_blank" rel="noopener">{FORM}</a></li></ul>
-<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選びます。「ご紹介者」であなた（No.001 木名瀬さん のような名前）を選んでもらうと、あなたのご紹介として自動で記録されます。どのパートナーも、しのみほの直販も同じ申込書です。分割でも、報酬は合計の30％（一括と同じ額）です。</p>
-<h2>商品の説明ページ（先に見せたいとき）</h2>
-<ul>{links}</ul>
-<p class="hint">リンクを長押し・右クリックでコピーして、お客さまに送れます。ご自身では買わないでください（ご自身のお買い物は報酬の対象外です）。</p>
+<h2>お客さまに渡すもの（これだけ）</h2>
+<ul><li><b>チラシ「個人事業のご支援 9つ」（A4・両面）</b><br><a href="../chirashi.pdf" target="_blank" rel="noopener">チラシを開く</a></li>
+<li><b>同じ内容のページ</b>（LINE・メール・DM で送るとき）<br><a href="https://remenow.tokyo/shien" target="_blank" rel="noopener">https://remenow.tokyo/shien</a></li></ul>
+<p class="hint">QR やページから、各商品の中身と申込みに進めます。申込書の「ご紹介者」であなた（「No.001・K 木名瀬さん」のように番号つきのお名前）を選んでもらうと、あなたのご紹介として自動で記録されます。ご自身では買わないでください（ご自身のお買い物は報酬の対象外です）。</p>
 <h2>報酬</h2>
 <p>申込書の「ご紹介者」であなたが選ばれた（または、以前お渡しした紹介リンクから買った）お客さまの、最初のお支払いの <b>30％</b> を、お客さま1人・1商品につき1回、お支払いを確認した月の翌月末までに振り込みます。</p>
 {man}

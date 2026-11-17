@@ -96,8 +96,8 @@ footer a{margin-right:12px}
 <li>やめたいときは、いつでもひと言で。やめる日までのお申込みの報酬はお支払い</li>
 </ul>
 </div>
-<h2>いま紹介できる商品</h2>
-<ul><li><a href="https://remenow.tokyo/post/" target="_blank" rel="noopener">止まらない投稿（インスタ＆スレッズ 自動投稿）</a></li><li><a href="https://remenow.tokyo/kit/line/" target="_blank" rel="noopener">止まらない配信（LINE 自動配信）</a></li><li><a href="https://remenow.tokyo/kit/douga/" target="_blank" rel="noopener">止まらない動画（自分の声で動画）</a></li><li><a href="https://remenow.tokyo/kit/kokuchi/" target="_blank" rel="noopener">まとめて告知</a></li><li><a href="https://remenow.tokyo/kit/set3/" target="_blank" rel="noopener">止まらない3点セット（投稿・配信・動画）</a></li><li><a href="https://remenow.tokyo/cs/" target="_blank" rel="noopener">めんどくさがり屋さんのCS</a></li><li><a href="https://remenow.tokyo/kit/prompt/" target="_blank" rel="noopener">そのまま使えるAIプロンプト</a></li></ul>
+<h2>お客さまに渡すもの</h2>
+<p>チラシ「個人事業のご支援 9つ」（<a href="https://remenow.tokyo/shien" target="_blank" rel="noopener">同じ内容のページ</a>）。報酬の対象は、9つのうちコンサルティング（人生100年時代の、事業の続け方）を除いた商品です。</p>
 <p class="hint">登録すると、あなたのパートナー番号（No.001 など）と、お客さまへの案内のしかたがメールで届きます。</p>
 
 <h2 id="memo">覚書の全文</h2>
@@ -163,11 +163,9 @@ footer a{margin-right:12px}
 <h2 style="margin-top:0">ご登録ありがとうございます</h2>
 <p>覚書の控え（PDF）・申込書の控え・お客さまへの案内のしかたを、<b>1通のメールにまとめて</b>お送りしました。</p>
 <p class="refbox">メールは <b>post@mail.remenow.tokyo</b>（しのみほ（リミー））から届きます。数分たっても見当たらないときは、<b>迷惑メールのフォルダ</b>を見てください。</p>
-<h3>お客さまに送る申込書（これ1つ）</h3>
+<h3>お客さまに渡すもの（これだけ）</h3>
 <div id="form1"></div>
-<p class="hint">お客さまが商品と回数（一括、または2〜6回の分割）をプルダウンで選んで申し込みます。申込書の「ご紹介者」で <b id="mylabel">あなたのお名前</b> を選んでもらってください。お支払いの合計の30％が報酬になります。</p>
-<h3>商品の説明ページ（先に見せたいとき）</h3>
-<div id="links"></div>
+<p class="hint">チラシ「個人事業のご支援 9つ」を渡すか、同じ内容のページを送ってください。申し込むときに、申込書の「ご紹介者」で <b id="mylabel">あなたのお名前</b> を選んでもらってください。お支払いの30％が報酬になります。</p>
 <p><a id="manLink" href="manual/">販売パートナーマニュアル</a>（紹介文の例・よくある質問）</p>
 </div>
 </div></main>
@@ -194,11 +192,8 @@ footer a{margin-right:12px}
     if (!d.agree) { msg.textContent = '覚書への同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = '送信しています…';
     post('/post/partner/join', d).then(function(j){
-      document.getElementById('links').innerHTML = (j.links || []).map(function(x){
-        return '<p style="margin:10px 0 2px;font-weight:700">' + esc(x[0]) + '</p><div class="link"><code>' + esc(x[1]) + '</code><button type="button" class="cpy">コピー</button></div>';
-      }).join('');
-      if (j.label) document.getElementById('mylabel').textContent = j.label;
-      if (j.form) document.getElementById('form1').innerHTML = '<div class="link"><code>' + esc(j.form) + '</code><button type="button" class="cpy">コピー</button></div>';
+      var row = function(t, u){ return '<p style="margin:10px 0 2px;font-weight:700">' + esc(t) + '</p><div class="link"><code>' + esc(u) + '</code><button type="button" class="cpy">コピー</button></div>'; };
+      document.getElementById('form1').innerHTML = (j.flyer ? row('チラシ「個人事業のご支援 9つ」', j.flyer) : '') + (j.shien ? row('同じ内容のページ', j.shien) : '');
       if (j.manual) document.getElementById('manLink').href = j.manual;
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '覚書に同意して登録する'; });
