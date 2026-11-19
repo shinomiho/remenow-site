@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>止まらない配信 はじめかた</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="止まらない配信 はじめかた">
+<meta property="og:description" content="画面写真と動画で、LINE 自動配信の最初の設定を1つずつ説明します。">
+<meta property="og:url" content="https://remenow.tokyo/kit/line/guide/">
+<meta property="og:image" content="https://remenow.tokyo/kit/line/guide/video/all.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* 止まらない投稿のはじめかた（post/guide/）と同じ型・色はキットLPの緑。スマホで上から順に読む1カラム。1つの手順＝1枚のカード（本物の画面写真 or 見本の絵＋押す場所） */
+:root{
+  --cream:#EFFAF1; --cream-2:#DDF3E3; --yellow:#8EDDA8; --coral:#12A150; --red:#FF4D2E; --ink:#1F2A44; --ink-soft:#4A5470;
+  --white:#FFFFFF; --line:#CFE9D6; --mint:#2E9D74; --mint-soft:#E3F5EC;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:17px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+.wrap{max-width:720px;margin:0 auto;padding-inline:18px;padding-block:28px 90px;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.4;text-wrap:balance}
+h1{font-size:38px}
+h2{font-size:26px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+h3{font-size:19px}
+p{margin:0}
+a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.lead{color:var(--ink-soft)}
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .1em;color:var(--ink);font-weight:900}
+header{position:relative;display:flex;flex-direction:column;gap:14px}
+header::after{content:"";position:absolute;right:-120px;top:-120px;width:250px;height:250px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:-1}
+.badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.when{font-size:13px;font-weight:900;letter-spacing:.06em;padding:3px 14px;border-radius:999px;background:var(--ink);color:var(--yellow);white-space:nowrap;transform:rotate(-2deg)}
+.toc{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:16px 20px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:2px}
+.toc b{font-size:13px;font-weight:900;color:#fff;background:var(--coral);border-radius:999px;padding:2px 12px;justify-self:start;margin-bottom:6px}
+.toc a{text-decoration:none;font-weight:700;display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:8px 0;border-bottom:2px dashed var(--line);align-items:baseline}
+.toc a:last-child{border-bottom:0}
+.toc em{font-style:normal;font-weight:900;color:var(--coral)}
+.toc span{color:var(--ink-soft);font-size:13px;white-space:nowrap;font-weight:500}
+.map{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:18px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:10px}
+.map .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.map .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:13px;line-height:1.2;text-align:center;border:2px solid var(--ink)}
+.map .arrow{padding-left:20px;color:var(--ink-soft);font-weight:900;line-height:1}
+.map b{font-size:16px}
+.map small{display:block;color:var(--ink-soft);font-size:13px;line-height:1.6}
+.map .tag{display:inline-block;font-size:11px;font-weight:900;background:var(--ink);color:var(--yellow);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.need div{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.need b{font-size:16px;font-weight:900}
+.need span{color:var(--ink-soft);font-size:14px;line-height:1.7}
+.step{background:var(--white);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.step>.hd{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:16px 18px;background:var(--cream-2);border-bottom:3px solid var(--ink)}
+.step>.hd .n{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:22px}
+.step>.bd{padding:18px;display:flex;flex-direction:column;gap:14px}
+.do{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.do li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.75}
+.do li i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:1px}
+.do b{font-weight:900}
+.vid{display:flex;flex-direction:column;gap:6px}
+.vid video{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:14px;background:#1F2A44;display:block}
+.vid span{font-size:13px;font-weight:900;color:var(--ink-soft)}
+.shot{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--ink-soft);margin-top:-6px}
+.real,.mock{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 9px;color:#fff;margin-right:6px}
+.real{background:var(--mint)} .mock{background:var(--ink-soft)}
+.go{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;background:var(--coral);color:#fff;font-weight:900;font-size:18px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:14px 18px;box-shadow:4px 4px 0 var(--ink);text-align:center}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.go small{font-size:13px;font-weight:700}
+.say{background:var(--white);border:2px solid var(--coral);border-radius:16px;padding:12px 16px;font-size:15px}
+.say b{color:var(--coral);font-weight:900}
+.tip{background:var(--mint-soft);border-radius:16px;padding:12px 16px;font-size:15px}
+.tip b{color:var(--mint);font-weight:900}
+.scr{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;font-family:"Hiragino Sans","Yu Gothic",sans-serif;font-size:14px;line-height:1.6}
+.scr .bar{background:#EEF1F5;border-bottom:1px solid #D7DCE3;padding:6px 12px;font-size:12px;color:#5f6b7a;display:flex;gap:6px;align-items:center}
+.scr .bar i{width:9px;height:9px;border-radius:50%;background:#C5CBD3;display:inline-block}
+.scr .in{padding:16px;display:flex;flex-direction:column;gap:10px}
+.scr .t{font-size:17px;font-weight:700;color:#1f1f1f}
+.scr .s{font-size:13px;color:#5f6368}
+.scr .btn{display:inline-block;border-radius:20px;padding:6px 18px;font-weight:700;font-size:13px;background:#fff;border:1px solid #DADCE0;color:#1a73e8}
+.scr .btn.blue{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.scr .btn.purple{background:#6D28D9;color:#fff;border-color:#6D28D9;border-radius:8px}
+.scr .lnk{color:#1a73e8;font-weight:700}
+.scr .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scr .field{border:1px solid #DADCE0;border-radius:6px;padding:7px 10px;color:#5f6368;font-size:13px;min-width:0;overflow-wrap:anywhere}
+.hit{position:relative;outline:4px solid var(--red);outline-offset:4px;border-radius:8px}
+.hit.r::after{left:auto;right:-4px}
+.hit::after{content:attr(data-l);position:absolute;left:-4px;top:-34px;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:2px 9px;border-radius:7px;white-space:nowrap;font-family:var(--round)}
+@media (prefers-reduced-motion:no-preference){.hit{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{0%,100%{outline-color:var(--red)}50%{outline-color:rgba(255,77,46,.25)}}
+details{background:var(--white);border:2px solid var(--ink);border-radius:16px;padding:12px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:900;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--coral);font-weight:900}
+details[open] summary::after{content:"－"}
+details p{margin-top:8px;color:var(--ink-soft);font-size:15px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);padding-top:16px}
+@media (max-width:460px){.need{grid-template-columns:1fr} h1{font-size:32px} .go{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge"><i>✎</i>止まらない配信</span>
+  <h1>はじめかた</h1>
+  <p class="lead"><span class="mk">スプレッドシートに書いた配信が、書いた日時に LINE へ届きます。</span>このページは、最初の設定を画面写真と動画で1つずつ説明します。</p>
+  <p class="lead"><b>上から順に</b>進めてください。最初の設定はパソコンの Chrome で30分くらいです。途中でやめても、続きからできます。</p>
+</header>
+
+<section id="zentai">
+  <h2>まず、全体を動画で <span class="when">1分40秒・音なし</span></h2>
+  <div class="vid"><span>▶ 全部の手順を通しで見る</span><video src="video/all.mp4" poster="video/all.jpg" controls playsinline preload="none"></video></div>
+  <p class="cap">手順ごとの短い動画は、下の各手順の中にもあります。</p>
+</section>
+
+<nav class="toc" aria-label="もくじ">
+  <b>もくじ</b>
+  <a href="#junbi"><em>0</em>用意するもの<span>1分</span></a>
+  <a href="#s1"><em>1</em>スプレッドシートを、自分用にコピーする<span>2分</span></a>
+  <a href="#s2"><em>2</em>Google に「使っていいよ」と許可する<span>3分</span></a>
+  <a href="#s3"><em>3</em>LINE で Messaging API を使えるようにする<span>5分</span></a>
+  <a href="#s4"><em>4</em>トークンとユーザーIDをコピーする<span>5分</span></a>
+  <a href="#s5"><em>5</em>スプレッドシートに貼って、つなぐ<span>3分</span></a>
+  <a href="#s6"><em>6</em>AI が作った配信文を取り込む<span>3分</span></a>
+  <a href="#s7"><em>7</em>自分にだけ送って、確かめる<span>2分</span></a>
+  <a href="#komatta"><em>?</em>止まったとき・こまったとき</a>
+</nav>
+
+<section id="junbi">
+  <h2>用意するもの</h2>
+  <div class="need">
+    <div><b>パソコンと Chrome</b><span>最初の設定はパソコンで。スマホではスプレッドシートのメニューが出ません</span></div>
+    <div><b>Google アカウント</b><span>個人の Gmail で。会社のアカウントは、管理者の設定で動かないことがあります</span></div>
+    <div><b>LINE 公式アカウント</b><span>お持ちでなければ、<a href="https://www.linebiz.com/jp/entry/" target="_blank" rel="noopener">LINE公式アカウントの作成ページ</a>から無料で作れます</span></div>
+    <div><b>スマホの LINE</b><span>自分の公式アカウントを、自分の LINE で友だち追加しておく（お試しが届く先です）</span></div>
+  </div>
+  <div class="tip"><b>AI に案内してもらうこともできます。</b>キットの1ページ目の指示文を、Claude や ChatGPT に貼ると、このページと同じ順番で1つずつ案内してくれます。迷ったら、画面の写真を AI に見せてください。</div>
+</section>
+
+<section id="s1"><div class="step">
+  <div class="hd"><span class="n">1</span><h3>スプレッドシートを、自分用にコピーする</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（9秒・音なし）</span><video src="video/s1.mp4" poster="video/s1.jpg" controls playsinline preload="none"></video></div>
+    <ol class="do">
+      <li><i>1</i><span>メールで届いた専用リンクを開き、「止まらない配信」の受け取りページの緑のボタン<b>「スプレッドシートをコピーする」</b>を押す</span></li>
+      <li><i>2</i><span>「ドキュメントのコピー」の画面で、青い<b>「コピーを作成」</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/01_copy.jpg" alt="ドキュメントのコピーの画面。青いコピーを作成ボタンを押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>黄色い帯の「Apps Script ファイルと機能もコピーされます」は、配信の仕組みも一緒にコピーされるという意味です。そのままで大丈夫です。</p>
+    <ol class="do">
+      <li><i>3</i><span>コピーしたスプレッドシートが開きます。<b>十数秒</b>待つと、画面のいちばん上の文字の並び（ファイル・編集・表示…）の右端に<b>「止まらない配信」</b>が出ます</span></li>
+    </ol>
+    <div class="shot"><img src="img/02_menu.jpg" alt="上のメニューの右端に止まらない配信が出ている" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>出ないときは、ページを再読み込みしてください。右側に「Gemini」の欄が開いていたら、右上の × で閉じて、Chrome のウィンドウを画面いっぱいに広げてください。</p>
+  </div>
+</div></section>
+
+<section id="s2"><div class="step">
+  <div class="hd"><span class="n">2</span><h3>Google に「使っていいよ」と許可する</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（20秒・音なし）</span><video src="video/s2.mp4" poster="video/s2.jpg" controls playsinline preload="none"></video></div>
+    <ol class="do">
+      <li><i>1</i><span>上の<b>「止まらない配信」</b>を押して、<b>「はじめる（最初の設定）」</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/03_start.jpg" alt="止まらない配信のメニューを開いて、はじめる（最初の設定）を押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>2</i><span>「認証が必要です」と出たら<b>「OK」</b></span></li>
+    </ol>
+    <div class="shot"><img src="img/04_auth.jpg" alt="認証が必要ですの画面。OKを押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>3</i><span>別の小さな画面が開くので、<b>自分の Google アカウント</b>を押す</span></li>
+      <li><i>4</i><span>「このアプリは Google で確認されていません」と出たら、左下の小さな<b>「詳細」</b>→ いちばん下の<b>「止まらない配信（安全ではないページ）に移動」</b></span></li>
+      <li><i>5</i><span>次の画面で<b>「許可」</b>（「すべて選択」→「続行」の画面のときは、そのとおりに）</span></li>
+      <li><i>6</i><span>スプレッドシートに戻って、もう一度<b>「止まらない配信」→「はじめる（最初の設定）」</b>を押す。設定の画面が開いたら、手順3へ（この画面は開いたままで大丈夫です）</span></li>
+    </ol>
+    <div class="say"><b>「確認されていません」はこわくありません。</b>あなたが自分でコピーした仕組みなので、Google の審査を通していない、という意味です。仕組みはあなたのスプレッドシートの中だけで動き、リミーには何も届きません。</div>
+  </div>
+</div></section>
+
+<section id="s3"><div class="step">
+  <div class="hd"><span class="n">3</span><h3>LINE で Messaging API を使えるようにする</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（19秒・音なし）</span><video src="video/s3.mp4" poster="video/s3.jpg" controls playsinline preload="none"></video></div>
+    <p>スプレッドシートから LINE に配信を頼むための設定です。最初の1回だけです。</p>
+    <ol class="do">
+      <li><i>1</i><span>Chrome の新しいタブで <a href="https://manager.line.biz/" target="_blank" rel="noopener">LINE Official Account Manager</a> を開いてログインする。公式アカウントを LINE で作った人は<b>「LINEアカウント」</b></span></li>
+    </ol>
+    <div class="shot"><img src="img/11_bizid.jpg" alt="LINEヤフー Business ID のログイン画面。LINEアカウントのボタン" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>2</i><span>アカウントリストで、<b>自分の公式アカウントの名前</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/12_list.jpg" alt="アカウントリスト。自分のアカウント名を押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>写真は見本のアカウント「test account」です。あなたの公式アカウントの名前を押してください。</p>
+    <ol class="do">
+      <li><i>3</i><span>右上の歯車の<b>「設定」</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/13_home.jpg" alt="右上の設定を押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>4</i><span>左の列の<b>「Messaging API」</b>を押す</span></li>
+      <li><i>5</i><span>緑の<b>「Messaging APIを利用する」</b>ボタンが出たら押す →「プロバイダー」を選ぶか、新しく作る（名前は自分の屋号でOK）→ 同意して進む</span></li>
+    </ol>
+    <div class="shot"><img src="img/14_msgapi.jpg" alt="設定の左の列のMessaging API。ステータスが利用中になっている画面" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>写真は設定が終わったあとの画面です。「ステータス　利用中」と出ていれば、この手順はおしまいです。プロバイダーはあとから変えられないので、自分の屋号の名前にしておくと迷いません。</p>
+    <div class="tip"><b>Webhook URL は空のままで大丈夫です。</b>止まらない配信では使いません。</div>
+  </div>
+</div></section>
+
+<section id="s4"><div class="step">
+  <div class="hd"><span class="n">4</span><h3>トークンとユーザーIDをコピーする</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（20秒・音なし）</span><video src="video/s4.mp4" poster="video/s4.jpg" controls playsinline preload="none"></video></div>
+    <p>ここでコピーしたものは、<b>AI のチャットには貼らず</b>、手順5の設定の画面にだけ貼ってください。</p>
+    <ol class="do">
+      <li><i>1</i><span>Chrome の新しいタブで <a href="https://developers.line.biz/console/" target="_blank" rel="noopener">LINE Developers コンソール</a> を開き、同じ LINE でログインする</span></li>
+      <li><i>2</i><span><b>自分の公式アカウントの名前</b>（下に「Messaging API」と書いてあるもの）を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/15_dev_top.jpg" alt="LINE Developers の最近閲覧したチャネル。自分のアカウントを押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>出てこないときは、左の「プロバイダー」から、手順3で選んだプロバイダー → 自分のアカウントの順に押してください。</p>
+    <ol class="do">
+      <li><i>3</i><span>上に並んだタブの<b>「Messaging API設定」</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/16_dev_tab.jpg" alt="Messaging API設定のタブ" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>4</i><span>いちばん下までスクロールして、<b>「チャネルアクセストークン（長期）」</b>を見る</span></li>
+      <li><i>5</i><span>何も出ていなければ<b>「発行」</b>を押す。長い文字が出たら、右の<b>四角いボタン</b>でコピーして、メモ帳などに一時的に貼っておく</span></li>
+    </ol>
+    <div class="shot"><img src="img/17_token.jpg" alt="チャネルアクセストークン（長期）。右の四角いボタンでコピー。再発行は押さない" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>トークンの文字はぼかしています。</p>
+    <div class="say"><b>すでに長い文字が出ているときは、「再発行」を押さないでください。</b>ほかの配信ツールなどで LINE を使っている場合、そのツールが止まります。出ている文字をそのままコピーします。</div>
+    <ol class="do">
+      <li><i>6</i><span>上のタブの<b>「チャネル基本設定」</b>を押して、下の方にスクロール</span></li>
+      <li><i>7</i><span><b>「あなたのユーザーID」</b>（U で始まる33文字）を、右の四角いボタンでコピーする</span></li>
+    </ol>
+    <div class="shot"><img src="img/18_userid.jpg" alt="チャネル基本設定のあなたのユーザーID。右の四角いボタンでコピー" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>ユーザーIDは「お試し」を送る先（あなた）を表すものです。文字はぼかしています。</p>
+  </div>
+</div></section>
+
+<section id="s5"><div class="step">
+  <div class="hd"><span class="n">5</span><h3>スプレッドシートに貼って、つなぐ</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（10秒・音なし）</span><video src="video/s5.mp4" poster="video/s5.jpg" controls playsinline preload="none"></video></div>
+    <ol class="do">
+      <li><i>1</i><span>スプレッドシートのタブに戻る。設定の画面が閉じていたら、<b>「止まらない配信」→「はじめる（最初の設定）」</b></span></li>
+      <li><i>2</i><span>① トークン　② ユーザーID　③ 知らせを受け取るメールアドレス　を貼る</span></li>
+      <li><i>3</i><span>④ 緑の<b>「接続を確かめて保存する」</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/05_setup.jpg" alt="はじめる（最初の設定）の画面。トークン、ユーザーID、メールの欄と、接続を確かめて保存するボタン" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>4</i><span>下に<b>緑の文字で「〜につながりました」</b>と出たら成功。メモ帳に貼ったトークンは消しておく</span></li>
+    </ol>
+    <div class="shot"><img src="img/06_ok.jpg" alt="つながりました、と緑の文字が出た画面" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>「〜」にはあなたの公式アカウントの名前が出ます。赤い文字が出たときは、コピーした文字の前後に空白が入っていないか、途中で切れていないかを見てください。</p>
+  </div>
+</div></section>
+
+<section id="s6"><div class="step">
+  <div class="hd"><span class="n">6</span><h3>AI が作った配信文を取り込む</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（14秒・音なし）</span><video src="video/s6.mp4" poster="video/s6.jpg" controls playsinline preload="none"></video></div>
+    <p>キットの2ページ目・3ページ目の指示文を AI に貼ると、1か月分の配信文と、いちばん最後に<b>「取り込み用の枠」</b>（<code>{"posts":[</code> で始まる文字）が出ます。その枠の右上の「コピー」で、中身を全部コピーしておきます。</p>
+    <ol class="do">
+      <li><i>1</i><span>スプレッドシートの<b>「止まらない配信」→「AI の文章を取り込む」</b></span></li>
+    </ol>
+    <div class="shot"><img src="img/07_import_menu.jpg" alt="止まらない配信のメニューのAIの文章を取り込む" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>設定が終わると、メニューの中身がこのように増えます。</p>
+    <ol class="do">
+      <li><i>2</i><span>白い欄に、コピーした枠の中身を<b>全部</b>貼って、<b>「「配信」シートに取り込む」</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/08_import.jpg" alt="AIの文章を取り込むの画面。白い欄に貼って、配信シートに取り込むを押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span></p>
+    <ol class="do">
+      <li><i>3</i><span>下のタブの<b>「配信」</b>シートに、配信日・時刻・本文が並んだら完了。読み直して、直したいところはそのセルを書き換えて大丈夫です</span></li>
+    </ol>
+    <div class="shot"><img src="img/09_rows.jpg" alt="配信シートに配信日、時刻、本文が並んでいる" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>文面は見本です。AI を使わずに、自分でこの形に書き足しても届きます。</p>
+  </div>
+</div></section>
+
+<section id="s7"><div class="step">
+  <div class="hd"><span class="n">7</span><h3>自分にだけ送って、確かめる</h3></div>
+  <div class="bd">
+    <div class="vid"><span>▶ 動画で見る（5秒・音なし）</span><video src="video/s7.mp4" poster="video/s7.jpg" controls playsinline preload="none"></video></div>
+    <ol class="do">
+      <li><i>1</i><span>「配信」シートで、確かめたい行の<b>本文のセルをクリック</b></span></li>
+      <li><i>2</i><span><b>「止まらない配信」→「選んだ行を自分にだけ送る（お試し）」</b></span></li>
+      <li><i>3</i><span>スマホの LINE に届いたら、準備はおしまいです。あとは書いた日時に、友だち全員へ自動で届きます（パソコンを閉じていても届きます）</span></li>
+    </ol>
+    <div class="shot"><img src="img/10_try.jpg" alt="配信シートの行をクリックして、選んだ行を自分にだけ送る（お試し）を押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>届かないときは、自分の公式アカウントを、自分の LINE で友だち追加しているか確かめてください。お試しも、LINE の月の通数に数えられます。</p>
+  </div>
+</div></section>
+
+<section id="komatta">
+  <h2>止まったとき・こまったとき</h2>
+  <p>「配信」シートの「状態」と「記録」の欄を見てください。止まったときは、メールでもお知らせします。</p>
+  <div class="need">
+    <div><b>状態が「止まった」</b><span>LINE が受け付けませんでした。「記録」の理由を直して、状態の欄を消すと、次の回に送ります</span></div>
+    <div><b>状態が「確認が必要」</b><span>届いたか分かりません。LINE Official Account Manager の配信の記録で確かめ、届いていなければ状態の欄を消します（二重には届きません）</span></div>
+    <div><b>状態が「見送り」</b><span>予定の時刻を3時間すぎました。配信日と時刻を書き直して、状態の欄を消します</span></div>
+    <div><b>ぜんぶ止めたい</b><span>「止まらない配信」→「自動の配信を止める」。また動かすときは「自動の配信を再開する」</span></div>
+  </div>
+  <div style="margin:6px 0 4px;background:#fff;border:2px solid #06C755;border-radius:14px;padding:16px 18px">
+    <p style="margin:0 0 6px;font-weight:700">ここに無いことで止まったら、LINE で「相談」</p>
+    <p style="margin:0;line-height:1.8">公式LINE「しのみほ」を友だち追加して、トークで<b>「相談」</b>と送り、「止まらない配信」を選んでください。止まった画面のスクショを送ると、AI がこの手順書をもとに、次に押す場所をお答えします。スクショは、Mac は Cmd+Shift+4、Windows は Windows キー+Shift+S で撮れます。</p>
+    <p style="margin:10px 0 0"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
+  </div>
+  <div>
+    <details><summary>上に「止まらない配信」が出てこない</summary><p>開いてから十数秒かかります。ページを再読み込みしてください。右の Gemini の欄を閉じ、Chrome のウィンドウを画面いっぱいに広げると見えることがあります。スマホでは出ません。</p></details>
+    <details><summary>ボタンが反応しない・よく分からないエラーが出る</summary><p>Chrome で Google アカウントを複数使っていると起きます。Chrome のシークレットウィンドウ（Mac は Cmd+Shift+N、Windows は Ctrl+Shift+N）を開き、使う Google アカウント1つだけでログインして、スプレッドシートを開き直してください。</p></details>
+    <details><summary>「Messaging APIを利用する」のボタンが無い</summary><p>すでに使える状態です（「ステータス　利用中」と出ています）。手順4に進んでください。</p></details>
+    <details><summary>保存のときに赤い文字が出る</summary><p>トークンの前後に空白が入っていないか、途中で切れていないかを見てください。トークンとユーザーIDを、逆の欄に貼っていないかも確かめてください。</p></details>
+    <details><summary>お試しが届かない</summary><p>自分の公式アカウントを、自分の LINE で友だち追加しているか確かめてください。ユーザーIDは「チャネル基本設定」タブの「あなたのユーザーID」です（「ボットのベーシックID」ではありません）。</p></details>
+    <details><summary>メールが届かない</summary><p>Gmail の「迷惑メール」と「プロモーション」を見てください。届いていたら「迷惑メールではない」を押しておくと、次から受信トレイに入ります。</p></details>
+    <details><summary>お金はかかりますか？</summary><p>止まらない配信の月額はかかりません。LINE 公式アカウントの無料プランは月200通までで、配信1本につき友だちの人数分を使います（50人に週1回で、ちょうど200通）。超えるときは LINE の有料プランが必要です（あなたのご契約です）。メニューの「今月の通数を見る」で残りが分かります。</p></details>
+    <details><summary>トークンをなくした・人に見せてしまった</summary><p>LINE Developers の「Messaging API設定」で「再発行」を押し、新しいトークンを「止まらない配信」→「設定を変える」に貼り直してください。ほかの配信ツールで同じトークンを使っているときは、そちらも貼り直しが必要です。</p></details>
+  </div>
+</section>
+
+<footer>止まらない配信 ／ 株式会社リミー</footer>
+</div>
+</body>
+</html>
