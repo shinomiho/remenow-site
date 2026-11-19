@@ -264,6 +264,11 @@ p{margin:0 0 14px}
 .kpis li{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .kpis li b{font-size:16px;color:var(--g)}.kpis .d{font-size:14.5px;line-height:1.65}.kpis .m{font-size:12.5px;color:var(--mut);margin-top:auto}
 .kpi-more{font-size:15px;margin:0 0 6px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 14px}
+.facts div{background:var(--soft);border-top:4px solid var(--g);border-radius:10px;padding:12px 14px}
+.facts b{display:block;font-size:30px;color:var(--g);line-height:1.2}.facts b small{font-size:16px}
+.facts span{font-size:13.5px;line-height:1.55;display:block;margin-top:4px}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
 .chain{list-style:none;margin:26px 0 8px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .chain li{word-break:keep-all;position:relative;background:#fff;border:2px solid var(--g3);border-radius:12px;padding:16px 10px;font-weight:700;font-size:15px;line-height:1.5;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px}
 .chain li:not(:last-child)::after{content:"➜";position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:var(--g);font-size:14px}
@@ -276,10 +281,10 @@ p{margin:0 0 14px}
 .pd-start{background:var(--g2);border-radius:10px;padding:12px 16px;margin:22px 0 14px;font-size:15px}
 .pd-start b{color:var(--g);margin-right:10px}
 .pdca{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.pdca li{background:#fff;border:2px solid var(--g);border-radius:12px;padding:16px;display:flex;gap:12px;position:relative}
+.pdca li{background:#fff;border:2px solid var(--pc,var(--g));border-radius:12px;padding:16px;display:flex;gap:12px;position:relative}
 .pdca li:not(:last-child)::after{content:"➜";position:absolute;right:-13px;top:28px;color:var(--g);font-size:14px;background:var(--bg);line-height:1}
-.pdca i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
-.pdca b{font-size:17px;display:block}.pdca .who{display:inline-block;font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:2px 0 6px;color:var(--mut)}
+.pdca i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--pc,var(--g));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+.pdca em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--pc,var(--g));display:block;letter-spacing:.04em}.pdca b{font-size:16.5px;display:block;line-height:1.45}.pdca .who{display:inline-block;font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:2px 0 6px;color:var(--mut)}
 .pdca p{margin:0;font-size:14.5px;line-height:1.7}
 .pd-loop{text-align:center;font-weight:700;color:var(--g);margin:14px 0 22px}
 .pd-vs{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
@@ -297,7 +302,7 @@ p{margin:0 0 14px}
 .cycle span:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:12px solid var(--g3)}
 @media(max-width:600px){.stats{gap:8px}.stats div{flex:1;min-width:0;padding:6px 4px}.stats b{font-size:24px}.stats span{font-size:11px;line-height:1.4;display:block}
 .cycle{flex-wrap:nowrap}.cycle span{min-width:0;font-size:13px;padding:10px 2px;margin-right:10px}.cycle span:not(:last-child)::after{right:-10px;border-width:7px;border-left-width:8px}.hero .kicker{font-size:11px}}
-.cycle span:nth-child(2){background:#1a7d67}.cycle span:nth-child(3){background:#2a8f78}.cycle span:nth-child(4){background:#3aa189;margin-right:0}
+.cycle span:nth-child(1){background:#1f4d3f}.cycle span:nth-child(2){background:#d86a1c}.cycle span:nth-child(3){background:#1E4E79}.cycle span:nth-child(4){background:#6f9e86;margin-right:0}
 .ito{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0}
 @media(max-width:820px){.ito{grid-template-columns:1fr}}
 .ito h3{font-size:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
@@ -431,6 +436,14 @@ def page():
   <p class="eyebrow">BACKGROUND</p>
   <h2>背景・開発目的</h2>
   <p class="lead">SSBJ対応の義務化をはじめ、人的資本の「開示」を求める動きは加速しています。一方で、その前提となる「計測」——自社の従業員がいまどういう状態にあるのかを継続的に把握する仕組みは、多くの企業でまだ整っていません。</p>
+  <div class="facts">
+    <div><b>76.7<small>%</small></b><span>従業員サーベイを実施している企業</span></div>
+    <div><b>50.6<small>%</small></b><span>実施の頻度は「年1回」が最多</span></div>
+    <div><b>69.8<small>%</small></b><span>結果の使いみちは「経営会議での報告」が最多</span></div>
+    <div><b>45.9<small>%</small></b><span>従業員の「これまで回答しても変化を感じない」</span></div>
+  </div>
+  <p>サーベイは多くの企業で行われていますが、年1回測って経営会議に報告するところで止まりがちで、従業員の半数近くが「変化を感じない」と答えています。</p>
+  <p class="note">出典：パーソル総合研究所「従業員サーベイに関する定量調査」（2026年6月26日公表）。調査期間 2026年3月6日〜11日、全国20〜64歳・従業員300人規模以上の企業。実施率は経営層・人事など1,084人、頻度と結果の使いみちは1年以内に実施した企業の500人、「変化を感じない」は1年以内に実施した企業の正社員2,500人への調査。</p>
   <p>離職率や定着率は、すでに起きた結果を示す指標です。そうなる前の変化を捉える手段が、まだ足りていません。</p>
   <p>株式会社オルタナ（東京・渋谷区）は2026年9月、株式会社リミー（東京・豊島区）と業務提携し、「社員の人的資本パワー」可視化サービス {LOGO} を新たに開発・発売しました。社員一人ひとりの業務ポテンシャルである「能力／行動／創発」を数値化・可視化し、個人・組織・会社全体の人的資本力と各指標の推移をまとめてグラフィック化し、さらには言語化（アドバイス）する総合サービスです。</p>
   <div class="name" style="margin-top:26px"><img src="../assets/logo_belong.png" alt="be-long"><div><h3 style="margin:0 0 4px">名前に込めた思い</h3><p style="margin:0">優秀な人材に「より長く」働いてもらい、さらに組織に対する「所属意識」や安心感を高めつつ、組織の成長性を高められることを目指した名前です。</p></div></div>
@@ -458,8 +471,8 @@ def page():
   <div class="two">
     <div>
       <p>{LOGO}は、全従業員を対象に、社員一人ひとりの状態を6因子［3Ps+WAT］で計測します。設問は30問・所要10分。結果は本人向けレポート、管理者向けレポート、組織向けダッシュボードの3つの形で返し、1on1や改善施策につなげます。</p>
-      <p>測って終わりにはしません。結果をもとに上司が部下一人ひとりと向き合い、1on1で次の一手を決め、行動し、最短90日ごとに繰り返し測って確かめる。このPDCAを回すことで、人材版伊藤レポート2.0が挙げる「社員エンゲージメントの定期的な把握」を仕組みにしています。</p>
-      <div class="cycle" aria-label="繰り返し測るPDCA"><span>決める</span><span>動く</span><span>繰り返し測る</span><span>見直す</span></div>
+      <p>測って終わりにはしません。まず測り（Check）、結果をもとに上司が部下一人ひとりと向き合って改善し（Act）、次の施策を決めて（Plan）、続ける（Do）。そして最短90日ごとにまた測る。PDCAのチェックから始めることで、人材版伊藤レポート2.0が挙げる「社員エンゲージメントの定期的な把握」を仕組みにしています。</p>
+      <div class="cycle" aria-label="PDCAのチェックから始める"><span>C 診断</span><span>A 改善</span><span>P 施策</span><span>D 継続</span></div>
       <p class="note">最短90日ごと〜最長180日ごとに、同じものさしで繰り返し測ります。流れのくわしくは<a href="#process">「仕組み」</a>をご覧ください。</p>
       <div class="anytime"><b>24時間<br><small>いつでも閲覧</small></b><p>企業ごとに専用のURLとパスワードを発行します。24時間いつでも、好きなタイミングでダッシュボード・診断結果をご覧いただけます。<a href="#login">ログインのしかた</a></p></div>
     </div>
@@ -474,21 +487,20 @@ def page():
 
 <section class="soft" id="process"><div class="wrap">
   <p class="eyebrow">HOW IT WORKS</p>
-  <h2>仕組み：上司が一人ひとりと向き合い、PDCAを回す</h2>
-  <p class="lead">一般的なエンゲージメント調査は、全社で測って集計し、全社の施策を考えるところまでが中心です。{LOGO}は、その間にある「上司が部下一人ひとりと向き合う」プロセスを流れに組み込み、最短90日ごとに繰り返し測ってPDCAを回します。</p>
-  <div class="pd-start"><b>はじめに</b>全従業員が30問・約10分で回答。本人・上司・組織に、それぞれのレポートが届きます。</div>
+  <h2>仕組み：PDCAのチェックから始める</h2>
+  <p class="lead">一般的なエンゲージメント調査は、全社で測って集計し、全社の施策を考えるところまでが中心です。{LOGO}は、まず測る（Check）ことから始め、「上司が部下一人ひとりと向き合う」プロセスを流れに組み込んで、C→A→P→D の順に回します。</p>
   <ol class="pdca">
-    <li><i>P</i><div><b>決める</b><span class="who">上司 × 本人</span><p>上司は管理者向けレポートで、部下一人ひとりの状態・前回からの変化・背景をつかみます。1on1で本人と話し、次の一手を一緒に決めます。</p></div></li>
-    <li><i>D</i><div><b>動く</b><span class="who">本人・上司・組織</span><p>本人はレポートの「行動のヒント」をもとに動き、上司はフォローします。組織はダッシュボードを見て施策を打ちます。</p></div></li>
-    <li><i>C</i><div><b>繰り返し測る</b><span class="who">全従業員</span><p>最短90日ごとに、同じものさしで繰り返し測ります。前回との差で、打った手が効いたかを一人ひとり・部署ごとに確かめます。</p></div></li>
-    <li><i>A</i><div><b>見直す</b><span class="who">上司 × 本人／組織</span><p>変化をもとに、次の1on1で話すことと組織の施策を見直し、次の「決める」へつなげます。</p></div></li>
+    <li style="--pc:#1f4d3f"><i>C</i><div><em>Check</em><b>AI診断</b><span class="who">全従業員</span><p>6因子モデル［3Ps+WAT］で、一人ひとりの状態を診断します。30問・約10分。本人・上司・組織に、それぞれのレポートが届きます。</p></div></li>
+    <li style="--pc:#d86a1c"><i>A</i><div><em>Act</em><b>これまでの問題点を改善</b><span class="who">上司 × 本人</span><p>本人へAIレポート：自己理解と行動変容を支援。<br>管理者へAIレポート：上司が部下一人ひとりの状態と変化をつかみ、1on1・マネジメント施策を支援します。</p></div></li>
+    <li style="--pc:#1E4E79"><i>P</i><div><em>Plan</em><b>新しい人的施策の導入</b><span class="who">上司 × 本人／組織</span><p>1on1で本人と次の一手を決め、フォロー施策を実施します。組織はダッシュボードをもとに、組織・制度の改善施策を進めます。</p></div></li>
+    <li style="--pc:#6f9e86"><i>D</i><div><em>Do</em><b>真の人的資本経営へ（PDCAを継続）</b><span class="who">組織全体</span><p>定着率・活躍の向上、離職リスクの低減、人的資本開示への活用。最短90日ごとに、また Check から繰り返します。</p></div></li>
   </ol>
-  <p class="pd-loop">↻ 最短90日ごと（最長180日ごと）に、このPDCAを繰り返します</p>
+  <p class="pd-loop">「計測 → 改善 → 再計測」を繰り返すことで、従業員の活躍と組織成長を継続的に支援 → 真の人的資本経営へ</p>
   <div class="pd-vs">
     <div><b>一般的な使い方</b><p>測る → 全社の集計 → 全社の施策</p></div>
-    <div class="b"><b>{LOGO}</b><p>測る → <strong>上司が一人ひとりと向き合う（1on1）</strong> → 動く → 繰り返し測る → 見直す</p></div>
+    <div class="b"><b>{LOGO}</b><p>Check 診断 → <strong>Act 上司が一人ひとりと向き合う（1on1）</strong> → Plan 施策 → Do 継続 → また Check</p></div>
   </div>
-  <p class="note">※「一般的な使い方」は年1回の全社調査のよくある使い方を示したものです。調査の内容や使い方は会社によって異なります。詳しい回答内容は本人のレポートにだけ含まれ、上司に共有されるのは集計したスコアと傾向です。</p>
+  <p class="note">※「一般的な使い方」は年1回の全社調査のよくある使い方を示したものです。調査の内容や使い方は会社によって異なります。詳しい回答内容は本人のレポートにだけ含まれ、上司に共有されるのは集計したスコアと傾向です。最短90日ごと〜最長180日ごとに繰り返し測ります。</p>
 </div></section>
 
 <section id="ito"><div class="wrap">
@@ -506,7 +518,7 @@ def page():
   <div class="tablewrap"><table class="cmp">
     <thead><tr><th></th><th>一般的なエンゲージメント調査<br><span style="font-weight:400">全社の「健康診断」</span></th><th class="b">{LOGO}<br><span style="font-weight:400">チームの「体温計」（30問・約10分）</span></th></tr></thead>
     <tbody>
-      <tr><th>回し方</th><td>年に1回測り、全社の施策を考える</td><td class="b">決める→動く→繰り返し測る→見直す のPDCA</td></tr>
+      <tr><th>回し方</th><td>年に1回測り、全社の施策を考える</td><td class="b">Check→Act→Plan→Do を繰り返す（PDCAのチェックから始める）</td></tr>
       <tr><th>上司の役割</th><td>全社の結果の共有を受ける</td><td class="b">部下一人ひとりの状態と変化をつかみ、1on1で本人と次の一手を決める</td></tr>
       <tr><th>測る間隔</th><td>年に1回</td><td class="b">最短90日ごと（最長180日ごと）に繰り返し測る</td></tr>
       <tr><th>分かること</th><td>その時点の全社の状態</td><td class="b">前回からの変化。打ち手が効いたか</td></tr>
