@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 """be-long の LP（https://remenow.tokyo/belong/）を作る。2026-11-15 作成。
 
@@ -115,22 +116,52 @@ def radar_svg(w=420):
 </svg>'''
 
 
-FAQ = [
-    ('だれが対象ですか。一部の部署だけでも始められますか', '全従業員を対象に計測します。全社ではなく、1つの部門から始めることもできます。'),
+FAQ_EXTRA = [
     ('社員や人事の手間はどのくらいですか', '社員は30問・約10分の回答だけです。計測の時期になると、本人専用の回答リンクがメールで自動で届き、終了の3日前には未回答の方へ自動で再送します。'),
-    ('どのくらいの間隔で測りますか', '最短90日ごと〜最長180日ごとです。回数はご契約（1回・年2回・年4回）に合わせて決まり、同じものさしで測り直すので、前回からの変化が分かります。'),
-    ('回答は会社（上司）に全部見られますか', 'いいえ。詳しい回答内容は本人に届くレポートにだけ含まれます。管理者に共有されるのは集計したスコアと傾向で、個人が特定されるような詳細は共有されません。'),
-    ('オルタナに回答データが渡りますか', '渡りません。be-long は株式会社オルタナが監修・販売、株式会社リミーが開発・運営しており、オルタナのスタッフは調査の回答データを見ることはできません。'),
     ('いまのエンゲージメント調査と一緒に使えますか', '使えます。置き換えるものではありません。年1回の調査で全社の状態を見て、be-long で最短90日ごとに繰り返し測り、上司と本人の1on1から次の一手まで回す、という組み合わせができます。'),
-    ('人的資本の開示に使えますか', '6因子［3Ps+WAT］のスコア、前回との差、部署・組織ごとの傾向、有報記載用のテキストを毎回お出しします。有価証券報告書のサステナビリティ欄・統合報告書などの材料になります。開示する内容の最終判断は貴社で行ってください。'),
-    ('設問は何をもとに作られていますか', '働きやすさを決める「負担」と「支え」の理論（JD-Rモデル）と、働きがいの国際的なものさし（UWES）を参考に、人的資本経営に必要な視点で再構成した独自の30問です。'),
-    ('データはどこに、どのくらい保管されますか', '米国の事業者4社（Google・Cloudflare・Anthropic・Resend）のサービスで保管・処理し、運営者（リミー）が管理します。AI によるレポート作成に使った内容が AI の学習に使われることはありません。データは診断実施日から3年で削除し、ご利用終了後は6か月以内に削除します。'),
-    ('費用と申し込み方法は', '費用は従業員の人数に合わせて、個別相談（無料・30分）でご説明します。お申し込み・ご契約は be-long事務局（オルタナ総研内）が窓口です。'),
+    ('有価証券報告書で、この5つのスコアの開示は決められていますか', '決められていません。有価証券報告書で数値の記載が求められているのは、女性管理職比率・男性の育児休業取得率・男女の賃金の差異などです（別途の集計が必要です）。be-long のスコアは、人材育成方針・社内環境整備方針の「指標と目標」に、貴社が自社の指標として選んで使える数字です。開示する内容の最終判断は貴社で行ってください。'),
 ]
 
 
 def faq_html():
-    return ''.join(f'<details><summary>{q.replace("be-long", LOGO)}</summary><p>{a.replace("be-long", LOGO)}</p></details>' for q, a in FAQ)
+    """よくある質問。原本は Google ドキュメント「be-long_Q&A集」（画面イメージ集キットの qa.json を _build/belong_qa.json に写したもの）。
+    文言はドキュメントの原文どおり。直すならドキュメント側。LP だけの項目（設問の例など）は FAQ_EXTRA。"""
+    import html as _h, json as _j
+    def inline(t):
+        t = _h.escape(t)
+        t = re.sub(r'\[([^\]]+)\]\((mailto:[^)]+)\)', r'<a href="\2">\1</a>', t)
+        return t.replace('be-long', LOGO)
+    qa = _j.load(open(os.path.join(os.path.dirname(__file__), 'belong_qa.json'), encoding='utf-8'))
+    out = ''
+    for sec in qa['sections']:
+        out += f'<h3 class="faq-h">{inline(sec["title"])}</h3><div class="faq">'
+        for it in sec['items']:
+            body, ul = '', []
+            for b in it['a']:
+                if 'li' in b: ul.append(f'<li>{inline(b["li"])}</li>'); continue
+                if ul: body += '<ul>' + ''.join(ul) + '</ul>'; ul = []
+                body += f'<p>{inline(b["p"])}</p>'
+            if ul: body += '<ul>' + ''.join(ul) + '</ul>'
+            out += f'<details><summary>{inline(it["q"])}</summary><div class="fa">{body}</div></details>'
+            if it['q'].startswith('回答にかかる時間'):
+                out += FAQ_SAMPLE
+        out += '</div>'
+    out += '<h3 class="faq-h">そのほか</h3><div class="faq">' + ''.join(
+        f'<details><summary>{q.replace("be-long", LOGO)}</summary><div class="fa"><p>{a.replace("be-long", LOGO)}</p></div></details>' for q, a in FAQ_EXTRA) + '</div>'
+    return out
+
+
+FAQ_SAMPLE = ('<details><summary>どんな設問ですか。例を見せてください。</summary><div class="fa">'
+    '<p>どれも「いまの自分にどのくらい当てはまるか」を5段階で答えます。正解・不正解はありません。30問のうち5問の例です。</p>'
+    '<ol class="qs">'
+    '<li><span class="f" style="--c:#C99A00">❷ 業務負荷</span>業務量は自分にとって適切だと感じる</li>'
+    '<li><span class="f" style="--c:#08AF53">❸ 業務適応力</span>今日の業務内容は理解できていると感じる</li>'
+    '<li><span class="f" style="--c:#7030A0">❺ 組織との共有度</span>困ったときに相談できる人がいる</li>'
+    '<li><span class="f" style="--c:#1E4E79">❹ 心理的安全性</span>上司に気軽に質問できる</li>'
+    '<li><span class="f" style="--c:#BF0000">❶ パーパスの理解度</span>仕事に対して前向きな気持ちを持てている</li></ol>'
+    '<div class="scale"><span>全く当てはまらない</span><span>あまり当てはまらない</span><span>どちらともいえない</span><span>やや当てはまる</span><span>非常に当てはまる</span></div>'
+    '<p><b>どう答えても、本人に不利なことは起きません。</b>結果を人事評価・処遇・解雇・懲戒の判断に使うことはありません。1問1問の回答内容は社内の誰も見ず、本人と直属の上長に返るのは6因子に集計した結果だけです。回答の前に、本人の画面でもこの約束を示し、同意をいただいてから始めます。</p>'
+    '</div></details>')
 
 
 def factor_fig():
@@ -276,6 +307,20 @@ p{margin:0 0 14px}
 .facts b{display:block;font-size:30px;color:var(--g);line-height:1.2}.facts b small{font-size:16px}
 .facts span{font-size:13.5px;line-height:1.55;display:block;margin-top:4px}
 @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.faq-h{font-size:16px;color:var(--g);margin:26px 0 8px}.faq .fa ul{margin:4px 0 8px;padding-left:1.3em}.faq .fa li{margin:2px 0}
+.qs{margin:8px 0;padding-left:1.4em}.fa .scale{margin-bottom:14px}
+.qs-h{font-weight:700;color:var(--g);margin:0 0 8px}
+.qs ol{margin:0;padding-left:1.4em}.qs li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.qs li:last-child{border-bottom:0}
+.qs .f{display:inline-block;font-size:12px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:0 8px;margin-right:10px;vertical-align:1px;white-space:nowrap}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.scale span{background:var(--soft);border:1px solid var(--line);border-radius:8px;font-size:12.5px;text-align:center;padding:6px 4px;line-height:1.4}
+@media(max-width:600px){.scale{grid-template-columns:1fr}.qs .f{display:block;width:max-content;margin:0 0 2px}}
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.safe div{background:var(--g2);border-radius:12px;padding:14px 16px}
+.safe b{color:var(--g);font-size:16px}.safe b::before{content:"✓ "}.safe p{margin:4px 0 0;font-size:14.5px;line-height:1.7}
+@media(max-width:700px){.safe{grid-template-columns:1fr}}
+.safe-msg{text-align:center;font-weight:700;color:var(--g);font-size:17px;margin:20px 0 6px}
 .chain{list-style:none;margin:26px 0 8px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .chain li{word-break:keep-all;position:relative;background:#fff;border:2px solid var(--g3);border-radius:12px;padding:16px 10px;font-weight:700;font-size:15px;line-height:1.5;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px}
 .chain li:not(:last-child)::after{content:"➜";position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:var(--g);font-size:14px}
