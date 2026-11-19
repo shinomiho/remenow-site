@@ -89,7 +89,7 @@ def radar_svg(w=420):
     now = [3.2, 3.1, 3.4, 3.9, 3.7, 3.3]
     prev = [2.9, 2.7, 3.3, 3.8, 3.5, 3.0]
     lab = [('❶Purpose', 'パーパスの理解度'), ('❷Workload', '業務負荷'), ('❸Adaptability', '業務適応力'),
-           ('❹Psychological Safety', '心理的安全性'), ('❺Team Sharing', '組織との共有度'), ('❻Personal', 'Transformation 行動変容')]
+           ('❹Psychological Safety', '心理的安全性'), ('❺Team Sharing', '組織との共有度'), ('❻Personal Transformation', '行動変容')]
     col = [f[3] for f in FACTORS]
     def pt(i, r):
         a = -math.pi / 2 + i * math.pi / 3
@@ -104,8 +104,8 @@ def radar_svg(w=420):
         dy = -14 if i == 0 else (16 if i == 3 else 0)
         labels += (f'<text x="{x:.1f}" y="{y + dy:.1f}" text-anchor="{anc}" font-size="13" font-weight="700" fill="{col[i]}">{en}</text>'
                    f'<text x="{x:.1f}" y="{y + dy + 15:.1f}" text-anchor="{anc}" font-size="11.5" fill="#5b6762">{ja}</text>')
-    return f'''<svg viewBox="0 0 420 420" width="{w}" role="img" aria-label="6因子［3Ps+WAT］のレーダーチャート（見本）：今回と前回">
-<rect width="420" height="420" fill="#fff"/>{rings}{spokes}
+    return f'''<svg viewBox="-112 0 556 420" width="{w}" role="img" aria-label="6因子［3Ps+WAT］のレーダーチャート（見本）：今回と前回">
+<rect x="-112" width="556" height="420" fill="#fff"/>{rings}{spokes}
 <polygon points="{poly(prev)}" fill="none" stroke="#7a8a84" stroke-width="2" stroke-dasharray="5 4"/>
 <polygon points="{poly(now)}" fill="rgba(15,107,87,.15)" stroke="#0F6B57" stroke-width="3"/>
 {''.join('<circle cx="%.1f" cy="%.1f" r="4" fill="#0F6B57"/>' % pt(i, R * v / 5) for i, v in enumerate(now))}
@@ -249,6 +249,21 @@ p{margin:0 0 14px}
 .fgrp li b{font-size:15.5px}.fgrp li .ja{font-size:13.5px;color:var(--mut)}
 .fplus{display:flex;align-items:center;font-size:28px;color:var(--g);font-weight:700}
 @media(max-width:700px){.ffig{flex-direction:column}.fplus{justify-content:center}}
+.fradar{margin:18px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fradar>div{max-width:420px;margin:0 auto}.fradar svg{width:100%;height:auto;display:block}
+.fradar figcaption{font-size:13.5px;color:var(--mut);line-height:1.7;margin-top:4px}
+.steps{list-style:none;counter-reset:st;margin:20px 0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:st;position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 64px}
+.steps li::before{content:counter(st);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps b{font-size:16.5px}.steps p{margin:4px 0 0;font-size:15px;line-height:1.7}
+.loginfaq{background:var(--g2);border-radius:12px;padding:14px 18px}
+.loginfaq p{margin:6px 0;font-size:15px}
+.kpis{margin-top:34px;background:#fff;border:2px solid var(--g);border-radius:14px;padding:22px 24px}
+.kpis h3{font-size:20px}
+.kpis ul{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.kpis li{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.kpis li b{font-size:16px;color:var(--g)}.kpis .d{font-size:14.5px;line-height:1.65}.kpis .m{font-size:12.5px;color:var(--mut);margin-top:auto}
+.kpi-more{font-size:15px;margin:0 0 6px}
 .chain{list-style:none;margin:26px 0 8px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .chain li{word-break:keep-all;position:relative;background:#fff;border:2px solid var(--g3);border-radius:12px;padding:16px 10px;font-weight:700;font-size:15px;line-height:1.5;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px}
 .chain li:not(:last-child)::after{content:"➜";position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:var(--g);font-size:14px}
@@ -278,7 +293,7 @@ p{margin:0 0 14px}
 .anytime b{flex:none;width:104px;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.3;padding:10px 6px}
 .anytime b small{font-size:12px}
 .anytime p{margin:0;padding:12px 16px;font-size:15px;line-height:1.7}
-.cycle span{flex:1;min-width:120px;text-align:center;background:var(--g);color:#fff;font-weight:700;padding:12px 8px;position:relative;margin-right:14px;border-radius:6px}
+.cycle span{flex:1;min-width:0;text-align:center;background:var(--g);color:#fff;font-weight:700;padding:12px 8px;position:relative;margin-right:14px;border-radius:6px}
 .cycle span:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:12px solid var(--g3)}
 @media(max-width:600px){.stats{gap:8px}.stats div{flex:1;min-width:0;padding:6px 4px}.stats b{font-size:24px}.stats span{font-size:11px;line-height:1.4;display:block}
 .cycle{flex-wrap:nowrap}.cycle span{min-width:0;font-size:13px;padding:10px 2px;margin-right:10px}.cycle span:not(:last-child)::after{right:-10px;border-width:7px;border-left-width:8px}.hero .kicker{font-size:11px}}
@@ -396,7 +411,7 @@ def page():
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="../assets/logo_belong.png" alt="be-long"></a>
-  <nav><a href="#why">なぜ今</a><a href="#about">特長</a><a href="#process">仕組み</a><a href="#ito">伊藤レポート</a><a href="#outputs">アウトプット</a><a href="#faq">よくある質問</a><a href="#event">説明会</a><a class="cta" href="#contact">お問い合わせ</a></nav>
+  <nav><a href="#why">なぜ今</a><a href="#about">特長</a><a href="#process">仕組み</a><a href="#ito">伊藤レポート</a><a href="#outputs">アウトプット</a><a href="#login">ログイン</a><a href="#faq">よくある質問</a><a href="#event">説明会</a><a class="cta" href="#contact">お問い合わせ</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -446,11 +461,12 @@ def page():
       <p>測って終わりにはしません。結果をもとに上司が部下一人ひとりと向き合い、1on1で次の一手を決め、行動し、最短90日ごとに繰り返し測って確かめる。このPDCAを回すことで、人材版伊藤レポート2.0が挙げる「社員エンゲージメントの定期的な把握」を仕組みにしています。</p>
       <div class="cycle" aria-label="繰り返し測るPDCA"><span>決める</span><span>動く</span><span>繰り返し測る</span><span>見直す</span></div>
       <p class="note">最短90日ごと〜最長180日ごとに、同じものさしで繰り返し測ります。流れのくわしくは<a href="#process">「仕組み」</a>をご覧ください。</p>
-      <div class="anytime"><b>24時間<br><small>いつでも閲覧</small></b><p>企業ごとに専用のURLとパスワードを発行します。24時間いつでも、好きなタイミングでダッシュボード・診断結果をご覧いただけます。</p></div>
+      <div class="anytime"><b>24時間<br><small>いつでも閲覧</small></b><p>企業ごとに専用のURLとパスワードを発行します。24時間いつでも、好きなタイミングでダッシュボード・診断結果をご覧いただけます。<a href="#login">ログインのしかた</a></p></div>
     </div>
     <div>
       <h3>6因子モデル［3Ps+WAT］</h3>
       {factor_fig()}
+      <figure class="fradar"><div>{radar_svg(360)}</div><figcaption>結果は、この6因子［3Ps+WAT］のレーダーチャートで届きます。前回（点線）と今回を重ねて、変化が一目で分かります（見本・数字は架空）。</figcaption></figure>
       <p style="font-size:15px">6因子［3Ps+WAT］は、働きやすさを決める「負担」と「支え」の理論（JD-Rモデル）と、働きがいの国際的なものさし（UWES）——この2つを参考に、人的資本経営に必要な視点で再構成した独自のモデルです。「辞めないか」だけでなく「活躍できているか」まで測ることを狙いとしています。</p>
     </div>
   </div>
@@ -535,9 +551,39 @@ def page():
     <div class="out"><div class="ph"><img src="img/shot-dashboard.jpg" alt="組織向けダッシュボードの画面" loading="lazy"></div><div class="bd"><h3>③ 組織向けダッシュボード</h3><p class="s">組織の状態をリアルタイムに把握</p><ul><li>組織全体のエンゲージメント推移</li><li>部門・属性別の比較・分析</li><li>施策の効果検証と改善サイクルを加速</li></ul></div></div>
   </div>
   <p class="note" style="margin-top:12px">画面・図はイメージです。人名・数字は架空のものです。</p>
+  <div class="kpis">
+    <h3>人的資本経営に使える、5つのスコア</h3>
+    <p>組織向けダッシュボードでは、6因子［3Ps+WAT］のスコアに加えて、人的資本のKPIとして使える5つのスコアを毎回お出しします。人的資本可視化指針（改訂版）は、幅広い企業に開示が期待される指標の1つに「従業員エンゲージメントスコア」を挙げています。</p>
+    <ul>
+      <li><b>① エンゲージメントスコア</b><span class="d">6因子の平均点。組織全体の状態を1つの数字で見ます</span><span class="m">1〜5点・高いほど良い／目安 3.5以上</span></li>
+      <li><b>② 職場環境スコア</b><span class="d">組織との共有度と心理的安全性の平均点。人間関係の量と質を見ます</span><span class="m">1〜5点・高いほど良い／目安 3.5以上</span></li>
+      <li><b>③ マネジメントアクション実施率</b><span class="d">月次レポートで提案したアクションを、管理者がどれだけ実施したか</span><span class="m">％・高いほど良い／目安 70%以上</span></li>
+      <li><b>④ オンボーディング定着率</b><span class="d">「この職場で働き続けたい」という意思が十分に高い人の割合</span><span class="m">％・高いほど良い／目安 80%以上</span></li>
+      <li><b>⑤ 早期離職リスク検知率</b><span class="d">パーパスの理解度・行動変容・働き続けたい意思のいずれかが低い人の割合。早めに気づくための数字です</span><span class="m">％・低いほど良い／目安 20%以下</span></li>
+    </ul>
+    <p class="kpi-more">どのスコアも前期との差が並び、中期目標の値を貴社で設定できます。CSV・PDFでの保存と、有価証券報告書の記載用テキストのコピーもボタン1つです。</p>
+    <p class="note">目安は{LOGO}の推奨値で、貴社の方針に合わせて変更できます。出典：内閣官房・金融庁・経済産業省「人的資本可視化指針（改訂版）」（2026年3月23日）p.12。開示する内容の最終判断は貴社で行ってください。</p>
+  </div>
 </div></section>
 
-<section id="recs"><div class="wrap narrow">
+<section id="login"><div class="wrap narrow">
+  <p class="eyebrow">LOGIN</p>
+  <h2>ご利用開始とログインのしかた</h2>
+  <p>ご契約のあと、貴社の{LOGO}担当者1名が登録します。読むのに1分、登録は5分です。</p>
+  <ol class="steps">
+    <li><b>招待メールが届く</b><p>担当者あてに、貴社専用の企業登録URLが届きます（1回だけ使えます。発行から30日で使えなくなります）。</p></li>
+    <li><b>企業登録をする（約5分）</b><p>URLを開き、会社名・担当者名・担当者のメールアドレスを入力します。</p></li>
+    <li><b>登録完了メールで、URLとパスワードを受け取る</b><p>管理画面のURLとパスワードが届きます。パスワードはあとから再表示できないので、大切に保管してください。</p></li>
+    <li><b>管理画面のURLを開き、パスワードを入れて「ログイン」</b><p>最初に「スタートガイド」が出ます。組織向けダッシュボード（KPIの画面）も同じパスワードで開けます。終わったら右上の「ログアウト」を押してください。</p></li>
+    <li><b>従業員を登録する</b><p>名前・メールアドレス・部署を登録すると、従業員に本人専用の回答リンクが自動でメールで届きます。</p></li>
+  </ol>
+  <div class="loginfaq">
+    <p><b>従業員にログインは要りますか？</b><br>要りません。メールで届く本人専用のリンクを開いて、30問に答えるだけです。結果のレポートもメールで届きます。</p>
+    <p><b>パスワードを忘れたら？</b><br>{LOGO}事務局（オルタナ総研内）にご連絡ください。再発行します。</p>
+  </div>
+</div></section>
+
+<section class="soft" id="recs"><div class="wrap narrow">
   <p class="eyebrow">FOR YOU</p>
   <h2>こんな方におすすめです</h2>
   <ul class="recs">
@@ -547,13 +593,13 @@ def page():
   </ul>
 </div></section>
 
-<section class="soft" id="event"><div class="wrap narrow">
+<section id="event"><div class="wrap narrow">
   <p class="eyebrow">SEMINAR</p>
   <h2>説明会のご案内</h2>
   {event_block()}
 </div></section>
 
-<section id="data"><div class="wrap narrow">
+<section class="soft" id="data"><div class="wrap narrow">
   <p class="eyebrow">DATA &amp; TEAM</p>
   <h2>データの取り扱いと提供体制</h2>
   <p>{LOGO}は株式会社オルタナが監修・販売、株式会社リミーが開発・運営しています。オルタナのスタッフは、調査の回答データを見ることはできません。</p>
@@ -563,7 +609,7 @@ def page():
   </div>
 </div></section>
 
-<section class="soft" id="faq"><div class="wrap narrow">
+<section id="faq"><div class="wrap narrow">
   <p class="eyebrow">FAQ</p>
   <h2>よくあるご質問</h2>
   <div class="faq">{faq_html()}</div>
