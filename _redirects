@@ -4,3 +4,5 @@
 /demo / 302
 /kit/line/guide https://koza.remenow.tokyo/tools/line.html 301
 /kit/line/guide/* https://koza.remenow.tokyo/tools/line.html 301
+/post/guide https://koza.remenow.tokyo/tools/post.html 301
+/post/guide/* https://koza.remenow.tokyo/tools/post.html 301
