@@ -121,7 +121,7 @@ FAQ = [
     ('どのくらいの間隔で測りますか', '最短90日ごと〜最長180日ごとです。回数はご契約（1回・年2回・年4回）に合わせて決まり、同じものさしで測り直すので、前回からの変化が分かります。'),
     ('回答は会社（上司）に全部見られますか', 'いいえ。詳しい回答内容は本人に届くレポートにだけ含まれます。管理者に共有されるのは集計したスコアと傾向で、個人が特定されるような詳細は共有されません。'),
     ('オルタナに回答データが渡りますか', '渡りません。be-long は株式会社オルタナが監修・販売、株式会社リミーが開発・運営しており、オルタナのスタッフは調査の回答データを見ることはできません。'),
-    ('いまのエンゲージメント調査と一緒に使えますか', '使えます。置き換えるものではありません。年1回の調査で全体を見て、be-long で90日ごとの変化を追う、という組み合わせができます。'),
+    ('いまのエンゲージメント調査と一緒に使えますか', '使えます。置き換えるものではありません。年1回の調査で全社の状態を見て、be-long で最短90日ごとに繰り返し測り、上司と本人の1on1から次の一手まで回す、という組み合わせができます。'),
     ('人的資本の開示に使えますか', '6因子［3Ps+WAT］のスコア、前回との差、部署・組織ごとの傾向、有報記載用のテキストを毎回お出しします。有価証券報告書のサステナビリティ欄・統合報告書などの材料になります。開示する内容の最終判断は貴社で行ってください。'),
     ('設問は何をもとに作られていますか', '働きやすさを決める「負担」と「支え」の理論（JD-Rモデル）と、働きがいの国際的なものさし（UWES）を参考に、人的資本経営に必要な視点で再構成した独自の30問です。'),
     ('データはどこに、どのくらい保管されますか', '米国の事業者4社（Google・Cloudflare・Anthropic・Resend）のサービスで保管・処理し、運営者（リミー）が管理します。AI によるレポート作成に使った内容が AI の学習に使われることはありません。データは診断実施日から3年で削除し、ご利用終了後は6か月以内に削除します。'),
@@ -249,6 +249,30 @@ p{margin:0 0 14px}
 .fgrp li b{font-size:15.5px}.fgrp li .ja{font-size:13.5px;color:var(--mut)}
 .fplus{display:flex;align-items:center;font-size:28px;color:var(--g);font-weight:700}
 @media(max-width:700px){.ffig{flex-direction:column}.fplus{justify-content:center}}
+.chain{list-style:none;margin:26px 0 8px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.chain li{word-break:keep-all;position:relative;background:#fff;border:2px solid var(--g3);border-radius:12px;padding:16px 10px;font-weight:700;font-size:15px;line-height:1.5;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px}
+.chain li:not(:last-child)::after{content:"➜";position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:var(--g);font-size:14px}
+.chain li.top{background:var(--g);border-color:var(--g);color:#fff}
+.chain li.end{background:var(--g2);border-color:var(--g)}
+.chain .tag{display:inline-flex;align-items:center;gap:2px;background:#fff;color:var(--g);border-radius:999px;padding:1px 8px;font-size:11.5px;margin-bottom:6px;white-space:nowrap}
+.chain .tag .blg{height:1.2em}
+.chain-msg{word-break:keep-all;text-align:center;font-size:clamp(18px,2.4vw,22px);font-weight:700;color:var(--g);margin:26px 0 0;line-height:1.6}
+@media(max-width:900px){.chain{grid-template-columns:1fr;gap:22px;max-width:420px;margin-left:auto;margin-right:auto}.chain li{min-height:0;padding:12px}.chain li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-21px;transform:translateX(-50%) rotate(90deg)}}
+.pd-start{background:var(--g2);border-radius:10px;padding:12px 16px;margin:22px 0 14px;font-size:15px}
+.pd-start b{color:var(--g);margin-right:10px}
+.pdca{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pdca li{background:#fff;border:2px solid var(--g);border-radius:12px;padding:16px;display:flex;gap:12px;position:relative}
+.pdca li:not(:last-child)::after{content:"➜";position:absolute;right:-13px;top:28px;color:var(--g);font-size:14px;background:var(--bg);line-height:1}
+.pdca i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+.pdca b{font-size:17px;display:block}.pdca .who{display:inline-block;font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:2px 0 6px;color:var(--mut)}
+.pdca p{margin:0;font-size:14.5px;line-height:1.7}
+.pd-loop{text-align:center;font-weight:700;color:var(--g);margin:14px 0 22px}
+.pd-vs{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
+.pd-vs>div{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--soft)}
+.pd-vs>div.b{background:var(--g2);border:2px solid var(--g)}
+.pd-vs p{margin:4px 0 0;font-size:15px}.pd-vs strong{color:var(--g)}
+@media(max-width:900px){.pdca{grid-template-columns:1fr 1fr}.pdca li::after{display:none}.pd-vs{grid-template-columns:1fr}}
+@media(max-width:560px){.pdca{grid-template-columns:1fr}}
 .cycle{display:flex;gap:0;margin:24px 0 6px;flex-wrap:wrap}
 .anytime{display:flex;align-items:stretch;margin:22px 0 0;border:2px solid var(--g);border-radius:12px;overflow:hidden;background:#fff}
 .anytime b{flex:none;width:104px;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.3;padding:10px 6px}
@@ -345,7 +369,7 @@ JS = '''
 def page():
     stats = ''.join(f'<div style="--c:{c}"><b>{n}</b><span>{s}</span></div>' for n, s, c in
                     [('30<small style="font-size:16px">問</small>', '所要 約10分', 'var(--navy)'),
-                     ('90<small style="font-size:16px">日</small>', '最短90日ごとに再計測', 'var(--g)'),
+                     ('90<small style="font-size:16px">日</small>', '最短90日ごとに<br>繰り返し測る', 'var(--g)'),
                      ('6<small style="font-size:16px">因子</small>', '［3Ps+WAT］', 'var(--red)')])
     return f'''<!DOCTYPE html>
 <html lang="ja">
@@ -372,7 +396,7 @@ def page():
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="../assets/logo_belong.png" alt="be-long"></a>
-  <nav><a href="#about">特長</a><a href="#ito">伊藤レポート</a><a href="#outputs">アウトプット</a><a href="#faq">よくある質問</a><a href="#event">説明会</a><a class="cta" href="#contact">お問い合わせ</a></nav>
+  <nav><a href="#why">なぜ今</a><a href="#about">特長</a><a href="#process">仕組み</a><a href="#ito">伊藤レポート</a><a href="#outputs">アウトプット</a><a href="#faq">よくある質問</a><a href="#event">説明会</a><a class="cta" href="#contact">お問い合わせ</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -397,15 +421,31 @@ def page():
   <div class="name" style="margin-top:26px"><img src="../assets/logo_belong.png" alt="be-long"><div><h3 style="margin:0 0 4px">名前に込めた思い</h3><p style="margin:0">優秀な人材に「より長く」働いてもらい、さらに組織に対する「所属意識」や安心感を高めつつ、組織の成長性を高められることを目指した名前です。</p></div></div>
 </div></section>
 
-<section class="soft" id="about"><div class="wrap">
+<section class="soft" id="why"><div class="wrap">
+  <p class="eyebrow">WHY HUMAN CAPITAL</p>
+  <h2>なぜ今、人的資本経営なのか？</h2>
+  <p class="lead"><b>企業価値を高める鍵は、「今いる従業員」の活躍です。</b></p>
+  <p>人的資本経営は、人材を「資本」と捉え、能力を最大限に引き出す経営です。本質は、従業員の状態を計測し、企業価値へつなげること。</p>
+  <ol class="chain">
+    <li class="top"><span class="tag">{LOGO}が測るところ</span>今いる従業員の活躍</li>
+    <li>エンゲージメント<wbr>向上</li>
+    <li>生産性・<wbr>創造性向上</li>
+    <li>顧客満足・<wbr>サービス<wbr>品質向上</li>
+    <li>業績・<wbr>企業価値向上</li>
+    <li class="end">顧客・投資家<wbr>からの評価</li>
+  </ol>
+  <p class="chain-msg">開示のためではなく、<br>従業員の活躍を、<wbr>企業価値へつなげる<wbr>経営です。</p>
+</div></section>
+
+<section id="about"><div class="wrap">
   <p class="eyebrow">FEATURES</p>
   <h2>{LOGO}の特長</h2>
   <div class="two">
     <div>
       <p>{LOGO}は、全従業員を対象に、社員一人ひとりの状態を6因子［3Ps+WAT］で計測します。設問は30問・所要10分。結果は本人向けレポート、管理者向けレポート、組織向けダッシュボードの3つの形で返し、1on1や改善施策につなげます。</p>
-      <p>最短90日ごとに再計測することで、施策を打った後に何が変わったのかを時系列で確認できます。最短90日のサイクルで「測る→見える化→決める→行動する」を回し、人材版伊藤レポート2.0が挙げる「社員エンゲージメントの定期的な把握」を仕組みにしています。</p>
-      <div class="cycle" aria-label="最短90日のサイクル"><span>測る</span><span>見える化</span><span>決める</span><span>行動する</span></div>
-      <p class="note">最短90日ごと〜最長180日ごとに、同じものさしで測り直します。</p>
+      <p>測って終わりにはしません。結果をもとに上司が部下一人ひとりと向き合い、1on1で次の一手を決め、行動し、最短90日ごとに繰り返し測って確かめる。このPDCAを回すことで、人材版伊藤レポート2.0が挙げる「社員エンゲージメントの定期的な把握」を仕組みにしています。</p>
+      <div class="cycle" aria-label="繰り返し測るPDCA"><span>決める</span><span>動く</span><span>繰り返し測る</span><span>見直す</span></div>
+      <p class="note">最短90日ごと〜最長180日ごとに、同じものさしで繰り返し測ります。流れのくわしくは<a href="#process">「仕組み」</a>をご覧ください。</p>
       <div class="anytime"><b>24時間<br><small>いつでも閲覧</small></b><p>企業ごとに専用のURLとパスワードを発行します。24時間いつでも、好きなタイミングでダッシュボード・診断結果をご覧いただけます。</p></div>
     </div>
     <div>
@@ -414,6 +454,25 @@ def page():
       <p style="font-size:15px">6因子［3Ps+WAT］は、働きやすさを決める「負担」と「支え」の理論（JD-Rモデル）と、働きがいの国際的なものさし（UWES）——この2つを参考に、人的資本経営に必要な視点で再構成した独自のモデルです。「辞めないか」だけでなく「活躍できているか」まで測ることを狙いとしています。</p>
     </div>
   </div>
+</div></section>
+
+<section class="soft" id="process"><div class="wrap">
+  <p class="eyebrow">HOW IT WORKS</p>
+  <h2>仕組み：上司が一人ひとりと向き合い、PDCAを回す</h2>
+  <p class="lead">一般的なエンゲージメント調査は、全社で測って集計し、全社の施策を考えるところまでが中心です。{LOGO}は、その間にある「上司が部下一人ひとりと向き合う」プロセスを流れに組み込み、最短90日ごとに繰り返し測ってPDCAを回します。</p>
+  <div class="pd-start"><b>はじめに</b>全従業員が30問・約10分で回答。本人・上司・組織に、それぞれのレポートが届きます。</div>
+  <ol class="pdca">
+    <li><i>P</i><div><b>決める</b><span class="who">上司 × 本人</span><p>上司は管理者向けレポートで、部下一人ひとりの状態・前回からの変化・背景をつかみます。1on1で本人と話し、次の一手を一緒に決めます。</p></div></li>
+    <li><i>D</i><div><b>動く</b><span class="who">本人・上司・組織</span><p>本人はレポートの「行動のヒント」をもとに動き、上司はフォローします。組織はダッシュボードを見て施策を打ちます。</p></div></li>
+    <li><i>C</i><div><b>繰り返し測る</b><span class="who">全従業員</span><p>最短90日ごとに、同じものさしで繰り返し測ります。前回との差で、打った手が効いたかを一人ひとり・部署ごとに確かめます。</p></div></li>
+    <li><i>A</i><div><b>見直す</b><span class="who">上司 × 本人／組織</span><p>変化をもとに、次の1on1で話すことと組織の施策を見直し、次の「決める」へつなげます。</p></div></li>
+  </ol>
+  <p class="pd-loop">↻ 最短90日ごと（最長180日ごと）に、このPDCAを繰り返します</p>
+  <div class="pd-vs">
+    <div><b>一般的な使い方</b><p>測る → 全社の集計 → 全社の施策</p></div>
+    <div class="b"><b>{LOGO}</b><p>測る → <strong>上司が一人ひとりと向き合う（1on1）</strong> → 動く → 繰り返し測る → 見直す</p></div>
+  </div>
+  <p class="note">※「一般的な使い方」は年1回の全社調査のよくある使い方を示したものです。調査の内容や使い方は会社によって異なります。詳しい回答内容は本人のレポートにだけ含まれ、上司に共有されるのは集計したスコアと傾向です。</p>
 </div></section>
 
 <section id="ito"><div class="wrap">
@@ -427,11 +486,13 @@ def page():
 <section class="soft" id="diff"><div class="wrap narrow">
   <p class="eyebrow">COMPARISON</p>
   <h2>一般的なエンゲージメント調査と、{LOGO}の違い</h2>
-  <p>置き換えるものではありません。年1回の調査で全体を見て、{LOGO}で90日ごとの変化を追う。組み合わせて使えます。</p>
+  <p>いちばんの違いは、測ったあとです。{LOGO}は上司が部下一人ひとりと向き合う1on1までを流れに組み込み、繰り返し測ってPDCAを回します。置き換えるものではなく、組み合わせて使えます。</p>
   <div class="tablewrap"><table class="cmp">
     <thead><tr><th></th><th>一般的なエンゲージメント調査<br><span style="font-weight:400">全社の「健康診断」</span></th><th class="b">{LOGO}<br><span style="font-weight:400">チームの「体温計」（30問・約10分）</span></th></tr></thead>
     <tbody>
-      <tr><th>測る間隔</th><td>年に1回</td><td class="b">最短90日ごと〜最長180日ごと</td></tr>
+      <tr><th>回し方</th><td>年に1回測り、全社の施策を考える</td><td class="b">決める→動く→繰り返し測る→見直す のPDCA</td></tr>
+      <tr><th>上司の役割</th><td>全社の結果の共有を受ける</td><td class="b">部下一人ひとりの状態と変化をつかみ、1on1で本人と次の一手を決める</td></tr>
+      <tr><th>測る間隔</th><td>年に1回</td><td class="b">最短90日ごと（最長180日ごと）に繰り返し測る</td></tr>
       <tr><th>分かること</th><td>その時点の全社の状態</td><td class="b">前回からの変化。打ち手が効いたか</td></tr>
       <tr><th>結果を受け取る人</th><td>全社の集計を中心に</td><td class="b">本人・上司・組織、それぞれにレポート</td></tr>
       <tr><th>結果のあと</th><td>全社の施策を考える</td><td class="b">上司と本人の1on1で、次の一手を決める</td></tr>
