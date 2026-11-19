@@ -263,6 +263,7 @@ p{margin:0 0 14px}
 .kpis ul{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
 .kpis li{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .kpis li b{font-size:16px;color:var(--g)}.kpis .d{font-size:14.5px;line-height:1.65}.kpis .m{font-size:12.5px;color:var(--mut);margin-top:auto}
+.kpishot{margin:16px 0 4px}.kpiscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.swipe{display:none;font-size:12px;color:var(--g);text-align:center;margin:4px 0 0}@media(max-width:760px){.kpishot .kpiscroll img{width:760px;max-width:none}.swipe{display:block}}.kpishot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.kpishot figcaption{font-size:12.5px;color:var(--mut);margin-top:6px;text-align:center}
 .kpi-more{font-size:15px;margin:0 0 6px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 14px}
 .facts div{background:var(--soft);border-top:4px solid var(--g);border-radius:10px;padding:12px 14px}
@@ -566,12 +567,13 @@ def page():
   <div class="kpis">
     <h3>人的資本経営に使える、5つのスコア</h3>
     <p>組織向けダッシュボードでは、6因子［3Ps+WAT］のスコアに加えて、人的資本のKPIとして使える5つのスコアを毎回お出しします。人的資本可視化指針（改訂版）は、幅広い企業に開示が期待される指標の1つに「従業員エンゲージメントスコア」を挙げています。</p>
+    <figure class="kpishot"><div class="kpiscroll"><img src="img/shot-kpi5.jpg" alt="組織向けダッシュボードの5つのスコア（エンゲージメントスコア・オンボーディング定着率・マネジメントアクション実施率・早期離職リスク検知率・職場環境スコア）と目標の達成・未達" width="1068" height="210" loading="lazy"></div><p class="swipe">← 横にスクロールできます →</p><figcaption>組織向けダッシュボードの5つのスコア。目標に対して「達成／未達」が並びます（画面はイメージ・数字は架空）</figcaption></figure>
     <ul>
       <li><b>① エンゲージメントスコア</b><span class="d">6因子の平均点。組織全体の状態を1つの数字で見ます</span><span class="m">1〜5点・高いほど良い／目安 3.5以上</span></li>
-      <li><b>② 職場環境スコア</b><span class="d">組織との共有度と心理的安全性の平均点。人間関係の量と質を見ます</span><span class="m">1〜5点・高いほど良い／目安 3.5以上</span></li>
+      <li><b>② オンボーディング定着率</b><span class="d">「この職場で働き続けたい」という意思が十分に高い人の割合</span><span class="m">％・高いほど良い／目安 80%以上</span></li>
       <li><b>③ マネジメントアクション実施率</b><span class="d">月次レポートで提案したアクションを、管理者がどれだけ実施したか</span><span class="m">％・高いほど良い／目安 70%以上</span></li>
-      <li><b>④ オンボーディング定着率</b><span class="d">「この職場で働き続けたい」という意思が十分に高い人の割合</span><span class="m">％・高いほど良い／目安 80%以上</span></li>
-      <li><b>⑤ 早期離職リスク検知率</b><span class="d">パーパスの理解度・行動変容・働き続けたい意思のいずれかが低い人の割合。早めに気づくための数字です</span><span class="m">％・低いほど良い／目安 20%以下</span></li>
+      <li><b>④ 早期離職リスク検知率</b><span class="d">パーパスの理解度・行動変容・働き続けたい意思のいずれかが低い人の割合。早めに気づくための数字です</span><span class="m">％・低いほど良い／目安 20%以下</span></li>
+      <li><b>⑤ 職場環境スコア</b><span class="d">組織との共有度と心理的安全性の平均点。人間関係の量と質を見ます</span><span class="m">1〜5点・高いほど良い／目安 3.5以上</span></li>
     </ul>
     <p class="kpi-more">どのスコアも前期との差が並び、中期目標の値を貴社で設定できます。CSV・PDFでの保存と、有価証券報告書の記載用テキストのコピーもボタン1つです。</p>
     <p class="note">目安は{LOGO}の推奨値で、貴社の方針に合わせて変更できます。出典：内閣官房・金融庁・経済産業省「人的資本可視化指針（改訂版）」（2026年3月23日）p.12。開示する内容の最終判断は貴社で行ってください。</p>
