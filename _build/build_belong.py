@@ -31,15 +31,7 @@ MAIL = 'csr@alterna.co.jp'
 MAILTO = f'mailto:{MAIL}?subject=be-long%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%EF%BC%88%E5%80%8B%E5%88%A5%E7%9B%B8%E8%AB%87%EF%BC%89'  # 件名「be-longについて（個別相談）」
 
 # 説明会（終わったら JS で隠れる。次が決まったらここを直す。None なら最初から「決まり次第」）
-EVENT = dict(
-    title='be-long オンライン説明会（第2回）',
-    when='2026年11月24日（火）12:00〜12:45',
-    where='オンライン（Zoom）・参加無料',
-    host='主催：株式会社オルタナ',
-    speakers='登壇：森 摂（株式会社オルタナ 代表取締役社長）／四戸 美穂（株式会社リミー 代表取締役）',
-    url='https://peatix.com/event/5235830',
-    ends='2026-11-24T12:45:00+09:00',
-)
+EVENT = None  # 2026-11-20 社長：11/24 の第2回は中止。以降は説明会をせず、一社ずつ個別にご説明する
 
 TITLE = 'be-long（ビロング）｜人的資本経営、開示の前に計測を'
 DESC = ('企業の人的資本可視化サーベイ「be-long」。全従業員を6因子［3Ps+WAT］・30問（約10分）で計測し、'
@@ -201,7 +193,7 @@ def ito():
 
 
 def event_block():
-    later = '<p class="ev-later">次回の説明会の日程は、決まり次第このページでお知らせします。それまでは、個別相談（無料・30分）で同じ内容をご説明します。</p>'
+    later = '<p class="ev-later">説明会は行わず、一社ずつ状況をうかがいながら個別にご説明しています（オンライン・1時間程度・無料）。下の「お問い合わせ・個別相談」からご連絡ください。</p>'
     if not EVENT:
         return f'<div class="event">{later}</div>'
     e = EVENT
@@ -685,7 +677,7 @@ def page():
   <div class="contact">
     <div>
       <h2>お問い合わせ・個別相談</h2>
-      <p>導入までのプロセスや予算を、30分でご説明します（無料・随時・オンライン）。</p>
+      <p>導入までのプロセスや予算を、1時間程度でご説明します（無料・随時・オンライン）。</p>
       <a class="btn" href="{MAILTO}">メールで相談する</a>
       <p class="mail">お問い合わせ：be-long事務局（オルタナ総研内）<br><a href="mailto:{MAIL}">{MAIL}</a></p>
     </div>
