@@ -1,0 +1,142 @@
+# -*- coding: utf-8 -*-
+"""リミーのメディア /media/ を作る（2026-11-24）。名前は NAME を直す（メニューとフッターは build_pages.py）。
+取材記事は INTERVIEWS に1件足す（公開の許可をもらったものだけ。作り話は載せない）。
+実行: python3 _build/build_media.py（リポジトリ直下で）
+"""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_pages import head, NAV, FOOTER, ROOT
+
+NAME = '人が続く会社'
+TAG = '働く人が続いている会社に、その理由を聞きに行くメディア'
+# dict(slug, company, industry, person, title, desc, img, date, body)
+INTERVIEWS = []
+COLUMNS = [
+ dict(slug='rishokuritsu-2025', cat='データ', date='2026.11.24', title='離職率が高い業種、低い業種。16業種を並べると何が見えるか',
+      desc='厚生労働省の雇用動向調査（2025年）から、16業種の離職率を並べました。'),
+ dict(slug='hajimeru-riyu', cat='編集部から', date='2026.11.24', title='辞めた理由ではなく、続いている理由を聞きたい',
+      desc='このメディアを始める理由を、編集長の四戸美穂が書きました。'),
+]
+QUESTIONS = ['いま、どんな仕事を、どんな人たちで続けていますか', '「人が続くようになった」と感じたのは、いつ、何がきっかけでしたか',
+             'うまくいかなかったことは何ですか。そこから何を変えましたか', '入社した人が最初の3か月をどう過ごすか、決めていることはありますか',
+             'これから入る人に、どんなふうに働いてほしいですか']
+CSS = '''
+<style>
+.m-hero{background:var(--soft);border-bottom:1px solid var(--line);padding:56px 0 44px}
+.m-hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.m-hero h1{font-size:clamp(38px,5.4vw,60px);margin:4px 0 12px}
+.m-hero .tag{font-size:18px;font-weight:700}
+.m-hero img{width:100%;height:auto;display:block}
+.m-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.m-card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.m-card:hover{box-shadow:0 10px 28px rgba(31,35,64,.10)}
+.m-card .pic{aspect-ratio:16/9;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.m-card .pic img{width:78%;height:88%;object-fit:contain}
+.m-card .pic svg{width:80%;height:80%}
+.m-card .t{padding:18px 20px 22px}
+.m-card small{font-size:12.5px;color:var(--muted)} .m-card small b{color:var(--accent);margin-right:10px}
+.m-card h3{margin:6px 0 8px;line-height:1.55} .m-card p{font-size:14px;color:var(--muted)}
+.m-steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.m-steps li{counter-increment:s;border-top:4px solid var(--accent);background:#fff;padding:16px;font-size:14.5px}
+.m-steps li::before{content:counter(s);display:block;font:700 26px "Noto Serif JP",serif;color:var(--accent)}
+.m-steps b{display:block;color:var(--navy);font-size:16px}
+.m-q{padding-left:1.4em;margin-top:8px} .m-q li{margin-bottom:8px}
+.art{padding:52px 0 72px} .art h1{font-size:clamp(25px,3.6vw,36px);margin:6px 0 24px} .art h2{margin:44px 0 14px;border-left:5px solid var(--accent);padding-left:16px} .art p{margin-bottom:18px}
+.bars{width:100%;height:auto;margin:8px 0}
+.m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
+@media(max-width:860px){.m-hero .wrap,.m-list{grid-template-columns:minmax(0,1fr)}.m-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.m-steps{grid-template-columns:1fr}}
+</style>'''
+MAIL = 'mailto:miho.shinohe@remenow.com?subject=%E5%8F%96%E6%9D%90%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6'  # 件名「取材について」
+# 厚生労働省 令和7(2025)年雇用動向調査結果の概況 表4-2「計」の離職率（2026-11-24 に PDF と照合）
+DATA = [('宿泊・飲食', 23.7), ('サービス業（その他）', 21.2), ('生活関連・娯楽', 20.1), ('教育・学習支援', 15.1), ('医療・福祉', 14.3),
+        ('不動産・物品賃貸', 12.1), ('卸売・小売', 11.9), ('学術・専門技術', 11.7), ('情報通信', 10.4), ('鉱業・採石', 10.2), ('製造', 9.8),
+        ('運輸・郵便', 9.0), ('電気・ガス・水道', 8.8), ('建設', 8.7), ('複合サービス', 8.6), ('金融・保険', 6.6)]
+
+
+def bars():
+    row, x0, k = 30, 190, 17
+    o = ''
+    for i, (n, v) in enumerate(DATA):
+        y = i * row + 6
+        c = '#7B3F78' if v > 13.7 else '#2D2D6B'
+        o += (f'<text x="{x0-10}" y="{y+16}" text-anchor="end" font-size="14" fill="#1F2340">{n}</text>'
+              f'<rect x="{x0}" y="{y}" width="{v*k:.1f}" height="21" rx="2" fill="{c}"/>'
+              f'<text x="{x0+v*k+6:.1f}" y="{y+16}" font-size="14" font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke" fill="{c}">{v}%</text>')
+    h = len(DATA) * row + 8
+    ax = x0 + 13.7 * k
+    return (f'<svg class="bars" viewBox="0 0 660 {h+26}" role="img" aria-label="16業種の離職率（2025年）">'
+            f'<line x1="{ax}" x2="{ax}" y1="0" y2="{h}" stroke="#B5452B" stroke-dasharray="4 4"/>{o}'
+            f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#B5452B">全体 13.7%</text></svg>')
+
+
+BARS_THUMB = '<svg viewBox="0 0 320 170" aria-hidden="true">' + ''.join(
+    f'<rect x="30" y="{12+i*25}" width="{w}" height="16" rx="2" fill="{c}"/>'
+    for i, (w, c) in enumerate([(260, '#7B3F78'), (222, '#7B3F78'), (157, '#7B3F78'), (131, '#2D2D6B'), (108, '#2D2D6B'), (73, '#2D2D6B')])) + '</svg>'
+
+ART = {}
+ART['rishokuritsu-2025'] = f'''
+<p>2025年の1年間に会社を離れた人の数は、年初に働いていた人の数の<strong>13.7%</strong>にあたります。前の年の14.2%から0.5ポイント下がりました。</p>
+<h2>業種で、3倍以上の差があります</h2>
+{bars()}
+<p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」表4-2（パートタイムを含む常用労働者の計）。業種名は短くしています。全体より高い業種を紫、低い業種を紺で示しました。</p>
+<p>いちばん高い「宿泊・飲食」は23.7%、いちばん低い「金融・保険」は6.6%。パートで働く人の割合も業種によって違うので、この差がそのまま職場の良し悪しを表すわけではありません。</p>
+<h2>平均は、自分の会社の答えにはなりません</h2>
+<p>13.7%という数字は、自社がどのあたりかを知るには役に立ちます。けれども、次に何を変えるかは教えてくれません。それを知っているのは、同じ業種で実際に人が続いている会社です。</p>
+<p>だからこのメディアでは、数字を入口にして、現場で何をしてきたのかを一社ずつ聞いていきます。</p>'''
+ART['hajimeru-riyu'] = '''
+<p>51歳で、もう一度採用市場に立ちました。そのとき見えたのは、入社した後の支えが設計されていない会社の多さです。力を発揮できるかどうかが、上司の勘や相性で決まっていました。</p>
+<p>これは個人の問題ではありません。仕組みの問題です。</p>
+<h2>続いている会社には、理由がある</h2>
+<p>人が辞めた話は、よく語られます。退職の理由も調べられています。一方で、人が続いている会社が何をしてきたのかは、当たり前の毎日に埋もれて、外にはなかなか出てきません。</p>
+<p>続いている理由は、立派な制度とは限らないはずです。朝の声のかけ方かもしれないし、仕事の渡し方かもしれない。やめてみたことかもしれません。そこを聞きたいと思いました。</p>
+<h2>人は、コストではなく投資</h2>
+<p>私は会社員として、測って、決めて、動いて、また測るという型で現場の数字を動かしてきました。人への投資も同じで、何をしたら何が変わったのかが分かれば、ほかの会社でも試せます。</p>
+<p>うまくいった話だけでなく、失敗して変えた話も載せます。読んだ方が、明日一つ試せるものにします。</p>
+<p style="text-align:right">編集長　四戸 美穂</p>'''
+
+
+def out(slug, title, desc, body):
+    path = 'media/' + (slug + '/' if slug else '')
+    html = head(title, desc, path, CSS) + NAV + body + FOOTER
+    # 1〜2階層下のページなので、相対リンクをサイト直下から始める
+    html = re.sub(r'(href|src)="(?!https?:|mailto:|#|/)', lambda m: m.group(1) + '="/', html)
+    d = os.path.join(ROOT, path)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(html)
+    print('wrote', path)
+
+
+def card(slug, cat, date, title, desc, pic):
+    return (f'<a class="m-card" href="media/{slug}/"><div class="pic">{pic}</div><div class="t"><small><b>{cat}</b>{date}</small>'
+            f'<h3>{title}</h3><p>{desc}</p></div></a>')
+
+
+def article(a, cat, body):
+    out(a['slug'], a['title'] + '｜' + NAME, a['desc'], f'''<article class="art"><div class="narrow"><p class="src"><a href="media/">{NAME}</a>　/　{cat}　{a['date']}</p><h1>{a['title']}</h1>{body}
+<div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>取材も掲載も無料、オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div></div></article>''')
+
+
+PICS = {'rishokuritsu-2025': BARS_THUMB, 'hajimeru-riyu': '<img src="assets/ill_people_charts.png" alt="">'}
+cols = ''.join(card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']]) for c in COLUMNS)
+ivs = ''.join(card(i['slug'], i['industry'], i['date'], i['title'], i['company'] + '　' + i['person'],
+                   '<img style="width:100%;height:100%;object-fit:cover" src="' + i['img'] + '" alt="">') for i in INTERVIEWS)
+iv_sec = f'<section><div class="wrap"><div class="eyebrow">Interview</div><h2>取材</h2><div class="m-list">{ivs}</div></div></section>' if ivs else ''
+qs = ''.join(f'<li>{q}</li>' for q in QUESTIONS)
+
+if __name__ == '__main__':
+    out('', f'{NAME}｜{TAG}', f'{TAG}。経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
+<header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1>{NAME}</h1><p class="tag">働く人が続いている会社に、<br>その理由を聞きに行くメディア</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="assets/ill_desks.png" alt="机をはさんで話す2人のイラスト"></div></header>
+{iv_sec}<section><div class="wrap"><div class="eyebrow">Read</div><h2>読みもの</h2><div class="m-list">{cols}</div></div></section>
+<section class="soft" id="shuzai"><div class="wrap">
+<div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
+<p class="lead">大きな制度や、きれいな数字は要りません。業種も規模も問いません。取材も掲載も無料です。</p>
+<ol class="m-steps"><li><b>ご連絡</b>メールで一言ください。日程を決めます。</li><li><b>取材 30分</b>オンラインで四戸がお話を伺います。</li><li><b>原稿の確認</b>公開の前に、原稿を見ていただきます。</li><li><b>公開</b>社名とサイトへのリンクを載せます。</li></ol>
+<h3 style="margin-top:34px">お聞きすること</h3><ol class="m-q">{qs}</ol>
+<p style="margin-top:24px"><a class="btn btn-primary" href="{MAIL}">取材について連絡する</a></p></div></section>
+<section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}」は、社員の定着を支える診断ツール「<a href="reme/">リミー</a>」を開発・運営する株式会社リミーが発行しています。</p></div></section>''')
+    for c in COLUMNS:
+        article(c, c['cat'], ART[c['slug']])
+    for i in INTERVIEWS:
+        article(i, i['industry'], i['body'])
