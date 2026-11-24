@@ -35,6 +35,7 @@ section a:not(.btn):not(.m-card),.art a{color:#9C4524}
 .m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#F2C879;border-color:#F2C879;color:#23302B}
 .fig{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0 28px}
 .fig.num{overflow:hidden;aspect-ratio:16/9} .num svg,.m-card .pic svg{display:block;width:100%;height:100%}
+.m-by{display:flex;align-items:center;gap:20px;margin-top:40px;border-top:1px solid var(--line);padding-top:24px;font-size:14px} .m-by img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none} .m-by b{font-size:18px}
 .m-ask{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center;margin-top:34px} .m-ask img{margin:0}
 .m-sec{padding:36px 0 0} .m-sec h2{font-size:21px;margin-bottom:16px;padding-left:14px}
 .m-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px} .m-side{display:grid;gap:24px;grid-template-rows:auto 1fr}
@@ -106,17 +107,18 @@ ART['rishokuritsu-2025'] = f'''
 <p>13.7%という数字は、自社がどのあたりかを知るには役に立ちます。けれども、次に何を変えるかは教えてくれません。それを知っているのは、同じ業種で実際に人が続いている会社です。</p>
 <p>だからこのメディアでは、数字を入口にして、現場で何をしてきたのかを一社ずつ聞いていきます。</p>'''
 ART['hajimeru-riyu'] = '''
-<img class="fig" src="assets/wws_asa.webp" width="1200" height="670" alt="朝の職場で声をかけ合う人たちのイラスト" loading="lazy">
+<img class="fig" src="assets/wws_editor.webp" width="1200" height="675" alt="編集長 四戸美穂">
 <p>51歳で、もう一度採用市場に立ちました。そのとき見えたのは、入社した後の支えが設計されていない会社の多さです。力を発揮できるかどうかが、上司の勘や相性で決まっていました。</p>
 <p>これは個人の問題ではありません。仕組みの問題です。</p>
 <h2>続いている会社には、理由がある</h2>
+<img class="fig" src="assets/wws_asa.webp" width="1200" height="670" alt="朝の職場で声をかけ合う人たちのイラスト" loading="lazy">
 <p>人が辞めた話は、よく語られます。退職の理由も調べられています。一方で、人が続いている会社が何をしてきたのかは、当たり前の毎日に埋もれて、外にはなかなか出てきません。</p>
 <p>続いている理由は、立派な制度とは限らないはずです。朝の声のかけ方かもしれないし、仕事の渡し方かもしれない。やめてみたことかもしれません。そこを聞きたいと思いました。</p>
 <h2>人は、コストではなく投資</h2>
 <img class="fig" src="assets/wws_watasu.webp" width="1200" height="670" alt="先輩が新人に仕事を教えるイラスト" loading="lazy">
 <p>私は会社員として、測って、決めて、動いて、また測るという型で現場の数字を動かしてきました。人への投資も同じで、何をしたら何が変わったのかが分かれば、ほかの会社でも試せます。</p>
 <p>うまくいった話だけでなく、失敗して変えた話も載せます。読んだ方が、明日一つ試せるものにします。</p>
-<p style="text-align:right">編集長　四戸 美穂</p>'''
+<div class="m-by"><img src="assets/wws_miho.webp" width="240" height="240" alt="四戸美穂"><div><b>四戸 美穂</b><br>WHY WE STAY 編集長／株式会社リミー CEO &amp; Founder</div></div>'''
 
 
 def out(slug, title, desc, body):
@@ -141,7 +143,7 @@ def article(a, cat, body):
 <div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>取材も掲載も無料、オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div></div></article>''')
 
 
-PICS = {'rishokuritsu-2025': number_pic(), 'hajimeru-riyu': '<img src="assets/wws_asa.webp" alt="">'}
+PICS = {'rishokuritsu-2025': number_pic(), 'hajimeru-riyu': '<img src="assets/wws_editor.webp" alt="編集長 四戸美穂">'}
 # 並べ方：1本目を大きく、2本目と取材の募集を右に、3本目からは4列。取材記事は別の段にまとめる
 CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wws_hero.webp" alt=""></div>'
         '<div class="t"><small>取材のご案内</small><h3>お話を聞かせてくださる会社を探しています</h3></div></a>')
