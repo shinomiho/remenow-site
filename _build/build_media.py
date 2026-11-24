@@ -34,6 +34,7 @@ section a:not(.btn):not(.m-card),.art a{color:#9C4524}
 .m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub{font:700 21px "Noto Serif JP",serif;color:#F2C879;letter-spacing:.16em}
 .m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#F2C879;border-color:#F2C879;color:#23302B}
 .fig{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0 28px}
+.fig.num{overflow:hidden;aspect-ratio:16/9} .num svg,.m-card .pic svg{display:block;width:100%;height:100%}
 .m-ask{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center;margin-top:34px} .m-ask img{margin:0}
 .m-sec{padding:36px 0 0} .m-sec h2{font-size:21px;margin-bottom:16px;padding-left:14px}
 .m-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px} .m-side{display:grid;gap:24px;grid-template-rows:auto 1fr}
@@ -82,9 +83,19 @@ def bars():
             f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#23302B">全体 13.7%</text></svg>')
 
 
+def number_pic():
+    """データ記事の絵：数字を大きく、下に16業種の棒（DATA から）"""
+    o = ''.join(f'<rect x="{80+i*41}" y="{500-v*8.2:.0f}" width="29" height="{v*8.2:.0f}" fill="{"#E08A5F" if v > 13.7 else "#5E8C7A"}"/>' for i, (n, v) in enumerate(DATA))
+    return ('<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="2025年の離職率は全体で13.7%">'
+            '<rect x="-400" y="-400" width="1600" height="1400" fill="#1F4D3F"/>' + o +
+            '<line x1="80" x2="724" y1="500" y2="500" stroke="#F6F1E6" stroke-width="3"/>'
+            '<text x="724" y="128" text-anchor="end" font-size="30" font-weight="700" fill="#F2C879">2025年の離職率</text>'
+            '<text x="724" y="268" text-anchor="end" font-size="150" font-weight="700" font-family="Noto Serif JP,serif" fill="#fff">13.7<tspan font-size="84">%</tspan></text></svg>')
+
+
 ART = {}
 ART['rishokuritsu-2025'] = f'''
-<img class="fig" src="assets/wws_gyoshu.webp" width="1200" height="670" alt="飲食店、介護、小売、工場、事務所で働く人たちのイラスト" loading="lazy">
+<div class="fig num">{number_pic()}</div>
 <p>2025年の1年間に会社を離れた人の数は、年初に働いていた人の数の<strong>13.7%</strong>にあたります。前の年の14.2%から0.5ポイント下がりました。</p>
 <h2>業種で、3倍以上の差があります</h2>
 {bars()}
@@ -130,7 +141,7 @@ def article(a, cat, body):
 <div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>取材も掲載も無料、オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div></div></article>''')
 
 
-PICS = {'rishokuritsu-2025': '<img src="assets/wws_gyoshu.webp" alt="">', 'hajimeru-riyu': '<img src="assets/wws_asa.webp" alt="">'}
+PICS = {'rishokuritsu-2025': number_pic(), 'hajimeru-riyu': '<img src="assets/wws_asa.webp" alt="">'}
 # 並べ方：1本目を大きく、2本目と取材の募集を右に、3本目からは4列。取材記事は別の段にまとめる
 CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wws_hero.webp" alt=""></div>'
         '<div class="t"><small>取材のご案内</small><h3>お話を聞かせてくださる会社を探しています</h3></div></a>')
