@@ -2,7 +2,7 @@
 import os, subprocess, tempfile, numpy as np
 from PIL import Image
 A = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
-for n in ['hero', 'asa', 'watasu', 'keiei', 'online']:
+for n in ['hero', 'asa', 'watasu', 'keiei', 'online', 'gyoshu']:
     im = Image.open(os.path.expanduser(f'~/remenow-docs/media/why-we-stay/wws_{n}.png')).convert('RGB').convert('HSV')
     a = np.array(im).astype(float)
     h, s, v = a[..., 0] * 360 / 255, a[..., 1], a[..., 2]

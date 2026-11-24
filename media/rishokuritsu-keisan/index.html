@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ9HFMXHJV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EQ9HFMXHJV');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>離職率の計算方法｜計算式と例、定着率との違い、自社で出すときの3つの注意｜WHY WE STAY</title>
+<meta name="description" content="離職率の計算式は「1年間の離職者数÷年初の人数×100」（雇用動向調査の場合）。計算例と、定着率・3年以内離職率との違い、自社の数字を業種平均と比べるときの注意をまとめました。">
+<link rel="canonical" href="https://remenow.tokyo/media/rishokuritsu-keisan/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-24">
+<meta property="og:url" content="https://remenow.tokyo/media/rishokuritsu-keisan/">
+<meta property="og:title" content="離職率の計算方法｜計算式と例、定着率との違い、自社で出すときの3つの注意｜WHY WE STAY">
+<meta property="og:description" content="離職率の計算式は「1年間の離職者数÷年初の人数×100」（雇用動向調査の場合）。計算例と、定着率・3年以内離職率との違い、自社の数字を業種平均と比べるときの注意をまとめました。">
+<meta property="og:image" content="https://remenow.tokyo/assets/wws_og_rishokuritsu-keisan.jpg">
+<meta property="og:site_name" content="WHY WE STAY｜株式会社リミー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+/* メディアだけの色（会社のロゴ・メニュー・フッターは元の色のまま） */
+.m-hero,section,.art{--navy:#2E2C2A;--accent:#96590B;--accent-soft:#EFE9DC;--soft:#EFE9DC;--line:#D8CFBC;--ink:#24221F;--muted:#615C54;color:var(--ink)}
+body,.art{background:#FAF8F3} footer.site{background:#fff}
+section:not(.soft){background:#FAF8F3}
+section .btn-primary{background:#2E2C2A;border-color:#2E2C2A;color:#fff}
+section a:not(.btn):not(.m-card),.art a{color:#96590B}
+.m-hero{background:#2E2C2A;padding:34px 0 30px} .m-hero .wrap{display:flex;align-items:end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.m-hero h1{font-size:clamp(36px,5vw,54px);letter-spacing:.03em;white-space:nowrap;margin:0;line-height:1.2}
+.m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub{font:700 21px "Noto Serif JP",serif;color:#EDB83D;letter-spacing:.16em}
+.m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#EDB83D;border-color:#EDB83D;color:#24221F}
+.fig{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0 28px}
+.m-card .pic svg{display:block;width:100%;height:100%}
+.m-own{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;font-weight:700;flex-wrap:wrap} .m-own img{display:block;height:30px;width:auto;background:#fff;border-radius:4px;padding:5px 10px;box-sizing:content-box}
+.m-own a{color:#fff} .m-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap} .m-band .m-own{margin:0;font-size:13px} .m-band .m-own img{height:22px;padding:4px 8px}
+.m-ans{background:#fff;border:1px solid #D8CFBC;border-top:4px solid #EDB83D;border-radius:6px;padding:18px 22px;margin:0 0 30px} .m-ans b{color:#96590B} .m-ans ul{padding-left:1.3em;margin-top:6px} .m-ans li{margin-bottom:4px}
+.m-tbl{width:100%;min-width:0 !important;border-collapse:collapse;background:#fff;margin:8px 0 14px;font-size:15px} .m-tbl th,.m-tbl td{border:1px solid #D8CFBC;padding:8px 12px;text-align:left;white-space:normal} .m-tbl thead th{background:#2E2C2A;color:#fff} .m-tbl td.n{text-align:right;font-variant-numeric:tabular-nums} .m-scroll{overflow-x:auto}
+.m-faq h3{font-size:17px;margin:22px 0 4px} .m-formula{background:#2E2C2A;color:#fff;border-radius:6px;padding:20px;text-align:center;font-weight:700;margin-bottom:22px}
+.m-rel{margin-top:44px} .m-rel ul{padding-left:1.2em} .m-rel li{margin-bottom:8px}
+.m-pub{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid #D8CFBC;border-radius:8px;padding:18px 20px;margin-top:28px;font-size:14px} .m-pub img{width:120px;height:auto;flex:none}
+.m-by{display:flex;align-items:center;gap:20px;margin-top:40px;border-top:1px solid var(--line);padding-top:24px;font-size:14px} .m-by img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none} .m-by b{font-size:18px}
+.m-ask{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center;margin-top:34px} .m-ask img{margin:0}
+.m-sec{padding:36px 0 0} .m-sec h2{font-size:21px;margin-bottom:16px;padding-left:14px}
+.m-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px} .m-side{display:grid;gap:18px;grid-template-rows:repeat(3,1fr)} .m-side .m-card{flex-direction:row;align-items:stretch} .m-side .pic{width:53%;aspect-ratio:auto;min-height:118px;border-bottom:0;border-right:1px solid #D8CFBC;position:relative} .m-side .pic>*{position:absolute;inset:0} .m-side .t{flex:1;min-width:0;padding:12px 14px;align-self:center} .m-side h3{font-size:15.5px;margin-top:6px}
+.m-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.m-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #D8CFBC;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
+.m-card:hover{box-shadow:0 10px 28px rgba(36,34,31,.16)} .m-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.m-card .pic{aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--accent-soft);border-bottom:1px solid #D8CFBC} .m-card .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.m-card .t{padding:16px 18px 18px} .m-card small{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.m-card small b{background:var(--accent);color:#fff;padding:1px 10px;border-radius:3px;font-size:12px}
+.m-card h3{font-size:17px;line-height:1.55;margin:9px 0 0} .m-card p{display:none}
+.m-card.lead{margin:0} .m-card.lead .t{padding:20px 24px 24px} .m-card.lead h3{font-size:24px;margin-top:10px} .m-card.lead p{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+.m-card.call{background:#2E2C2A;border-color:#2E2C2A} .m-card.call .pic{border-color:#2E2C2A} .m-card.call h3{color:#fff} .m-card.call small{color:#EDB83D;font-weight:700}
+.m-steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.m-steps li{counter-increment:s;border-top:4px solid var(--accent);background:#fff;padding:16px;font-size:14.5px}
+.m-steps li::before{content:counter(s);display:block;font:700 26px "Noto Serif JP",serif;color:var(--accent)}
+.m-steps b{display:block;color:var(--navy);font-size:16px}
+.m-q{padding-left:1.4em;margin-top:8px} .m-q li{margin-bottom:8px}
+.m-band{background:#2E2C2A;padding:16px 0} .m-band a{color:#fff;text-decoration:none;display:inline-flex;align-items:baseline;gap:14px;font:700 22px "Noto Serif JP",serif;letter-spacing:.03em} .m-band span{font-size:15px;color:#EDB83D;letter-spacing:.14em}
+.art{padding:52px 0 72px} .art h1{font-size:clamp(25px,3.6vw,36px);margin:6px 0 24px} .art h2{margin:44px 0 14px;border-left:5px solid var(--accent);padding-left:16px} .art p{margin-bottom:18px}
+.bars{width:100%;height:auto;margin:8px 0}
+.m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
+@media(max-width:860px){.m-top{grid-template-columns:minmax(0,1fr)}.m-grid{grid-template-columns:1fr 1fr}.m-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.m-ask,.m-grid{grid-template-columns:minmax(0,1fr)}.m-card.lead .t{padding:18px}.m-card.lead h3{font-size:21px}.m-side .pic{width:44%}.m-side .pic img{object-position:86% 50%}.m-band .m-own span{letter-spacing:0}.m-side h3{font-size:14.5px}.m-pub{flex-direction:column;align-items:flex-start}.m-tbl{font-size:13.5px}.m-tbl th,.m-tbl td{padding:7px 8px}}
+@media(max-width:480px){.m-steps{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" type="application/rss+xml" title="WHY WE STAY" href="https://remenow.tokyo/media/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://remenow.tokyo/#organization", "name": "株式会社リミー", "legalName": "株式会社リミー", "alternateName": ["RE:Me", "リミー", "ReMe Inc.", "Remenow"], "url": "https://remenow.tokyo/", "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/assets/wws_og_rishokuritsu-keisan.jpg", "description": "採用しても、辞めない会社へ。全社員を90日ごとに6つの因子で測る定着診断リミー（RE:Me）の開発・運営。ESG経営支援ツール メイ、人生100年時代の事業の続け方も提供。", "foundingDate": "2026-10-01", "founder": {"@id": "https://remenow.tokyo/representative#person"}, "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP", "postalCode": "170-0013", "streetAddress": "東池袋2丁目62番8号 BIGオフィスプラザ池袋1206"}, "areaServed": "JP", "sameAs": ["https://note.com/femtech_career", "https://stand.fm/channels/66d6959706dbc95aee6f7a46", "https://www.youtube.com/@reme_humancapital"]}, {"@type": "Person", "@id": "https://remenow.tokyo/representative#person", "name": "四戸美穂", "alternateName": ["Miho Shinohe"], "url": "https://remenow.tokyo/representative", "image": "https://remenow.tokyo/assets/portrait_miho.jpg", "jobTitle": "代表取締役", "worksFor": {"@id": "https://remenow.tokyo/#organization"}, "sameAs": ["https://www.linkedin.com/in/miho-shinohe-aab2188b"]}, {"@type": "WebSite", "@id": "https://remenow.tokyo/media/#website", "name": "WHY WE STAY", "alternateName": ["WHY WE STAY いる理由", "いる理由"], "url": "https://remenow.tokyo/media/", "inLanguage": "ja", "publisher": {"@id": "https://remenow.tokyo/#organization"}}, {"@type": "Article", "@id": "https://remenow.tokyo/media/rishokuritsu-keisan/#article", "headline": "離職率の計算方法。国の式と、自社で使うときの3つの注意", "description": "離職率の計算式は「1年間の離職者数÷年初の人数×100」（雇用動向調査の場合）。計算例と、定着率・3年以内離職率との違い、自社の数字を業種平均と比べるときの注意をまとめました。", "image": "https://remenow.tokyo/assets/wws_og_rishokuritsu-keisan.jpg", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "articleSection": "現場で使う", "inLanguage": "ja", "mainEntityOfPage": "https://remenow.tokyo/media/rishokuritsu-keisan/", "author": {"@type": "Organization", "name": "WHY WE STAY 編集部", "url": "https://remenow.tokyo/media/", "parentOrganization": {"@id": "https://remenow.tokyo/#organization"}}, "publisher": {"@id": "https://remenow.tokyo/#organization"}, "isPartOf": {"@id": "https://remenow.tokyo/media/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "リミー", "item": "https://remenow.tokyo/"}, {"@type": "ListItem", "position": 2, "name": "WHY WE STAY", "item": "https://remenow.tokyo/media/"}, {"@type": "ListItem", "position": 3, "name": "離職率の計算方法。国の式と、自社で使うときの3つの注意", "item": "https://remenow.tokyo/media/rishokuritsu-keisan/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "離職率の計算式を教えてください。", "acceptedAnswer": {"@type": "Answer", "text": "厚生労働省の雇用動向調査では「離職者数÷1月1日現在の常用労働者数×100」です。年初に50人いて、1年間に6人が離職したら12.0%になります。"}}, {"@type": "Question", "name": "離職率と定着率は、足すと100%になりますか。", "acceptedAnswer": {"@type": "Answer", "text": "同じ人たちを、同じ期間で数えたときだけ100%になります。1年間の離職率には、その年に入社して辞めた人も含まれるため、100%から引いても定着率にはなりません。"}}, {"@type": "Question", "name": "離職率が何%だと高いのですか。", "acceptedAnswer": {"@type": "Answer", "text": "一律の線はありません。2025年の全体は13.7%ですが、業種によって6.6%から23.7%まで差があります。"}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
+<link rel="stylesheet" href="/site.css?v=6a01f58a">
+</head>
+<body>
+<nav class="site">
+  <div class="wrap">
+    <a href="/index.html" class="logo"><img src="/assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+    <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <ul id="navMenu">
+      <li class="nav-biz"><span class="nav-lbl">事業</span><a href="/reme/">定着診断 リミー</a><a href="/mei/">ESG経営支援 メイ</a><a href="/shien.html">個人事業のご支援</a></li>
+      <li class="nav-co"><span class="nav-lbl">会社</span><a href="/media/">WHY WE STAY</a><a href="/news.html">最新情報</a><a href="/company.html">会社概要</a></li>
+      <li><a href="/contact.html" class="btn btn-primary">お問い合わせ</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="m-band"><div class="wrap"><a href="/media/">WHY WE STAY<span>いる理由</span></a><p class="m-own"><img src="/assets/logo_reme.png" alt="リミー（RE:Me）"><span>株式会社リミーが運営するメディア</span></p></div></div><article class="art"><div class="narrow"><p class="src"><a href="/media/">記事一覧</a>　/　現場で使う　2026.11.24　文：WHY WE STAY 編集部（株式会社リミー）</p><h1>離職率の計算方法。国の式と、自社で使うときの3つの注意</h1>
+<div class="m-ans"><b>この記事のまとめ</b><ul><li>国の調査の式は「<strong>1年間の離職者数 ÷ 年初の人数 × 100</strong>」</li><li>年初50人、1年間に6人が離職なら、離職率は12.0%</li><li>比べるときは、期間・数える人・分母をそろえる</li></ul></div>
+<h2>離職率の計算式</h2>
+<p>厚生労働省の雇用動向調査では、次の式を使っています。</p>
+<div class="m-formula">離職率（%）＝ 離職者数 ÷ 1月1日現在の常用労働者数 × 100</div>
+<p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」用語の説明（2026年11月24日に利用）。</p>
+<p>この調査の「離職者」には、退職した人と解雇された人のほか、他社への出向者・出向から戻る人も含まれます。同じ会社の中の別の事業所に移った人は含みません。</p>
+<h2>計算の例</h2>
+<div class="m-scroll"><table class="m-tbl"><thead><tr><th scope="col">条件（例）</th><th scope="col">計算</th><th scope="col">離職率</th></tr></thead><tbody><tr><th scope="row">年初50人、1年間の離職6人</th><td class="n">6 ÷ 50 × 100</td><td class="n">12.0%</td></tr><tr><th scope="row">年初20人、1年間の離職3人</th><td class="n">3 ÷ 20 × 100</td><td class="n">15.0%</td></tr><tr><th scope="row">年初8人、1年間の離職1人</th><td class="n">1 ÷ 8 × 100</td><td class="n">12.5%</td></tr></tbody></table></div>
+<p>人数が少ない会社では、1人の離職で数字が大きく動きます。8人の会社なら1人で12.5%です。割合だけで良い悪いを決めず、人数も並べて書いておくと読み違えません。</p>
+<h2>自社で出すときの3つの注意</h2>
+<p><strong>1. 期間をそろえる。</strong>1年間の離職率と、入社3年以内の離職率は別の数字です。新卒の3年以内離職率は、同じ年に就職した人を3年間追いかけて数えます（<a href="/media/shinsotsu-3nen/">新卒の3年以内離職率</a>）。</p>
+<p><strong>2. 数える人をそろえる。</strong>雇用動向調査の13.7%には、パートで働く人も含まれます。正社員だけの自社の数字と、そのまま比べることはできません。</p>
+<p><strong>3. 分母をそろえる。</strong>年初の人数で割るか、年の平均の人数で割るかで、答えは変わります。どちらで計算したかを、数字の横に書いておきます。</p>
+<h2>離職率と定着率の違い</h2>
+<p>定着率は、ある時点にいた人のうち、決めた期間の後も残っている人の割合です。同じ人たちを同じ期間で数えれば、離職率と足して100%になります。一方、上の式の離職者には、その年に入社してその年に辞めた人も入ります。そのため、100%から引いても定着率にはなりません。</p>
+<h2>離職率は、結果の数字</h2>
+<img class="fig" src="/assets/wws_keiei.webp" width="1200" height="670" alt="社員の働く様子を見つめる経営者のイラスト" loading="lazy">
+<p>離職率が動くのは、人が辞めた後です。手を打つためには、その手前で、働く人の様子がどう変わっているかを見ておく必要があります。業種ごとの水準は「<a href="/media/rishokuritsu-2025/">離職率が高い業種、低い業種</a>」で確かめられます。</p><div class="m-faq"><h2>よくある質問</h2><h3>離職率の計算式を教えてください。</h3><p>厚生労働省の雇用動向調査では「離職者数÷1月1日現在の常用労働者数×100」です。年初に50人いて、1年間に6人が離職したら12.0%になります。</p><h3>離職率と定着率は、足すと100%になりますか。</h3><p>同じ人たちを、同じ期間で数えたときだけ100%になります。1年間の離職率には、その年に入社して辞めた人も含まれるため、100%から引いても定着率にはなりません。</p><h3>離職率が何%だと高いのですか。</h3><p>一律の線はありません。2025年の全体は13.7%ですが、業種によって6.6%から23.7%まで差があります。</p></div><div class="m-rel"><h2>あわせて読む</h2><ul><li><a href="/media/nyusha-90nichi/">入社後3か月の面談で、何を聞くか。1か月目・2か月目・3か月目の質問リスト</a></li><li><a href="/media/hajimeru-riyu/">辞めた理由ではなく、続いている理由を聞きたい</a></li><li><a href="/media/rishokuritsu-2025/">離職率が高い業種、低い業種。16業種を並べると何が見えるか</a></li></ul></div>
+<div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>取材も掲載も無料、オンラインで30分です。<a href="/media/#shuzai">取材について見る</a></div>
+<div class="m-pub"><img src="/assets/logo_reme.png" alt="リミー（RE:Me）"><div>「WHY WE STAY（いる理由）」は、<a href="/company.html">株式会社リミー</a>が運営するメディアです。リミーは、社員の状態を90日ごとに確かめ、面談につなげる<a href="/reme/">定着診断ツール「リミー」</a>を開発・運営しています。</div></div></div></article><footer class="site">
+  <div class="wrap">
+    <div>
+      <a href="/index.html" class="logo"><img src="/assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+      <div>人が辞めない。話が進む。事業が続く。</div>
+      <div style="margin-top:6px;">株式会社リミー　〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</div>
+      <div>CEO &amp; Founder　四戸美穂　miho.shinohe@remenow.com</div>
+    </div>
+    <div class="foot-cols">
+      <ul>
+        <li class="h"><a href="/reme/">定着診断 リミー</a></li>
+        <li><a href="/service.html">サービス内容</a></li>
+        <li><a href="/works.html">実績</a></li>
+        <li><a href="/faq.html">よくある質問</a></li>
+        <li><a href="/belong/">be-long（オルタナと提供）</a></li>
+      </ul>
+      <ul>
+        <li class="h"><a href="/mei/">ESG経営支援ツール メイ</a></li>
+        <li><a href="/mei/">メイの紹介</a></li>
+        <li><a href="https://mei-8aw.pages.dev/" target="_blank" rel="noopener">お試し版</a></li>
+      </ul>
+      <ul>
+        <li class="h"><a href="/shien.html">個人事業のご支援</a></li>
+        <li><a href="/100nen/">事業の続け方（コンサル）</a></li>
+        <li><a href="/post/">止まらない投稿（インスタ＆スレッズ 自動投稿）</a></li>
+        <li><a href="/kit/kokuchi/">まとめて告知</a></li>
+        <li><a href="/kit/line/">止まらない配信（LINE 自動配信）</a></li>
+        <li><a href="/kit/douga/">止まらない動画（自分の声で動画）</a></li>
+        <li><a href="/kit/meishi/">撮るだけ名刺帳（名刺の管理）</a></li>
+        <li><a href="/kit/nyumon/">AIエージェントの入り口（動画講座）</a></li>
+        <li><a href="/kit/prompt/">そのまま使えるAIプロンプト</a></li>
+        <li><a href="/cs/">めんどくさがり屋さんのCS</a></li>
+      </ul>
+      <ul>
+        <li class="h">会社</li>
+        <li><a href="/media/">メディア「WHY WE STAY」</a></li>
+        <li><a href="/news.html">最新情報</a></li>
+        <li><a href="/representative.html">代表あいさつ</a></li>
+        <li><a href="/company.html">会社概要</a></li>
+        <li><a href="/contact.html">お問い合わせ</a></li>
+      </ul>
+    </div>
+    <div class="foot-legal"><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a><a href="/tokushoho.html">特定商取引法に基づく表記</a><span>© 2026 株式会社リミー</span></div>
+  </div>
+</footer>
+<script src="/kit/ref.js" defer></script>
+</body>
+</html>
