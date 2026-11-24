@@ -38,12 +38,14 @@ section a:not(.btn):not(.m-card),.art a{color:#9C4524}
 .m-hero img{width:100%;height:auto;display:block}
 .m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub,.m-hero .eyebrow{color:#F2C879}
 .m-hero .btn-primary{background:#F2C879;border-color:#F2C879;color:#23302B}
-.m-hero img{background:#F6F1E6;border-radius:8px;padding:20px}
+.m-hero img{border-radius:8px}
+.fig{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0 28px}
+.m-ask{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center;margin-top:34px} .m-ask img{margin:0}
 .m-list{display:grid;gap:24px;margin-top:8px}
 .m-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);text-decoration:none;color:var(--ink);background:#fff;border:1px solid #D5C8AE;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
 .m-card:hover{box-shadow:0 10px 28px rgba(35,48,43,.14)} .m-card:hover h3{text-decoration:underline;text-underline-offset:5px}
 .m-card .pic{background:var(--accent-soft);border-right:1px solid #D5C8AE;min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.m-card .pic img,.m-card .pic svg{width:80%;height:210px;object-fit:contain}
+.m-card .pic img{width:100%;height:100%;object-fit:cover}
 .m-card .t{padding:28px 32px;display:flex;flex-direction:column;justify-content:center}
 .m-card small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:14px} .m-card small b{background:var(--accent);color:#fff;padding:2px 12px;border-radius:3px;font-size:12.5px}
 .m-card h3{font-size:22px;margin:12px 0 10px;line-height:1.55} .m-card p{font-size:15px;color:var(--muted)}
@@ -58,7 +60,7 @@ section a:not(.btn):not(.m-card),.art a{color:#9C4524}
 .bars{width:100%;height:auto;margin:8px 0}
 .m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
 @media(max-width:860px){.m-hero .wrap{grid-template-columns:minmax(0,1fr)}.m-steps{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.m-card{grid-template-columns:minmax(0,1fr)}.m-card .pic{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid #D5C8AE}.m-card .pic img,.m-card .pic svg{height:86%}.m-card .t{padding:20px}.m-card h3{font-size:18px}}
+@media(max-width:700px){.m-card{grid-template-columns:minmax(0,1fr)}.m-card .pic{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid #D5C8AE}.m-ask{grid-template-columns:minmax(0,1fr)}.m-card .t{padding:20px}.m-card h3{font-size:18px}}
 @media(max-width:480px){.m-steps{grid-template-columns:1fr}}
 </style>'''
 MAIL = 'mailto:miho.shinohe@remenow.com?subject=%E5%8F%96%E6%9D%90%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6'  # 件名「取材について」
@@ -84,27 +86,27 @@ def bars():
             f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#23302B">全体 13.7%</text></svg>')
 
 
-BARS_THUMB = '<svg viewBox="0 0 320 170" aria-hidden="true">' + ''.join(
-    f'<rect x="30" y="{12+i*25}" width="{w}" height="16" rx="2" fill="{c}"/>'
-    for i, (w, c) in enumerate([(260, '#9C4524'), (222, '#9C4524'), (157, '#9C4524'), (131, '#1F4D3F'), (108, '#1F4D3F'), (73, '#1F4D3F')])) + '</svg>'
-
 ART = {}
 ART['rishokuritsu-2025'] = f'''
+<img class="fig" src="assets/wws_gyoshu.webp" width="1200" height="670" alt="飲食店、介護、小売、工場、事務所で働く人たちのイラスト" loading="lazy">
 <p>2025年の1年間に会社を離れた人の数は、年初に働いていた人の数の<strong>13.7%</strong>にあたります。前の年の14.2%から0.5ポイント下がりました。</p>
 <h2>業種で、3倍以上の差があります</h2>
 {bars()}
 <p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」表4-2（パートタイムを含む常用労働者の計、2026年11月24日に利用）を株式会社リミーが加工して作成。業種名を短くし、離職率の高い順に並べてグラフにしました。全体より高い業種をれんが色、低い業種を緑で示しました。</p>
 <p>いちばん高い「宿泊・飲食」は23.7%、いちばん低い「金融・保険」は6.6%。パートで働く人の割合も業種によって違うので、この差がそのまま職場の良し悪しを表すわけではありません。</p>
 <h2>平均は、自分の会社の答えにはなりません</h2>
+<img class="fig" src="assets/wws_keiei.webp" width="1200" height="670" alt="社員の働く様子を見つめる経営者のイラスト" loading="lazy">
 <p>13.7%という数字は、自社がどのあたりかを知るには役に立ちます。けれども、次に何を変えるかは教えてくれません。それを知っているのは、同じ業種で実際に人が続いている会社です。</p>
 <p>だからこのメディアでは、数字を入口にして、現場で何をしてきたのかを一社ずつ聞いていきます。</p>'''
 ART['hajimeru-riyu'] = '''
+<img class="fig" src="assets/wws_asa.webp" width="1200" height="670" alt="朝の職場で声をかけ合う人たちのイラスト" loading="lazy">
 <p>51歳で、もう一度採用市場に立ちました。そのとき見えたのは、入社した後の支えが設計されていない会社の多さです。力を発揮できるかどうかが、上司の勘や相性で決まっていました。</p>
 <p>これは個人の問題ではありません。仕組みの問題です。</p>
 <h2>続いている会社には、理由がある</h2>
 <p>人が辞めた話は、よく語られます。退職の理由も調べられています。一方で、人が続いている会社が何をしてきたのかは、当たり前の毎日に埋もれて、外にはなかなか出てきません。</p>
 <p>続いている理由は、立派な制度とは限らないはずです。朝の声のかけ方かもしれないし、仕事の渡し方かもしれない。やめてみたことかもしれません。そこを聞きたいと思いました。</p>
 <h2>人は、コストではなく投資</h2>
+<img class="fig" src="assets/wws_watasu.webp" width="1200" height="670" alt="先輩が新人に仕事を教えるイラスト" loading="lazy">
 <p>私は会社員として、測って、決めて、動いて、また測るという型で現場の数字を動かしてきました。人への投資も同じで、何をしたら何が変わったのかが分かれば、ほかの会社でも試せます。</p>
 <p>うまくいった話だけでなく、失敗して変えた話も載せます。読んだ方が、明日一つ試せるものにします。</p>
 <p style="text-align:right">編集長　四戸 美穂</p>'''
@@ -132,7 +134,7 @@ def article(a, cat, body):
 <div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>取材も掲載も無料、オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div></div></article>''')
 
 
-PICS = {'rishokuritsu-2025': BARS_THUMB, 'hajimeru-riyu': '<img src="assets/own_reason.svg" alt="">'}
+PICS = {'rishokuritsu-2025': '<img src="assets/wws_gyoshu.webp" alt="">', 'hajimeru-riyu': '<img src="assets/wws_asa.webp" alt="">'}
 cols = ''.join(card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']]) for c in COLUMNS)
 ivs = ''.join(card(i['slug'], i['industry'], i['date'], i['title'], i['company'] + '　' + i['person'],
                    '<img style="width:100%;height:100%;object-fit:cover" src="' + i['img'] + '" alt="">') for i in INTERVIEWS)
@@ -141,13 +143,13 @@ qs = ''.join(f'<li>{q}</li>' for q in QUESTIONS)
 
 if __name__ == '__main__':
     out('', f'{NAME}｜{SUB}｜{TAG.rstrip(chr(12290))}', f'{NAME}（{SUB}）。{TAG}経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
-<header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="assets/own_interview.svg" alt="取材で話を聞く2人の図"></div></header>
+<header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="assets/wws_hero.webp" width="1200" height="896" alt="町工場の机で話を聞く2人のイラスト"></div></header>
 {iv_sec}<section><div class="wrap"><div class="eyebrow">Read</div><h2>読みもの</h2><div class="m-list">{cols}</div></div></section>
 <section class="soft" id="shuzai"><div class="wrap">
 <div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
 <p class="lead">大きな制度や、きれいな数字は要りません。業種も規模も問いません。取材も掲載も無料です。</p>
 <ol class="m-steps"><li><b>ご連絡</b>メールで一言ください。日程を決めます。</li><li><b>取材 30分</b>オンラインで四戸がお話を伺います。</li><li><b>原稿の確認</b>公開の前に、原稿を見ていただきます。</li><li><b>公開</b>社名とサイトへのリンクを載せます。</li></ol>
-<h3 style="margin-top:34px">お聞きすること</h3><ol class="m-q">{qs}</ol>
+<div class="m-ask"><div><h3>お聞きすること</h3><ol class="m-q">{qs}</ol></div><img class="fig" src="assets/wws_online.webp" width="1200" height="670" alt="オンラインで話を聞くイラスト" loading="lazy"></div>
 <p style="margin-top:24px"><a class="btn btn-primary" href="{MAIL}">取材について連絡する</a></p></div></section>
 <section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、社員の定着を支える診断ツール「<a href="reme/">リミー</a>」を開発・運営する株式会社リミーが発行しています。</p></div></section>''')
     for c in COLUMNS:
