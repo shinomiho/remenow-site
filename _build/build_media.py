@@ -121,7 +121,7 @@ def article(a, cat, body):
 <div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>取材も掲載も無料、オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div></div></article>''')
 
 
-PICS = {'rishokuritsu-2025': BARS_THUMB, 'hajimeru-riyu': '<img src="assets/ill_people_charts.png" alt="">'}
+PICS = {'rishokuritsu-2025': BARS_THUMB, 'hajimeru-riyu': '<img src="assets/own_reason.svg" alt="">'}
 cols = ''.join(card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']]) for c in COLUMNS)
 ivs = ''.join(card(i['slug'], i['industry'], i['date'], i['title'], i['company'] + '　' + i['person'],
                    '<img style="width:100%;height:100%;object-fit:cover" src="' + i['img'] + '" alt="">') for i in INTERVIEWS)
@@ -130,7 +130,7 @@ qs = ''.join(f'<li>{q}</li>' for q in QUESTIONS)
 
 if __name__ == '__main__':
     out('', f'{NAME}｜{SUB}｜{TAG.rstrip(chr(12290))}', f'{NAME}（{SUB}）。{TAG}経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
-<header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="assets/ill_desks.png" alt="机をはさんで話す2人のイラスト"></div></header>
+<header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="assets/own_interview.svg" alt="取材で話を聞く2人の図"></div></header>
 {iv_sec}<section><div class="wrap"><div class="eyebrow">Read</div><h2>読みもの</h2><div class="m-list">{cols}</div></div></section>
 <section class="soft" id="shuzai"><div class="wrap">
 <div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>

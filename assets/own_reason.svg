@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="ノートに書き留めた理由"><circle cx="450" cy="310" r="270" fill="#E7E6F3"/>
+<path d="M450 180 C390 140 270 140 190 166 V476 C270 450 390 450 450 490 C510 450 630 450 710 476 V166 C630 140 510 140 450 180 Z" fill="#fff" stroke="#2D2D6B" stroke-width="6" stroke-linejoin="round"/>
+<path d="M450 180 V490" stroke="#2D2D6B" stroke-width="5"/>
+<rect x="236" y="212" width="160" height="12" rx="6.0" fill="#D9C9DC"/><rect x="236" y="248" width="130" height="12" rx="6.0" fill="#D9C9DC"/><rect x="236" y="284" width="168" height="12" rx="6.0" fill="#D9C9DC"/><rect x="236" y="320" width="96" height="12" rx="6.0" fill="#D9C9DC"/>
+<path d="M580 420 V290" stroke="#2D2D6B" stroke-width="7" stroke-linecap="round"/>
+<path d="M580 350 C530 350 512 316 512 290 C556 290 580 316 580 350 Z" fill="#7B3F78"/><path d="M580 310 C628 310 648 276 648 246 C602 246 580 276 580 310 Z" fill="#E3BE72"/>
+<rect x="530" y="420" width="100" height="10" rx="5.0" fill="#D9C9DC"/>
+<g transform="rotate(-38 720 470)"><rect x="590" y="456" width="190" height="28" rx="6" fill="#E3BE72"/><path d="M590 456 L556 470 L590 484 Z" fill="#EDC7A8"/><path d="M568 465 L556 470 L568 475 Z" fill="#1F2340"/><rect x="766" y="456" width="26" height="28" rx="6" fill="#7B3F78"/></g></svg>
