@@ -23,17 +23,26 @@ QUESTIONS = ['いま、どんな仕事を、どんな人たちで続けていま
              'これから入る人に、どんなふうに働いてほしいですか']
 CSS = '''
 <style>
-.m-hero{background:var(--soft);border-bottom:1px solid var(--line);padding:56px 0 44px}
+/* メディアだけの色（会社のロゴ・メニュー・フッターは元の色のまま） */
+.m-hero,section,.art{--navy:#1F4D3F;--accent:#9C4524;--accent-soft:#EADFC9;--soft:#EADFC9;--line:#D5C8AE;--ink:#23302B;--muted:#59625B;color:var(--ink)}
+body,.art{background:#F6F1E6} footer.site{background:#fff}
+section:not(.soft){background:#F6F1E6}
+section .btn-primary{background:#1F4D3F;border-color:#1F4D3F;color:#fff}
+section a:not(.btn):not(.m-card),.art a{color:#9C4524}
+.m-hero{background:#1F4D3F;padding:56px 0 44px}
 .m-hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
 .m-hero h1{font-size:clamp(36px,5vw,56px);margin:4px 0 12px}
 .m-hero h1{letter-spacing:.03em;white-space:nowrap}
 .m-hero .sub{font:700 26px "Noto Serif JP",serif;color:var(--accent);letter-spacing:.18em;margin-bottom:14px}
 .m-hero .tag{font-size:18px;font-weight:700}
 .m-hero img{width:100%;height:auto;display:block}
+.m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub,.m-hero .eyebrow{color:#F2C879}
+.m-hero .btn-primary{background:#F2C879;border-color:#F2C879;color:#23302B}
+.m-hero img{background:#F6F1E6;border-radius:8px;padding:20px}
 .m-list{display:grid;gap:24px;margin-top:8px}
-.m-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);text-decoration:none;color:var(--ink);background:#fff;border:1px solid #CFCDE0;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
-.m-card:hover{box-shadow:0 10px 28px rgba(31,35,64,.12)} .m-card:hover h3{text-decoration:underline;text-underline-offset:5px}
-.m-card .pic{background:var(--accent-soft);border-right:1px solid #CFCDE0;min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.m-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);text-decoration:none;color:var(--ink);background:#fff;border:1px solid #D5C8AE;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
+.m-card:hover{box-shadow:0 10px 28px rgba(35,48,43,.14)} .m-card:hover h3{text-decoration:underline;text-underline-offset:5px}
+.m-card .pic{background:var(--accent-soft);border-right:1px solid #D5C8AE;min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .m-card .pic img,.m-card .pic svg{width:80%;height:210px;object-fit:contain}
 .m-card .t{padding:28px 32px;display:flex;flex-direction:column;justify-content:center}
 .m-card small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:14px} .m-card small b{background:var(--accent);color:#fff;padding:2px 12px;border-radius:3px;font-size:12.5px}
@@ -44,11 +53,12 @@ CSS = '''
 .m-steps li::before{content:counter(s);display:block;font:700 26px "Noto Serif JP",serif;color:var(--accent)}
 .m-steps b{display:block;color:var(--navy);font-size:16px}
 .m-q{padding-left:1.4em;margin-top:8px} .m-q li{margin-bottom:8px}
+.m-band{background:#1F4D3F;padding:16px 0} .m-band a{color:#fff;text-decoration:none;display:inline-flex;align-items:baseline;gap:14px;font:700 22px "Noto Serif JP",serif;letter-spacing:.03em} .m-band span{font-size:15px;color:#F2C879;letter-spacing:.14em}
 .art{padding:52px 0 72px} .art h1{font-size:clamp(25px,3.6vw,36px);margin:6px 0 24px} .art h2{margin:44px 0 14px;border-left:5px solid var(--accent);padding-left:16px} .art p{margin-bottom:18px}
 .bars{width:100%;height:auto;margin:8px 0}
 .m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
 @media(max-width:860px){.m-hero .wrap{grid-template-columns:minmax(0,1fr)}.m-steps{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.m-card{grid-template-columns:minmax(0,1fr)}.m-card .pic{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid #CFCDE0}.m-card .pic img,.m-card .pic svg{height:86%}.m-card .t{padding:20px}.m-card h3{font-size:18px}}
+@media(max-width:700px){.m-card{grid-template-columns:minmax(0,1fr)}.m-card .pic{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid #D5C8AE}.m-card .pic img,.m-card .pic svg{height:86%}.m-card .t{padding:20px}.m-card h3{font-size:18px}}
 @media(max-width:480px){.m-steps{grid-template-columns:1fr}}
 </style>'''
 MAIL = 'mailto:miho.shinohe@remenow.com?subject=%E5%8F%96%E6%9D%90%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6'  # 件名「取材について」
@@ -63,27 +73,27 @@ def bars():
     o = ''
     for i, (n, v) in enumerate(DATA):
         y = i * row + 6
-        c = '#7B3F78' if v > 13.7 else '#2D2D6B'
-        o += (f'<text x="{x0-10}" y="{y+16}" text-anchor="end" font-size="14" fill="#1F2340">{n}</text>'
+        c = '#9C4524' if v > 13.7 else '#1F4D3F'
+        o += (f'<text x="{x0-10}" y="{y+16}" text-anchor="end" font-size="14" fill="#23302B">{n}</text>'
               f'<rect x="{x0}" y="{y}" width="{v*k:.1f}" height="21" rx="2" fill="{c}"/>'
-              f'<text x="{x0+v*k+6:.1f}" y="{y+16}" font-size="14" font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke" fill="{c}">{v}%</text>')
+              f'<text x="{x0+v*k+6:.1f}" y="{y+16}" font-size="14" font-weight="700" stroke="#F6F1E6" stroke-width="5" paint-order="stroke" fill="{c}">{v}%</text>')
     h = len(DATA) * row + 8
     ax = x0 + 13.7 * k
     return (f'<svg class="bars" viewBox="0 0 660 {h+26}" role="img" aria-label="16業種の離職率（2025年）">'
-            f'<line x1="{ax}" x2="{ax}" y1="0" y2="{h}" stroke="#B5452B" stroke-dasharray="4 4"/>{o}'
-            f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#B5452B">全体 13.7%</text></svg>')
+            f'<line x1="{ax}" x2="{ax}" y1="0" y2="{h}" stroke="#23302B" stroke-dasharray="4 4"/>{o}'
+            f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#23302B">全体 13.7%</text></svg>')
 
 
 BARS_THUMB = '<svg viewBox="0 0 320 170" aria-hidden="true">' + ''.join(
     f'<rect x="30" y="{12+i*25}" width="{w}" height="16" rx="2" fill="{c}"/>'
-    for i, (w, c) in enumerate([(260, '#7B3F78'), (222, '#7B3F78'), (157, '#7B3F78'), (131, '#2D2D6B'), (108, '#2D2D6B'), (73, '#2D2D6B')])) + '</svg>'
+    for i, (w, c) in enumerate([(260, '#9C4524'), (222, '#9C4524'), (157, '#9C4524'), (131, '#1F4D3F'), (108, '#1F4D3F'), (73, '#1F4D3F')])) + '</svg>'
 
 ART = {}
 ART['rishokuritsu-2025'] = f'''
 <p>2025年の1年間に会社を離れた人の数は、年初に働いていた人の数の<strong>13.7%</strong>にあたります。前の年の14.2%から0.5ポイント下がりました。</p>
 <h2>業種で、3倍以上の差があります</h2>
 {bars()}
-<p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」表4-2（パートタイムを含む常用労働者の計、2026年11月24日に利用）を加工して作成。業種名を短くし、離職率の高い順に並べてグラフにしました。全体より高い業種を紫、低い業種を紺で示しました。</p>
+<p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」表4-2（パートタイムを含む常用労働者の計、2026年11月24日に利用）を株式会社リミーが加工して作成。業種名を短くし、離職率の高い順に並べてグラフにしました。全体より高い業種をれんが色、低い業種を緑で示しました。</p>
 <p>いちばん高い「宿泊・飲食」は23.7%、いちばん低い「金融・保険」は6.6%。パートで働く人の割合も業種によって違うので、この差がそのまま職場の良し悪しを表すわけではありません。</p>
 <h2>平均は、自分の会社の答えにはなりません</h2>
 <p>13.7%という数字は、自社がどのあたりかを知るには役に立ちます。けれども、次に何を変えるかは教えてくれません。それを知っているのは、同じ業種で実際に人が続いている会社です。</p>
@@ -118,7 +128,7 @@ def card(slug, cat, date, title, desc, pic):
 
 
 def article(a, cat, body):
-    out(a['slug'], a['title'] + '｜' + NAME, a['desc'], f'''<article class="art"><div class="narrow"><p class="src"><a href="media/">{NAME}</a>　/　{cat}　{a['date']}</p><h1>{a['title']}</h1>{body}
+    out(a['slug'], a['title'] + '｜' + NAME, a['desc'], f'''<div class="m-band"><div class="wrap"><a href="media/">{NAME}<span>{SUB}</span></a></div></div><article class="art"><div class="narrow"><p class="src"><a href="media/">記事一覧</a>　/　{cat}　{a['date']}</p><h1>{a['title']}</h1>{body}
 <div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>取材も掲載も無料、オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div></div></article>''')
 
 

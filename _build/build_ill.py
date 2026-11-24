@@ -19,7 +19,13 @@ def person(x, y, s, body, hair, skin, flip=1, bun=False, cut=90):
             f'<circle cx="31" cy="-76" r="4" fill="{INK}"/></g>')
 
 
+MEDIA = {NAVY: '#1F4D3F', PUR: '#9C4524', MIST: '#EADFC9', LAV: '#D5C8AE', INK: '#23302B'}  # WHY WE STAY の色
+
+
 def save(name, w, h, label, body):
+    if name in ('own_interview.svg', 'own_reason.svg'):
+        for a, b in MEDIA.items():
+            body = body.replace(a, b)
     with open(os.path.join(A, name), 'w', encoding='utf-8') as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">{body}</svg>\n')
 
