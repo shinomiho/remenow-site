@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_media import COLUMNS, PICS, NAME, SUB, TAG, ROOT
 from PIL import Image
 C = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-for slug, title, pic in [(c['slug'], c['title'], PICS[c['slug']]) for c in COLUMNS] + [('top', TAG, '<img src="assets/wws_hero.webp">')]:
+for slug, title, pic in [(c['slug'], c['title'], PICS[c['slug']]) for c in COLUMNS] + [('top', TAG, '<img src="assets/wwp_shuzai.webp">')]:
     h = f'''<meta charset=utf-8><base href="file://{ROOT}/"><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&family=Noto+Serif+JP:wght@700&display=block"><style>body{{margin:0;width:1200px;height:630px;background:#2E2C2A;color:#fff;font-family:"Noto Sans JP";display:grid;grid-template-columns:620px 580px}}
 .l{{padding:52px 44px;display:flex;flex-direction:column;justify-content:space-between}}.n{{font:700 38px "Noto Serif JP"}}.n span{{font-size:22px;color:#EDB83D;margin-left:14px}}h1{{font-size:43px;line-height:1.45;margin:0;word-break:auto-phrase}}.r{{overflow:hidden}}.r>*{{width:580px;height:630px;object-fit:cover}}.o{{display:flex;align-items:center;gap:14px;font-size:20px}}.o img{{height:34px;background:#fff;border-radius:4px;padding:6px 10px}}</style>
 <div class=l><div class=n>{NAME}<span>{SUB}</span></div><h1>{title}</h1><div class=o><img src="assets/logo_reme.png">株式会社リミー</div></div><div class=r>{pic}</div>'''
