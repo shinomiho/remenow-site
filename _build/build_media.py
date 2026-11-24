@@ -175,7 +175,7 @@ ART['rishokuritsu-2025'] = f'''
 {table(['業種', '離職率'], [(f'{k+1}　{n}', f'{v}%') for k, (n, v) in enumerate(DATA)])}
 <p>いちばん高い「宿泊・飲食」は23.7%、いちばん低い「金融・保険」は6.6%。パートで働く人の割合も業種によって違うので、この差がそのまま職場の良し悪しを表すわけではありません。</p>
 <h2>平均は、自分の会社の答えにはなりません</h2>
-<img class="fig" src="assets/wwp_genba.webp" width="1200" height="670" alt="作業場で働く人の後ろ姿（AIで作成したイメージ画像）" loading="lazy">
+<img class="fig" src="assets/wwp_genba.webp" width="1200" height="670" alt="作業場で話す二人（AIで作成したイメージ画像）" loading="lazy">
 <p>13.7%という数字は、自社がどのあたりかを知るには役に立ちます。けれども、次に何を変えるかは教えてくれません。それを知っているのは、同じ業種で実際に人が続いている会社です。</p>
 <p>だからこのメディアでは、数字を入口にして、現場で何をしてきたのかを一社ずつ聞いていきます。</p>'''
 ART['hajimeru-riyu'] = '''
@@ -183,11 +183,11 @@ ART['hajimeru-riyu'] = '''
 <p>51歳で、もう一度採用市場に立ちました。そのとき見えたのは、入社した後の支えが設計されていない会社の多さです。力を発揮できるかどうかが、上司の勘や相性で決まっていました。</p>
 <p>これは個人の問題ではありません。仕組みの問題です。</p>
 <h2>続いている会社には、理由がある</h2>
-<img class="fig" src="assets/wwp_asa.webp" width="1200" height="670" alt="朝の職場（AIで作成したイメージ画像）" loading="lazy">
+<img class="fig" src="assets/wwp_asa.webp" width="1200" height="670" alt="朝の職場で声をかけ合う人たち（AIで作成したイメージ画像）" loading="lazy">
 <p>人が辞めた話は、よく語られます。退職の理由も調べられています。一方で、人が続いている会社が何をしてきたのかは、当たり前の毎日に埋もれて、外にはなかなか出てきません。</p>
 <p>続いている理由は、立派な制度とは限らないはずです。朝の声のかけ方かもしれないし、仕事の渡し方かもしれない。やめてみたことかもしれません。そこを聞きたいと思いました。</p>
 <h2>人は、コストではなく投資</h2>
-<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人の手元（AIで作成したイメージ画像）" loading="lazy">
+<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人（AIで作成したイメージ画像）" loading="lazy">
 <p>私は会社員として、測って、決めて、動いて、また測るという型で現場の数字を動かしてきました。人への投資も同じで、何をしたら何が変わったのかが分かれば、ほかの会社でも試せます。</p>
 <p>うまくいった話だけでなく、失敗して変えた話も載せます。読んだ方が、明日一つ試せるものにします。</p>
 <div class="m-by"><img src="assets/wws_miho.webp" width="240" height="240" alt="四戸美穂"><div><b>四戸 美穂</b><br>WHY WE STAY 編集長／株式会社リミー CEO &amp; Founder</div></div>'''
@@ -207,7 +207,7 @@ ART['shinsotsu-3nen'] = f'''
 <h2>数字の見方で、気をつけたいこと</h2>
 <p>この調査は、雇用保険の加入の記録をもとに、新卒と推定される人を数えています。離職の理由や、辞めた後にどうしているかは問いません。ですから、前向きな転職も、続けられずに辞めた場合も、同じ1人として入っています。</p>
 <h2>自社で見るなら、3年を待たない</h2>
-<img class="fig" src="assets/wwp_shonichi.webp" width="1200" height="670" alt="新しく入る人のために整えた机（AIで作成したイメージ画像）" loading="lazy">
+<img class="fig" src="assets/wwp_shonichi.webp" width="1200" height="670" alt="新しく入った人を席に案内する先輩（AIで作成したイメージ画像）" loading="lazy">
 <p>3年以内離職率は、分かったときには3年がたっています。自社では、入社1か月、3か月、6か月といった短い区切りで、本人の様子を見ておくと、変えられることが残っているうちに動けます。面談で聞くことは「<a href="media/nyusha-90nichi/">入社後3か月の面談で、何を聞くか</a>」にまとめました。</p>'''
 ART['yameru-riyu'] = f'''
 {ans('定年や「その他」などを除くと、男性は「給料等収入が少なかった」<strong>9.9%</strong>、女性は「労働時間、休日等の労働条件が悪かった」<strong>12.9%</strong>が最も多い', '「職場の人間関係が好ましくなかった」は男性8.9%、女性11.5%', '「その他の個人的理由」が男性16.8%、女性23.8%あり、理由の一部は調査からは見えない')}
@@ -220,7 +220,7 @@ ART['yameru-riyu'] = f'''
 <p>実は、すべての選択肢の中で最も多いのは「その他の個人的理由」で、男性16.8%、女性23.8%です。中身はこの調査では分かりません。</p>
 <p>会社に伝えられる退職の理由も、同じかもしれません。「一身上の都合」と書かれていたとき、その手前に何があったのかは、辞める話が出る前に聞いていないと分かりません。</p>
 <h2>辞めた理由を、続く理由に置き換えてみる</h2>
-<img class="fig" src="assets/wwp_tsukue.webp" width="1200" height="670" alt="片づいた机と、空いた椅子（AIで作成したイメージ画像）" loading="lazy">
+<img class="fig" src="assets/wwp_tsukue.webp" width="1200" height="670" alt="片づいた机と、部屋を出ていく人（AIで作成したイメージ画像）" loading="lazy">
 <p>辞めた理由の一覧は、職場を点検するときの項目として使えます。たとえば、次のように言い換えて自社に当てはめてみます。</p>
 <ul class="m-q"><li>収入：給料の決まり方を、本人に説明できているか</li><li>労働条件：休みの取りやすさは、部署によって違っていないか</li><li>人間関係：困ったときに、直属の上司のほかに話せる人がいるか</li><li>将来：会社がこれからどうするかを、社員が自分の言葉で言えるか</li><li>仕事の内容：任せた仕事の意味を、渡すときに伝えているか</li></ul>'''
 ART['sodan'] = f'''
@@ -235,11 +235,11 @@ ART['sodan'] = f'''
 {table(['実際に相談した相手', '合計', '男性', '女性'], [('家族・友人', '68.3%', '63.3%', '73.7%'), ('上司', '56.6%', '58.9%', '54.2%'), ('同僚', '53.8%', '49.0%', '58.9%')])}
 <p class="src">出典は上と同じ（複数回答、実際に相談したことがある人を100とした割合）。</p>
 <h2>「何かあったら言って」を、予定に変える</h2>
-<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人の手元（AIで作成したイメージ画像）" loading="lazy">
+<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人（AIで作成したイメージ画像）" loading="lazy">
 <p>この調査からは、相談しなかった理由は分かりません。困っていなかった人もいれば、言い出しにくかった人もいるはずです。</p>
 <p>職場でできることの一つは、「何かあったら言って」と待つのをやめて、話す時間を先に予定に入れることです。困りごとがない日も同じ時間に話していれば、あるときに切り出しやすくなります。</p>'''
 ART['nyusha-90nichi'] = f'''
-<img class="fig" src="assets/wwp_shonichi.webp" width="1200" height="670" alt="新しく入る人のために整えた机（AIで作成したイメージ画像）">
+<img class="fig" src="assets/wwp_shonichi.webp" width="1200" height="670" alt="新しく入った人を席に案内する先輩（AIで作成したイメージ画像）">
 {ans('1か月目は「困りごと」、2か月目は「手ごたえ」、3か月目は「これから」を聞く', '質問は全部しなくてよい。その日の様子を見て、2つか3つ選ぶ', '聞いたら、次の面談までに変えることを1つだけ決める')}
 <p>新しく入った人との面談で、「どう？慣れた？」「はい、大丈夫です」で終わってしまう。そんなときに使える質問を、編集部で15個にまとめました。30分の面談を月に1回、3か月続けることを考えて並べています。</p>
 <h2>1か月目：困りごとを聞く</h2>
@@ -254,7 +254,7 @@ ART['nyusha-90nichi'] = f'''
 <h2>避けたい聞き方</h2>
 {table(['こう聞くと、答えが閉じやすい', 'こう変える'], [('もう慣れましたか', 'まだ慣れないことは何ですか'), ('何か問題ありますか', '今週、手が止まったのはどこですか'), ('辞めたいと思っていませんか', 'このまま続けるのに、あると助かるものは何ですか')]).replace('<td class="n">','<td>')}
 <h2>聞いた後に、すること</h2>
-<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人の手元（AIで作成したイメージ画像）" loading="lazy">
+<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人（AIで作成したイメージ画像）" loading="lazy">
 <p>面談でいちばん避けたいのは、聞いたまま何も変わらないことです。その場で、次の面談までに変えることを1つだけ決めます。会社がすることと、本人がすることを分けて書いておくと、次の回はその確認から始められます。</p>
 <p>変えられないこともあります。そのときは、変えられない理由を伝えます。黙っているより、ずっと話しやすさが残ります。</p>'''
 ART['rishokuritsu-keisan'] = f'''
@@ -274,7 +274,7 @@ ART['rishokuritsu-keisan'] = f'''
 <h2>離職率と定着率の違い</h2>
 <p>定着率は、ある時点にいた人のうち、決めた期間の後も残っている人の割合です。同じ人たちを同じ期間で数えれば、離職率と足して100%になります。一方、上の式の離職者には、その年に入社してその年に辞めた人も入ります。そのため、100%から引いても定着率にはなりません。</p>
 <h2>離職率は、結果の数字</h2>
-<img class="fig" src="assets/wwp_asa.webp" width="1200" height="670" alt="朝の職場（AIで作成したイメージ画像）" loading="lazy">
+<img class="fig" src="assets/wwp_asa.webp" width="1200" height="670" alt="朝の職場で声をかけ合う人たち（AIで作成したイメージ画像）" loading="lazy">
 <p>離職率が動くのは、人が辞めた後です。手を打つためには、その手前で、働く人の様子がどう変わっているかを見ておく必要があります。業種ごとの水準は「<a href="media/rishokuritsu-2025/">離職率が高い業種、低い業種</a>」で確かめられます。</p>'''
 
 
@@ -307,7 +307,7 @@ def card(slug, cat, date, title, desc, pic, cls=''):
             f'<h3>{title}</h3><p>{desc}</p></div></a>')
 
 
-AI_NOTE = '<p class="src">場面の写真は、AIで作成したイメージです。実在の人物・会社ではありません。</p>'
+AI_NOTE = '<p class="src">記事の絵は、AIで作成したイメージです。実在の人物・会社ではありません。</p>'
 
 
 def article(a, cat, body):
@@ -333,10 +333,10 @@ def article(a, cat, body):
 
 PICS = {'rishokuritsu-2025': number_pic('2025年の離職率', '13.7', [v for n, v in DATA], lambda v: v > 13.7),
         'shinsotsu-3nen': number_pic('大卒 3年以内の離職率', '31.2', [b for n, a, b in SIZE], lambda v: v > 31.2, False),
-        'yameru-riyu': '<img src="assets/wwp_tsukue.webp" alt="片づいた机と、空いた椅子（AIで作成したイメージ画像）">',
+        'yameru-riyu': '<img src="assets/wwp_tsukue.webp" alt="片づいた机と、部屋を出ていく人（AIで作成したイメージ画像）">',
         'sodan': number_pic('実際に相談した人', '71.2', [b for n, a, b in SODAN], lambda v: v > 71.2),
-        'rishokuritsu-keisan': '<img src="assets/wwp_dentaku.webp" alt="机の上の電卓と書類（AIで作成したイメージ画像）">',
-        'nyusha-90nichi': '<img src="assets/wwp_shonichi.webp" alt="新しく入る人のために整えた机（AIで作成したイメージ画像）">',
+        'rishokuritsu-keisan': '<img src="assets/wwp_dentaku.webp" alt="電卓と書類を前に書きものをする人（AIで作成したイメージ画像）">',
+        'nyusha-90nichi': '<img src="assets/wwp_shonichi.webp" alt="新しく入った人を席に案内する先輩（AIで作成したイメージ画像）">',
         'hajimeru-riyu': '<img src="assets/wws_editor.webp" alt="編集長 四戸美穂">'}
 # 並べ方：1本目を大きく、2〜4本目を右に、5本目から4列（最後の枠は取材の募集）。取材記事は別の段にまとめる
 CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wwp_shuzai.webp" alt=""></div>'
@@ -357,7 +357,7 @@ if __name__ == '__main__':
 <div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
 <p class="lead">大きな制度や、きれいな数字は要りません。業種も規模も問いません。取材も掲載も無料です。</p>
 <ol class="m-steps"><li><b>ご連絡</b>メールで一言ください。日程を決めます。</li><li><b>取材 30分</b>オンラインで四戸がお話を伺います。</li><li><b>原稿の確認</b>公開の前に、原稿を見ていただきます。</li><li><b>公開</b>社名とサイトへのリンクを載せます。</li></ol>
-<div class="m-ask"><div><h3>お聞きすること</h3><ol class="m-q">{qs}</ol></div><img class="fig" src="assets/wwp_shuzai.webp" width="1200" height="670" alt="向かい合わせの椅子と、ノートと録音機（AIで作成したイメージ画像）" loading="lazy"></div>
+<div class="m-ask"><div><h3>お聞きすること</h3><ol class="m-q">{qs}</ol></div><img class="fig" src="assets/wwp_shuzai.webp" width="1200" height="670" alt="取材で話を聞く場面（AIで作成したイメージ画像）" loading="lazy"></div>
 <p style="margin-top:24px"><a class="btn btn-primary" href="{MAIL}">取材について連絡する</a></p></div></section>
 <section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、社員の定着を支える診断ツール「<a href="reme/">リミー</a>」を開発・運営する<a href="company.html">株式会社リミー</a>が運営しています。</p></div></section>''',
         [{'@type': 'CollectionPage', '@id': BASE + 'media/#page', 'name': NAME, 'url': BASE + 'media/', 'publisher': {'@id': ORG['@id']}, 'isPartOf': {'@id': SITE['@id']}, 'hasPart': [{'@type': 'Article', 'headline': c['title'], 'url': BASE + f"media/{c['slug']}/"} for c in COLUMNS]}], BASE + 'assets/wws_og_top.jpg')
