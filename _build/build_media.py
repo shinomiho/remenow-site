@@ -24,15 +24,15 @@ QUESTIONS = ['いま、どんな仕事を、どんな人たちで続けていま
 CSS = '''
 <style>
 /* メディアだけの色（会社のロゴ・メニュー・フッターは元の色のまま） */
-.m-hero,section,.art{--navy:#7A2E22;--accent:#2F5D62;--accent-soft:#F3E1D3;--soft:#F3E1D3;--line:#DDC6B4;--ink:#33211C;--muted:#6E5A52;color:var(--ink)}
-body,.art{background:#FBF6F0} footer.site{background:#fff}
-section:not(.soft){background:#FBF6F0}
-section .btn-primary{background:#7A2E22;border-color:#7A2E22;color:#fff}
-section a:not(.btn):not(.m-card),.art a{color:#2F5D62}
-.m-hero{background:#7A2E22;padding:34px 0 30px} .m-hero .wrap{display:flex;align-items:end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.m-hero,section,.art{--navy:#2E2C2A;--accent:#96590B;--accent-soft:#EFE9DC;--soft:#EFE9DC;--line:#D8CFBC;--ink:#24221F;--muted:#615C54;color:var(--ink)}
+body,.art{background:#FAF8F3} footer.site{background:#fff}
+section:not(.soft){background:#FAF8F3}
+section .btn-primary{background:#2E2C2A;border-color:#2E2C2A;color:#fff}
+section a:not(.btn):not(.m-card),.art a{color:#96590B}
+.m-hero{background:#2E2C2A;padding:34px 0 30px} .m-hero .wrap{display:flex;align-items:end;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .m-hero h1{font-size:clamp(36px,5vw,54px);letter-spacing:.03em;white-space:nowrap;margin:0;line-height:1.2}
-.m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub{font:700 21px "Noto Serif JP",serif;color:#F2C879;letter-spacing:.16em}
-.m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#F2C879;border-color:#F2C879;color:#33211C}
+.m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub{font:700 21px "Noto Serif JP",serif;color:#EDB83D;letter-spacing:.16em}
+.m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#EDB83D;border-color:#EDB83D;color:#24221F}
 .fig{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0 28px}
 .fig.num{overflow:hidden;aspect-ratio:16/9} .num svg,.m-card .pic svg{display:block;width:100%;height:100%}
 .m-by{display:flex;align-items:center;gap:20px;margin-top:40px;border-top:1px solid var(--line);padding-top:24px;font-size:14px} .m-by img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none} .m-by b{font-size:18px}
@@ -40,20 +40,20 @@ section a:not(.btn):not(.m-card),.art a{color:#2F5D62}
 .m-sec{padding:36px 0 0} .m-sec h2{font-size:21px;margin-bottom:16px;padding-left:14px}
 .m-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px} .m-side{display:grid;gap:24px;grid-template-rows:auto 1fr}
 .m-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.m-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #DDC6B4;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
-.m-card:hover{box-shadow:0 10px 28px rgba(51,33,28,.14)} .m-card:hover h3{text-decoration:underline;text-underline-offset:4px}
-.m-card .pic{aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--accent-soft);border-bottom:1px solid #DDC6B4} .m-card .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.m-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #D8CFBC;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
+.m-card:hover{box-shadow:0 10px 28px rgba(36,34,31,.16)} .m-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.m-card .pic{aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--accent-soft);border-bottom:1px solid #D8CFBC} .m-card .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .m-card .t{padding:16px 18px 18px} .m-card small{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .m-card small b{background:var(--accent);color:#fff;padding:1px 10px;border-radius:3px;font-size:12px}
 .m-card h3{font-size:17px;line-height:1.55;margin:9px 0 0} .m-card p{display:none}
 .m-card.lead{margin:0} .m-card.lead .pic{flex:1 1 auto;min-height:0} .m-card.lead .t{padding:22px 26px 26px} .m-card.lead h3{font-size:27px;margin-top:12px} .m-card.lead p{display:block;font-size:15px;color:var(--muted);margin-top:8px}
-.m-card.call{background:#7A2E22;border-color:#7A2E22} .m-card.call .pic{border-color:#7A2E22} .m-card.call h3{color:#fff} .m-card.call small{color:#F2C879;font-weight:700}
+.m-card.call{background:#2E2C2A;border-color:#2E2C2A} .m-card.call .pic{border-color:#2E2C2A} .m-card.call h3{color:#fff} .m-card.call small{color:#EDB83D;font-weight:700}
 .m-steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
 .m-steps li{counter-increment:s;border-top:4px solid var(--accent);background:#fff;padding:16px;font-size:14.5px}
 .m-steps li::before{content:counter(s);display:block;font:700 26px "Noto Serif JP",serif;color:var(--accent)}
 .m-steps b{display:block;color:var(--navy);font-size:16px}
 .m-q{padding-left:1.4em;margin-top:8px} .m-q li{margin-bottom:8px}
-.m-band{background:#7A2E22;padding:16px 0} .m-band a{color:#fff;text-decoration:none;display:inline-flex;align-items:baseline;gap:14px;font:700 22px "Noto Serif JP",serif;letter-spacing:.03em} .m-band span{font-size:15px;color:#F2C879;letter-spacing:.14em}
+.m-band{background:#2E2C2A;padding:16px 0} .m-band a{color:#fff;text-decoration:none;display:inline-flex;align-items:baseline;gap:14px;font:700 22px "Noto Serif JP",serif;letter-spacing:.03em} .m-band span{font-size:15px;color:#EDB83D;letter-spacing:.14em}
 .art{padding:52px 0 72px} .art h1{font-size:clamp(25px,3.6vw,36px);margin:6px 0 24px} .art h2{margin:44px 0 14px;border-left:5px solid var(--accent);padding-left:16px} .art p{margin-bottom:18px}
 .bars{width:100%;height:auto;margin:8px 0}
 .m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
@@ -73,24 +73,24 @@ def bars():
     o = ''
     for i, (n, v) in enumerate(DATA):
         y = i * row + 6
-        c = '#A8432B' if v > 13.7 else '#2F5D62'
-        o += (f'<text x="{x0-10}" y="{y+16}" text-anchor="end" font-size="14" fill="#33211C">{n}</text>'
+        c = '#C98A12' if v > 13.7 else '#2E2C2A'
+        o += (f'<text x="{x0-10}" y="{y+16}" text-anchor="end" font-size="14" fill="#24221F">{n}</text>'
               f'<rect x="{x0}" y="{y}" width="{v*k:.1f}" height="21" rx="2" fill="{c}"/>'
-              f'<text x="{x0+v*k+6:.1f}" y="{y+16}" font-size="14" font-weight="700" stroke="#FBF6F0" stroke-width="5" paint-order="stroke" fill="{c}">{v}%</text>')
+              f'<text x="{x0+v*k+6:.1f}" y="{y+16}" font-size="14" font-weight="700" stroke="#FAF8F3" stroke-width="5" paint-order="stroke" fill="{'#8A5208' if v > 13.7 else '#2E2C2A'}">{v}%</text>')
     h = len(DATA) * row + 8
     ax = x0 + 13.7 * k
     return (f'<svg class="bars" viewBox="0 0 660 {h+26}" role="img" aria-label="16業種の離職率（2025年）">'
-            f'<line x1="{ax}" x2="{ax}" y1="0" y2="{h}" stroke="#33211C" stroke-dasharray="4 4"/>{o}'
-            f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#33211C">全体 13.7%</text></svg>')
+            f'<line x1="{ax}" x2="{ax}" y1="0" y2="{h}" stroke="#24221F" stroke-dasharray="4 4"/>{o}'
+            f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#24221F">全体 13.7%</text></svg>')
 
 
 def number_pic():
     """データ記事の絵：数字を大きく、下に16業種の棒（DATA から）"""
-    o = ''.join(f'<rect x="{80+i*41}" y="{500-v*8.2:.0f}" width="29" height="{v*8.2:.0f}" fill="{"#F2C879" if v > 13.7 else "#B5715F"}"/>' for i, (n, v) in enumerate(DATA))
+    o = ''.join(f'<rect x="{80+i*41}" y="{500-v*8.2:.0f}" width="29" height="{v*8.2:.0f}" fill="{"#EDB83D" if v > 13.7 else "#7C7872"}"/>' for i, (n, v) in enumerate(DATA))
     return ('<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="2025年の離職率は全体で13.7%">'
-            '<rect x="-400" y="-400" width="1600" height="1400" fill="#7A2E22"/>' + o +
-            '<line x1="80" x2="724" y1="500" y2="500" stroke="#FBF6F0" stroke-width="3"/>'
-            '<text x="724" y="128" text-anchor="end" font-size="30" font-weight="700" fill="#F2C879">2025年の離職率</text>'
+            '<rect x="-400" y="-400" width="1600" height="1400" fill="#2E2C2A"/>' + o +
+            '<line x1="80" x2="724" y1="500" y2="500" stroke="#FAF8F3" stroke-width="3"/>'
+            '<text x="724" y="128" text-anchor="end" font-size="30" font-weight="700" fill="#EDB83D">2025年の離職率</text>'
             '<text x="724" y="268" text-anchor="end" font-size="150" font-weight="700" font-family="Noto Serif JP,serif" fill="#fff">13.7<tspan font-size="84">%</tspan></text></svg>')
 
 
@@ -100,7 +100,7 @@ ART['rishokuritsu-2025'] = f'''
 <p>2025年の1年間に会社を離れた人の数は、年初に働いていた人の数の<strong>13.7%</strong>にあたります。前の年の14.2%から0.5ポイント下がりました。</p>
 <h2>業種で、3倍以上の差があります</h2>
 {bars()}
-<p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」表4-2（パートタイムを含む常用労働者の計、2026年11月24日に利用）を株式会社リミーが加工して作成。業種名を短くし、離職率の高い順に並べてグラフにしました。全体より高い業種をれんが色、低い業種を青緑で示しました。</p>
+<p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」表4-2（パートタイムを含む常用労働者の計、2026年11月24日に利用）を株式会社リミーが加工して作成。業種名を短くし、離職率の高い順に並べてグラフにしました。全体より高い業種をからし色、低い業種を墨色で示しました。</p>
 <p>いちばん高い「宿泊・飲食」は23.7%、いちばん低い「金融・保険」は6.6%。パートで働く人の割合も業種によって違うので、この差がそのまま職場の良し悪しを表すわけではありません。</p>
 <h2>平均は、自分の会社の答えにはなりません</h2>
 <img class="fig" src="assets/wws_keiei.webp" width="1200" height="670" alt="社員の働く様子を見つめる経営者のイラスト" loading="lazy">
@@ -158,7 +158,7 @@ qs = ''.join(f'<li>{q}</li>' for q in QUESTIONS)
 if __name__ == '__main__':
     out('', f'{NAME}｜{SUB}｜{TAG.rstrip(chr(12290))}', f'{NAME}（{SUB}）。{TAG}経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
 <header class="m-hero"><div class="wrap"><div><h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p></div><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div></header>
-{top}{more}{iv_sec}<div style="height:56px;background:#FBF6F0"></div>
+{top}{more}{iv_sec}<div style="height:56px;background:#FAF8F3"></div>
 <section class="soft" id="shuzai"><div class="wrap">
 <div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
 <p class="lead">大きな制度や、きれいな数字は要りません。業種も規模も問いません。取材も掲載も無料です。</p>
