@@ -58,43 +58,46 @@ QUESTIONS = ['いま、どんな仕事を、どんな人たちで続けていま
 CSS = '''
 <style>
 /* メディアだけの色（会社のロゴ・メニュー・フッターは元の色のまま） */
-.m-hero,section,.art{--navy:#2E2C2A;--accent:#96590B;--accent-soft:#EFE9DC;--soft:#EFE9DC;--line:#D8CFBC;--ink:#24221F;--muted:#615C54;color:var(--ink)}
-body,.art{background:#FAF8F3} footer.site{background:#fff}
-section:not(.soft){background:#FAF8F3}
-section .btn-primary{background:#2E2C2A;border-color:#2E2C2A;color:#fff}
-section a:not(.btn):not(.m-card),.art a{color:#96590B}
-.m-hero{background:#2E2C2A;padding:34px 0 30px} .m-hero .wrap{display:flex;align-items:end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.m-hero,section,.art{--navy:#111214;--accent:#111214;--accent-soft:#F2EFE6;--soft:#F2EFE6;--line:#D9D9D2;--ink:#111214;--muted:#55565A;color:var(--ink)}
+body,.art{background:#FAFAF7} footer.site{background:#fff}
+section:not(.soft){background:#FAFAF7}
+.art a{text-decoration-thickness:2px;text-decoration-color:#A9C41B;text-underline-offset:3px}
+.m-sec h2,.art h2,section.soft h2{border-left-color:#C6E22E!important}
+.m-steps li{border-top-color:#C6E22E!important}
+section .btn-primary{background:#111214;border-color:#111214;color:#fff}
+section a:not(.btn):not(.m-card),.art a{color:#111214}
+.m-hero{background:#111214;padding:34px 0 30px} .m-hero .wrap{display:flex;align-items:end;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .m-hero h1{font-size:clamp(36px,5vw,54px);letter-spacing:.03em;white-space:nowrap;margin:0;line-height:1.2}
-.m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub{font:700 21px "Noto Serif JP",serif;color:#EDB83D;letter-spacing:.16em}
-.m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#EDB83D;border-color:#EDB83D;color:#24221F}
+.m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub{font:700 21px "Noto Serif JP",serif;color:#C6E22E;letter-spacing:.16em}
+.m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#C6E22E;border-color:#C6E22E;color:#111214}
 .fig{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0 28px}
-.m-card .pic svg{display:block;width:100%;height:100%} .m-card .pic{position:relative} .m-top .m-card .pic .num,.m-card .pic .num{position:absolute;inset:0 0 auto auto;width:auto!important;height:auto!important;background:#2E2C2A;color:#fff;font:700 22px/1 "Noto Serif JP",serif;padding:8px 11px;border-radius:0 0 0 6px} .m-card .pic .num i{font-style:normal;font-size:13px;color:#EDB83D;margin-left:1px}
+.m-card .pic svg{display:block;width:100%;height:100%} .m-card .pic{position:relative} .m-top .m-card .pic .num,.m-card .pic .num{position:absolute;inset:0 0 auto auto;width:auto!important;height:auto!important;background:#111214;color:#fff;font:700 22px/1 "Noto Serif JP",serif;padding:8px 11px;border-radius:0 0 0 6px} .m-card .pic .num i{font-style:normal;font-size:13px;color:#C6E22E;margin-left:1px}
 .m-own{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;font-weight:700;flex-wrap:wrap} .m-own img{display:block;height:30px;width:auto;background:#fff;border-radius:4px;padding:5px 10px;box-sizing:content-box}
 .m-own a{color:#fff} .m-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap} .m-band .m-own{margin:0;font-size:13px} .m-band .m-own img{height:22px;padding:4px 8px}
-.m-ans{background:#fff;border:1px solid #D8CFBC;border-top:4px solid #EDB83D;border-radius:6px;padding:18px 22px;margin:0 0 30px} .m-ans b{color:#96590B} .m-ans ul{padding-left:1.3em;margin-top:6px} .m-ans li{margin-bottom:4px}
-.m-tbl{width:100%;min-width:0 !important;border-collapse:collapse;background:#fff;margin:8px 0 14px;font-size:15px} .m-tbl th,.m-tbl td{border:1px solid #D8CFBC;padding:8px 12px;text-align:left;white-space:normal} .m-tbl thead th{background:#2E2C2A;color:#fff} .m-tbl td.n{text-align:right;font-variant-numeric:tabular-nums} .m-scroll{overflow-x:auto}
-.m-faq h3{font-size:17px;margin:22px 0 4px} .m-formula{background:#2E2C2A;color:#fff;border-radius:6px;padding:20px;text-align:center;font-weight:700;margin-bottom:22px}
+.m-ans{background:#fff;border:1px solid #D9D9D2;border-top:4px solid #C6E22E;border-radius:6px;padding:18px 22px;margin:0 0 30px} .m-ans b{color:#111214} .m-ans ul{padding-left:1.3em;margin-top:6px} .m-ans li{margin-bottom:4px}
+.m-tbl{width:100%;min-width:0 !important;border-collapse:collapse;background:#fff;margin:8px 0 14px;font-size:15px} .m-tbl th,.m-tbl td{border:1px solid #D9D9D2;padding:8px 12px;text-align:left;white-space:normal} .m-tbl thead th{background:#111214;color:#fff} .m-tbl td.n{text-align:right;font-variant-numeric:tabular-nums} .m-scroll{overflow-x:auto}
+.m-faq h3{font-size:17px;margin:22px 0 4px} .m-formula{background:#111214;color:#fff;border-radius:6px;padding:20px;text-align:center;font-weight:700;margin-bottom:22px}
 .m-rel{margin-top:44px} .m-rel ul{padding-left:1.2em} .m-rel li{margin-bottom:8px}
-.m-pub{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid #D8CFBC;border-radius:8px;padding:18px 20px;margin-top:28px;font-size:14px} .m-pub img{width:120px;height:auto;flex:none}
+.m-pub{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid #D9D9D2;border-radius:8px;padding:18px 20px;margin-top:28px;font-size:14px} .m-pub img{width:120px;height:auto;flex:none}
 .m-by{display:flex;align-items:center;gap:20px;margin-top:40px;border-top:1px solid var(--line);padding-top:24px;font-size:14px} .m-by img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none} .m-by b{font-size:18px}
 .m-ask{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center;margin-top:34px} .m-ask img{margin:0}
 .m-sec{padding:36px 0 0} .m-sec h2{font-size:21px;margin-bottom:16px;padding-left:14px}
-.m-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px} .m-side{display:grid;gap:18px;grid-template-rows:repeat(3,1fr)} .m-side .m-card{flex-direction:row;align-items:stretch} .m-side .pic{width:53%;aspect-ratio:auto;min-height:118px;border-bottom:0;border-right:1px solid #D8CFBC;position:relative} .m-side .pic>*{position:absolute;inset:0} .m-side .t{flex:1;min-width:0;padding:12px 14px;align-self:center} .m-side h3{font-size:15.5px;margin-top:6px}
+.m-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px} .m-side{display:grid;gap:18px;grid-template-rows:repeat(3,1fr)} .m-side .m-card{flex-direction:row;align-items:stretch} .m-side .pic{width:53%;aspect-ratio:auto;min-height:118px;border-bottom:0;border-right:1px solid #D9D9D2;position:relative} .m-side .pic>*{position:absolute;inset:0} .m-side .t{flex:1;min-width:0;padding:12px 14px;align-self:center} .m-side h3{font-size:15.5px;margin-top:6px}
 .m-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.m-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #D8CFBC;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
+.m-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #D9D9D2;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
 .m-card:hover{box-shadow:0 10px 28px rgba(36,34,31,.16)} .m-card:hover h3{text-decoration:underline;text-underline-offset:4px}
-.m-card .pic{aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--accent-soft);border-bottom:1px solid #D8CFBC} .m-card .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.m-card .pic{aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--accent-soft);border-bottom:1px solid #D9D9D2} .m-card .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .m-card .t{padding:16px 18px 18px} .m-card small{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.m-card small b{background:var(--accent);color:#fff;padding:1px 10px;border-radius:3px;font-size:12px}
+.m-card small b{background:#C6E22E;color:#111214;padding:1px 10px;border-radius:3px;font-size:12px}
 .m-card h3{font-size:17px;line-height:1.55;margin:9px 0 0} .m-card p{display:none}
 .m-card.lead{margin:0} .m-card.lead .t{padding:20px 24px 24px} .m-card.lead h3{font-size:24px;margin-top:10px} .m-card.lead p{display:block;font-size:15px;color:var(--muted);margin-top:8px}
-.m-card.call{background:#2E2C2A;border-color:#2E2C2A} .m-card.call .pic{border-color:#2E2C2A} .m-card.call h3{color:#fff} .m-card.call small{color:#EDB83D;font-weight:700}
+.m-card.call{background:#111214;border-color:#111214} .m-card.call .pic{border-color:#111214} .m-card.call h3{color:#fff} .m-card.call small{color:#C6E22E;font-weight:700}
 .m-steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
 .m-steps li{counter-increment:s;border-top:4px solid var(--accent);background:#fff;padding:16px;font-size:14.5px}
 .m-steps li::before{content:counter(s);display:block;font:700 26px "Noto Serif JP",serif;color:var(--accent)}
 .m-steps b{display:block;color:var(--navy);font-size:16px}
 .m-q{padding-left:1.4em;margin-top:8px} .m-q li{margin-bottom:8px}
-.m-band{background:#2E2C2A;padding:16px 0} .m-band a{color:#fff;text-decoration:none;display:inline-flex;align-items:baseline;gap:14px;font:700 22px "Noto Serif JP",serif;letter-spacing:.03em} .m-band span{font-size:15px;color:#EDB83D;letter-spacing:.14em}
+.m-band{background:#111214;padding:16px 0} .m-band a{color:#fff;text-decoration:none;display:inline-flex;align-items:baseline;gap:14px;font:700 22px "Noto Serif JP",serif;letter-spacing:.03em} .m-band span{font-size:15px;color:#C6E22E;letter-spacing:.14em}
 .art{padding:52px 0 72px} .art h1{font-size:clamp(25px,3.6vw,36px);margin:6px 0 24px} .art h2{margin:44px 0 14px;border-left:5px solid var(--accent);padding-left:16px} .art p{margin-bottom:18px}
 .bars{width:100%;height:auto;margin:8px 0}
 .m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
@@ -114,24 +117,24 @@ def bars():
     o = ''
     for i, (n, v) in enumerate(DATA):
         y = i * row + 6
-        c = '#C98A12' if v > 13.7 else '#2E2C2A'
-        o += (f'<text x="{x0-10}" y="{y+16}" text-anchor="end" font-size="14" fill="#24221F">{n}</text>'
+        c = '#C6E22E' if v > 13.7 else '#111214'
+        o += (f'<text x="{x0-10}" y="{y+16}" text-anchor="end" font-size="14" fill="#111214">{n}</text>'
               f'<rect x="{x0}" y="{y}" width="{v*k:.1f}" height="21" rx="2" fill="{c}"/>'
-              f'<text x="{x0+v*k+6:.1f}" y="{y+16}" font-size="14" font-weight="700" stroke="#FAF8F3" stroke-width="5" paint-order="stroke" fill="{'#8A5208' if v > 13.7 else '#2E2C2A'}">{v}%</text>')
+              f'<text x="{x0+v*k+6:.1f}" y="{y+16}" font-size="14" font-weight="700" stroke="#FAFAF7" stroke-width="5" paint-order="stroke" fill="{'#111214' if v > 13.7 else '#111214'}">{v}%</text>')
     h = len(DATA) * row + 8
     ax = x0 + 13.7 * k
     return (f'<svg class="bars" viewBox="0 0 660 {h+26}" role="img" aria-label="16業種の離職率（2025年）">'
-            f'<line x1="{ax}" x2="{ax}" y1="0" y2="{h}" stroke="#24221F" stroke-dasharray="4 4"/>{o}'
-            f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#24221F">全体 13.7%</text></svg>')
+            f'<line x1="{ax}" x2="{ax}" y1="0" y2="{h}" stroke="#111214" stroke-dasharray="4 4"/>{o}'
+            f'<text x="{ax}" y="{h+18}" text-anchor="middle" font-size="13" fill="#111214">全体 13.7%</text></svg>')
 
 
 def number_pic(label, num, vals, hi, dark=True):
-    """データ記事のカードの絵：小さめの数字と棒。vals=棒の値、hi(値)=からし色にするか"""
-    bg, fg, off = ('#2E2C2A', '#fff', '#7C7872') if dark else ('#F3E6C4', '#24221F', '#B5A88A')
+    """データ記事のカードの絵：小さめの数字と棒。vals=棒の値、hi(値)=ライム色にするか"""
+    bg, fg, off = ('#111214', '#fff', '#7A7B7E') if dark else ('#F1FBD6', '#111214', '#B9BAB2')
     top, w = max(vals), 560 / len(vals)
-    o = ''.join(f'<rect x="{120+i*w:.0f}" y="{400-v/top*190:.0f}" width="{w*.68:.0f}" height="{v/top*190:.0f}" fill="{("#EDB83D" if dark else "#C98A12") if hi(v) else off}"/>' for i, v in enumerate(vals))
+    o = ''.join(f'<rect x="{120+i*w:.0f}" y="{400-v/top*190:.0f}" width="{w*.68:.0f}" height="{v/top*190:.0f}" fill="{("#C6E22E" if dark else "#C6E22E") if hi(v) else off}"/>' for i, v in enumerate(vals))
     return (f'<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{label} {num}%"><rect x="-400" y="-400" width="1600" height="1400" fill="{bg}"/>{o}'
-            f'<line x1="120" x2="680" y1="400" y2="400" stroke="{fg}" stroke-width="3"/><text x="400" y="80" text-anchor="middle" font-size="31" font-weight="700" fill="{"#EDB83D" if dark else "#96590B"}">{label}</text>'
+            f'<line x1="120" x2="680" y1="400" y2="400" stroke="{fg}" stroke-width="3"/><text x="400" y="80" text-anchor="middle" font-size="31" font-weight="700" fill="{"#C6E22E" if dark else "#111214"}">{label}</text>'
             f'<text x="400" y="172" text-anchor="middle" font-size="86" font-weight="700" font-family="Noto Serif JP,serif" fill="{fg}">{num}<tspan font-size="48">%</tspan></text></svg>')
 
 
@@ -143,15 +146,15 @@ SODAN = [('20～29歳', 98.6, 72.7), ('30～39歳', 96.8, 79.0), ('40～49歳', 
 
 
 def pairbars(rows, la, lb, aria):
-    """2本組の横棒（墨と、からし）"""
+    """2本組の横棒（黒と、ライム）"""
     x0, top, rh = 270, max(max(r[1:]) for r in rows), 58
-    k, o = 300 / top, f'<rect x="{x0}" y="4" width="14" height="14" fill="#2E2C2A"/><text x="{x0+20}" y="16" font-size="14">{la}</text><rect x="{x0+160}" y="4" width="14" height="14" fill="#C98A12"/><text x="{x0+180}" y="16" font-size="14">{lb}</text>'
+    k, o = 300 / top, f'<rect x="{x0}" y="4" width="14" height="14" fill="#111214"/><text x="{x0+20}" y="16" font-size="14">{la}</text><rect x="{x0+160}" y="4" width="14" height="14" fill="#C6E22E"/><text x="{x0+180}" y="16" font-size="14">{lb}</text>'
     for i, (n, a, b) in enumerate(rows):
         y = 32 + i * rh
         o += f'<text x="{x0-10}" y="{y+26}" text-anchor="end" font-size="14">{n}</text>'
-        for q, (v, c, t) in enumerate([(a, '#2E2C2A', '#2E2C2A'), (b, '#C98A12', '#8A5208')]):
+        for q, (v, c, t) in enumerate([(a, '#111214', '#111214'), (b, '#C6E22E', '#111214')]):
             o += f'<rect x="{x0}" y="{y+q*21}" width="{v*k:.1f}" height="18" rx="2" fill="{c}"/><text x="{x0+v*k+6:.1f}" y="{y+q*21+14}" font-size="14" font-weight="700" fill="{t}">{v}%</text>'
-    return f'<svg class="bars" viewBox="0 0 660 {36+len(rows)*rh}" role="img" aria-label="{aria}" fill="#24221F">{o}</svg>'
+    return f'<svg class="bars" viewBox="0 0 660 {36+len(rows)*rh}" role="img" aria-label="{aria}" fill="#111214">{o}</svg>'
 
 
 def table(heads, rows):
@@ -170,24 +173,21 @@ ART['rishokuritsu-2025'] = f'''
 <p>2025年の1年間に会社を離れた人の数は、年初に働いていた人の数の<strong>13.7%</strong>にあたります。前の年の14.2%から0.5ポイント下がりました。</p>
 <h2>業種別の離職率。3倍以上の差があります</h2>
 {bars()}
-<p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」表4-2（パートタイムを含む常用労働者の計、2026年11月24日に利用）を株式会社リミーが加工して作成。業種名を短くし、離職率の高い順に並べてグラフにしました。全体より高い業種をからし色、低い業種を墨色で示しました。</p>
+<p class="src">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf" target="_blank" rel="noopener">令和7（2025）年雇用動向調査結果の概況</a>」表4-2（パートタイムを含む常用労働者の計、2026年11月24日に利用）を株式会社リミーが加工して作成。業種名を短くし、離職率の高い順に並べてグラフにしました。全体より高い業種をライム色、低い業種を黒で示しました。</p>
 <h2>16業種の離職率の一覧（2025年）</h2>
 {table(['業種', '離職率'], [(f'{k+1}　{n}', f'{v}%') for k, (n, v) in enumerate(DATA)])}
 <p>いちばん高い「宿泊・飲食」は23.7%、いちばん低い「金融・保険」は6.6%。パートで働く人の割合も業種によって違うので、この差がそのまま職場の良し悪しを表すわけではありません。</p>
 <h2>平均は、自分の会社の答えにはなりません</h2>
-<img class="fig" src="assets/wwp_genba.webp" width="1200" height="670" alt="作業場で話す二人（AIで作成したイメージ画像）" loading="lazy">
 <p>13.7%という数字は、自社がどのあたりかを知るには役に立ちます。けれども、次に何を変えるかは教えてくれません。それを知っているのは、同じ業種で実際に人が続いている会社です。</p>
 <p>だからこのメディアでは、数字を入口にして、現場で何をしてきたのかを一社ずつ聞いていきます。</p>'''
 ART['hajimeru-riyu'] = '''
-<img class="fig" src="assets/wws_editor.webp" width="1200" height="675" alt="編集長 四戸美穂">
+<img class="fig" src="assets/wwl_editor.webp" width="1200" height="675" alt="編集長 四戸美穂">
 <p>51歳で、もう一度採用市場に立ちました。そのとき見えたのは、入社した後の支えが設計されていない会社の多さです。力を発揮できるかどうかが、上司の勘や相性で決まっていました。</p>
 <p>これは個人の問題ではありません。仕組みの問題です。</p>
 <h2>続いている会社には、理由がある</h2>
-<img class="fig" src="assets/wwp_asa.webp" width="1200" height="670" alt="朝の職場で声をかけ合う人たち（AIで作成したイメージ画像）" loading="lazy">
 <p>人が辞めた話は、よく語られます。退職の理由も調べられています。一方で、人が続いている会社が何をしてきたのかは、当たり前の毎日に埋もれて、外にはなかなか出てきません。</p>
 <p>続いている理由は、立派な制度とは限らないはずです。朝の声のかけ方かもしれないし、仕事の渡し方かもしれない。やめてみたことかもしれません。そこを聞きたいと思いました。</p>
 <h2>人は、コストではなく投資</h2>
-<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人（AIで作成したイメージ画像）" loading="lazy">
 <p>私は会社員として、測って、決めて、動いて、また測るという型で現場の数字を動かしてきました。人への投資も同じで、何をしたら何が変わったのかが分かれば、ほかの会社でも試せます。</p>
 <p>うまくいった話だけでなく、失敗して変えた話も載せます。読んだ方が、明日一つ試せるものにします。</p>
 <div class="m-by"><img src="assets/wws_miho.webp" width="240" height="240" alt="四戸美穂"><div><b>四戸 美穂</b><br>WHY WE STAY 編集長／株式会社リミー CEO &amp; Founder</div></div>'''
@@ -207,7 +207,6 @@ ART['shinsotsu-3nen'] = f'''
 <h2>数字の見方で、気をつけたいこと</h2>
 <p>この調査は、雇用保険の加入の記録をもとに、新卒と推定される人を数えています。離職の理由や、辞めた後にどうしているかは問いません。ですから、前向きな転職も、続けられずに辞めた場合も、同じ1人として入っています。</p>
 <h2>自社で見るなら、3年を待たない</h2>
-<img class="fig" src="assets/wwp_shonichi.webp" width="1200" height="670" alt="新しく入った人を席に案内する先輩（AIで作成したイメージ画像）" loading="lazy">
 <p>3年以内離職率は、分かったときには3年がたっています。自社では、入社1か月、3か月、6か月といった短い区切りで、本人の様子を見ておくと、変えられることが残っているうちに動けます。面談で聞くことは「<a href="media/nyusha-90nichi/">入社後3か月の面談で、何を聞くか</a>」にまとめました。</p>'''
 ART['yameru-riyu'] = f'''
 {ans('定年や「その他」などを除くと、男性は「給料等収入が少なかった」<strong>9.9%</strong>、女性は「労働時間、休日等の労働条件が悪かった」<strong>12.9%</strong>が最も多い', '「職場の人間関係が好ましくなかった」は男性8.9%、女性11.5%', '「その他の個人的理由」が男性16.8%、女性23.8%あり、理由の一部は調査からは見えない')}
@@ -220,7 +219,6 @@ ART['yameru-riyu'] = f'''
 <p>実は、すべての選択肢の中で最も多いのは「その他の個人的理由」で、男性16.8%、女性23.8%です。中身はこの調査では分かりません。</p>
 <p>会社に伝えられる退職の理由も、同じかもしれません。「一身上の都合」と書かれていたとき、その手前に何があったのかは、辞める話が出る前に聞いていないと分かりません。</p>
 <h2>辞めた理由を、続く理由に置き換えてみる</h2>
-<img class="fig" src="assets/wwp_tsukue.webp" width="1200" height="670" alt="片づいた机と、部屋を出ていく人（AIで作成したイメージ画像）" loading="lazy">
 <p>辞めた理由の一覧は、職場を点検するときの項目として使えます。たとえば、次のように言い換えて自社に当てはめてみます。</p>
 <ul class="m-q"><li>収入：給料の決まり方を、本人に説明できているか</li><li>労働条件：休みの取りやすさは、部署によって違っていないか</li><li>人間関係：困ったときに、直属の上司のほかに話せる人がいるか</li><li>将来：会社がこれからどうするかを、社員が自分の言葉で言えるか</li><li>仕事の内容：任せた仕事の意味を、渡すときに伝えているか</li></ul>'''
 ART['sodan'] = f'''
@@ -235,7 +233,6 @@ ART['sodan'] = f'''
 {table(['実際に相談した相手', '合計', '男性', '女性'], [('家族・友人', '68.3%', '63.3%', '73.7%'), ('上司', '56.6%', '58.9%', '54.2%'), ('同僚', '53.8%', '49.0%', '58.9%')])}
 <p class="src">出典は上と同じ（複数回答、実際に相談したことがある人を100とした割合）。</p>
 <h2>「何かあったら言って」を、予定に変える</h2>
-<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人（AIで作成したイメージ画像）" loading="lazy">
 <p>この調査からは、相談しなかった理由は分かりません。困っていなかった人もいれば、言い出しにくかった人もいるはずです。</p>
 <p>職場でできることの一つは、「何かあったら言って」と待つのをやめて、話す時間を先に予定に入れることです。困りごとがない日も同じ時間に話していれば、あるときに切り出しやすくなります。</p>'''
 ART['nyusha-90nichi'] = f'''
@@ -253,7 +250,6 @@ ART['nyusha-90nichi'] = f'''
 <h2>避けたい聞き方</h2>
 {table(['こう聞くと、答えが閉じやすい', 'こう変える'], [('もう慣れましたか', 'まだ慣れないことは何ですか'), ('何か問題ありますか', '今週、手が止まったのはどこですか'), ('辞めたいと思っていませんか', 'このまま続けるのに、あると助かるものは何ですか')]).replace('<td class="n">','<td>')}
 <h2>聞いた後に、すること</h2>
-<img class="fig" src="assets/wwp_taiwa.webp" width="1200" height="670" alt="机をはさんで話す二人（AIで作成したイメージ画像）" loading="lazy">
 <p>面談でいちばん避けたいのは、聞いたまま何も変わらないことです。その場で、次の面談までに変えることを1つだけ決めます。会社がすることと、本人がすることを分けて書いておくと、次の回はその確認から始められます。</p>
 <p>変えられないこともあります。そのときは、変えられない理由を伝えます。黙っているより、ずっと話しやすさが残ります。</p>'''
 ART['rishokuritsu-keisan'] = f'''
@@ -273,7 +269,6 @@ ART['rishokuritsu-keisan'] = f'''
 <h2>離職率と定着率の違い</h2>
 <p>定着率は、ある時点にいた人のうち、決めた期間の後も残っている人の割合です。同じ人たちを同じ期間で数えれば、離職率と足して100%になります。一方、上の式の離職者には、その年に入社してその年に辞めた人も入ります。そのため、100%から引いても定着率にはなりません。</p>
 <h2>離職率は、結果の数字</h2>
-<img class="fig" src="assets/wwp_asa.webp" width="1200" height="670" alt="朝の職場で声をかけ合う人たち（AIで作成したイメージ画像）" loading="lazy">
 <p>離職率が動くのは、人が辞めた後です。手を打つためには、その手前で、働く人の様子がどう変わっているかを見ておく必要があります。業種ごとの水準は「<a href="media/rishokuritsu-2025/">離職率が高い業種、低い業種</a>」で確かめられます。</p>'''
 
 
@@ -306,14 +301,14 @@ def card(slug, cat, date, title, desc, pic, cls=''):
             f'<h3>{title}</h3><p>{desc}</p></div></a>')
 
 
-AI_NOTE = '<p class="src">記事の絵は、AIで作成したイメージです。実在の人物・会社ではありません。</p>'
+AI_NOTE = '<p class="src">記事の写真は、AIで作成したイメージです。</p>'
 
 
 def article(a, cat, body):
     url, iso = BASE + f"media/{a['slug']}/", a['date'].replace('.', '-')
     og = BASE + f"assets/wws_og_{a['slug']}.jpg"
     faq = a.get('faq') or []
-    if 'wwp_k_' in PICS.get(a['slug'], ''):
+    if 'wwl_' in PICS.get(a['slug'], '') and 'wwl_editor' not in PICS[a['slug']]:
         body = PICS[a['slug']].split('<b class')[0].replace('<img ', '<img class="fig" ') + body
     graph = [{'@type': 'Article', '@id': url + '#article', 'headline': a['title'], 'description': a['desc'], 'image': og, 'datePublished': iso, 'dateModified': a.get('upd', a['date']).replace('.', '-'),
               'articleSection': cat, 'inLanguage': 'ja', 'mainEntityOfPage': url, 'author': {'@id': PERSON['@id']} if a['slug'] == 'hajimeru-riyu' else {'@type': 'Organization', 'name': NAME + ' 編集部', 'url': BASE + 'media/', 'parentOrganization': {'@id': ORG['@id']}},
@@ -327,25 +322,25 @@ def article(a, cat, body):
     rel = [COLUMNS[(k + n) % len(COLUMNS)] for n in (1, 2, 3)]
     rh = '<div class="m-rel"><h2>あわせて読む</h2><ul>' + ''.join(f'<li><a href="media/{c["slug"]}/">{c["title"]}</a></li>' for c in rel) + '</ul></div>'
     by = '' if a['slug'] == 'hajimeru-riyu' else f'　文：{NAME} 編集部（株式会社リミー）'
-    out(a['slug'], (a.get('seo') or a['title']) + '｜' + NAME, a['desc'], f'''<div class="m-band"><div class="wrap"><a href="media/">{NAME}<span>{SUB}</span></a>{OWN}</div></div><article class="art"><div class="narrow"><p class="src"><a href="media/">記事一覧</a>　/　{cat}　{a['date']}{by}</p><h1>{a['title']}</h1>{body}{AI_NOTE if 'wwp_' in body else ''}{fh}{rh}
+    out(a['slug'], (a.get('seo') or a['title']) + '｜' + NAME, a['desc'], f'''<div class="m-band"><div class="wrap"><a href="media/">{NAME}<span>{SUB}</span></a>{OWN}</div></div><article class="art"><div class="narrow"><p class="src"><a href="media/">記事一覧</a>　/　{cat}　{a['date']}{by}</p><h1>{a['title']}</h1>{body}{AI_NOTE if 'wwl_' in body.replace('wwl_editor', '') else ''}{fh}{rh}
 <div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>取材も掲載も無料、オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div>
 <div class="m-pub"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"><div>「{NAME}（{SUB}）」は、<a href="company.html">株式会社リミー</a>が運営するメディアです。リミーは、社員の状態を90日ごとに確かめ、面談につなげる<a href="reme/">定着診断ツール「リミー」</a>を開発・運営しています。</div></div></div></article>''', graph, og, iso)
 
 
 def pic(k, alt, num=''):
     """記事の中身を絵にした表紙。num＝データ記事の数字（小さな札）"""
-    return f'<img src="assets/wwp_k_{k}.webp" width="1200" height="670" alt="{alt}（AIで作成したイメージ画像）">' + (f'<b class="num">{num}<i>%</i></b>' if num else '')
+    return f'<img src="assets/wwl_{k}.webp" width="1200" height="670" alt="{alt}（AIで作成したイメージ）">' + (f'<b class="num">{num}<i>%</i></b>' if num else '')
 
 
-PICS = {'rishokuritsu-2025': pic('gyoshu', '高さの違う柱の上に立つ、さまざまな職業の人', '13.7'),
-        'shinsotsu-3nen': pic('shinsotsu', '並んで座る若手社員と、空いた3つの椅子', '31.2'),
-        'yameru-riyu': pic('riyu', '給料の封筒を見る男性と、時計を見上げる女性'),
-        'sodan': pic('sodan', '声をかけようか迷う人と、離れた席の同僚', '71.2'),
-        'rishokuritsu-keisan': pic('keisan', '人の形の駒を分けて数える人'),
-        'nyusha-90nichi': pic('mensetsu', '育っていく3つの鉢を前に話す二人'),
-        'hajimeru-riyu': '<img src="assets/wws_editor.webp" alt="編集長 四戸美穂">'}
+PICS = {'rishokuritsu-2025': pic('gyoshu', '高さの違う台に並んだ、さまざまな職業の道具', '13.7'),
+        'shinsotsu-3nen': pic('shinsotsu', '並んだ9脚の椅子のうち、3脚だけ色が違う', '31.2'),
+        'yameru-riyu': pic('riyu', '財布と男性の靴、時計と女性の靴'),
+        'sodan': pic('sodan', '片方が倒れた糸電話', '71.2'),
+        'rishokuritsu-keisan': pic('keisan', '人の形の駒から、3つだけ離して並べた様子'),
+        'nyusha-90nichi': pic('mensetsu', '芽から大きく育っていく3つの鉢'),
+        'hajimeru-riyu': '<img src="assets/wwl_editor.webp" alt="編集長 四戸美穂">'}
 # 並べ方：1本目を大きく、2〜4本目を右に、5本目から4列（最後の枠は取材の募集）。取材記事は別の段にまとめる
-CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wwp_shuzai.webp" alt=""></div>'
+CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wwl_shuzai.webp" alt=""></div>'
         '<div class="t"><small>取材のご案内</small><h3>お話を聞かせてくださる会社を探しています</h3></div></a>')
 allc = [card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']], ' lead' if k == 0 else '') for k, c in enumerate(COLUMNS)]
 top = f'<section class="m-sec"><div class="wrap"><div class="m-top">{allc[0]}<div class="m-side">{"".join(allc[1:4])}</div></div></div></section>'
@@ -358,12 +353,12 @@ qs = ''.join(f'<li>{q}</li>' for q in QUESTIONS)
 if __name__ == '__main__':
     out('', f'{NAME}（{SUB}）｜人が続く会社のメディア｜株式会社リミー', f'{NAME}（{SUB}）。{TAG}経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
 <header class="m-hero"><div class="wrap"><div>{OWN}<h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p></div><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div></header>
-{top}{more}{iv_sec}<div style="height:56px;background:#FAF8F3"></div>
+{top}{more}{iv_sec}<div style="height:56px;background:#FAFAF7"></div>
 <section class="soft" id="shuzai"><div class="wrap">
 <div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
 <p class="lead">大きな制度や、きれいな数字は要りません。業種も規模も問いません。取材も掲載も無料です。</p>
 <ol class="m-steps"><li><b>ご連絡</b>メールで一言ください。日程を決めます。</li><li><b>取材 30分</b>オンラインで四戸がお話を伺います。</li><li><b>原稿の確認</b>公開の前に、原稿を見ていただきます。</li><li><b>公開</b>社名とサイトへのリンクを載せます。</li></ol>
-<div class="m-ask"><div><h3>お聞きすること</h3><ol class="m-q">{qs}</ol></div><img class="fig" src="assets/wwp_shuzai.webp" width="1200" height="670" alt="取材で話を聞く場面（AIで作成したイメージ画像）" loading="lazy"></div>
+<div class="m-ask"><div><h3>お聞きすること</h3><ol class="m-q">{qs}</ol></div><img class="fig" src="assets/wwl_shuzai.webp" width="1200" height="670" alt="向かい合った2脚の椅子とマイク（AIで作成したイメージ）" loading="lazy"></div>
 <p style="margin-top:24px"><a class="btn btn-primary" href="{MAIL}">取材について連絡する</a></p></div></section>
 <section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、社員の定着を支える診断ツール「<a href="reme/">リミー</a>」を開発・運営する<a href="company.html">株式会社リミー</a>が運営しています。</p></div></section>''',
         [{'@type': 'CollectionPage', '@id': BASE + 'media/#page', 'name': NAME, 'url': BASE + 'media/', 'publisher': {'@id': ORG['@id']}, 'isPartOf': {'@id': SITE['@id']}, 'hasPart': [{'@type': 'Article', 'headline': c['title'], 'url': BASE + f"media/{c['slug']}/"} for c in COLUMNS]}], BASE + 'assets/wws_og_top.jpg')
