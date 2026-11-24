@@ -31,15 +31,15 @@
 .m-hero .sub{font:700 26px "Noto Serif JP",serif;color:var(--accent);letter-spacing:.18em;margin-bottom:14px}
 .m-hero .tag{font-size:18px;font-weight:700}
 .m-hero img{width:100%;height:auto;display:block}
-.m-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.m-card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.m-card:hover{box-shadow:0 10px 28px rgba(31,35,64,.10)}
-.m-card .pic{aspect-ratio:16/9;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.m-card .pic img{width:78%;height:88%;object-fit:contain}
-.m-card .pic svg{width:80%;height:80%}
-.m-card .t{padding:18px 20px 22px}
-.m-card small{font-size:12.5px;color:var(--muted)} .m-card small b{color:var(--accent);margin-right:10px}
-.m-card h3{margin:6px 0 8px;line-height:1.55} .m-card p{font-size:14px;color:var(--muted)}
+.m-list{display:grid;gap:24px;margin-top:8px}
+.m-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);text-decoration:none;color:var(--ink);background:#fff;border:1px solid #CFCDE0;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
+.m-card:hover{box-shadow:0 10px 28px rgba(31,35,64,.12)} .m-card:hover h3{text-decoration:underline;text-underline-offset:5px}
+.m-card .pic{background:var(--accent-soft);border-right:1px solid #CFCDE0;min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.m-card .pic img,.m-card .pic svg{width:80%;height:210px;object-fit:contain}
+.m-card .t{padding:28px 32px;display:flex;flex-direction:column;justify-content:center}
+.m-card small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:14px} .m-card small b{background:var(--accent);color:#fff;padding:2px 12px;border-radius:3px;font-size:12.5px}
+.m-card h3{font-size:22px;margin:12px 0 10px;line-height:1.55} .m-card p{font-size:15px;color:var(--muted)}
+.m-card .more{margin-top:14px;color:var(--accent);font-weight:700;font-size:14px}
 .m-steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
 .m-steps li{counter-increment:s;border-top:4px solid var(--accent);background:#fff;padding:16px;font-size:14.5px}
 .m-steps li::before{content:counter(s);display:block;font:700 26px "Noto Serif JP",serif;color:var(--accent)}
@@ -48,7 +48,8 @@
 .art{padding:52px 0 72px} .art h1{font-size:clamp(25px,3.6vw,36px);margin:6px 0 24px} .art h2{margin:44px 0 14px;border-left:5px solid var(--accent);padding-left:16px} .art p{margin-bottom:18px}
 .bars{width:100%;height:auto;margin:8px 0}
 .m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
-@media(max-width:860px){.m-hero .wrap,.m-list{grid-template-columns:minmax(0,1fr)}.m-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.m-hero .wrap{grid-template-columns:minmax(0,1fr)}.m-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.m-card{grid-template-columns:minmax(0,1fr)}.m-card .pic{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid #CFCDE0}.m-card .pic img,.m-card .pic svg{height:86%}.m-card .t{padding:20px}.m-card h3{font-size:18px}}
 @media(max-width:480px){.m-steps{grid-template-columns:1fr}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +70,7 @@
 </nav>
 
 <header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1 lang="en">WHY WE STAY</h1><p class="sub">いる理由</p><p class="tag">人が続く会社に、そのわけを聞く。</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="/assets/own_interview.svg" alt="取材で話を聞く2人の図"></div></header>
-<section><div class="wrap"><div class="eyebrow">Read</div><h2>読みもの</h2><div class="m-list"><a class="m-card" href="/media/rishokuritsu-2025/"><div class="pic"><svg viewBox="0 0 320 170" aria-hidden="true"><rect x="30" y="12" width="260" height="16" rx="2" fill="#7B3F78"/><rect x="30" y="37" width="222" height="16" rx="2" fill="#7B3F78"/><rect x="30" y="62" width="157" height="16" rx="2" fill="#7B3F78"/><rect x="30" y="87" width="131" height="16" rx="2" fill="#2D2D6B"/><rect x="30" y="112" width="108" height="16" rx="2" fill="#2D2D6B"/><rect x="30" y="137" width="73" height="16" rx="2" fill="#2D2D6B"/></svg></div><div class="t"><small><b>データ</b>2026.11.24</small><h3>離職率が高い業種、低い業種。16業種を並べると何が見えるか</h3><p>厚生労働省の雇用動向調査（2025年）から、16業種の離職率を並べました。</p></div></a><a class="m-card" href="/media/hajimeru-riyu/"><div class="pic"><img src="/assets/own_reason.svg" alt=""></div><div class="t"><small><b>編集部から</b>2026.11.24</small><h3>辞めた理由ではなく、続いている理由を聞きたい</h3><p>このメディアを始める理由を、編集長の四戸美穂が書きました。</p></div></a></div></div></section>
+<section><div class="wrap"><div class="eyebrow">Read</div><h2>読みもの</h2><div class="m-list"><a class="m-card" href="/media/rishokuritsu-2025/"><div class="pic"><svg viewBox="0 0 320 170" aria-hidden="true"><rect x="30" y="12" width="260" height="16" rx="2" fill="#7B3F78"/><rect x="30" y="37" width="222" height="16" rx="2" fill="#7B3F78"/><rect x="30" y="62" width="157" height="16" rx="2" fill="#7B3F78"/><rect x="30" y="87" width="131" height="16" rx="2" fill="#2D2D6B"/><rect x="30" y="112" width="108" height="16" rx="2" fill="#2D2D6B"/><rect x="30" y="137" width="73" height="16" rx="2" fill="#2D2D6B"/></svg></div><div class="t"><small><b>データ</b>2026.11.24</small><h3>離職率が高い業種、低い業種。16業種を並べると何が見えるか</h3><p>厚生労働省の雇用動向調査（2025年）から、16業種の離職率を並べました。</p><span class="more">記事を読む →</span></div></a><a class="m-card" href="/media/hajimeru-riyu/"><div class="pic"><img src="/assets/own_reason.svg" alt=""></div><div class="t"><small><b>編集部から</b>2026.11.24</small><h3>辞めた理由ではなく、続いている理由を聞きたい</h3><p>このメディアを始める理由を、編集長の四戸美穂が書きました。</p><span class="more">記事を読む →</span></div></a></div></div></section>
 <section class="soft" id="shuzai"><div class="wrap">
 <div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
 <p class="lead">大きな制度や、きれいな数字は要りません。業種も規模も問いません。取材も掲載も無料です。</p>
