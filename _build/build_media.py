@@ -68,7 +68,7 @@ section a:not(.btn):not(.m-card),.art a{color:#96590B}
 .m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub{font:700 21px "Noto Serif JP",serif;color:#EDB83D;letter-spacing:.16em}
 .m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#EDB83D;border-color:#EDB83D;color:#24221F}
 .fig{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0 28px}
-.m-card .pic svg{display:block;width:100%;height:100%}
+.m-card .pic svg{display:block;width:100%;height:100%} .m-card .pic{position:relative} .m-top .m-card .pic .num,.m-card .pic .num{position:absolute;inset:0 0 auto auto;width:auto!important;height:auto!important;background:#2E2C2A;color:#fff;font:700 22px/1 "Noto Serif JP",serif;padding:8px 11px;border-radius:0 0 0 6px} .m-card .pic .num i{font-style:normal;font-size:13px;color:#EDB83D;margin-left:1px}
 .m-own{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;font-weight:700;flex-wrap:wrap} .m-own img{display:block;height:30px;width:auto;background:#fff;border-radius:4px;padding:5px 10px;box-sizing:content-box}
 .m-own a{color:#fff} .m-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap} .m-band .m-own{margin:0;font-size:13px} .m-band .m-own img{height:22px;padding:4px 8px}
 .m-ans{background:#fff;border:1px solid #D8CFBC;border-top:4px solid #EDB83D;border-radius:6px;padding:18px 22px;margin:0 0 30px} .m-ans b{color:#96590B} .m-ans ul{padding-left:1.3em;margin-top:6px} .m-ans li{margin-bottom:4px}
@@ -99,7 +99,7 @@ section a:not(.btn):not(.m-card),.art a{color:#96590B}
 .bars{width:100%;height:auto;margin:8px 0}
 .m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
 @media(max-width:860px){.m-top{grid-template-columns:minmax(0,1fr)}.m-grid{grid-template-columns:1fr 1fr}.m-steps{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.m-ask,.m-grid{grid-template-columns:minmax(0,1fr)}.m-card.lead .t{padding:18px}.m-card.lead h3{font-size:21px}.m-side .pic{width:44%}.m-side .pic img{object-position:86% 50%}.m-band .m-own span{letter-spacing:0}.m-side h3{font-size:14.5px}.m-pub{flex-direction:column;align-items:flex-start}.m-tbl{font-size:13.5px}.m-tbl th,.m-tbl td{padding:7px 8px}}
+@media(max-width:700px){.m-side .pic img[src*=editor]{object-position:86% 50%}.m-card .pic .num{font-size:17px;padding:6px 8px}.m-ask,.m-grid{grid-template-columns:minmax(0,1fr)}.m-card.lead .t{padding:18px}.m-card.lead h3{font-size:21px}.m-side .pic{width:44%}.m-band .m-own span{letter-spacing:0}.m-side h3{font-size:14.5px}.m-pub{flex-direction:column;align-items:flex-start}.m-tbl{font-size:13.5px}.m-tbl th,.m-tbl td{padding:7px 8px}}
 @media(max-width:480px){.m-steps{grid-template-columns:1fr}}
 </style>'''
 MAIL = 'mailto:miho.shinohe@remenow.com?subject=%E5%8F%96%E6%9D%90%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6'  # 件名「取材について」
@@ -239,7 +239,6 @@ ART['sodan'] = f'''
 <p>この調査からは、相談しなかった理由は分かりません。困っていなかった人もいれば、言い出しにくかった人もいるはずです。</p>
 <p>職場でできることの一つは、「何かあったら言って」と待つのをやめて、話す時間を先に予定に入れることです。困りごとがない日も同じ時間に話していれば、あるときに切り出しやすくなります。</p>'''
 ART['nyusha-90nichi'] = f'''
-<img class="fig" src="assets/wwp_shonichi.webp" width="1200" height="670" alt="新しく入った人を席に案内する先輩（AIで作成したイメージ画像）">
 {ans('1か月目は「困りごと」、2か月目は「手ごたえ」、3か月目は「これから」を聞く', '質問は全部しなくてよい。その日の様子を見て、2つか3つ選ぶ', '聞いたら、次の面談までに変えることを1つだけ決める')}
 <p>新しく入った人との面談で、「どう？慣れた？」「はい、大丈夫です」で終わってしまう。そんなときに使える質問を、編集部で15個にまとめました。30分の面談を月に1回、3か月続けることを考えて並べています。</p>
 <h2>1か月目：困りごとを聞く</h2>
@@ -314,6 +313,8 @@ def article(a, cat, body):
     url, iso = BASE + f"media/{a['slug']}/", a['date'].replace('.', '-')
     og = BASE + f"assets/wws_og_{a['slug']}.jpg"
     faq = a.get('faq') or []
+    if 'wwp_k_' in PICS.get(a['slug'], ''):
+        body = PICS[a['slug']].split('<b class')[0].replace('<img ', '<img class="fig" ') + body
     graph = [{'@type': 'Article', '@id': url + '#article', 'headline': a['title'], 'description': a['desc'], 'image': og, 'datePublished': iso, 'dateModified': a.get('upd', a['date']).replace('.', '-'),
               'articleSection': cat, 'inLanguage': 'ja', 'mainEntityOfPage': url, 'author': {'@id': PERSON['@id']} if a['slug'] == 'hajimeru-riyu' else {'@type': 'Organization', 'name': NAME + ' 編集部', 'url': BASE + 'media/', 'parentOrganization': {'@id': ORG['@id']}},
               'publisher': {'@id': ORG['@id']}, 'isPartOf': {'@id': SITE['@id']}},
@@ -331,12 +332,17 @@ def article(a, cat, body):
 <div class="m-pub"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"><div>「{NAME}（{SUB}）」は、<a href="company.html">株式会社リミー</a>が運営するメディアです。リミーは、社員の状態を90日ごとに確かめ、面談につなげる<a href="reme/">定着診断ツール「リミー」</a>を開発・運営しています。</div></div></div></article>''', graph, og, iso)
 
 
-PICS = {'rishokuritsu-2025': number_pic('2025年の離職率', '13.7', [v for n, v in DATA], lambda v: v > 13.7),
-        'shinsotsu-3nen': number_pic('大卒 3年以内の離職率', '31.2', [b for n, a, b in SIZE], lambda v: v > 31.2, False),
-        'yameru-riyu': '<img src="assets/wwp_tsukue.webp" alt="片づいた机と、部屋を出ていく人（AIで作成したイメージ画像）">',
-        'sodan': number_pic('実際に相談した人', '71.2', [b for n, a, b in SODAN], lambda v: v > 71.2),
-        'rishokuritsu-keisan': '<img src="assets/wwp_dentaku.webp" alt="電卓と書類を前に書きものをする人（AIで作成したイメージ画像）">',
-        'nyusha-90nichi': '<img src="assets/wwp_shonichi.webp" alt="新しく入った人を席に案内する先輩（AIで作成したイメージ画像）">',
+def pic(k, alt, num=''):
+    """記事の中身を絵にした表紙。num＝データ記事の数字（小さな札）"""
+    return f'<img src="assets/wwp_k_{k}.webp" width="1200" height="670" alt="{alt}（AIで作成したイメージ画像）">' + (f'<b class="num">{num}<i>%</i></b>' if num else '')
+
+
+PICS = {'rishokuritsu-2025': pic('gyoshu', '高さの違う柱の上に立つ、さまざまな職業の人', '13.7'),
+        'shinsotsu-3nen': pic('shinsotsu', '並んで座る若手社員と、空いた3つの椅子', '31.2'),
+        'yameru-riyu': pic('riyu', '給料の封筒を見る男性と、時計を見上げる女性'),
+        'sodan': pic('sodan', '声をかけようか迷う人と、離れた席の同僚', '71.2'),
+        'rishokuritsu-keisan': pic('keisan', '人の形の駒を分けて数える人'),
+        'nyusha-90nichi': pic('mensetsu', '育っていく3つの鉢を前に話す二人'),
         'hajimeru-riyu': '<img src="assets/wws_editor.webp" alt="編集長 四戸美穂">'}
 # 並べ方：1本目を大きく、2〜4本目を右に、5本目から4列（最後の枠は取材の募集）。取材記事は別の段にまとめる
 CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wwp_shuzai.webp" alt=""></div>'
