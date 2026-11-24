@@ -29,27 +29,23 @@ body,.art{background:#F6F1E6} footer.site{background:#fff}
 section:not(.soft){background:#F6F1E6}
 section .btn-primary{background:#1F4D3F;border-color:#1F4D3F;color:#fff}
 section a:not(.btn):not(.m-card),.art a{color:#9C4524}
-.m-hero{background:#1F4D3F;padding:56px 0 44px}
-.m-hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
-.m-hero h1{font-size:clamp(36px,5vw,56px);margin:4px 0 12px}
-.m-hero h1{letter-spacing:.03em;white-space:nowrap}
-.m-hero .sub{font:700 26px "Noto Serif JP",serif;color:var(--accent);letter-spacing:.18em;margin-bottom:14px}
-.m-hero .tag{font-size:18px;font-weight:700}
-.m-hero img{width:100%;height:auto;display:block}
-.m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub,.m-hero .eyebrow{color:#F2C879}
-.m-hero .btn-primary{background:#F2C879;border-color:#F2C879;color:#23302B}
-.m-hero img{border-radius:8px}
+.m-hero{background:#1F4D3F;padding:34px 0 30px} .m-hero .wrap{display:flex;align-items:end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.m-hero h1{font-size:clamp(36px,5vw,54px);letter-spacing:.03em;white-space:nowrap;margin:0;line-height:1.2}
+.m-hero,.m-hero h1,.m-hero p{color:#fff} .m-hero .sub{font:700 21px "Noto Serif JP",serif;color:#F2C879;letter-spacing:.16em}
+.m-hero .tag{font-size:16px;font-weight:700;margin-top:6px} .m-hero .btn-primary{background:#F2C879;border-color:#F2C879;color:#23302B}
 .fig{display:block;width:100%;height:auto;border-radius:6px;margin:8px 0 28px}
 .m-ask{display:grid;grid-template-columns:7fr 5fr;gap:36px;align-items:center;margin-top:34px} .m-ask img{margin:0}
-.m-list{display:grid;gap:24px;margin-top:8px}
-.m-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);text-decoration:none;color:var(--ink);background:#fff;border:1px solid #D5C8AE;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
-.m-card:hover{box-shadow:0 10px 28px rgba(35,48,43,.14)} .m-card:hover h3{text-decoration:underline;text-underline-offset:5px}
-.m-card .pic{background:var(--accent-soft);border-right:1px solid #D5C8AE;min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.m-card .pic img{width:100%;height:100%;object-fit:cover}
-.m-card .t{padding:28px 32px;display:flex;flex-direction:column;justify-content:center}
-.m-card small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:14px} .m-card small b{background:var(--accent);color:#fff;padding:2px 12px;border-radius:3px;font-size:12.5px}
-.m-card h3{font-size:22px;margin:12px 0 10px;line-height:1.55} .m-card p{font-size:15px;color:var(--muted)}
-.m-card .more{margin-top:14px;color:var(--accent);font-weight:700;font-size:14px}
+.m-sec{padding:36px 0 0} .m-sec h2{font-size:21px;margin-bottom:16px;padding-left:14px}
+.m-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px} .m-side{display:grid;gap:24px;grid-template-rows:auto 1fr}
+.m-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.m-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #D5C8AE;border-radius:6px;overflow:hidden;transition:box-shadow .2s}
+.m-card:hover{box-shadow:0 10px 28px rgba(35,48,43,.14)} .m-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.m-card .pic{aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--accent-soft);border-bottom:1px solid #D5C8AE} .m-card .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.m-card .t{padding:16px 18px 18px} .m-card small{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.m-card small b{background:var(--accent);color:#fff;padding:1px 10px;border-radius:3px;font-size:12px}
+.m-card h3{font-size:17px;line-height:1.55;margin:9px 0 0} .m-card p{display:none}
+.m-card.lead{margin:0} .m-card.lead .pic{flex:1 1 auto;min-height:0} .m-card.lead .t{padding:22px 26px 26px} .m-card.lead h3{font-size:27px;margin-top:12px} .m-card.lead p{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+.m-card.call{background:#1F4D3F;border-color:#1F4D3F} .m-card.call .pic{border-color:#1F4D3F} .m-card.call h3{color:#fff} .m-card.call small{color:#F2C879;font-weight:700}
 .m-steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
 .m-steps li{counter-increment:s;border-top:4px solid var(--accent);background:#fff;padding:16px;font-size:14.5px}
 .m-steps li::before{content:counter(s);display:block;font:700 26px "Noto Serif JP",serif;color:var(--accent)}
@@ -59,8 +55,8 @@ section a:not(.btn):not(.m-card),.art a{color:#9C4524}
 .art{padding:52px 0 72px} .art h1{font-size:clamp(25px,3.6vw,36px);margin:6px 0 24px} .art h2{margin:44px 0 14px;border-left:5px solid var(--accent);padding-left:16px} .art p{margin-bottom:18px}
 .bars{width:100%;height:auto;margin:8px 0}
 .m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
-@media(max-width:860px){.m-hero .wrap{grid-template-columns:minmax(0,1fr)}.m-steps{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.m-card{grid-template-columns:minmax(0,1fr)}.m-card .pic{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid #D5C8AE}.m-ask{grid-template-columns:minmax(0,1fr)}.m-card .t{padding:20px}.m-card h3{font-size:18px}}
+@media(max-width:860px){.m-top{grid-template-columns:minmax(0,1fr)}.m-grid{grid-template-columns:1fr 1fr}.m-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.m-ask,.m-grid{grid-template-columns:minmax(0,1fr)}.m-card.lead .t{padding:18px}.m-card.lead h3{font-size:21px}}
 @media(max-width:480px){.m-steps{grid-template-columns:1fr}}
 </style>'''
 MAIL = 'mailto:miho.shinohe@remenow.com?subject=%E5%8F%96%E6%9D%90%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6'  # 件名「取材について」
@@ -124,9 +120,9 @@ def out(slug, title, desc, body):
     print('wrote', path)
 
 
-def card(slug, cat, date, title, desc, pic):
-    return (f'<a class="m-card" href="media/{slug}/"><div class="pic">{pic}</div><div class="t"><small><b>{cat}</b>{date}</small>'
-            f'<h3>{title}</h3><p>{desc}</p><span class="more">記事を読む →</span></div></a>')
+def card(slug, cat, date, title, desc, pic, cls=''):
+    return (f'<a class="m-card{cls}" href="media/{slug}/"><div class="pic">{pic}</div><div class="t"><small><b>{cat}</b>{date}</small>'
+            f'<h3>{title}</h3><p>{desc}</p></div></a>')
 
 
 def article(a, cat, body):
@@ -135,16 +131,21 @@ def article(a, cat, body):
 
 
 PICS = {'rishokuritsu-2025': '<img src="assets/wws_gyoshu.webp" alt="">', 'hajimeru-riyu': '<img src="assets/wws_asa.webp" alt="">'}
-cols = ''.join(card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']]) for c in COLUMNS)
+# 並べ方：1本目を大きく、2本目と取材の募集を右に、3本目からは4列。取材記事は別の段にまとめる
+CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wws_hero.webp" alt=""></div>'
+        '<div class="t"><small>取材のご案内</small><h3>お話を聞かせてくださる会社を探しています</h3></div></a>')
+allc = [card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']], ' lead' if k == 0 else '') for k, c in enumerate(COLUMNS)]
+top = f'<section class="m-sec"><div class="wrap"><div class="m-top">{allc[0]}<div class="m-side">{"".join(allc[1:2])}{CALL}</div></div></div></section>'
+more = f'<section class="m-sec"><div class="wrap"><h2>最新記事</h2><div class="m-grid">{"".join(allc[2:])}</div></div></section>' if allc[2:] else ''
 ivs = ''.join(card(i['slug'], i['industry'], i['date'], i['title'], i['company'] + '　' + i['person'],
-                   '<img style="width:100%;height:100%;object-fit:cover" src="' + i['img'] + '" alt="">') for i in INTERVIEWS)
-iv_sec = f'<section><div class="wrap"><div class="eyebrow">Interview</div><h2>取材</h2><div class="m-list">{ivs}</div></div></section>' if ivs else ''
+                   '<img src="' + i['img'] + '" alt="">') for i in INTERVIEWS)
+iv_sec = f'<section class="m-sec"><div class="wrap"><h2>取材</h2><div class="m-grid">{ivs}</div></div></section>' if ivs else ''
 qs = ''.join(f'<li>{q}</li>' for q in QUESTIONS)
 
 if __name__ == '__main__':
     out('', f'{NAME}｜{SUB}｜{TAG.rstrip(chr(12290))}', f'{NAME}（{SUB}）。{TAG}経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
-<header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="assets/wws_hero.webp" width="1200" height="896" alt="町工場の机で話を聞く2人のイラスト"></div></header>
-{iv_sec}<section><div class="wrap"><div class="eyebrow">Read</div><h2>読みもの</h2><div class="m-list">{cols}</div></div></section>
+<header class="m-hero"><div class="wrap"><div><h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p></div><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div></header>
+{top}{more}{iv_sec}<div style="height:56px;background:#F6F1E6"></div>
 <section class="soft" id="shuzai"><div class="wrap">
 <div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
 <p class="lead">大きな制度や、きれいな数字は要りません。業種も規模も問いません。取材も掲載も無料です。</p>
