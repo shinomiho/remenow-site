@@ -7,8 +7,9 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_pages import head, NAV, FOOTER, ROOT
 
-NAME = '人が続く会社'
-TAG = '働く人が続いている会社に、その理由を聞きに行くメディア'
+NAME = 'WHY WE STAY'
+SUB = 'いる理由'
+TAG = '人が続く会社に、そのわけを聞く。'
 # dict(slug, company, industry, person, title, desc, img, date, body)
 INTERVIEWS = []
 COLUMNS = [
@@ -24,7 +25,9 @@ CSS = '''
 <style>
 .m-hero{background:var(--soft);border-bottom:1px solid var(--line);padding:56px 0 44px}
 .m-hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
-.m-hero h1{font-size:clamp(38px,5.4vw,60px);margin:4px 0 12px}
+.m-hero h1{font-size:clamp(36px,5vw,56px);margin:4px 0 12px}
+.m-hero h1{letter-spacing:.03em;white-space:nowrap}
+.m-hero .sub{font:700 26px "Noto Serif JP",serif;color:var(--accent);letter-spacing:.18em;margin-bottom:14px}
 .m-hero .tag{font-size:18px;font-weight:700}
 .m-hero img{width:100%;height:auto;display:block}
 .m-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -126,8 +129,8 @@ iv_sec = f'<section><div class="wrap"><div class="eyebrow">Interview</div><h2>�
 qs = ''.join(f'<li>{q}</li>' for q in QUESTIONS)
 
 if __name__ == '__main__':
-    out('', f'{NAME}｜{TAG}', f'{TAG}。経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
-<header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1>{NAME}</h1><p class="tag">働く人が続いている会社に、<br>その理由を聞きに行くメディア</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="assets/ill_desks.png" alt="机をはさんで話す2人のイラスト"></div></header>
+    out('', f'{NAME}｜{SUB}｜{TAG.rstrip(chr(12290))}', f'{NAME}（{SUB}）。{TAG}経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
+<header class="m-hero"><div class="wrap"><div><div class="eyebrow">ReMe Media</div><h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p><p style="margin:14px 0 22px">何を変えたら、人が続くようになったのか。うまくいったことも、いかなかったことも、現場の言葉で伺います。</p><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div><img src="assets/ill_desks.png" alt="机をはさんで話す2人のイラスト"></div></header>
 {iv_sec}<section><div class="wrap"><div class="eyebrow">Read</div><h2>読みもの</h2><div class="m-list">{cols}</div></div></section>
 <section class="soft" id="shuzai"><div class="wrap">
 <div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
@@ -135,7 +138,7 @@ if __name__ == '__main__':
 <ol class="m-steps"><li><b>ご連絡</b>メールで一言ください。日程を決めます。</li><li><b>取材 30分</b>オンラインで四戸がお話を伺います。</li><li><b>原稿の確認</b>公開の前に、原稿を見ていただきます。</li><li><b>公開</b>社名とサイトへのリンクを載せます。</li></ol>
 <h3 style="margin-top:34px">お聞きすること</h3><ol class="m-q">{qs}</ol>
 <p style="margin-top:24px"><a class="btn btn-primary" href="{MAIL}">取材について連絡する</a></p></div></section>
-<section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}」は、社員の定着を支える診断ツール「<a href="reme/">リミー</a>」を開発・運営する株式会社リミーが発行しています。</p></div></section>''')
+<section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、社員の定着を支える診断ツール「<a href="reme/">リミー</a>」を開発・運営する株式会社リミーが発行しています。</p></div></section>''')
     for c in COLUMNS:
         article(c, c['cat'], ART[c['slug']])
     for i in INTERVIEWS:
