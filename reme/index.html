@@ -290,6 +290,23 @@ details > *:not(summary){margin-bottom:14px}
 .qx-dots{display:flex;gap:6px}
 .qx-dots span{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:6px;font-size:13px;color:var(--muted)}
 @media(max-width:760px){.qx-grid{grid-template-columns:1fr}}
+.qx .no-ask{font-weight:400;font-size:13.5px;color:var(--muted);margin:12px 0 4px}
+.qx .why{font-weight:400;font-size:14.5px;line-height:1.7;margin:0}
+.qx .why b{color:var(--accent);display:block;font-size:13px}
+.whys{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.whys .card{padding:14px 16px}
+.whys b{color:var(--navy)}
+.whys p{font-size:14.5px;line-height:1.7;margin:4px 0 0}
+@media(max-width:760px){.whys{grid-template-columns:1fr}}
+/* 開示の数値 */
+table.kpi{min-width:760px}
+table.kpi thead th:first-child{width:23%}
+table.kpi thead th:nth-child(2),table.kpi thead th:nth-child(3){width:10%}
+table.kpi thead th:last-child{width:22%}
+table.kpi td.n{text-align:center;font-weight:700;white-space:nowrap}
+table.cmp.kpi tbody th{white-space:normal}
+table.kpi td.b{font-size:18px;color:var(--navy);font-weight:900}
+@media(max-width:760px){table.cmp.kpi{min-width:0;display:block;border:0}.kpi tbody{display:block}.kpi thead{display:none}.kpi tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}.kpi tbody th,.kpi tbody td:nth-child(n+4){grid-column:1/-1}table.cmp.kpi th,table.cmp.kpi td{border:0;padding:9px 14px}table.cmp.kpi td.n::before{content:"前期 ";font-size:13px;font-weight:400;color:var(--muted)}table.cmp.kpi td.b::before{content:"当期 "}.kpi td:last-child{font-size:13px;color:var(--muted);padding-top:0!important}.kpi td:last-child br{display:none}.kpi td:last-child::before{content:"区分・関連領域："}}
 .itobox{background:var(--accent-soft);border-radius:12px;padding:16px 20px;margin-top:18px}
 .itobox p{margin:0}
 /* 守り方 */
@@ -361,6 +378,8 @@ footer a{color:#fff}
       <li><a href="#how">しくみ</a></li>
       <li><a href="#diff">他社との違い</a></li>
       <li><a href="#factors">6因子</a></li>
+      <li><a href="#questions">設問の例</a></li>
+      <li><a href="#disclosure">人的資本の数値</a></li>
       <li><a href="#start">始め方</a></li>
       <li><a href="#contact" class="btn btn-primary">30分個別相談</a></li>
     </ul>
@@ -419,7 +438,7 @@ footer a{color:#fff}
     <div class="outs">
       <div class="out"><div class="ph"><img src="../reme/sample/img/report.jpg" alt="本人に届く診断レポートの画面" loading="lazy"></div><div class="bd"><span class="to">本人に</span><p>自分の状態がわかるフィードバック。強みと伸ばすポイント、次の一歩のヒント。上司に話す前に、自分で振り返れます。</p></div></div>
       <div class="out"><div class="ph"><img src="../reme/sample/img/mail_manager.jpg" alt="上司に届くマネジメントレポートの画面" loading="lazy"></div><div class="bd"><span class="to">上司に</span><p>部下ごとの変化と、1on1で使える声かけ。下がった人に早めに気づき、何を話せばいいかが分かります。</p></div></div>
-      <div class="out"><div class="ph"><img src="../reme/sample/img/dashboard.jpg" alt="経営・人事が見るダッシュボードの画面" loading="lazy"></div><div class="bd"><span class="to">経営・人事に</span><p>部署ごとの状態と、前回からの変化。職場をよくする材料と、人的資本の開示に使える5つの指標。届くのは集計値だけです。</p></div></div>
+      <div class="out"><div class="ph"><img src="../reme/sample/img/dashboard.jpg" alt="経営・人事が見るダッシュボードの画面" loading="lazy"></div><div class="bd"><span class="to">経営・人事に</span><p>部署ごとの状態と、前回からの変化。職場をよくする材料と、人的資本の開示に使える<a href="#disclosure">5つの指標</a>。届くのは集計値だけです。</p></div></div>
     </div>
     <p class="note" style="margin-top:10px">画面は見本です（人名・数字は架空）。<a href="../reme/sample/">サンプルレポートを見る →</a></p>
 
@@ -510,16 +529,23 @@ footer a{color:#fff}
     </div>
     <p style="margin-top:12px">この2つの考え方をもとに、リミーが独自に設計した30問です。</p>
 
-    <details>
-      <summary>たとえば、こんな設問です（30問のうち3問）</summary>
-      <p>気分ではなく、ふだんの仕事の状態を聞く設問です。</p>
-      <div class="qx-grid">
-        <div class="qx"><p>上司に気軽に質問できる</p><div class="qx-dots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
-        <div class="qx"><p>業務量は自分にとって適切だと感じる</p><div class="qx-dots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
-        <div class="qx"><p>以前より報告・連絡の頻度が減ったと感じる</p><div class="qx-dots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
-      </div>
-      <p class="note">自分にどのくらい当てはまるかを、1（全く当てはまらない）から5（非常に当てはまる）の5段階で答えます。1問ごとの回答が、上司に伝わることはありません。結果は本人にも届き、評価には使いません。</p>
-    </details>
+    <h3 id="questions" style="margin-top:28px">たとえば、こんな設問です（30問のうち3問）</h3>
+    <p>その日の気分や、上司への遠慮に左右されにくいように、ふだんの仕事の状態を聞く設問を中心にしています。</p>
+    <div class="qx-grid">
+      <div class="qx"><p>上司に気軽に質問できる</p><div class="qx-dots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><p class="no-ask">こうは聞きません：「上司に満足していますか」</p><p class="why"><b>なぜ、この聞き方なのか</b>上司の良し悪しではなく、質問できる状態かどうかを聞きます。人への評価にならないので、遠慮して良く答える必要がありません。</p></div>
+      <div class="qx"><p>業務量は自分にとって適切だと感じる</p><div class="qx-dots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><p class="no-ask">こうは聞きません：「仕事は大変ですか」</p><p class="why"><b>なぜ、この聞き方なのか</b>忙しさではなく、自分に合った量かを聞きます。人と比べたり、がまん強さを見せたりする質問ではないので、自分の状態のまま答えられます。</p></div>
+      <div class="qx"><p>以前より報告・連絡の頻度が減ったと感じる</p><div class="qx-dots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><p class="no-ask">こうは聞きません：「やる気はありますか」</p><p class="why"><b>なぜ、この聞き方なのか</b>やる気を聞かれると「ある」と答えたくなります。ふだんの行動が変わったかを聞くので、意気込みや性格ではなく、変化が出ます。</p></div>
+    </div>
+    <p class="note">自分にどのくらい当てはまるかを、1（全く当てはまらない）から5（非常に当てはまる）の5段階で答えます。</p>
+
+    <h3 style="margin-top:22px">答えが左右されにくい、4つの理由</h3>
+    <div class="whys">
+      <div class="card"><b>① 良く見せる理由がない</b><p>診断の結果は、評価・解雇・懲戒の判断に使いません。良く答えても、評価は上がりません。</p></div>
+      <div class="card"><b>② 1問ごとの答えは、上司に見えない</b><p>上司に届くのは、6因子と継続定着意思にまとめたあとの結果だけです。どの質問に何と答えたかは伝わりません。</p></div>
+      <div class="card"><b>③ 1つの答えだけで決まらない</b><p>どの因子も、複数の設問をまとめて見ます。1問だけ迷ったり、その日の気分が混ざったりしても、結果がそれだけで決まることはありません。</p></div>
+      <div class="card"><b>④ 毎回同じ設問で、前回の自分と比べる</b><p>点のつけ方には、人によって甘い・辛いがあります。他の人とではなく前回の自分と比べるので、その人の変化が読み取れます。</p></div>
+    </div>
+    <p class="note">本人が答える診断なので、影響をゼロにすることはできません。だからリミーは、数字だけで判断せず、本人と上司の面談で確かめるところまでをひとつの流れにしています。設問は、人と仕事の状態についての研究の考え方をもとに、リミーが独自に設計したものです。</p>
 
     <div class="itobox"><p>経済産業省「<a href="https://www.meti.go.jp/policy/economy/jinteki_shihon/index.html" target="_blank" rel="noopener">人材版伊藤レポート2.0</a>」が掲げる、人材を「資本」として捉え、その価値を引き出すという考え方。リミーは、その考え方を、本人と上司の90日ごとの対話として形にしています。</p></div>
     <p class="src" style="margin-top:8px">出所：経済産業省「人的資本経営の実現に向けた検討会 報告書（人材版伊藤レポート2.0）」2022年5月／厚生労働省『令和元年版 労働経済の分析』第2部第3章／Schaufeli et al., Work Engagement: A meta-Analysis Using the JD-R Model</p>
@@ -571,14 +597,31 @@ footer a{color:#fff}
 <section id="disclosure">
   <div class="wrap">
     <div class="eyebrow">Disclosure</div>
-    <h2>測った数字は、開示にも使えます。</h2>
+    <h2>測った数字は、人的資本の開示にも使えます。</h2>
+    <p>面談のために測った数字から、人的資本の開示や報告に使える5つの指標が出ます。この5つのために、別の調査をする必要はありません。</p>
+    <div class="tablewrap"><table class="cmp kpi">
+      <thead><tr><th>指標</th><th>前期</th><th class="b">当期</th><th>何の数字か</th><th>可視化指針の区分と、ISO 30414 の関連領域</th></tr></thead>
+      <tbody>
+<tr><th>① エンゲージメントスコア</th><td class="n">3.4</td><td class="n b">3.6</td><td>6因子の平均点（1〜5点）。組織全体の状態を1つの数字で見ます。</td><td>Conditions（労働環境）／<br>Engagement</td></tr>
+<tr><th>② 定着率<br>（継続意思）</th><td class="n">78％</td><td class="n b">82％</td><td>「ここで続けたい」気持ちが3.5点以上の人の割合。</td><td>Conditions（労働環境）／<br>Retention</td></tr>
+<tr><th>③ マネジメントアクション実施率</th><td class="n">70％</td><td class="n b">71％</td><td>上司が決めた改善の一手を、実行できた割合（上司の自己評価）。</td><td>Conditions（労働環境）／<br>Leadership</td></tr>
+<tr><th>④ 早期離職リスク検知率</th><td class="n">18％</td><td class="n b">23％</td><td>自己調整感・行動変容・継続定着意思のいずれかが2.5点未満の人の割合。<b>低いほど良い</b>指標です。</td><td>Composition（従業員構成）／<br>Workforce Health &amp; Safety</td></tr>
+<tr><th>⑤ 職場環境スコア</th><td class="n">3.5</td><td class="n b">3.4</td><td>心理的安全性と、組織との共有度の平均点（1〜5点）。</td><td>Conditions（労働環境）／<br>Organizational Culture</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">数値は表示例です。点数は1〜5点で、④以外は高いほど良い状態です。3.5点・2.5点は、リミーが置いている目安です。</p>
+    <div class="key" style="grid-template-columns:1fr"><div>
+      <h3>この例から、分かること</h3>
+      <p style="margin:0">①と②は上がったのに、④は<b>18％から23％</b>に増えています。全体は良くなっても、気にかけたい人は増えている、ということです。だから次の90日は、その人たちとの面談を先にする、と決められます。</p>
+    </div></div>
+    <h3 style="margin-top:28px">そのまま、開示の文章に</h3>
     <div class="disc">
       <div>
-        <p>面談のために測った数字を、人的資本の開示や報告にもそのまま使えます。次の5つに、定義・算定方法・限界を付けた「指標定義書」が付きます。</p>
-        <ul class="plain"><li>エンゲージメントスコア</li><li>定着率</li><li>マネジメントアクション実施率</li><li>早期離職リスク検知率</li><li>職場環境スコア</li></ul>
-        <p class="src" style="margin-top:12px">開示に使う数値は、貴社の開示方針に沿ってご確認のうえ確定してください。書式は内閣官房・金融庁・経済産業省「人的資本可視化指針（改訂版）」2026年3月23日 を踏まえています。</p>
+        <div class="card" style="padding:16px 18px"><span class="src">記載の例（①エンゲージメントスコア）</span><p style="font-size:15px;margin:6px 0 0">当社は、全従業員を対象に90日ごとに実施する6因子の状態計測（30問、5件法）の平均値を「エンゲージメントスコア」として算定しています。当期の平均は <b>3.6点</b>（前期 <b>3.4点</b>、回答率 ○○％）でした。本指標は自己申告に基づくものであり、回答時点の状態を示します。</p></div>
+        <ul class="plain" style="margin-top:14px;font-size:15px"><li>5つすべてに、定義・算定方法・限界を付けた「指標定義書」が付きます</li><li>定期レビュー参加率と、貴社が入力する実離職率も並べて使えます</li><li>女性管理職比率・男性育児休業取得率・男女間賃金差異は含みません。それを補う、貴社独自の指標です</li></ul>
+        <p class="src" style="margin-top:12px">開示に使う数値は、貴社の開示方針に沿ってご確認のうえ確定してください。ISO 30414 は関連する領域名を示すもので、準拠や認証を示すものではありません。書式は内閣官房・金融庁・経済産業省「人的資本可視化指針（改訂版）」2026年3月23日 を踏まえています。</p>
       </div>
-      <figure><img src="../assets/mock_document.svg" alt="開示の記載イメージ。5つの指標と、定義・算定方法の注記" loading="lazy"><figcaption>記載用の文章のイメージ。数値は表示例です。</figcaption></figure>
+      <figure><img src="../assets/mock_document.svg?v=20261125" alt="開示の記載イメージ。5つの指標と、定義・算定方法の注記" loading="lazy"><figcaption>記載用の文章のイメージ。数値は表示例です。</figcaption></figure>
     </div>
   </div>
 </section>
@@ -682,7 +725,7 @@ function submitWhitepaper(e) {
     <div class="eyebrow">FAQ</div>
     <h2>よくあるご質問</h2>
     <details><summary>現場や上司の負担は増えませんか</summary><p>増えるのは、90日ごとの約10分の回答と、届いたレポートを読んで話す時間だけです。1on1をすでにしている会社なら、その中で使えます。</p></details>
-    <details><summary>本音で答えてもらえますか</summary><p>結果は本人にも返ります。設問は感情ではなく「業務量」「上司に質問できるか」といった状態を聞くもので、評価には使わないことを招待メールにも書いています。</p></details>
+    <details><summary>本音で答えてもらえますか</summary><p>結果は本人にも返ります。設問は「業務量」「上司に質問できるか」といったふだんの状態を聞くものが中心で、評価には使わないことを招待メールにも書いています。聞き方の理由は<a href="#questions">設問の例</a>をご覧ください。</p></details>
     <details><summary>回答内容は評価や査定に使われますか</summary><p>使いません。上司に共有されるのは6因子と継続定着意思のスコアだけで、設問ごとの回答は共有されません。</p></details>
     <details><summary>いまのサーベイと一緒に使えますか</summary><p>使えます。いまのサーベイはそのまま残し、リミーは1on1で話す材料として使う、という形が取れます。</p></details>
     <details><summary>平均点や「何点以上なら良い」という基準はありますか</summary><p>点数は1〜5点で、高いほど良い状態です。ただ、リミーは平均と比べて良し悪しを決めるためのものではありません。数字が人によって違うのは、人が違うからです。部署の平均が高くても1人だけ低い人がいることがあり、平均だけを見るとその人が見えなくなります。そのため、まず見るのは「その人が前回からどう変わったか」と「気にかけたい人が何人いるか」です。業種ごと・全体の平均は、ご利用の会社が増えて十分な数がそろった段階で、会社が特定されない形でお出しできるようにしていきます。そのときも、会社全体の位置を見るために使い、一人ひとりを平均と比べることはしません。</p></details>
