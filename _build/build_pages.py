@@ -190,9 +190,9 @@ pages['service.html'] = (
     <div class="eyebrow">Reports</div>
     <h2>誰に、何が届くか。</h2>
     <div class="grid g3" style="align-items:start;">
-      <figure><img class="frame" src="assets/mock_phone.svg" alt="診断画面のイメージ"><figcaption><strong>本人</strong>　回答直後に本人向けレポート。6因子の現在地と、自分でできる次の一歩。個人の結果は本人と直属の管理者のみ。</figcaption></figure>
+      <figure><img class="frame" src="assets/mock_phone.svg" alt="診断画面のイメージ"><figcaption><strong>本人</strong>　回答直後に本人向けレポート。6因子の現在地と、自分でできる次の一歩。</figcaption></figure>
       <figure><img class="frame" src="assets/mock_report.svg" alt="管理者向けレポートのイメージ"><figcaption><strong>管理者</strong>　要注視ラベル、放置した場合の見立て、今日使える声かけ。設問ごとの回答は共有されません。</figcaption></figure>
-      <figure><img class="frame" src="assets/mock_dashboard.svg" alt="ダッシュボードのイメージ"><figcaption><strong>経営・人事</strong>　5指標・推移・部署別。集計値のみ。回答者5名未満の区分は表示しません。</figcaption></figure>
+      <figure><img class="frame" src="assets/mock_dashboard.svg" alt="ダッシュボードのイメージ"><figcaption><strong>経営・人事</strong>　5指標・推移・部署別。経営への報告は集計値で、回答者5名未満の区分は表示しません。</figcaption></figure>
     </div>
     <p class="src">画面イメージ。数値は表示例です。</p>
     <p style="margin-top:16px"><a href="/reme/sample/" class="btn btn-secondary">サンプルレポートを見る</a></p>
@@ -269,7 +269,7 @@ pages['service.html'] = (
     <h2>安心して、ありのままを測るために。</h2>
     <ul class="plain" style="font-size:15px;max-width:720px;">
       <li>診断データは人事評価・解雇・懲戒の判断に使いません</li>
-      <li>個人の結果は本人と直属の管理者のみ。経営には集計値のみ</li>
+      <li>個人の結果が届くのは本人と直属の管理者。会社の人事担当者も管理画面で見られます。経営への報告は集計値です</li>
       <li>回答者5名未満の区分は集計しません</li>
       <li>レポート生成に使うAIへメールアドレスは送らず、送ったデータは学習にも使われません</li>
       <li>販売パートナーは診断データを受領しません</li>
