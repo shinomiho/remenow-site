@@ -54,7 +54,7 @@ legend{font-weight:900;padding:0 6px}
 .agree{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:14px;padding:14px}
 .agree input{margin-top:6px;width:20px;height:20px;accent-color:var(--coral);flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}.plans.one{grid-template-columns:1fr}.plans.one .plan{cursor:default;border-color:var(--coral)}@media(max-width:640px){.plans{grid-template-columns:1fr}}
 .plan{display:flex;flex-direction:column;gap:4px;background:var(--white);border:3px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
 .plan:has(input:checked){border-color:var(--coral);box-shadow:0 4px 0 var(--line)}
 .plan input{accent-color:var(--coral);width:20px;height:20px;margin:0}
@@ -88,11 +88,11 @@ footer a{margin-right:12px}
 <p class="eyebrow" style="margin:0 0 8px">覚書のポイント</p>
 <ul class="key">
 <li>対象は、remenow.tokyo の販売ページから買える<b>個人向けの商品すべて</b>（これから出る商品も対象）</li>
-<li>報酬は、お客さまの最初のお支払いの<b>30％</b>。お客さま1人・1商品につき1回（例：39,800円のキットで <b>11,940円</b>、3点セット 99,800円で <b>29,940円</b>）</li>
+<li>報酬は、お客さまのお支払い（分割払いは総額）の<b>30％</b>。お客さま1人・1商品につき1回（例：39,800円のキットで <b>11,940円</b>、3点セット 99,800円で <b>29,940円</b>）</li>
 <li>支払いは、お客さまのお支払いを確認した月の<b>翌月末まで</b>に振込（手数料はリミー）</li>
 <li>お客さまの申込は、リミーの<b>共通の申込書</b>から（どの商品ページの「申し込む」からも開きます）。「ご紹介者」であなたを選んでもらうと、あなたのご紹介として記録されます。ご契約と代金の受け取りはリミー</li>
 <li>サポートはお支払いから<b>30日</b>。まずはお客さまを公式LINE「しのみほ」の<b>チャットボット</b>（「相談」）へご案内。どうしても解決しないときは少し相談に乗っていただき、それでも解決しなければ<b>リミーへつなぐ</b>だけ。設定の代行やノルマはありません</li>
-<li>ご自身のお買い物、2か月目以降の月額、乗り換え・買い直しは報酬の対象外</li>
+<li>ご自身のお買い物、分割払いの2回目以降、乗り換え・買い直しは報酬の対象外</li>
 <li>やめたいときは、いつでもひと言で。やめる日までのお申込みの報酬はお支払い</li>
 </ul>
 </div>
@@ -105,12 +105,12 @@ footer a{margin-right:12px}
 <p>株式会社リミー（以下「リミー」）と、この覚書に同意した方（以下「パートナー」）は、リミーの個人向けの商品（以下「対象商品」）の紹介と販売について、次のとおり取り決めます。</p>
 <h2>第1条（対象商品）</h2>
 <ol><li>対象商品は、リミーのサイト（remenow.tokyo）の販売ページからお客さまがお申込み・お支払いをする、個人向けの商品すべてです。この覚書を結んだ時点では、次のとおりです（金額はいずれも税込・お客さまのお支払い額）。</li></ol>
-<div class="tbl"><table><thead><tr><th>商品</th><th>お客さまのお支払い</th><th>報酬（30％）</th></tr></thead><tbody><tr><td>止まらない投稿（月額プラン）</td><td>初期登録費用 19,800円＋月額 4,980円</td><td>最初のお支払い 24,780円に対して 7,434円</td></tr><tr><td>止まらない投稿（買い切りプラン）</td><td>50,000円</td><td>15,000円</td></tr><tr><td>止まらない配信</td><td>39,800円</td><td>11,940円</td></tr><tr><td>止まらない動画</td><td>39,800円</td><td>11,940円</td></tr><tr><td>まとめて告知</td><td>39,800円</td><td>11,940円</td></tr><tr><td>止まらない3点セット（投稿・配信・動画）</td><td>99,800円</td><td>29,940円</td></tr><tr><td>めんどくさがり屋さんのCS</td><td>99,800円</td><td>29,940円</td></tr><tr><td>そのまま使えるAIプロンプト（芯の20本）</td><td>33,000円</td><td>9,900円</td></tr><tr><td>そのまま使えるAIプロンプト（全部＋更新1年）</td><td>66,000円</td><td>19,800円</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>商品</th><th>お客さまのお支払い</th><th>報酬（30％）</th></tr></thead><tbody><tr><td>止まらない投稿（買い切り。銀行振込の5回払い 10,000円×5回も可）</td><td>50,000円</td><td>15,000円（5回払いも1回目の確認で全額）</td></tr><tr><td>止まらない配信</td><td>39,800円</td><td>11,940円</td></tr><tr><td>止まらない動画</td><td>39,800円</td><td>11,940円</td></tr><tr><td>まとめて告知</td><td>39,800円</td><td>11,940円</td></tr><tr><td>止まらない3点セット（投稿・配信・動画）</td><td>99,800円</td><td>29,940円</td></tr><tr><td>めんどくさがり屋さんのCS</td><td>99,800円</td><td>29,940円</td></tr><tr><td>そのまま使えるAIプロンプト（芯の20本）</td><td>33,000円</td><td>9,900円</td></tr><tr><td>そのまま使えるAIプロンプト（全部＋更新1年）</td><td>66,000円</td><td>19,800円</td></tr></tbody></table></div>
 <ol start="2"><li>これから販売を始める個人向けの商品も、販売ページができた時点で対象になります。法人向けのサービス、個別のコンサルティング・ご相談、講座やセミナーの参加費、他社のサイトで販売するもの（Udemy など）は、対象ではありません。</li><li>対象商品が増えたり、料金が変わったりするときは、リミーからメールでお知らせします。</li></ol>
 <h2>第2条（販売）</h2>
 <ol><li>パートナーは、対象商品を知り合いやお客さまに紹介し、販売できます。</li><li>お客さまのお申込みとお支払いは、リミーの販売ページ（パートナー専用の紹介リンク）で受けます。<strong>ご契約の相手はリミー</strong>です。パートナーがリミーの代わりに契約を結んだり、代金を受け取ったりはしません。</li><li>パートナーが料金や条件を変えたり、値引きを約束したりはしません。</li><li>「必ず売上が上がる」「フォロワーが増える」など、効果を約束する言い方はしません。対象商品はお客さまご自身の Google・パソコン・AI で動かす道具で、設定の代行やマーケティングのコンサルティングは含まないこと、外部サービス（AI・LINE・声のサービスなど）の利用料はお客さまのご契約でかかることを、正しく伝えます。</li><li>お客さまへのサポートは、お支払いから<strong>30日</strong>の間、次の順で行います。<ul><li>まず、お客さまご自身で、リミーの公式 LINE「しのみほ」のチャットボット（「相談」と送ると AI が答える）を使って解決していただきます。パートナーは、お客さまをそちらへご案内します。</li><li>チャットボットでどうしても解決しないときは、パートナーが少し相談に乗ります。</li><li>それでも解決しないときは、パートナーがリミーにつなぎます（登録メールへの返信で）。</li><li>設定の代行はしません。お手伝いするときも、お客さまのパスワードや鍵は預かりません。</li></ul></li><li>紹介の件数の目標やノルマはありません。</li></ol>
 <h2>第3条（報酬）</h2>
-<ol><li>紹介リンクから（または申込のときに「ご紹介者」欄にパートナーの名前が書かれて）申し込んだお客さまが、最初のお支払いを済ませたとき、リミーはパートナーに、そのお支払い額の <strong>30％</strong> を報酬として支払います（円未満は四捨五入）。<strong>お客さま1人・1商品につき1回</strong>です。</li><li>2か月目以降の月額、新しい版への乗り換え、買い直しは、報酬の対象ではありません。</li><li>パートナーご自身のお買い物は、報酬の対象ではありません。</li><li>支払いは、お客さまのお支払いをリミーが確認した月の<strong>翌月末</strong>までに、パートナーが届け出た口座へ振り込みます。振込手数料はリミーが負担し、振り込んだらメールでお知らせします。</li><li>報酬を払う前に、そのお客さまへの返金やカード会社による取り消しがあったときは、その分は報酬の対象になりません。</li><li>報酬に関する税金の申告は、パートナーご自身で行ってください。インボイスの登録がなくても報酬はお支払いします。</li></ol>
+<ol><li>紹介リンクから（または申込のときに「ご紹介者」欄にパートナーの名前が書かれて）申し込んだお客さまが、最初のお支払いを済ませたとき、リミーはパートナーに、その商品の代金（分割払いのときは代金の総額）の <strong>30％</strong> を報酬として支払います（円未満は四捨五入）。<strong>お客さま1人・1商品につき1回</strong>です。</li><li>分割払いの2回目以降、新しい版への乗り換え、買い直しは、報酬の対象ではありません。</li><li>パートナーご自身のお買い物は、報酬の対象ではありません。</li><li>支払いは、お客さまのお支払いをリミーが確認した月の<strong>翌月末</strong>までに、パートナーが届け出た口座へ振り込みます。振込手数料はリミーが負担し、振り込んだらメールでお知らせします。</li><li>報酬を払う前に、そのお客さまへの返金やカード会社による取り消しがあったときは、その分は報酬の対象になりません。</li><li>報酬に関する税金の申告は、パートナーご自身で行ってください。インボイスの登録がなくても報酬はお支払いします。</li></ol>
 <h2>第4条（費用）</h2>
 <p>販売にかかる費用（交通費・広告費など）は、それぞれが負担します。</p>
 <h2>第5条（秘密と個人情報）</h2>
@@ -124,7 +124,7 @@ footer a{margin-right:12px}
 <p>株式会社リミー　代表取締役 四戸美穂</p>
 <p>東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</p>
 <p>miho.shinohe@remenow.com</p></div>
-<p class="hint">PDF：<a href="oboegaki_2026-11-16.pdf" target="_blank" rel="noopener">覚書（2026-11-16 版）</a>。同意のあと、控えをメールでもお送りします。</p>
+<p class="hint">PDF：<a href="oboegaki_2026-11-29.pdf" target="_blank" rel="noopener">覚書（2026-11-29 版）</a>。同意のあと、控えをメールでもお送りします。</p>
 
 <h2>ご登録</h2>
 <form id="f" novalidate>
@@ -153,7 +153,7 @@ footer a{margin-right:12px}
 </fieldset>
 <div class="row"><label class="lb" for="note">ひとこと<span class="opt">任意</span></label><textarea id="note"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><label class="agree"><input type="checkbox" id="agree"><span>上の「リミー 販売パートナーに関する覚書」（2026-11-16 版）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意します。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree"><span>上の「リミー 販売パートナーに関する覚書」（2026-11-29 版）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意します。</span></label></div>
 <button class="go" type="submit" id="go">覚書に同意して登録する</button>
 <p class="msg" id="msg" role="alert"></p>
 </form>
