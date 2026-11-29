@@ -27,7 +27,7 @@ SRC = os.path.expanduser('~/remenow-docs/limee-post/06_販売パートナー覚�
 API = 'https://shinomiho-line.remeops.workers.dev'
 PARTNER_SLUG = 'pt-r8w3k'
 PARTNER_VERSION = '2026-11-07'
-TERMS_VERSION = '2026-11-04'
+TERMS_VERSION = '2026-11-29'
 PARTNER_PDF = f'post/partner/{PARTNER_SLUG}/oboegaki_{PARTNER_VERSION}.pdf'
 TERMS_PDF = f'post/terms/kiyaku_{TERMS_VERSION}.pdf'
 
@@ -74,7 +74,7 @@ legend{font-weight:900;padding:0 6px}
 .agree{display:flex;gap:10px;align-items:flex-start;background:var(--cream-2);border-radius:14px;padding:14px}
 .agree input{margin-top:6px;width:20px;height:20px;accent-color:var(--coral);flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}.plans.one{grid-template-columns:1fr}.plans.one .plan{cursor:default;border-color:var(--coral)}@media(max-width:640px){.plans{grid-template-columns:1fr}}
 .plan{display:flex;flex-direction:column;gap:4px;background:var(--white);border:3px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer}
 .plan:has(input:checked){border-color:var(--coral);box-shadow:0 4px 0 var(--line)}
 .plan input{accent-color:var(--coral);width:20px;height:20px;margin:0}
@@ -259,7 +259,7 @@ FEEDBACK = [
     ('interview', '毎月の質問に答えるのは、どうでしたか', 'radio', ['話しやすかった', 'ふつう', '答えにくかった', 'まだ答えていない']),
     ('words', 'できた投稿は「自分の言葉」らしいですか', 'scale', ['自分らしくない', 'とても自分らしい']),
     ('design', 'デザイン（見た目）の満足度', 'scale', ['いまひとつ', 'とても満足']),
-    ('price', '料金（月額プラン＝初期 19,800円＋月 4,980円／買い切りプラン＝50,000円・税込）は、どう感じますか', 'radio', ['安い', 'ちょうどいい', '少し高い', '高い']),
+    ('price', '料金（買い切り 50,000円・税込。銀行振込は5回払いも可）は、どう感じますか', 'radio', ['安い', 'ちょうどいい', '少し高い', '高い']),
     ('recommend', '知り合いにすすめたいですか', 'scale', ['すすめない', 'ぜひすすめたい']),
     ('who', 'すすめるとしたら、どんな人に（いくつでも）', 'check', ['個人事業主・ひとり社長', 'サロン・美容', '講師・コーチ・コンサル', 'お店（飲食・小売）', '士業・専門職', 'その他']),
     ('quote', 'この感想を、紹介（サイト・SNS）に使ってもよいですか', 'radio', ['お名前つきでよい', 'お名前なし（匿名）ならよい', '使わないでほしい']),
@@ -510,34 +510,27 @@ def build_apply(src):
 <h1>止まらない投稿 のお申込み</h1><p class="lead">話すだけで、あなたの言葉が毎週インスタに。（<a href="../">止まらない投稿 とは</a>）</p></div></header>
 <main><div class="wrap">
 <div id="refbox" class="refbox" hidden></div>
-<div class="plans" role="radiogroup" aria-label="プランを選ぶ">
-<label class="plan"><input type="radio" name="plan" value="sub" checked>
-<span class="pn">月額プラン</span>
-<span class="pp">初期 <b>19,800円</b>＋月 <b>4,980円</b><small>（税込）</small></span>
-<ul>
-<li>いつでも解約できる（その月の末日までのお知らせで翌月分から止めます）</li>
-<li>インスタや Buffer の仕様が変わって止まったときの直しも、流行りに合わせた新しい版も、<b>ずっと追加の料金なし</b></li>
-<li>お申込みのときに、初期登録費用と1か月目の月額をカードで。2か月目からは毎月同じ日に自動で引き落とし</li>
-</ul></label>
-<label class="plan"><input type="radio" name="plan" value="buyout">
+<div class="plans one">
+<div class="plan">
 <span class="pn">買い切りプラン</span>
-<span class="pp"><b>50,000円</b><small>（税込）・一度だけ</small></span>
+<span class="pp"><b>50,000円</b><small>（税込）・月額なし</small></span>
 <ul>
-<li>月額はかかりません。半年より長く使うなら、こちらがおトク</li>
-<li>使い方の質問は、公式 LINE でお支払いから<b>30日以内</b></li>
-<li>お支払いから<b>3か月</b>は、仕様が変わって止まったときの直しが追加の料金なし</li>
+<li>月額はかかりません。銀行振込なら <b>5回払い（10,000円×5回）</b>もできます（分割の手数料なし）</li>
+<li>使い方の質問は、公式 LINE でお支払いから<b>30日以内</b>（AI の相談はいつでも）</li>
+<li>お支払いから<b>3か月</b>の間に、インスタや Buffer の仕様が変わって投稿が止まったら、無料で直します</li>
 <li>そのあとの直しや新しい版は、乗り換え価格 <b>30,000円</b>（その版が出てから30日以内。過ぎたら50,000円。設定と記録はそのまま引っ越せます）</li>
-</ul></label>
+</ul></div>
 </div>
-<fieldset class="payway" id="payway" hidden><legend>お支払い方法</legend>
-<label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード</b>　すぐに「はじめかた」が届きます</span></label>
-<label><input type="radio" name="pay" value="bank"><span><b>銀行振込</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に「はじめかた」が届きます（通常1〜2営業日ほど）</span></label>
+<fieldset class="payway" id="payway"><legend>お支払い方法</legend>
+<label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード（一括）</b>　すぐに「はじめかた」が届きます</span></label>
+<label><input type="radio" name="pay" value="bank"><span><b>銀行振込（一括）</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に「はじめかた」が届きます（通常1〜2営業日ほど）</span></label>
+<label><input type="radio" name="pay" value="bank5"><span><b>銀行振込（5回払い・10,000円×5回）</b>　1回目は7日以内、2回目からは毎月同じ日までにお振込みください（期限の7日前にメールでご案内します）。1回目の入金の確認後に「はじめかた」が届きます</span></label>
 </fieldset>
 <div class="card">
 <ul>
 <li>お支払いのあと、すぐに「はじめかた」のご案内がメールで届きます（銀行振込は入金の確認後。最初の設定だけパソコンで）</li>
 <li>仕組みはあなたの Google の中で動きます。Google・Buffer・Instagram・Threads などはご自身のアカウントで（この使い方なら無料の範囲の見込み）</li>
-<li>初期登録費用・お支払い済みの月額・買い切りの代金は返金できません</li>
+<li>お支払い済みの代金は返金できません。5回払いの途中でやめても、残りの回のお支払いはなくなりません</li>
 </ul>
 </div>
 <form id="f" novalidate>
@@ -551,7 +544,7 @@ def build_apply(src):
 <div class="row" id="refRow"><label class="lb" for="referrer">ご紹介者<span class="opt">いれば</span></label><input type="text" id="referrer" placeholder="紹介してくれた方のお名前"></div>
 <div class="row"><label class="lb" for="note">ひとこと<span class="opt">任意</span></label><textarea id="note" placeholder="どんなお仕事か、インスタで伝えたいことなど"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用規約（規約上の名称：リミーPost）</a>（月額プラン＝初期19,800円・月額4,980円、いつでも解約可／買い切りプラン＝50,000円／いずれも税込・お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用規約（規約上の名称：リミーPost）</a>（買い切りプラン＝50,000円・税込、銀行振込は5回払いも可／お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 <button class="go" type="submit" id="go">同意して、お支払いへ進む</button>
 <p class="msg" id="msg" role="alert"></p>
 <p class="hint" style="margin-top:10px" id="payhint">ボタンを押すと、カードのお支払い画面（Stripe）が開きます。</p>
@@ -573,22 +566,21 @@ def build_apply(src):
   }
   var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
   var pv = function(n){ return (document.querySelector('input[name=' + n + ']:checked') || {}).value; };
-  var isBank = function(){ return pv('plan') === 'buyout' && pv('pay') === 'bank'; };
+  var isBank = function(){ return pv('pay') === 'bank' || pv('pay') === 'bank5'; };
   var goLabel = function(){ return isBank() ? '同意して、銀行振込で申し込む' : '同意して、お支払いへ進む'; };
   var syncPay = function(){
-    document.getElementById('payway').hidden = pv('plan') !== 'buyout';
     document.getElementById('payhint').textContent = isBank() ? 'ボタンを押すと、振込先がメールで届きます。振込名義は、ふりがなと同じにしてください。' : 'ボタンを押すと、カードのお支払い画面（Stripe）が開きます。';
     go.textContent = goLabel();
   };
-  document.querySelectorAll('input[name=plan],input[name=pay]').forEach(function(x){ x.addEventListener('change', syncPay); });
+  document.querySelectorAll('input[name=pay]').forEach(function(x){ x.addEventListener('change', syncPay); });
   syncPay();
   var NEED = {name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号'};
   f.addEventListener('submit', function(e){
     e.preventDefault(); msg.textContent = '';
     var d = {}; ['name','kana','email','phone','instagram','referrer','note','website'].forEach(function(k){ d[k] = document.getElementById(k).value.trim(); });
     d.ref = ref; d.agree = document.getElementById('agree').checked;
-    d.plan = pv('plan') || 'sub';
-    d.pay = isBank() ? 'bank' : 'card';
+    d.plan = 'buyout';
+    d.pay = pv('pay') || 'card';
     for (var k in NEED) { if (!d[k]) { msg.textContent = '「' + NEED[k] + '」を入力してください。'; return; } }
     if (!d.agree) { msg.textContent = 'ご利用規約とプライバシーポリシーへの同意にチェックを入れてください。'; return; }
     go.disabled = true; go.textContent = isBank() ? '受け付けています…' : 'お支払い画面を開いています…';
