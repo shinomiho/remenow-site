@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>リミーPost 止めて入れ直す</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* CSキットLPと同じ見た目。スマホで上から順に読む1カラム。1つの手順＝1枚のカード（本物の画面写真 or 見本の絵＋押す場所） */
+:root{
+  --cream:#FFF8E7; --cream-2:#FFF1CC; --yellow:#FFC93C; --coral:#FF7A59; --red:#FF4D2E; --ink:#1F2A44; --ink-soft:#4A5470;
+  --white:#FFFFFF; --line:#F0DFAF; --mint:#2E9D74; --mint-soft:#E3F5EC;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;font-size:17px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+.wrap{max-width:720px;margin:0 auto;padding-inline:18px;padding-block:28px 90px;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.4;text-wrap:balance}
+h1{font-size:38px}
+h2{font-size:26px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+h3{font-size:19px}
+p{margin:0}
+a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.lead{color:var(--ink-soft)}
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .1em;color:var(--ink);font-weight:900}
+header{position:relative;display:flex;flex-direction:column;gap:14px}
+header::after{content:"";position:absolute;right:-120px;top:-120px;width:250px;height:250px;border-radius:50%;background:var(--yellow);opacity:.55;z-index:-1}
+.badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.badge i{width:26px;height:26px;border-radius:50%;background:var(--yellow);display:inline-grid;place-items:center;font-style:normal;font-size:14px}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px}
+.when{font-size:13px;font-weight:900;letter-spacing:.06em;padding:3px 14px;border-radius:999px;background:var(--ink);color:var(--yellow);white-space:nowrap;transform:rotate(-2deg)}
+.toc{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:16px 20px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:2px}
+.toc b{font-size:13px;font-weight:900;color:#fff;background:var(--coral);border-radius:999px;padding:2px 12px;justify-self:start;margin-bottom:6px}
+.toc a{text-decoration:none;font-weight:700;display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;padding:8px 0;border-bottom:2px dashed var(--line);align-items:baseline}
+.toc a:last-child{border-bottom:0}
+.toc em{font-style:normal;font-weight:900;color:var(--coral)}
+.toc span{color:var(--ink-soft);font-size:13px;white-space:nowrap;font-weight:500}
+.map{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:18px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:10px}
+.map .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.map .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:13px;line-height:1.2;text-align:center;border:2px solid var(--ink)}
+.map .arrow{padding-left:20px;color:var(--ink-soft);font-weight:900;line-height:1}
+.map b{font-size:16px}
+.map small{display:block;color:var(--ink-soft);font-size:13px;line-height:1.6}
+.map .tag{display:inline-block;font-size:11px;font-weight:900;background:var(--ink);color:var(--yellow);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.need div{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.need b{font-size:16px;font-weight:900}
+.need span{color:var(--ink-soft);font-size:14px;line-height:1.7}
+.step{background:var(--white);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.step>.hd{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:16px 18px;background:var(--cream-2);border-bottom:3px solid var(--ink)}
+.step>.hd .n{width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:22px}
+.step>.bd{padding:18px;display:flex;flex-direction:column;gap:14px}
+.do{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.do li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.75}
+.do li i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:1px}
+.do b{font-weight:900}
+.vid{display:flex;flex-direction:column;gap:6px}
+.vid video{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:14px;background:#1F2A44;display:block}
+.vid span{font-size:13px;font-weight:900;color:var(--ink-soft)}
+.shot{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--ink-soft);margin-top:-6px}
+.real,.mock{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 9px;color:#fff;margin-right:6px}
+.real{background:var(--mint)} .mock{background:var(--ink-soft)}
+.go{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;background:var(--coral);color:#fff;font-weight:900;font-size:18px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:14px 18px;box-shadow:4px 4px 0 var(--ink);text-align:center}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.go small{font-size:13px;font-weight:700}
+.say{background:var(--white);border:2px solid var(--coral);border-radius:16px;padding:12px 16px;font-size:15px}
+.say b{color:var(--coral);font-weight:900}
+.tip{background:var(--mint-soft);border-radius:16px;padding:12px 16px;font-size:15px}
+.tip b{color:var(--mint);font-weight:900}
+.scr{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;font-family:"Hiragino Sans","Yu Gothic",sans-serif;font-size:14px;line-height:1.6}
+.scr .bar{background:#EEF1F5;border-bottom:1px solid #D7DCE3;padding:6px 12px;font-size:12px;color:#5f6b7a;display:flex;gap:6px;align-items:center}
+.scr .bar i{width:9px;height:9px;border-radius:50%;background:#C5CBD3;display:inline-block}
+.scr .in{padding:16px;display:flex;flex-direction:column;gap:10px}
+.scr .t{font-size:17px;font-weight:700;color:#1f1f1f}
+.scr .s{font-size:13px;color:#5f6368}
+.scr .btn{display:inline-block;border-radius:20px;padding:6px 18px;font-weight:700;font-size:13px;background:#fff;border:1px solid #DADCE0;color:#1a73e8}
+.scr .btn.blue{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.scr .btn.purple{background:#6D28D9;color:#fff;border-color:#6D28D9;border-radius:8px}
+.scr .lnk{color:#1a73e8;font-weight:700}
+.scr .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scr .field{border:1px solid #DADCE0;border-radius:6px;padding:7px 10px;color:#5f6368;font-size:13px;min-width:0;overflow-wrap:anywhere}
+.hit{position:relative;outline:4px solid var(--red);outline-offset:4px;border-radius:8px}
+.hit.r::after{left:auto;right:-4px}
+.hit::after{content:attr(data-l);position:absolute;left:-4px;top:-34px;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:2px 9px;border-radius:7px;white-space:nowrap;font-family:var(--round)}
+@media (prefers-reduced-motion:no-preference){.hit{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{0%,100%{outline-color:var(--red)}50%{outline-color:rgba(255,77,46,.25)}}
+details{background:var(--white);border:2px solid var(--ink);border-radius:16px;padding:12px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:900;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--coral);font-weight:900}
+details[open] summary::after{content:"－"}
+details p{margin-top:8px;color:var(--ink-soft);font-size:15px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+footer{color:var(--ink-soft);font-size:13px;border-top:2px dashed var(--line);padding-top:16px}
+@media (max-width:460px){.need{grid-template-columns:1fr} h1{font-size:32px} .go{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge"><i>✎</i>リミーPost</span>
+  <h1>いまの設定を止めて、<br>写真の版に入れ直す</h1>
+  <p class="lead"><span class="mk">同じ投稿が2本出てしまったときの直し方です。</span>いま動いている仕組みをいったん全部止めてから、新しい「写真の版」を入れ直します。</p>
+  <p class="lead">このページを<b>上から順に</b>、パソコンで進めてください。止めるところまでは5分くらいです。</p>
+</header>
+
+<nav class="toc" aria-label="もくじ">
+  <b>やること</b>
+  <a href="#s0"><em>0</em>いま起きていること<span>見るだけ</span></a>
+  <a href="#s1"><em>1</em>スプレッドシートで止める<span>1分</span></a>
+  <a href="#s2"><em>2</em>Make を OFF にする<span>2分</span></a>
+  <a href="#s3"><em>3</em>Buffer に残った予約を消す<span>使っている人だけ</span></a>
+  <a href="#s4"><em>4</em>重なった投稿を1本消す<span>スマホで1分</span></a>
+  <a href="#s5"><em>5</em>写真の版を入れ直す<span>手順書へ</span></a>
+</nav>
+
+<section id="s0">
+<div class="step">
+  <div class="hd"><span class="n">0</span><h3>いま起きていること</h3></div>
+  <div class="bd">
+    <div class="shot"><img src="img/00_double.jpg" alt="インスタのプロフィールに、同じ投稿が2本並んでいる" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>同じ投稿が、ほぼ同じ時刻に2本出ています（1本はリール、1本はカルーセル）。</p>
+    <p>投稿を出す仕組みが<b>2つ同時に動いている</b>ときに起きます。たとえば、スプレッドシートのコピーが2つある、Make のシナリオが2本ある、などです。なので、<b>まず全部止めてから</b>、新しい版を1つだけ入れ直します。</p>
+  </div>
+</div>
+</section>
+
+<section id="s1">
+<div class="step">
+  <div class="hd"><span class="n">1</span><h3>スプレッドシートで止める</h3></div>
+  <div class="bd">
+    <ol class="do">
+      <li><i>1</i><span>リミーPost のスプレッドシート（名前は「リミーPost（あなた用）」など）を開く</span></li>
+      <li><i>2</i><span>上のメニューの<b>「リミーPost」</b>を押す（「ヘルプ」の右にあります。出ていなければ、ページを開き直して10秒ほど待つ）</span></li>
+      <li><i>3</i><span><b>「自動で動くのを止める」</b>を押す</span></li>
+    </ol>
+    <div class="shot"><img src="img/01_menu.jpg" alt="リミーPost のメニューを開いたところ。下から2つ目が「自動で動くのを止める」" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>画面の幅がせまいと、「ファイル」「編集」…の並びが途中で「…」になります。そのときは「…」を押すと「リミーPost」が出ます。</p>
+    <ol class="do">
+      <li><i>4</i><span>「止めますか？」と出るので、<b>「OK」</b>を押す →「止めました。」と出たら<b>「OK」</b></span></li>
+    </ol>
+    <div class="shot"><img src="img/02_ok.jpg" alt="「止めますか？」の画面。右下の OK を押す" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>「認証が必要です」と出たときは「続行」→ 自分の Google アカウントを選ぶ →「許可」のあと、もう一度 3 から。</p>
+    <div class="say"><b>コピーが2つ以上ある人へ</b>　Google ドライブで「リミーPost」と検索して、出てきた<b>全部のスプレッドシート</b>で同じように止めてください。2本出る原因の多くはこれです。</div>
+  </div>
+</div>
+</section>
+
+<section id="s2">
+<div class="step">
+  <div class="hd"><span class="n">2</span><h3>Make を OFF にする</h3></div>
+  <div class="bd">
+    <ol class="do">
+      <li><i>1</i><span><a href="https://www.make.com/en/login" target="_blank" rel="noopener">Make（make.com）</a>にログインする</span></li>
+      <li><i>2</i><span>左のメニューの<b>「Scenarios」</b>を押す → 一覧に<b>「リミーPost インスタ投稿」</b>（名前を変えた人はその名前）が出ます</span></li>
+      <li><i>3</i><span>その行の右にある<b>ON／OFF のスイッチ</b>を押して<b>OFF</b>（灰色）にする</span></li>
+      <li><i>4</i><span><b>同じようなシナリオが2本以上あったら、全部 OFF</b> にする</span></li>
+    </ol>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>make.com ／ Scenarios</div>
+      <div class="in">
+        <div class="t" style="font-size:15px">Scenarios</div>
+        <div class="row" style="border-top:1px solid #E3E6EA;padding-top:10px;margin-top:30px"><span>リミーPost インスタ投稿</span><span class="btn hit r" data-l="3. 押して OFF に" style="color:#5f6368">● ON → ○ OFF</span></div>
+        <div class="row" style="border-top:1px solid #E3E6EA;padding-top:10px;margin-top:30px"><span>リミーPost インスタ投稿（2本目）</span><span class="btn hit r" data-l="4. 2本目も OFF" style="color:#5f6368">● ON → ○ OFF</span></div>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>Make の画面は時々変わります。スイッチは「Active／Inactive」と書かれていることもあります。シナリオを開いた画面の上のほうにも同じスイッチがあります。</p>
+    <div class="tip"><b>消さなくて大丈夫です。</b>OFF にするだけでインスタには出なくなります。新しい版は Make を使わないので、あとで消してもかまいません。</div>
+  </div>
+</div>
+</section>
+
+<section id="s3">
+<div class="step">
+  <div class="hd"><span class="n">3</span><h3>Buffer に残った予約を消す（Buffer を使っている人だけ）</h3></div>
+  <div class="bd">
+    <p>Buffer を使ったことがない人は、ここはとばして 4 へ。</p>
+    <ol class="do">
+      <li><i>1</i><span><a href="https://publish.buffer.com/" target="_blank" rel="noopener">Buffer</a> にログインして、上の<b>「Queue」</b>の横の数字を見る</span></li>
+      <li><i>2</i><span><b>0 なら何もしなくて OK</b>。1 以上なら、下に並んだ予約の投稿の<b>「…」→「Delete」</b>で消す</span></li>
+    </ol>
+    <div class="shot"><img src="img/04_buffer.jpg" alt="Buffer の Publish 画面。Queue の横の数字を見る" loading="lazy"></div>
+    <p class="cap"><span class="real">本物の画面</span>この画面は Queue が 0（予約は残っていない）の例です。スプレッドシートを止めても、Buffer にすでに入った予約は出てしまうので、ここで消します。</p>
+  </div>
+</div>
+</section>
+
+<section id="s4">
+<div class="step">
+  <div class="hd"><span class="n">4</span><h3>重なった投稿を1本消す（スマホのインスタで）</h3></div>
+  <div class="bd">
+    <ol class="do">
+      <li><i>1</i><span>インスタのアプリで、自分のプロフィールから<b>重なった投稿のどちらか1本</b>を開く（カルーセルの方を残すのがおすすめ）</span></li>
+      <li><i>2</i><span>右上の<b>「…」</b>→<b>「削除」</b>→ もう一度<b>「削除」</b></span></li>
+    </ol>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i>Instagram アプリ</div>
+      <div class="in">
+        <div class="row" style="margin-top:26px"><span class="t" style="font-size:15px">投稿</span><span class="btn hit r" data-l="1. ここ" style="color:#1f1f1f">…</span></div>
+        <div class="field" style="margin-top:8px">アーカイブ<br>非表示にする<br><span class="hit" data-l="2. 削除" style="color:#d93025;font-weight:700;display:inline-block;margin-top:34px">削除</span></div>
+      </div>
+    </div>
+    <p class="cap"><span class="mock">見本</span>消した投稿は30日間「最近削除済み」に残るので、まちがえても戻せます。</p>
+  </div>
+</div>
+</section>
+
+<section id="s5">
+<div class="step">
+  <div class="hd"><span class="n">5</span><h3>写真の版を入れ直す</h3></div>
+  <div class="bd">
+    <p>止め終わったら、新しい版を<b>新しくコピーして</b>入れ直します。前のスプレッドシートには引っ越しのメニューがないので、設定は最初から入れます（Gemini の鍵は、前に作ったものをそのまま使えます）。</p>
+    <ul class="do">
+      <li><i>✓</i><span><b>自分の写真を表紙に使える</b>ようになりました（写真をためておくと、自動の投稿に使われます）</span></li>
+      <li><i>✓</i><span>インスタへのつなぎ方が<b>Make から Buffer に</b>変わりました（Facebook ページはいりません）</span></li>
+      <li><i>✓</i><span>Threads にも文章だけで出せます（使わなくても OK）</span></li>
+    </ul>
+    <div class="say"><b>手順書は、美穂から LINE で届くリンクで開いてください。</b>画面写真と動画つきで、コピーのボタンから最後の設定まで、上から順に進められます。</div>
+    <div class="tip"><b>前のスプレッドシートは消さなくて大丈夫です。</b>止めてあれば動きません。新しい版が動き出したのを確かめてから、いらなければゴミ箱へ。</div>
+  </div>
+</div>
+</section>
+
+<footer>困ったら、しのみほ（美穂）の LINE にどうぞ。<br>株式会社リミー</footer>
+
+</div>
+</body>
+</html>
