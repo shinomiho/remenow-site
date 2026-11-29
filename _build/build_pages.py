@@ -765,7 +765,7 @@ ERABU_BUY = {
  'kit/line/': dict(href='kit/line/#buy', cta='申し込む →', api='line', unit=' 買い切り・月額なし（税込）'),
  'kit/douga/': dict(href='kit/douga/#buy', cta='申し込む →', api='douga', unit=' 買い切り・何本でも（税込）'),
  'kit/meishi/': dict(href='kit/meishi/#buy', cta='申し込む →', api='meishi', unit=' 買い切り（税込）', soon='近日発売。ページで中身を先にご覧いただけます'),
- 'kit/nyumon/': dict(href='kit/nyumon/', cta='第1話を無料で見る →', api='nyumon', unit=' 買い切り（税込）', soon='12/3 発売。第1話は無料で見られます'),
+ 'kit/nyumon/': dict(href='kit/nyumon/', cta='第1話を無料で見る →', api='nyumon', unit=' 買い切り（税込）', soon='12/11 発売。第1話は無料で見られます'),
 }
 _hrefs = {h for h, *_ in SHIEN}
 assert all(h in _hrefs for _, h in ERABU_W), 'ERABU_W の行き先が SHIEN に無い'
