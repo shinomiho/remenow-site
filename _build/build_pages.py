@@ -139,6 +139,7 @@ FOOTER = f'''<footer class="site">
         <li><a href="kit/kokuchi/">まとめて告知</a></li>
         <li><a href="kit/line/">止まらない配信（LINE 自動配信）</a></li>
         <li><a href="kit/douga/">止まらない動画（自分の声で動画）</a></li>
+        <li><a href="kit/kouza/">止まらない講座（Udemy の講座づくり）</a></li>
         <li><a href="kit/meishi/">撮るだけ名刺帳（名刺の管理）</a></li>
         <li><a href="kit/nyumon/">AIエージェントの入り口（動画講座）</a></li>
         <li><a href="kit/prompt/">そのまま使えるAIプロンプト</a></li>
@@ -698,6 +699,8 @@ SHIEN = [
   'AI が書いた1か月分の配信文を、スプレッドシートに入れるだけ。書いた日時に自動で届きます。あなたの Google の中で動くので月額なし。買い切り・何回でも。', '止まらない配信を見る →'),
  ('kit/douga/', '#6A4BC4', '自分の声で動画', '止まらない動画', '録音しないのに、自分の声で動画ができる。',
   '台本を AI と作ると、あなたの声のクローンが読み上げ、字幕とスライドつきの動画・サムネ・チャプターまで。あなたのパソコンで動くので月額なし。買い切り・何本でも。', '止まらない動画を見る →'),
+ ('kit/kouza/', '#2F5FB3', 'Udemy の講座づくり', '止まらない講座', 'Udemy の講座を、審査に出す手前まで AI と。',
+  '構成・台本・声・図解アニメの動画から、Udemy に貼る紹介文・コース画像・審査の前の点検まで。撮影も編集もなし。あなたのパソコンで動くので月額なし。買い切り・何講座でも。', '止まらない講座を見る →'),
  ('kit/meishi/', '#2F5BB7', '名刺の管理', '撮るだけ名刺帳', '名刺は、撮って LINE に送るだけ。',
   'AI が読み取って名刺帳に入れ、ボタン1つで組む相手・お客さまに振り分け。お礼メールの下書きまで。あなたの Google の中で動くので月額なし。買い切り・何枚でも。', '撮るだけ名刺帳を見る →'),
  ('kit/nyumon/', '#2F5FB3', 'AIエージェントの動画講座', 'AIエージェントの入り口', 'AIエージェントは、会話だけではじめられる。',
@@ -749,6 +752,7 @@ ERABU_W = [  # (悩み, 合うもの)
  ('インスタ・Threads の投稿が止まっている', 'post/'),
  ('公式LINE の配信が続かない', 'kit/line/'),
  ('動画を出したいけど、録音や編集で止まる', 'kit/douga/'),
+ ('Udemy で講座を出したいけど、構成・撮影・登録で止まる', 'kit/kouza/'),
  ('イベントや募集の告知を作るのに、1日かかる', 'kit/kokuchi/'),
  ('申込・契約・入金チェック・顧客管理が手作業', 'cs/'),
  ('もらった名刺がたまって、お礼や連絡が遅れる', 'kit/meishi/'),
@@ -764,6 +768,7 @@ ERABU_BUY = {
  'kit/kokuchi/': dict(href='kit/kokuchi/#buy', cta='申し込む →', api='kokuchi', unit=' 買い切り・何回でも（税込）'),
  'kit/line/': dict(href='kit/line/#buy', cta='申し込む →', api='line', unit=' 買い切り・月額なし（税込）'),
  'kit/douga/': dict(href='kit/douga/#buy', cta='申し込む →', api='douga', unit=' 買い切り・何本でも（税込）'),
+ 'kit/kouza/': dict(href='kit/kouza/#buy', cta='申し込む →', api='kouza', unit=' 買い切り・何講座でも（税込）'),
  'kit/meishi/': dict(href='kit/meishi/#buy', cta='申し込む →', api='meishi', unit=' 買い切り（税込）', soon='近日発売。ページで中身を先にご覧いただけます'),
  'kit/nyumon/': dict(href='kit/nyumon/', cta='第1話を無料で見る →', api='nyumon', unit=' 買い切り（税込）', soon='12/11 発売。第1話は無料で見られます'),
 }
