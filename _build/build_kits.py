@@ -491,9 +491,9 @@ KITS['kouza'] = dict(
   foot_note='Udemy は Udemy, Inc.、ElevenLabs は Eleven Labs, Inc.、Remotion は Remotion AG の商標です。本キットは、各社が提供するものではありません。',
   h1='撮らない、<br>編集しない。<br><span class="mk">AIでサクッと</span><br>Udemy講座。',
   sub='構成・台本・声・動画・紹介文・審査前の点検まで。<br>あなたは話して、確かめて、OK を出すだけ。',
-  visual='''<figure class="flow" aria-label="できあがるコース画像と、審査の前の点検の例">
-    <div class="pic" style="margin-top:0"><img src="/kit/kouza/sample-course-seo.jpg" alt="Udemy のコース画像の見本。講座名「はじめてのSEO対策」" width="750" height="422" style="display:block;width:100%;height:auto"></div>
-    <figcaption>キットが作る、Udemy に出すコース画像（750×422）。講座の中身は、あなたの得意なこと。これは架空の講座「はじめてのSEO対策」で作った例です。</figcaption>
+  visual='''<figure class="flow" aria-label="この作り方で Udemy に出した講座の実例">
+    <div class="pic" style="margin-top:0"><video controls playsinline preload="none" poster="/kit/kouza/jirei-poster.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;background:#EEF4FB"><source src="/kit/kouza/jirei-promo.mp4" type="video/mp4"></video></div>
+    <figcaption>実例：しのみほがこの作り方で作り、Udemy で公開している講座「AIエージェントの入り口」のプロモーション動画（1分）。撮影も編集もしていません。<br><a href="https://www.udemy.com/course/aiai-fuu/" target="_blank" rel="noopener" style="font-weight:700">Udemy の講座ページを見る →</a></figcaption>
   </figure>''',
   what=['<b>企画</b>：Udemy で売れている講座を調べて、需要を確かめてから、はじめに＋全10話の構成に',
         '<b>台本</b>：全話を通しで読める確認用ページつき。あなたが話していないことは書かない',
