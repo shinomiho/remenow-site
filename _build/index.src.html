@@ -234,6 +234,15 @@ footer a{color:#fff}
 @media(max-width:820px){.roles{grid-template-columns:1fr}}
 .after{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .after .card{padding:18px 20px}
+.kouka{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:20px 22px;margin-top:22px}
+.kouka h3{margin:0 0 12px;font-size:18px}
+.kn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kn div{background:var(--soft);border-radius:6px;padding:10px 12px}
+.kn b{display:block;font-size:20px;color:var(--accent)}
+.kn span{font-size:14px}
+.kf{font-weight:700;margin:14px 0 6px;font-size:15.5px}
+.kf em{font-style:normal;color:var(--accent)}
+@media(max-width:820px){.kn{grid-template-columns:1fr}}
 .after .k{font-size:13px;font-weight:700;color:var(--accent)}
 .after p{font-size:14.5px;margin:4px 0 0}
 @media(max-width:820px){.after{grid-template-columns:1fr}}
@@ -368,7 +377,12 @@ table.price thead th:first-child{width:22%}
       <div class="card"><span class="k">育成</span><h3>上司が、部下ごとの次の一手を持っている</h3><p>一人ひとりと決めた一手と、その結果が90日ごとに積み上がります。上司の勘だけに頼らない育て方になります。</p></div>
       <div class="card"><span class="k">採用</span><h3>「ここで続けている理由」を語れる</h3><p>社員が何に支えられて働いているかが言葉になります。入社前の人に、自社の良さを具体的に伝えられます。</p></div>
     </div>
-    <p class="note" style="margin-top:12px">効果は平均点ではなく、人数で見ていきます（気にかけたい人の数、面談までの日数、前回より戻った人の数）。</p>
+    <div class="kouka">
+      <h3>効果は、平均点ではなく「人数」と「お金」で見ます。</h3>
+      <div class="kn"><div><b>何人</b><span>気にかけたい人が、何人いたか</span></div><div><b>何日</b><span>その人と、何日で面談できたか</span></div><div><b>何人</b><span>次の回で、何人が戻ったか</span></div></div>
+      <p class="kf">戻った人数 × 1人辞めたときのコスト（採用費＋育てた時間）＝ 辞めずに済んだ<em>かもしれない</em>額</p>
+      <p class="note">世の中の研究の多くは、大企業全体の傾向（相関）です。だからリミーは、御社の実際の人数とお金で見ます。点数から離職を予測するものではなく、早く気づけた人数を確かめるものです。</p>
+    </div>
   </div>
 </section>
 
@@ -515,6 +529,10 @@ table.price thead th:first-child{width:22%}
   <div class="wrap narrow">
     <div class="eyebrow">FAQ</div>
     <h2>よくあるご質問</h2>
+    <details><summary>人の気持ちは、数字にならないのでは？根拠は何ですか</summary><p>人的資本は、国が企業に情報を出すよう求めている分野です（上場企業は2023年度から有価証券報告書への記載が義務）。リミーは、それを御社の一人ひとりのデータで見るための道具です。どの数字の根拠が気になるか、説明会や個別相談で具体的にお聞かせください。</p></details>
+    <details><summary>それで、会社の数字の何が変わるのですか</summary><p>効果は平均点ではなく人数で見ます。気にかけたい人が何人いたか、何日で面談できたか、次の回で何人が戻ったか、です。1人辞めると、採用費と育てた時間が失われます。「戻った人数 × 1人辞めたときのコスト」が、辞めずに済んだかもしれない額の目安になります。</p></details>
+    <details><summary>エンゲージメントと業績の関係は、相関にすぎないのでは</summary><p>おっしゃるとおり、世の中の研究の多くは大企業全体の傾向です。だからリミーは、一般論ではなく、御社の実際の人数とお金で見ます。</p></details>
+    <details><summary>人的資本の可視化ツールですか</summary><p>先にあるのは対話で、可視化はその結果です。結果として人的資本の数字にもなりますが、離職率や研修時間のような決まった指標とは別のものです。その手前で、「なぜその数字になっているのか」を一人ひとりの単位で見て、上司と本人が話すための道具です。</p></details>
     <details><summary>現場や上司の負担は増えませんか</summary><p>増えるのは、90日ごとの約10分の回答と、届いたレポートを読んで話す時間だけです。1on1をすでにしている会社なら、その中で使えます。</p></details>
     <details><summary>専門家がいないと、使いこなせませんか</summary><p>いなくても使えます。会社の中で回し続けられるように作っています。もっと早く進めたいときや、制度づくりまで相談したいときは、人的資本経営に詳しい社会保険労務士などの専門家をご紹介します。</p></details>
     <details><summary>いまのサーベイと一緒に使えますか</summary><p>使えます。いまのサーベイはそのまま残し、リミーは90日ごとの対話の材料として使う、という形が取れます。</p></details>
