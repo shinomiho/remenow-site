@@ -12,7 +12,7 @@ from build_pages import head, NAV, FOOTER, ROOT, ORG, PERSON
 NAME = 'WHY WE STAY'
 SUB = 'いる理由'
 TAG = '中小企業の人的資本経営を、人が続く現場に聞く。'
-SEMINAR_URL = 'reme/#seminar'  # 説明会の案内（LP の説明会の節）
+SEMINAR_URL = 'reme/#contact'  # 30分の無料相談（2026-12-01 説明会をやめた）
 # dict(slug, company, industry, person, title, desc, img, date, body)
 INTERVIEWS = []
 # 先頭が表紙の大きい枠。seo＝検索に出る題（空なら title）。faq は本文に出し、同じ文から JSON-LD も作る
@@ -312,8 +312,8 @@ def card(slug, cat, date, title, desc, pic, cls=''):
 AI_NOTE = '<p class="src">記事の写真は、AIで作成したイメージです。</p>'
 # コラム記事の下に出す説明会の案内（取材記事には出さない）
 SEMI = (f'<div class="m-semi"><b>中小企業のための、自走する人的資本経営のはじめ方</b>'
-        f'<p>何から始めればいいか。社員一人ひとりとの対話から始める進め方を、月1回の説明会（無料・オンライン・約45分）でお話ししています。社員300名以下の会社の経営者・人事の方が対象です。</p>'
-        f'<a class="btn btn-primary" href="{SEMINAR_URL}">説明会の日程を見る</a></div>')
+        f'<p>何から始めればいいか。社員一人ひとりとの対話から始める進め方を、30分の無料相談（オンライン）でお話ししています。社員300名以下の会社の経営者・人事の方が対象です。</p>'
+        f'<a class="btn btn-primary" href="{SEMINAR_URL}">無料相談を予約する</a></div>')
 
 
 def article(a, cat, body):

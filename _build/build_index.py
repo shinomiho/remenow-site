@@ -11,7 +11,7 @@ import bizbar
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INQUIRY = 'https://belong-workers.remeops.workers.dev/public/inquiry'   # 問い合わせ台帳（Cloudflare Workers）
 RISK = 'https://reme-risk-diagnosis.pages.dev/'                          # 3分の簡易リスク診断（無料）
-# 月1回の説明会の申込先（Peatix の定期開催ページ）。説明会のページを作り直したらここだけ直す
+# 説明会は 2026-12-01 にやめた（申込先はもう使わない。過去の記録として残す）
 SEMINAR = 'https://peatix.com/event/5286234'
 SEMINAR_TITLE = '中小企業のための、自走する人的資本経営のはじめ方'
 DRAFT = '--draft' in sys.argv
@@ -48,7 +48,7 @@ about_html = '''<!-- 12b RE:Meとは -->
 '''
 
 TITLE = 'リミー（RE:Me）｜中小企業の人的資本経営を、企業価値に。'
-DESC = '中小企業の人的資本経営を、企業価値に。リミー（RE:Me）は、90日ごとに社員の状態を測り、変化と次に話すべきことを見えるようにする Webツールです。採用・定着・育成を、会社の中で回し続ける仕組みに。月1回の説明会（無料）を開いています。'
+DESC = '中小企業の人的資本経営を、企業価値に。リミー（RE:Me）は、90日ごとに社員の状態を測り、変化と次に話すべきことを見えるようにする Webツールです。採用・定着・育成を、会社の中で回し続ける仕組みに。30分の無料相談（オンライン）を受け付けています。'
 
 # ── head
 head_extra = f'''{GA}
@@ -157,33 +157,33 @@ function submitWhitepaper(e) {{
 s = s.replace('<!-- 13 FAQ -->', about_html + '<!-- 13 FAQ -->')   # 「RE:Meとは」を FAQ の直前に
 
 # ── 最終CTA：予約カレンダーを埋め込む
-contact_new = f'''<!-- 14 最終CTA：説明会 -->
-<section id="seminar" class="deep">
+contact_new = f'''<!-- 14 最終CTA：30分の無料相談（2026-12-01 説明会をやめた） -->
+<section id="contact" class="deep">
+  <span id="seminar"></span>
   <div class="wrap">
-    <div class="eyebrow">Seminar</div>
-    <h2>まず、月1回の説明会へ。</h2>
+    <div class="eyebrow">Contact</div>
+    <h2>まず、30分の無料相談へ。</h2>
     <div class="seminar">
       <div>
-        <p class="lead" style="color:#D9D6EE;">「{SEMINAR_TITLE}」。人的資本経営を、何から始めればいいか。社員一人ひとりとの対話から始める進め方と、リミーの実際の画面を45分でご紹介します。</p>
+        <p class="lead" style="color:#D9D6EE;">オンラインで30分。御社の状況を伺い、次の5点を1枚にまとめてお渡しします。</p>
         <ul class="plain" style="font-size:15px;color:#fff">
-          <li>中小企業の人的資本経営は、何から始めるか</li>
-          <li>90日ごとに測って、話して、動く仕組み</li>
-          <li>専門家と組むときの進め方と、料金</li>
+          <li>御社で測る対象と、導入の進め方</li>
+          <li>90日ごとのひとまわりの運用イメージ</li>
+          <li>費用の目安とスケジュール</li>
+          <li>データの取り扱いの範囲</li>
+          <li>使えそうな補助金・助成金の候補</li>
         </ul>
       </div>
       <div class="card">
-        <dl><dt>開催</dt><dd>月1回・平日のお昼（約45分）</dd><dt>場所</dt><dd>オンライン（Zoom）</dd><dt>参加費</dt><dd>無料</dd><dt>対象</dt><dd>社員300名以下の会社の経営者・人事の方</dd></dl>
-        <a href="{SEMINAR}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:18px;">説明会の日程を見て申し込む</a>
-        <p class="note" style="margin:10px 0 0">申込は Peatix のページで受け付けています。</p>
+        <dl><dt>時間</dt><dd>30分</dd><dt>場所</dt><dd>オンライン</dd><dt>費用</dt><dd>無料</dd><dt>対象</dt><dd>社員300名以下の会社の経営者・人事の方</dd></dl>
+        <a href="{BOOK_LINK}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:18px;">空いている日時を見て予約する</a>
+        <p class="note" style="margin:10px 0 0">下のカレンダーからも予約できます。</p>
       </div>
     </div>
-    <details style="margin-top:36px;background:transparent;border-color:rgba(255,255,255,.3);color:#fff">
-      <summary>日程が合わない方は、30分の個別相談（無料・オンライン）</summary>
-      <div style="background:#fff;border-radius:8px;padding:12px;">
-        <iframe src="{BOOK_EMBED}" style="border:0;width:100%;height:680px;display:block;border-radius:6px;" title="30分個別相談の予約カレンダー" loading="lazy"></iframe>
-      </div>
-      <p style="font-size:13px;color:#BDB9D8;">カレンダーが表示されない場合は <a href="{BOOK_LINK}" target="_blank" rel="noopener" style="color:#fff;">こちら</a> から直接ご予約ください。</p>
-    </details>
+    <div style="margin-top:28px;background:#fff;border-radius:8px;padding:12px;">
+      <iframe src="{BOOK_EMBED}" style="border:0;width:100%;height:680px;display:block;border-radius:6px;" title="30分の無料相談の予約カレンダー" loading="lazy"></iframe>
+    </div>
+    <p style="font-size:13px;color:#BDB9D8;">カレンダーが表示されない場合は <a href="{BOOK_LINK}" target="_blank" rel="noopener" style="color:#fff;">こちら</a> から直接ご予約ください。</p>
     <p style="font-size:13.5px;color:#D9D6EE;margin-top:22px;">相談の前に、まず3分で。<a href="{RISK}" target="_blank" rel="noopener" style="color:#fff;">御社の離職リスク簡易診断（無料）</a>　／　専門家の方は<a href="#supporters" style="color:#fff;">支援者の方へ</a></p>
   </div>
 </section>
@@ -234,7 +234,7 @@ s = re.sub(r'<footer>.*?</footer>\n', footer_new, s, count=1, flags=re.S)
 s = s.replace('<!-- TODO(CEO判断): 法人名（株式会社リミー）の表記は登記確認後に差し替え -->\n', '')
 
 
-assert '#seminar' in s and SEMINAR in s and BOOK_EMBED in s
+assert 'id="seminar"' in s and BOOK_EMBED in s and SEMINAR not in s
 
 # ── 事業の切り替えバー（一番上に固定）。nav はその下に固定する
 s = s.replace('nav { position: sticky; top: 0;', f'nav {{ position: sticky; top: {bizbar.HEIGHT}px;', 1)
