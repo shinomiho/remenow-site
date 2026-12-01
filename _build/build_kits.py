@@ -489,7 +489,7 @@ KITS['kouza'] = dict(
   terms_version='2026-12-01',
   theme={'cream': '#EEF4FB', 'cream-2': '#DCE8F6', 'yellow': '#A9C7EC', 'coral': '#2F5FB3', 'line': '#D5E2F2', 'mint': '#2F5FB3', 'ng': '#C0392B'},
   foot_note='Udemy は Udemy, Inc.、ElevenLabs は Eleven Labs, Inc.、Remotion は Remotion AG の商標です。本キットは、各社が提供するものではありません。',
-  h1='撮らない、<br>編集しない。<br><span class="mk">Udemy講座。</span>',
+  h1='撮らない、<br>編集しない。<br><span class="mk">AIでサクッと</span><br>Udemy講座。',
   sub='構成・台本・声・動画・紹介文・審査前の点検まで。<br>あなたは話して、確かめて、OK を出すだけ。',
   visual='''<figure class="flow" aria-label="できあがるコース画像と、審査の前の点検の例">
     <div class="pic" style="margin-top:0"><img src="/kit/kouza/sample-course.jpg" alt="Udemy のコース画像の見本。講座名「スマホで撮る商品写真入門」" width="750" height="422" style="display:block;width:100%;height:auto"></div>
