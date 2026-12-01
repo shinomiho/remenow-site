@@ -242,6 +242,10 @@ footer a{color:#fff}
 .kn span{font-size:14px}
 .kf{font-weight:700;margin:14px 0 6px;font-size:15.5px}
 .kf em{font-style:normal;color:var(--accent)}
+.see{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.see div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px}
+.see b{display:block;font-size:16px}.see span{font-size:13.5px;color:var(--muted)}
+@media(max-width:820px){.see{grid-template-columns:1fr}}
 .kv-h{font-weight:700;font-size:17px;margin:20px 0 10px;padding-top:16px;border-top:1px dashed var(--line)}
 .kv-h em{font-style:normal;color:var(--accent)}
 .kv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:kv}
@@ -282,7 +286,7 @@ table.price thead th:first-child{width:22%}
       <li><a href="#for">お悩み</a></li>
       <li><a href="#how">しくみ</a></li>
       <li><a href="#after">続けた先</a></li>
-      <li><a href="#factors">なぜ30問か</a></li>
+      <li><a href="#factors">見えるもの</a></li>
       <li><a href="#supporters">支援者の方へ</a></li>
       <li><a href="#price">料金</a></li>
       <li><a href="#contact" class="btn btn-primary">無料相談を予約</a></li>
@@ -391,12 +395,19 @@ table.price thead th:first-child{width:22%}
   </div>
 </section>
 
-<!-- 05 なぜこの30問か -->
+<!-- 05 経営の画面で見えるもの（2026-12-01 社長「設問がどうだはうるさい。人的資本の可視化なんだよ」で、設問の理屈は折りたたみに） -->
 <section id="factors" class="soft">
   <div class="wrap narrow">
-    <div class="eyebrow">Why these 30 questions</div>
-    <h2>なぜ、この30問か</h2>
-    <p>JD-Rモデル（仕事の要求度－資源モデル）に基づき、ワーク・エンゲイジメントの知見を踏まえて独自に設計した30問です。仕事の負担と支えの両方を見て、初めて「無理なく活躍できているか」が分かります。だから30問は、6つの因子と、その結果としての「ここで続けたい」気持ちを分けて測ります。</p>
+    <div class="eyebrow">What you see</div>
+    <h2>経営の画面で、人的資本が見える。</h2>
+    <p>見るのは、設問ひとつひとつではありません。人の状態と、その変化です。</p>
+    <div class="see">
+      <div><b>部署ごとの状態と、前回からの変化</b><span>下の6つの因子と、「ここで続けたい」気持ち</span></div>
+      <div><b>気にかけたい人が、何人いるか</b><span>前回より下がった人が、名前の単位で分かる</span></div>
+      <div><b>面談が何日ででき、次の回で何人戻ったか</b><span>手を打ったかと、効いたかが残る</span></div>
+      <div><b>人的資本の5つの指標</b><span>定義と計算式つきで、PDF に出せる。経営会議や金融機関への説明に</span></div>
+    </div>
+    <p class="note" style="margin-top:14px">6つの因子と、結果の指標です。</p>
     <div class="ffig">
       <div><b>❶ 自己調整感</b><span>気持ちと体力を、自分で立て直せているか</span></div>
       <div><b>❷ 業務負荷</b><span>業務の量と負荷が、続けられる範囲か</span></div>
@@ -407,7 +418,7 @@ table.price thead th:first-child{width:22%}
     </div>
     <div class="outcome"><b>結果の指標：継続定着意思</b><p>6因子の結果として現れる「ここで続けたい」という気持ち。因子と分けて持つので、原因と結果を切り離して読めます。</p></div>
 
-    <details><summary>設問の考え方（JD-Rモデルとワーク・エンゲイジメント）</summary>
+    <details style="margin-top:18px"><summary>設問の考え方（JD-Rモデルとワーク・エンゲイジメント）</summary>
     <div class="theory">
       <div class="card"><span class="k">働きやすさ</span><h3 style="margin:2px 0 0">JD-Rモデル（仕事の要求度－資源モデル）</h3><p>仕事の負担と、それを支える資源（上司や同僚の支え、任されている範囲など）のバランスを見ます。厚生労働省『令和元年版 労働経済の分析』でも、働きがいを考える枠組みとして紹介されています。</p></div>
       <div class="card"><span class="k">働きがい</span><h3 style="margin:2px 0 0">ワーク・エンゲイジメント</h3><p>仕事に前向きに、活力をもって向き合えているかを見ます。UWES（ユトレヒト・ワーク・エンゲイジメント尺度）で知られる考え方です。リミーの設問は、UWES の質問文は使っていません。</p></div>
@@ -415,7 +426,7 @@ table.price thead th:first-child{width:22%}
     <p class="src" style="margin-top:8px">出所：厚生労働省『令和元年版 労働経済の分析』第2部第3章／Schaufeli et al., Work Engagement: A meta-Analysis Using the JD-R Model</p>
     </details>
 
-    <h3 id="questions" style="margin-top:28px">たとえば、こんな設問です（30問のうち3問）</h3>
+    <details id="questions"><summary>たとえば、こんな設問です（30問のうち3問）</summary>
     <p>その日の気分や、上司への遠慮に左右されにくいように、ふだんの仕事の状態を聞く設問を中心にしています。</p>
     <div class="qx-grid">
       <div class="qx"><p>上司に気軽に質問できる</p><div class="qx-dots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><p class="no-ask">こうは聞きません：「上司に満足していますか」</p><p class="why"><b>なぜ、この聞き方なのか</b>上司の良し悪しではなく、質問できる状態かどうかを聞きます。それでも気を使う方はいます。だから、この1問の答えは上司に見せず、ほかの質問とまとめて見ます。</p></div>
@@ -423,6 +434,7 @@ table.price thead th:first-child{width:22%}
       <div class="qx"><p>以前より報告・連絡の頻度が減ったと感じる</p><div class="qx-dots" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><p class="no-ask">こうは聞きません：「やる気はありますか」</p><p class="why"><b>なぜ、この聞き方なのか</b>良い悪いではなく、前と比べてどうかを聞きます。減ったと答えても、責めるためではなく、忙しさや相談しづらさに気づくために使います。</p></div>
     </div>
     <p class="note">自分にどのくらい当てはまるかを、1（全く当てはまらない）から5（非常に当てはまる）の5段階で答えます。</p>
+    </details>
 
     <details><summary>「気を使って、良く答えるのでは？」</summary>
     <p style="margin-top:4px">良く見せたい気持ちは、誰にでもあります。だから本音だけを前提にせず、良く見せたくなっても読み取れる作りにしています。</p>
