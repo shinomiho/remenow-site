@@ -56,7 +56,7 @@ h3{font-size:18px;margin:0 0 8px;line-height:1.5}
 .hero .btn-primary{background:var(--accent)}
 .hero .btn-secondary{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .hero .tagline{display:inline-block;font-size:13.5px;font-weight:700;color:var(--navy);background:#fff;padding:3px 12px;border-radius:999px;margin-bottom:14px}
-.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.3;margin:0 0 18px;font-weight:900;color:#fff}
+.hero h1{font-size:clamp(28px,4.4vw,50px);line-height:1.3;margin:0 0 18px;font-weight:900;color:#fff}
 .hero h1 em{font-style:normal;color:#F0C8EC}
 .hero .toolline{font-size:18px;font-weight:700;margin:0 0 20px}
 .stats{display:flex;gap:12px;margin:0 0 4px;flex-wrap:wrap}
@@ -214,6 +214,45 @@ footer{background:var(--navy-deep);color:#C9CCE3;padding:36px 0 44px;font-size:1
 footer .wrap{display:grid;gap:18px}
 footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
 footer a{color:#fff}
+/* 2026-12-01 人的資本経営寄りの作り直しで足した部品 */
+.hero .sub{font-size:19px;font-weight:700;margin:0 0 6px;color:#fff}
+.hero .sub2{font-size:15.5px;color:#EDEBF7;margin:0 0 20px}
+.market{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.market .bigstat{grid-template-columns:1fr;gap:8px;padding:20px 22px}
+.market .bigstat .n{font-size:clamp(40px,5.4vw,56px);color:var(--navy)}
+@media(max-width:820px){.market{grid-template-columns:1fr}}
+.motto{background:var(--navy);color:#fff;border-radius:14px;padding:18px 22px;font-size:clamp(18px,2.4vw,23px);font-weight:900;text-align:center;line-height:1.6;margin:8px 0 22px}
+.motto span{display:inline-block}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.roles .card{padding:18px 20px;border-top:6px solid var(--navy)}
+.roles .card:nth-child(2){border-top-color:#5A4A8C}
+.roles .card:nth-child(3){border-top-color:var(--accent)}
+.roles .who{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy);padding:1px 10px;border-radius:999px;margin-bottom:6px}
+.roles .card:nth-child(2) .who{background:#5A4A8C}
+.roles .card:nth-child(3) .who{background:var(--accent)}
+.roles p{font-size:14.5px;margin:0}
+@media(max-width:820px){.roles{grid-template-columns:1fr}}
+.after{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.after .card{padding:18px 20px}
+.after .k{font-size:13px;font-weight:700;color:var(--accent)}
+.after p{font-size:14.5px;margin:4px 0 0}
+@media(max-width:820px){.after{grid-template-columns:1fr}}
+.supp{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.supp .card{padding:20px 22px}
+.supp .ask{background:var(--accent-soft);border-radius:12px;padding:14px 18px;font-weight:700;color:var(--accent);margin:12px 0}
+@media(max-width:820px){.supp{grid-template-columns:1fr}}
+table.price td{text-align:right;white-space:nowrap}
+table.price td.f{text-align:left;white-space:normal}
+table.price thead th:first-child{width:22%}
+.inc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;list-style:none}
+.inc li{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.big301{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:18px 22px;margin-top:18px}
+.seminar{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.seminar .card{padding:22px 24px;color:var(--ink)}
+.seminar .card dl{display:grid;grid-template-columns:5em 1fr;gap:6px 10px;font-size:15px;margin:0}
+.seminar .card dt{color:var(--muted);font-weight:700}
+.seminar .card dd{margin:0}
+@media(max-width:820px){.seminar{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -224,12 +263,11 @@ footer a{color:#fff}
     <ul>
       <li><a href="#for">お悩み</a></li>
       <li><a href="#how">しくみ</a></li>
-      <li><a href="#diff">他社との違い</a></li>
-      <li><a href="#factors">6因子</a></li>
-      <li><a href="#questions">設問の例</a></li>
-      <li><a href="#disclosure">人的資本の数値</a></li>
-      <li><a href="#start">始め方</a></li>
-      <li><a href="#contact" class="btn btn-primary">30分個別相談</a></li>
+      <li><a href="#after">続けた先</a></li>
+      <li><a href="#factors">なぜ30問か</a></li>
+      <li><a href="#supporters">支援者の方へ</a></li>
+      <li><a href="#price">料金</a></li>
+      <li><a href="#seminar" class="btn btn-primary">説明会に申し込む</a></li>
     </ul>
   </div>
 </nav>
@@ -238,66 +276,79 @@ footer a{color:#fff}
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="tagline">採用しても、辞めない会社へ。</span>
-      <h1>辞める前に、<br><em>対話ができる</em>企業へ。</h1>
-      <p class="toolline">リミー（RE:Me）は、社員の変化に早く気づき、次の90日で何を変えるかを一緒に決める Webツールです。</p>
+      <span class="tagline">自走する人的資本経営</span>
+      <h1><span class="nb">中小企業の</span><span class="nb">人的資本経営は、</span><br><em><span class="nb">社員一人ひとりとの</span><span class="nb">対話から。</span></em></h1>
+      <p class="sub">採用・定着・育成を、会社の中で回し続ける仕組みに。</p>
+      <p class="sub2">リミー（RE:Me）は、90日ごとに社員一人ひとりの状態を測り、次に話すべきことを見えるようにする Webツールです。</p>
       <div class="stats">
         <div style="--c:var(--navy)"><b>30<small>問</small></b><span>所要 約10分</span></div>
-        <div style="--c:#3E3E80"><b>90<small>日</small></b><span>ごとにPDCA</span></div>
+        <div style="--c:#3E3E80"><b>90<small>日</small></b><span>ごとに測る</span></div>
         <div style="--c:var(--accent)"><b>3<small>方向</small></b><span>本人・上司・会社に届く</span></div>
       </div>
       <div class="actions">
-        <a href="#contact" class="btn btn-primary">30分個別相談を予約する</a>
+        <a href="#seminar" class="btn btn-primary">説明会に申し込む（無料）</a>
         <a href="#how" class="btn btn-secondary">しくみを見る</a>
       </div>
     </div>
   </div>
 </header>
 
-<!-- 01b お悩み → 解決 -->
+<!-- 02 こんな悩みに -->
 <section id="for">
   <div class="wrap">
-    <div class="eyebrow">Problem → Solution</div>
-    <h2>こんなお悩みを、<span class="nb">90日ごとの「気づく・決める・動く」で</span><span class="nb">解決します。</span></h2>
-    <p>経営者・人事の方から、実際に伺っているお悩みです。リミーは従業員全員が対象で、会社の規模や、上場しているかどうかは問いません。</p>
+    <div class="eyebrow">For you</div>
+    <h2>こんな悩みに</h2>
+    <p>社員300名以下の会社の、経営者・人事の方から伺っているお悩みです。</p>
     <div class="pairs">
-      <div class="pair"><div class="w"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#2D2D6B"/><path d="M25 50 L30 60 L35 50 Z" fill="#fff"/><path d="M29 52 L31 52 L32 62 L30 65 L28 62 Z" fill="#7b3f78"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q15 12 30 12 Q45 12 44 28 Q41 19 31 19 Q22 19 16 28 Z" fill="#3a2e3f"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M48 60 Q56 44 46 26" fill="none" stroke="#2D2D6B" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="24" r="4.4" fill="#f5d3bf"/></g></svg><div><h3>採用しても、人が定着しない</h3><p>辞める理由が分からないまま、採用をくり返している。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>変化に、早く気づける</h3><p>回答の変化を前回と比べて見られるので、申し出の前に気づけます。</p></div></div></div>
-      <div class="pair"><div class="w"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#7B3F78"/><path d="M23 51 Q30 58 37 51" fill="none" stroke="#fff" stroke-width="2"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><path d="M15 32 Q13 11 30 11 Q47 11 45 32 L47 50 Q40 46 41 30 L19 30 Q20 46 13 50 Z" fill="#5a3a2e"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q17 13 30 13 Q43 13 44 28 Q38 18 26 21 Q20 23 16 28 Z" fill="#5a3a2e"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M14 66 Q16 52 26 44" fill="none" stroke="#7B3F78" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="42.5" r="4.2" fill="#f5d3bf"/></g></svg><div><h3>人が増えて、目が届かなくなった</h3><p>社長が全員と話せていた頃のようには、一人ひとりが見えない。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>一人ひとりの状態が、見える</h3><p>部下ごとの変化が上司に届くので、社長が全員と話さなくても把握できます。</p></div></div></div>
-      <div class="pair"><div class="w"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#4a4a7a"/><path d="M25 50 L30 60 L35 50 Z" fill="#fff"/><path d="M29 52 L31 52 L32 62 L30 65 L28 62 Z" fill="#7b3f78"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q15 12 30 12 Q45 12 44 28 Q41 19 31 19 Q22 19 16 28 Z" fill="#2b2230"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M14 66 Q16 52 26 44" fill="none" stroke="#4a4a7a" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="42.5" r="4.2" fill="#f5d3bf"/></g></svg><div><h3>部署ごとに、差がある</h3><p>同じ会社なのに、辞める人が出る部署と出ない部署がある。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>部署の違いが、見える</h3><p>部署ごとの状態と前回からの変化が分かり、どこに手を打つかを決められます。</p></div></div></div>
-      <div class="pair"><div class="w"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#7B3F78"/><path d="M23 51 Q30 58 37 51" fill="none" stroke="#fff" stroke-width="2"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><path d="M15 32 Q13 11 30 11 Q47 11 45 32 L47 50 Q40 46 41 30 L19 30 Q20 46 13 50 Z" fill="#3a2e3f"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q17 13 30 13 Q43 13 44 28 Q38 18 26 21 Q20 23 16 28 Z" fill="#3a2e3f"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M48 60 Q56 44 46 26" fill="none" stroke="#7B3F78" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="24" r="4.4" fill="#f5d3bf"/></g></svg><div><h3>1on1が、雑談で終わる</h3><p>面談の時間はとっているのに、何を話せばいいか上司が迷っている。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>話すことが、決まる</h3><p>レポートの因子をきっかけに、この90日で何を変えるかを一緒に決めます。</p></div></div></div>
+      <div class="pair"><div class="w"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#2D2D6B"/><path d="M25 50 L30 60 L35 50 Z" fill="#fff"/><path d="M29 52 L31 52 L32 62 L30 65 L28 62 Z" fill="#7b3f78"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q15 12 30 12 Q45 12 44 28 Q41 19 31 19 Q22 19 16 28 Z" fill="#3a2e3f"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M48 60 Q56 44 46 26" fill="none" stroke="#2D2D6B" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="24" r="4.4" fill="#f5d3bf"/></g></svg><div><h3>何から始めればいいか、分からない</h3><p>人的資本経営が大事なのは分かる。でも、自社で何をすればいいのかが見えない。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>まず、一人ひとりの「今」を測る</h3><p>全社員が30問（約10分）に答えるところから始めます。新しい制度づくりは要りません。</p></div></div></div>
+      <div class="pair"><div class="w"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#7B3F78"/><path d="M23 51 Q30 58 37 51" fill="none" stroke="#fff" stroke-width="2"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><path d="M15 32 Q13 11 30 11 Q47 11 45 32 L47 50 Q40 46 41 30 L19 30 Q20 46 13 50 Z" fill="#5a3a2e"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q17 13 30 13 Q43 13 44 28 Q38 18 26 21 Q20 23 16 28 Z" fill="#5a3a2e"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M14 66 Q16 52 26 44" fill="none" stroke="#7B3F78" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="42.5" r="4.2" fill="#f5d3bf"/></g></svg><div><h3>年1回のサーベイでは、改善までたどり着かない</h3><p>結果は出る。でも、次の調査までに何を変えたのかが分からないまま1年がたつ。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>90日ごとに、変化と次の一手が分かる</h3><p>前回と比べて、誰の何が変わったか、次に誰と何を話すかが見えます。</p></div></div></div>
+      <div class="pair"><div class="w"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#4a4a7a"/><path d="M25 50 L30 60 L35 50 Z" fill="#fff"/><path d="M29 52 L31 52 L32 62 L30 65 L28 62 Z" fill="#7b3f78"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q15 12 30 12 Q45 12 44 28 Q41 19 31 19 Q22 19 16 28 Z" fill="#2b2230"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M14 66 Q16 52 26 44" fill="none" stroke="#4a4a7a" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="42.5" r="4.2" fill="#f5d3bf"/></g></svg><div><h3>採用しても、人が定着しない</h3><p>辞める理由が分からないまま、採用をくり返している。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>変化に、早く気づける</h3><p>回答の変化を前回と比べて見られるので、申し出の前に気づけます。</p></div></div></div>
+      <div class="pair"><div class="w"><svg class="worry" viewBox="0 0 66 62" aria-hidden="true"><g transform="translate(4,2) scale(0.74,0.74)"><path d="M7 80 Q7 53 30 50 Q53 53 53 80 Z" fill="#7B3F78"/><path d="M23 51 Q30 58 37 51" fill="none" stroke="#fff" stroke-width="2"/><rect x="26" y="40" width="8" height="10" rx="3" fill="#f5d3bf"/><path d="M15 32 Q13 11 30 11 Q47 11 45 32 L47 50 Q40 46 41 30 L19 30 Q20 46 13 50 Z" fill="#3a2e3f"/><circle cx="30" cy="29" r="14" fill="#f5d3bf"/><path d="M16 28 Q17 13 30 13 Q43 13 44 28 Q38 18 26 21 Q20 23 16 28 Z" fill="#3a2e3f"/><g stroke="#3a2e3f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M21 25 L27 22.5"/><path d="M33 22.5 L39 25"/><path d="M25.5 38 Q30 34.5 34.5 38"/></g><g fill="#3a2e3f"><circle cx="25" cy="30" r="1.6"/><circle cx="35" cy="30" r="1.6"/></g><path d="M47 15 q3.5 5.5 0 8 q-3.5 -2.5 0 -8z" fill="#8fbfe6"/><g stroke="#9a8fa6" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M9 14 q-3 -4 1 -6"/><path d="M5 20 q-4 -2 -2 -6"/></g><path d="M48 60 Q56 44 46 26" fill="none" stroke="#7B3F78" stroke-width="7" stroke-linecap="round"/><circle cx="45" cy="24" r="4.4" fill="#f5d3bf"/></g></svg><div><h3>1on1が、雑談で終わる</h3><p>面談の時間はとっているのに、何を話せばいいか上司が迷っている。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>話すことが、決まる</h3><p>レポートをきっかけに、この90日で何を変えるかを本人と上司が一緒に決めます。</p></div></div></div>
+    </div>
+
+    <div class="market">
+      <div class="bigstat"><div class="n">3.8<small>％</small></div><div><p style="margin:0">人的資本経営を「知っており、他の人に説明できる」と答えた中小企業の経営者の割合です。言葉は広まっても、何をすればいいかはまだ見えていない会社がほとんどです。</p><p class="src" style="margin:6px 0 0">出典：フォーバル GDXリサーチ研究所「中小企業の人的資本経営に関する実態調査」（2023年12月〜2024年2月、中小企業経営者973人）</p></div></div>
+      <div class="bigstat"><div class="n">90.2<small>％</small></div><div><p style="margin:0">2026年に取り組むべき経営課題に「人材強化（採用・定着・育成）」を挙げた企業の割合で、31項目のうち1位です。人的資本経営は、この3つを続けることから始まります。</p><p class="src" style="margin:6px 0 0">出典：帝国データバンク「企業の経営課題に関するアンケート（2026年）」（2026年1〜2月、有効回答5,241件）</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- 02 しくみ -->
+<!-- 03 自走する人的資本経営の仕組み -->
 <section id="how" class="soft">
   <div class="wrap">
     <div class="eyebrow">How it works</div>
-    <h2>リミーのしくみ</h2>
-    <p>働く全社員が対象です。人事の手作業は、招待メールを送ることだけです。</p>
-    <div class="cycle" aria-label="90日ごとのひとまわり"><span>答える<small>約10分</small></span><span>6因子で見る<small>前回と重ねる</small></span><span>3方向に届く<small>本人・上司・会社</small></span><span>90日ごとに回す<small>PDCA</small></span></div>
+    <h2>自走する人的資本経営の仕組み</h2>
+    <p class="motto"><span>測るのは、リミー。</span><span>動くのは、会社。</span><span>支えるのは、専門家。</span></p>
+    <div class="roles">
+      <div class="card"><span class="who">リミーがやること</span><h3>90日ごとに測って、見えるようにする</h3><p>社員一人ひとりの状態を測り、前回からの変化と、次に話すべきことを本人・上司・会社に届けます。</p></div>
+      <div class="card"><span class="who">会社がやること</span><h3>結果をもとに、社員と対話して動く</h3><p>上司が本人と話し、この90日で何を変えるかを決めて動きます。次の回で、その一手の変化を確かめます。</p></div>
+      <div class="card"><span class="who">もっと早く進めたいとき</span><h3>人的資本経営に詳しい専門家を紹介</h3><p>社会保険労務士など、人的資本経営に詳しい専門家をご紹介します。顧問の先生がいれば、その方と一緒に使えます。</p></div>
+    </div>
+    <p style="margin-top:16px">誰かが付きっきりでなくても、会社の中で回し続けられるように作っています。人事の手作業は、招待メールを送ることだけです。</p>
+
+    <div class="cycle" aria-label="90日ごとのひとまわり"><span>答える<small>約10分</small></span><span>6因子で見る<small>前回と重ねる</small></span><span>3方向に届く<small>本人・上司・会社</small></span><span>話して動く<small>90日ごとに</small></span></div>
     <div class="steps">
-      <div class="card"><span class="no">1</span><h3>従業員が、6因子の設問に答える</h3><p>スマホやパソコンから、30問に答えます。働きやすさと働きがいの、2つの考え方をもとにした設問です。毎回同じ設問なので、前回と比べられます。</p></div>
-      <div class="card"><span class="no">2</span><h3>6つの因子で見る</h3><p>回答をまとめて、レーダーチャートでひと目でわかる形にします。前回と重ねて見るので、どこが変わったかがすぐにわかります。</p></div>
+      <div class="card"><span class="no">1</span><h3>社員が、30問に答える</h3><p>スマホやパソコンから、約10分で答えます。毎回同じ設問なので、前回と比べられます。</p></div>
+      <div class="card"><span class="no">2</span><h3>6つの因子で見る</h3><p>回答をまとめて、ひと目でわかる形にします。前回と重ねて見るので、どこが変わったかがすぐにわかります。</p></div>
       <div class="card"><span class="no">3</span><h3>結果が、3方向に届く</h3><p>本人・上司・経営と人事に、それぞれの形で届きます（下の3つ）。</p></div>
-      <div class="card"><span class="no">4</span><h3>90日ごとに、PDCAを回す</h3><p>レポートをもとに1on1で次の90日の一手を決め、やってみて、90日後にもう一度答えて前回と比べます。打った手が効いたかが、毎回わかります。</p></div>
+      <div class="card"><span class="no">4</span><h3>話して、動いて、また測る</h3><p>レポートをもとに1on1で次の90日の一手を決め、やってみて、90日後にもう一度答えて前回と比べます。</p></div>
     </div>
 
     <div class="outs">
       <div class="out"><div class="ph"><img src="reme/sample/img/report.jpg" alt="本人に届く診断レポートの画面" loading="lazy"></div><div class="bd"><span class="to">本人に</span><p>自分の状態がわかるフィードバック。強みと伸ばすポイント、次の一歩のヒント。上司に話す前に、自分で振り返れます。</p></div></div>
       <div class="out"><div class="ph"><img src="reme/sample/img/mail_manager.jpg" alt="上司に届くマネジメントレポートの画面" loading="lazy"></div><div class="bd"><span class="to">上司に</span><p>部下ごとの変化と、1on1で使える声かけ。下がった人に早めに気づき、何を話せばいいかが分かります。</p></div></div>
-      <div class="out"><div class="ph"><img src="reme/sample/img/dashboard.jpg" alt="経営・人事が見るダッシュボードの画面" loading="lazy"></div><div class="bd"><span class="to">経営・人事に</span><p>部署ごとの状態と、前回からの変化。職場をよくする材料と、人的資本の開示に使える<a href="#disclosure">5つの指標</a>。経営への報告は集計値で出します。</p></div></div>
+      <div class="out"><div class="ph"><img src="reme/sample/img/dashboard.jpg" alt="経営・人事が見るダッシュボードの画面" loading="lazy"></div><div class="bd"><span class="to">経営・人事に</span><p>部署ごとの状態と、前回からの変化。気にかけたい人が何人いるか、面談が進んでいるか。経営会議でそのまま使える数字です。</p></div></div>
     </div>
     <p class="note" style="margin-top:10px">画面は見本です（人名・数字は架空）。<a href="reme/sample/">サンプルレポートを見る →</a></p>
 
     <div class="key">
       <img src="assets/own_report_talk.svg" alt="レポートをもとに話す本人と上司" loading="lazy">
       <div>
-        <h3>いちばん大事なのは、<b>③の面談</b></h3>
-        <p style="margin:0">「最近どう？」から始めなくていい。レポートに出ている因子をきっかけに、「この90日で、何をひとつ変えるか」を一緒に決めます。回すたびにビフォーアフターが積み上がり、改善を重ねていけます。</p>
+        <h3>いちばん大事なのは、<b>④の対話</b></h3>
+        <p style="margin:0">「最近どう？」から始めなくていい。レポートをきっかけに、「この90日で、何をひとつ変えるか」を一緒に決めます。回すたびに前回との違いが積み上がり、会社の中に「測って、話して、動く」習慣が残ります。</p>
       </div>
     </div>
-    <p class="note" style="margin-top:12px">周期は3か月をおすすめしていますが、回数と間隔は会社が決められます。いまの評価制度や面談の仕組みは変えません。</p>
+    <p class="note" style="margin-top:12px">周期は3か月をおすすめしていますが、回数と間隔は会社が決められます。いまの評価制度や面談の仕組みは変えません。いま使っているサーベイがあれば、そのまま残して一緒に使えます。</p>
 
     <div style="max-width:720px;margin:28px auto 0">
       <!-- VIDEO_SLOT -->
@@ -306,61 +357,27 @@ footer a{color:#fff}
   </div>
 </section>
 
-<!-- 02b なぜ -->
-<section id="why">
-  <div class="wrap narrow">
-    <div class="eyebrow">Why</div>
-    <h2>辞める前に、変化は出ています。</h2>
-    <p>退職の申し出で、初めて知る。面談はしているのに、何を話せばいいか分からない。多くの会社で、変化は言葉にならないまま進んでいます。</p>
-    <div class="bigstat">
-      <div class="n">45.9<small>％</small></div>
-      <div><p style="margin:0">サーベイに答えている社員のうち、「回答しても変化を感じない」と答えた人の割合です。測るだけでは、現場は変わりません。だからリミーは、測ったあとに本人と上司が話すところまでを、ひとつの流れにしています。</p></div>
+<!-- 04 続けた先に -->
+<section id="after">
+  <div class="wrap">
+    <div class="eyebrow">What changes</div>
+    <h2>採用しても、辞めない会社へ。</h2>
+    <p>90日ごとのひとまわりを続けた先で、会社の中に残っていくものです。</p>
+    <div class="after">
+      <div class="card"><span class="k">定着</span><h3>辞める前に、話せている</h3><p>変化が出た人に、申し出の前に気づいて面談できます。退職の申し出で初めて知る、を減らしていきます。</p></div>
+      <div class="card"><span class="k">育成</span><h3>上司が、部下ごとの次の一手を持っている</h3><p>一人ひとりと決めた一手と、その結果が90日ごとに積み上がります。上司の勘だけに頼らない育て方になります。</p></div>
+      <div class="card"><span class="k">採用</span><h3>「ここで続けている理由」を語れる</h3><p>社員が何に支えられて働いているかが言葉になります。入社前の人に、自社の良さを具体的に伝えられます。</p></div>
     </div>
-    <p class="src" style="margin-top:8px">出典：パーソル総合研究所「従業員サーベイに関する定量調査」（2026年6月26日）</p>
+    <p class="note" style="margin-top:12px">効果は平均点ではなく、人数で見ていきます（気にかけたい人の数、面談までの日数、前回より戻った人の数）。</p>
   </div>
 </section>
 
-<!-- 03 一般的なサーベイとの違い -->
-<section id="diff" class="soft">
+<!-- 05 なぜこの30問か -->
+<section id="factors" class="soft">
   <div class="wrap narrow">
-    <div class="eyebrow">Difference</div>
-    <h2>一般的なサーベイとの違い</h2>
-    <p class="lead">違いは「誰が、何のために使うか」です。</p>
-    <div class="tablewrap"><table class="cmp">
-      <thead><tr><th></th><th>一般的なサーベイ</th><th class="b">リミー</th></tr></thead>
-      <tbody>
-        <tr><th>何のために</th><td>会社全体の傾向をつかむ</td><td class="b">本人と上司が話すきっかけをつくる</td></tr>
-        <tr><th>結果を見る人</th><td>人事・経営が中心</td><td class="b">本人と直属の上司が中心。経営への報告は集計値</td></tr>
-        <tr><th>上司に届くもの</th><td>部署の平均点</td><td class="b">一人ひとりの気にかけたい点と、今日使える声かけ</td></tr>
-        <tr><th>結果のあと</th><td>報告や集計で終わりやすい（使いみちは「経営会議での報告」が最多、69.8％）</td><td class="b">1on1で、次の90日にやることを1つ決める</td></tr>
-        <tr><th>効いたかどうか</th><td>次のサーベイまで分かりにくい</td><td class="b">次の診断で、決めた一手の変化を確かめる</td></tr>
-      </tbody>
-    </table></div>
-    <p class="src">一般的な傾向として整理したもので、サーベイの種類によって異なります。いまのサーベイはそのまま残し、リミーを1on1の材料として一緒に使うこともできます。69.8％の出典：パーソル総合研究所「従業員サーベイに関する定量調査」（2026年6月26日）</p>
-    <h3 style="margin-top:34px;font-size:20px">ほかのサーベイサービスとの比較</h3>
-    <div>
-      <p>サーベイは、大きく3つの型に分かれます。個人ツール型は気づくまで、組織型は組織単位。リミーは、対話を促し、1人ごとのPDCAで改善に持っていきます。</p>
-      <div class="tablewrap"><table class="cmp">
-        <thead><tr><th></th><th>個人ツール型<br><span style="font-weight:400;font-size:12.5px">短い質問を、毎月など高い頻度で</span></th><th>組織型<br><span style="font-weight:400;font-size:12.5px">部署や会社の課題を見る</span></th><th class="b">対話型<br><span style="font-weight:400;font-size:12.5px">リミー</span></th></tr></thead>
-        <tbody>
-          <tr><th>得意なこと</th><td>一人ひとりの変化に気づく</td><td>組織の課題を見つけ、施策を考える</td><td class="b">本人と上司の対話をつくる</td></tr>
-          <tr><th>結果が届く先</th><td>主に人事・管理者</td><td>主に人事・経営・部署の責任者</td><td class="b">本人と直属の上司</td></tr>
-          <tr><th>変化が出たら</th><td>アラートで知らせる</td><td>組織の施策につなげる</td><td class="b">上司に、15分の1on1で聞くこと3つを届ける</td></tr>
-          <tr><th>対応しなかったら</th><td>受け取った人しだい</td><td>受け取った人しだい</td><td class="b">向き合って記録するまで、知らせが続く</td></tr>
-          <tr><th>次の回に見るもの</th><td>スコアの変化</td><td>組織の施策の振り返り</td><td class="b">1人ごとに前回と比べ、次の一手を決める</td></tr>
-        </tbody>
-      </table></div>
-      <p class="src">各社の公式サイトの記載をもとに、一般的な傾向を型として整理したものです。サービスの設定や使い方によって異なります。</p>
-    </div>
-  </div>
-</section>
-
-<!-- 05 6因子 -->
-<section id="factors">
-  <div class="wrap narrow">
-    <div class="eyebrow">Six factors</div>
-    <h2>辞めないか、だけでは足りない。</h2>
-    <p>負担と支えの両方を見て、初めて「無理なく活躍できているか」が分かります。だから30問は、6つの因子と、その結果としての「ここで続けたい」気持ちを分けて測ります。</p>
+    <div class="eyebrow">Why these 30 questions</div>
+    <h2>なぜ、この30問か</h2>
+    <p>JD-Rモデル（仕事の要求度－資源モデル）に基づき、ワーク・エンゲイジメントの知見を踏まえて独自に設計した30問です。仕事の負担と支えの両方を見て、初めて「無理なく活躍できているか」が分かります。だから30問は、6つの因子と、その結果としての「ここで続けたい」気持ちを分けて測ります。</p>
     <div class="ffig">
       <div><b>❶ 自己調整感</b><span>気持ちと体力を、自分で立て直せているか</span></div>
       <div><b>❷ 業務負荷</b><span>業務の量と負荷が、続けられる範囲か</span></div>
@@ -371,12 +388,13 @@ footer a{color:#fff}
     </div>
     <div class="outcome"><b>結果の指標：継続定着意思</b><p>6因子の結果として現れる「ここで続けたい」という気持ち。因子と分けて持つので、原因と結果を切り離して読めます。</p></div>
 
-    <h3>設問の考え方</h3>
+    <details><summary>設問の考え方（JD-Rモデルとワーク・エンゲイジメント）</summary>
     <div class="theory">
       <div class="card"><span class="k">働きやすさ</span><h3 style="margin:2px 0 0">JD-Rモデル（仕事の要求度－資源モデル）</h3><p>仕事の負担と、それを支える資源（上司や同僚の支え、任されている範囲など）のバランスを見ます。厚生労働省『令和元年版 労働経済の分析』でも、働きがいを考える枠組みとして紹介されています。</p></div>
       <div class="card"><span class="k">働きがい</span><h3 style="margin:2px 0 0">ワーク・エンゲイジメント</h3><p>仕事に前向きに、活力をもって向き合えているかを見ます。UWES（ユトレヒト・ワーク・エンゲイジメント尺度）で知られる考え方です。リミーの設問は、UWES の質問文は使っていません。</p></div>
     </div>
-    <p style="margin-top:12px">この2つの考え方をもとに、リミーが独自に設計した30問です。</p>
+    <p class="src" style="margin-top:8px">出所：厚生労働省『令和元年版 労働経済の分析』第2部第3章／Schaufeli et al., Work Engagement: A meta-Analysis Using the JD-R Model</p>
+    </details>
 
     <h3 id="questions" style="margin-top:28px">たとえば、こんな設問です（30問のうち3問）</h3>
     <p>その日の気分や、上司への遠慮に左右されにくいように、ふだんの仕事の状態を聞く設問を中心にしています。</p>
@@ -387,23 +405,21 @@ footer a{color:#fff}
     </div>
     <p class="note">自分にどのくらい当てはまるかを、1（全く当てはまらない）から5（非常に当てはまる）の5段階で答えます。</p>
 
-    <h3 style="margin-top:22px">「気を使って、良く答えるのでは？」</h3>
-    <p>良く見せたい気持ちは、誰にでもあります。だから本音だけを前提にせず、良く見せたくなっても読み取れる作りにしています。</p>
+    <details><summary>「気を使って、良く答えるのでは？」</summary>
+    <p style="margin-top:4px">良く見せたい気持ちは、誰にでもあります。だから本音だけを前提にせず、良く見せたくなっても読み取れる作りにしています。</p>
     <div class="whys">
       <div class="card"><b>① 評価には使わない</b><p>良く答えても、評価は上がりません。逆に、困っていることが伝わらず、助けてもらうきっかけがなくなります。</p></div>
       <div class="card"><b>② 何が何につながるか、画面に出ない</b><p>出るのは質問だけです。6つの因子の名前も、どの質問がどこに入るかも出ません。</p></div>
       <div class="card"><b>③ 何と答えたか、点数から特定しにくい</b><p>1つの因子は3〜5問をまとめた点です。「3.7」と届いても、どの質問に何と答えたかは書かれていません。</p></div>
       <div class="card"><b>④ 前回の自分と比べる</b><p>いつも少し良くつける方でも、状態が変われば、その差に出ます。</p></div>
     </div>
-    <p class="note">それでも、毎回すべてを良く答える方の本音は、数字だけでは分かりません。だから、点数が良い方とも面談します。リミーは本音を当てる道具ではなく、話すきっかけをつくる道具です。設問は、人と仕事の状態についての研究の考え方をもとに、リミーが独自に設計したものです。</p>
-
-    <div class="itobox"><p>経済産業省「<a href="https://www.meti.go.jp/policy/economy/jinteki_shihon/index.html" target="_blank" rel="noopener">人材版伊藤レポート2.0</a>」が掲げる、人材を「資本」として捉え、その価値を引き出すという考え方。リミーは、その考え方を、本人と上司の90日ごとの対話として形にしています。</p></div>
-    <p class="src" style="margin-top:8px">出所：経済産業省「人的資本経営の実現に向けた検討会 報告書（人材版伊藤レポート2.0）」2022年5月／厚生労働省『令和元年版 労働経済の分析』第2部第3章／Schaufeli et al., Work Engagement: A meta-Analysis Using the JD-R Model</p>
+    <p class="note">それでも、毎回すべてを良く答える方の本音は、数字だけでは分かりません。だから、点数が良い方とも面談します。リミーは本音を当てる道具ではなく、話すきっかけをつくる道具です。</p>
+    </details>
   </div>
 </section>
 
 <!-- 06 守り方と設計者 -->
-<section id="trust" class="soft">
+<section id="trust">
   <div class="wrap narrow">
     <div class="eyebrow">Trust</div>
     <h2>本音で答えられるように、守ります。</h2>
@@ -412,10 +428,10 @@ footer a{color:#fff}
         <li>診断の結果は、評価・解雇・懲戒の判断に使いません</li>
         <li>個人の結果が届くのは、本人と直属の上司。会社の人事担当者も管理画面で見られます。経営への報告は集計値です</li><li>1問ごとの回答は、上司にも人事にも見えません</li>
         <li>5名未満の部署は集計しません</li>
-        <li>販売パートナーは、診断データを受け取りません</li></ul></div>
+        <li>ご紹介した専門家・販売パートナーは、診断データを受け取りません</li></ul></div>
       <div class="card"><h3>データの通り道</h3><ul class="plain" style="font-size:15px">
         <li>画面と処理は Cloudflare（通信はすべて HTTPS）</li>
-        <li>回答は Google Workspace 上で暗号化して保管。見られるのは運営者だけ</li>
+        <li>回答は Cloudflare 上で暗号化して保管し、Google Workspace に月1回バックアップ。見られるのは運営者だけ</li>
         <li>レポートの文面は Anthropic の Claude API。メールアドレスは送らず、学習にも使われません</li>
         <li>メールは Resend で配信（4社とも米国の事業者）</li></ul></div>
     </div>
@@ -443,63 +459,53 @@ footer a{color:#fff}
   </div>
 </section>
 
-<!-- 07 開示 -->
-<section id="disclosure">
+<!-- 07 支援者の方へ -->
+<section id="supporters" class="soft">
   <div class="wrap">
-    <div class="eyebrow">Disclosure</div>
-    <h2>測った数字は、人的資本の開示にも使えます。</h2>
-    <p>面談のために測った数字から、人的資本の開示や報告に使える5つの指標が出ます。この5つのために、別の調査をする必要はありません。</p>
-    <figure class="shot"><picture><source media="(max-width:760px)" srcset="/assets/scr_kpi5_sp.webp"><img src="assets/scr_kpi5.webp" alt="管理画面の詳細KPI。エンゲージメントスコア3.6、定着率82％、マネジメントアクション実施率71％、早期離職リスク検知率23％、職場環境スコア3.4と、それぞれの目標・前期比" loading="lazy"></picture><figcaption>管理画面の「詳細KPI」。架空の会社の表示例です。画面の呼び方は、このページに合わせて一部整えています。</figcaption></figure>
-    <ul class="plain" style="margin-top:16px"><li>5つの指標が、目標・達成／未達・前期比つきで1画面に並びます</li><li>期間は3か月・6か月・1年、または日付で選べます</li><li>その画面のまま、PDF・CSV・記載用の文章に出せます</li></ul>
-    <div class="key" style="grid-template-columns:1fr"><div>
-      <h3>この例から、分かること</h3>
-      <p style="margin:0">①と②は上がったのに、④は<b>18％から23％</b>に増えています。全体は良くなっても、気にかけたい人は増えている、ということです。だから次の90日は、その人たちとの面談を先にする、と決められます。</p>
-    </div></div>
-    <details style="margin-top:20px"><summary>5つの指標の中身と、可視化指針の区分・ISO 30414 の関連領域</summary>
-    <div class="tablewrap"><table class="cmp kpi">
-      <thead><tr><th>指標</th><th>前期</th><th class="b">当期</th><th>何の数字か</th><th>可視化指針の区分と、ISO 30414 の関連領域</th></tr></thead>
-      <tbody>
-<tr><th>① エンゲージメントスコア</th><td class="n">3.4</td><td class="n b">3.6</td><td>6因子の平均点（1〜5点）。組織全体の状態を1つの数字で見ます。</td><td>Conditions（労働環境）／<br>Engagement</td></tr>
-<tr><th>② 定着率<br>（継続意思）</th><td class="n">78％</td><td class="n b">82％</td><td>「ここで続けたい」気持ちが3.5点以上の人の割合。</td><td>Conditions（労働環境）／<br>Retention</td></tr>
-<tr><th>③ マネジメントアクション実施率</th><td class="n">70％</td><td class="n b">71％</td><td>上司が決めた改善の一手を、実行できた割合（上司の自己評価）。</td><td>Conditions（労働環境）／<br>Leadership</td></tr>
-<tr><th>④ 早期離職リスク検知率</th><td class="n">18％</td><td class="n b">23％</td><td>自己調整感・行動変容・継続定着意思のいずれかが2.5点未満の人の割合。<b>低いほど良い</b>指標です。</td><td>Composition（従業員構成）／<br>Workforce Health &amp; Safety</td></tr>
-<tr><th>⑤ 職場環境スコア</th><td class="n">3.5</td><td class="n b">3.4</td><td>心理的安全性と、組織との共有度の平均点（1〜5点）。</td><td>Conditions（労働環境）／<br>Organizational Culture</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note">数値は表示例です。点数は1〜5点で、④以外は高いほど良い状態です。3.5点・2.5点は、リミーが置いている目安です。</p>
-    </details>
-    <h3 style="margin-top:28px">そのまま、開示の文章に</h3>
-    <div class="disc">
+    <div class="eyebrow">For supporters</div>
+    <h2>社会保険労務士・コンサルタントの方へ</h2>
+    <div class="supp">
       <div>
-        <div class="card" style="padding:16px 18px"><span class="src">記載の例（①エンゲージメントスコア）</span><p style="font-size:15px;margin:6px 0 0">当社は、全従業員を対象に90日ごとに実施する6因子の状態計測（30問、5件法）の平均値を「エンゲージメントスコア」として算定しています。当期の平均は <b>3.6点</b>（前期 <b>3.4点</b>、回答率 ○○％）でした。本指標は自己申告に基づくものであり、回答時点の状態を示します。</p></div>
-        <ul class="plain" style="margin-top:14px;font-size:15px"><li>5つすべてに、定義・算定方法・限界を付けた「指標定義書」が付きます</li><li>定期レビュー参加率と、貴社が入力する実離職率も並べて使えます</li><li>女性管理職比率・男性育児休業取得率・男女間賃金差異は含みません。それを補う、貴社独自の指標です</li></ul>
-        <p class="src" style="margin-top:12px">開示に使う数値は、貴社の開示方針に沿ってご確認のうえ確定してください。ISO 30414 は関連する領域名を示すもので、準拠や認証を示すものではありません。書式は内閣官房・金融庁・経済産業省「人的資本可視化指針（改訂版）」2026年3月23日 を踏まえています。</p>
+        <p class="lead">顧問先の人的資本経営を、数字で支えられます。</p>
+        <p>リミーが90日ごとに測り、会社が社員と対話して動く。その間で、専門家の方には、顧問先が次に何をするかを一緒に考えていただきます。測る作業や集計は、リミーが引き受けます。</p>
+        <p class="ask">今、顧問先で、社員の状態を何か測っていますか？</p>
+        <p>まだなら、リミーを使っていただけます。紹介パートナーとしてのお取り組みも、ご相談ください。</p>
       </div>
-      <figure class="shot"><a href="#whitepaper"><img src="assets/scr_teigisho.webp" alt="指標定義書の実際のページ。指標ごとの定義・算定方法・限界と、有価証券報告書の記載テンプレート" loading="lazy"></a><figcaption>指標定義書の実際のページ（指標①の記載テンプレートと、指標②）</figcaption></figure>
+      <div class="card">
+        <h3>紹介パートナーの相談窓口</h3>
+        <ul class="plain" style="font-size:15px;margin:8px 0 14px">
+          <li>顧問先に紹介いただく形と、ご自身の支援の中で使っていただく形があります</li>
+          <li>診断データは、会社の同意なくお渡ししません</li>
+          <li>まずは30分、オンラインでお話ししましょう</li>
+        </ul>
+        <a class="btn btn-primary" href="contact.html#form">紹介パートナーについて相談する</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 09 導入で変わること -->
-<!-- 08 始め方 -->
-<section id="start">
-  <div class="wrap">
-    <div class="eyebrow">Getting started</div>
-    <h2>診断1回から。90日で判断できます。</h2>
-    <div class="start">
-      <div class="card"><span class="lbl">まずここから</span><h3>スターター</h3><p>診断1回＋90日間の改善フォロー＋結果報告会。ひとまわり回してみて、続けるかを判断します。</p></div>
-      <div class="card"><span class="lbl">続けるなら</span><h3>本契約（年4回）</h3><p>90日ごとの診断とレポート、ダッシュボード、指標定義書。従業員規模別の定額です。スターター分は本契約の初回に充当します。</p></div>
-      <div class="card"><span class="lbl">始めるまで</span><h3>最短2週間で開始</h3><p>いまの評価制度や面談は変えません。増える作業は、招待メールを送ることだけです。</p></div>
-    </div>
-    <p class="note" style="margin-top:12px">金額は、個別相談で従業員規模に合わせてその場でお伝えします。補助金・助成金の活用可能性も整理します（採択・支給を保証するものではありません）。</p>
-    <div class="card partner">
-      <div style="flex:1 1 360px;">
-        <h3 style="font-size:16px;"><a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>と業務提携しています</h3>
-        <p style="font-size:14px;color:var(--muted);margin:0">同社のネットワーク向けには、同じ6因子・同じ仕組みを「be-long」の名称で提供しています（監修・販売：株式会社オルタナ／開発・運営：株式会社リミー）。be-long でも、診断データはオルタナに共有されません。<a href="belong/">be-long の紹介ページ →</a></p>
+<!-- 08 料金 -->
+<section id="price">
+  <div class="wrap narrow">
+    <div class="eyebrow">Price</div>
+    <h2>料金（年額）</h2>
+    <p>90日ごとに年4回測る場合の、1年分の料金です。社員300名以下の会社が対象です。</p>
+    <div class="tablewrap"><table class="cmp price">
+      <thead><tr><th>社員数</th><th class="b">年額（4回・税抜）</th><th>たとえば</th></tr></thead>
+      <tbody>
+        <tr><th>〜20名</th><td class="b f">140,000円 ＋ 8,400円 × 人数</td><td>10名　224,000円<br>20名　308,000円</td></tr>
+        <tr><th>21〜100名</th><td class="b f">280,000円 ＋ 5,600円 × 人数</td><td>50名　560,000円<br>100名　840,000円</td></tr>
+        <tr><th>101〜300名</th><td class="b f">1,400,000円 ＋ 4,200円 × 人数</td><td>200名　2,240,000円<br>300名　2,660,000円</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="inc"><li>毎回の診断（実施期間 約1か月）</li><li>本人・上司・会社へのレポート</li><li>改善フォロー・質問対応</li></ul>
+    <p class="note" style="margin-top:12px">人数は、診断を受ける方の人数です（1部門から始める場合は、その部門の人数）。年2回・年3回のプランもあります。補助金・助成金が使えるかも一緒に確かめます（採択・支給を保証するものではありません）。</p>
+    <div class="card big301">
+      <div style="flex:1 1 360px">
+        <h3 style="font-size:16px">社員301名以上の会社は、be-long をご案内しています</h3>
+        <p style="font-size:14px;color:var(--muted);margin:0">同じ6因子の仕組みを、<a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>が「be-long」の名称で提供しています（販売：株式会社オルタナ／開発・運営：株式会社リミー）。</p>
       </div>
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <img src="assets/logo_alterna.png" alt="株式会社オルタナ" style="height:22px;width:auto;"><span style="color:var(--accent);font-weight:700;">×</span><img src="assets/logo_reme.png" alt="リミー" style="height:28px;width:auto;"><span style="color:var(--muted);">＝</span><a href="belong/"><img src="assets/logo_belong.png" alt="be-long" style="height:24px;width:auto;display:block;"></a>
-      </div>
+      <a class="btn btn-secondary" href="belong/">be-long を見る</a>
     </div>
   </div>
 </section>
@@ -510,11 +516,11 @@ footer a{color:#fff}
     <div class="eyebrow">FAQ</div>
     <h2>よくあるご質問</h2>
     <details><summary>現場や上司の負担は増えませんか</summary><p>増えるのは、90日ごとの約10分の回答と、届いたレポートを読んで話す時間だけです。1on1をすでにしている会社なら、その中で使えます。</p></details>
-    <details><summary>本音で答えてもらえますか</summary><p>結果は本人にも返ります。設問は「業務量」「上司に質問できるか」といったふだんの状態を聞くものが中心で、評価には使わないことを招待メールにも書いています。聞き方の理由は<a href="#questions">設問の例</a>をご覧ください。</p></details>
+    <details><summary>専門家がいないと、使いこなせませんか</summary><p>いなくても使えます。会社の中で回し続けられるように作っています。もっと早く進めたいときや、制度づくりまで相談したいときは、人的資本経営に詳しい社会保険労務士などの専門家をご紹介します。</p></details>
+    <details><summary>いまのサーベイと一緒に使えますか</summary><p>使えます。いまのサーベイはそのまま残し、リミーは90日ごとの対話の材料として使う、という形が取れます。</p></details>
     <details><summary>回答内容は評価や査定に使われますか</summary><p>使いません。上司に共有されるのは6因子と継続定着意思のスコアだけで、設問ごとの回答は共有されません。</p></details>
-    <details><summary>いまのサーベイと一緒に使えますか</summary><p>使えます。いまのサーベイはそのまま残し、リミーは1on1で話す材料として使う、という形が取れます。</p></details>
-    <details><summary>平均点や「何点以上なら良い」という基準はありますか</summary><p>点数は1〜5点で、高いほど良い状態です。ただ、リミーは平均と比べて良し悪しを決めるためのものではありません。数字が人によって違うのは、人が違うからです。部署の平均が高くても1人だけ低い人がいることがあり、平均だけを見るとその人が見えなくなります。そのため、まず見るのは「その人が前回からどう変わったか」と「気にかけたい人が何人いるか」です。業種ごと・全体の平均は、ご利用の会社が増えて十分な数がそろった段階で、会社が特定されない形でお出しできるようにしていきます。そのときも、会社全体の位置を見るために使い、一人ひとりを平均と比べることはしません。</p></details>
-    <details><summary>データはどこに、どのくらい保管されますか</summary><p>米国の事業者4社（Google・Cloudflare・Anthropic・Resend）のサービスで暗号化して保管・処理し、診断実施日から3年で削除、ご契約終了後は6か月以内に削除します。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p></details>
+    <details><summary>平均点や「何点以上なら良い」という基準はありますか</summary><p>点数は1〜5点で、高いほど良い状態です。ただ、リミーは平均と比べて良し悪しを決めるためのものではありません。部署の平均が高くても1人だけ低い人がいることがあり、平均だけを見るとその人が見えなくなります。そのため、まず見るのは「その人が前回からどう変わったか」と「気にかけたい人が何人いるか」です。業種ごと・全体の平均は、ご利用の会社が増えて十分な数がそろった段階で、会社が特定されない形でお出しできるようにしていきます。</p></details>
+    <details><summary>データはどこに、どのくらい保管されますか</summary><p>米国の事業者4社（Cloudflare・Google・Anthropic・Resend）のサービスで暗号化して保管・処理し、診断実施日から3年で削除、ご契約終了後は6か月以内に削除します。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p></details>
   </div>
 </section>
 

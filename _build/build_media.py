@@ -2,6 +2,8 @@
 """リミーのメディア /media/ を作る（2026-11-24）。名前は NAME を直す（メニューとフッターは build_pages.py）。
 取材記事は INTERVIEWS に1件足す（公開の許可をもらったものだけ。作り話は載せない）。
 実行: python3 _build/build_media.py（リポジトリ直下で）
+2026-12-01 人的資本経営寄りに（社長決定）：中小企業の実践例と、社労士・専門家に取材する。
+コラム記事の下の案内先は月1回の説明会（reme/#seminar）。取材記事には営業の案内を出さない（取材と営業は混ぜない）。
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -9,7 +11,8 @@ from build_pages import head, NAV, FOOTER, ROOT, ORG, PERSON
 
 NAME = 'WHY WE STAY'
 SUB = 'いる理由'
-TAG = '人が続く会社に、そのわけを聞く。'
+TAG = '中小企業の人的資本経営を、人が続く現場に聞く。'
+SEMINAR_URL = 'reme/#seminar'  # 説明会の案内（LP の説明会の節）
 # dict(slug, company, industry, person, title, desc, img, date, body)
 INTERVIEWS = []
 # 先頭が表紙の大きい枠。seo＝検索に出る題（空なら title）。faq は本文に出し、同じ文から JSON-LD も作る
@@ -53,8 +56,12 @@ COLUMNS = [
            ('離職率が何%だと高いのですか。','一律の線はありません。2025年の全体は13.7%ですが、業種によって6.6%から23.7%まで差があります。')]),
 ]
 QUESTIONS = ['いま、どんな仕事を、どんな人たちで続けていますか', '「人が続くようになった」と感じたのは、いつ、何がきっかけでしたか',
-             'うまくいかなかったことは何ですか。そこから何を変えましたか', '入社した人が最初の3か月をどう過ごすか、決めていることはありますか',
-             'これから入る人に、どんなふうに働いてほしいですか']
+             'うまくいかなかったことは何ですか。そこから何を変えましたか', '社員一人ひとりと話す場を、どう続けていますか',
+             '採用・定着・育成で、会社の中で回るようになったことは何ですか']
+# 社会保険労務士・コンサルタントなど、中小企業の人的資本経営を支える方へ
+QUESTIONS_PRO = ['顧問先の中小企業から、人のことでいちばん多く受ける相談は何ですか', '人的資本経営と聞いて、中小企業の経営者はどう受け止めていますか',
+                 '制度を作ったあと、会社の中で続いている例と、止まってしまう例の違いは何ですか', '社員の状態を、何かで測っている顧問先はありますか',
+                 'これから人的資本経営を始める会社に、最初に何をすすめますか']
 CSS = '''
 <style>
 /* メディアだけの色（会社のロゴ・メニュー・フッターは元の色のまま） */
@@ -100,6 +107,7 @@ section a:not(.btn):not(.m-card),.art a{color:#111214}
 .m-band{background:#111214;padding:16px 0} .m-band a{color:#fff;text-decoration:none;display:inline-flex;align-items:baseline;gap:14px;font:700 22px "Noto Serif JP",serif;letter-spacing:.03em} .m-band span{font-size:15px;color:#C6E22E;letter-spacing:.14em}
 .art{padding:52px 0 72px} .art h1{font-size:clamp(25px,3.6vw,36px);margin:6px 0 24px} .art h2{margin:44px 0 14px;border-left:5px solid var(--accent);padding-left:16px} .art p{margin-bottom:18px}
 .bars{width:100%;height:auto;margin:8px 0}
+.m-semi{background:#111214;color:#fff;border-radius:8px;padding:22px 24px;margin-top:40px} .m-semi b{font-size:18px;color:#C6E22E} .m-semi p{color:#fff;font-size:14.5px;margin:8px 0 14px} .m-semi .btn-primary{background:#C6E22E!important;border-color:#C6E22E!important;color:#111214!important}
 .m-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;margin-top:40px}
 @media(max-width:860px){.m-top{grid-template-columns:minmax(0,1fr)}.m-grid{grid-template-columns:1fr 1fr}.m-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.m-side .pic img[src*=editor]{object-position:86% 50%}.m-card .pic .num{font-size:17px;padding:6px 8px}.m-ask,.m-grid{grid-template-columns:minmax(0,1fr)}.m-card.lead .t{padding:18px}.m-card.lead h3{font-size:21px}.m-side .pic{width:44%}.m-band .m-own span{letter-spacing:0}.m-side h3{font-size:14.5px}.m-pub{flex-direction:column;align-items:flex-start}.m-tbl{font-size:13.5px}.m-tbl th,.m-tbl td{padding:7px 8px}}
@@ -302,6 +310,10 @@ def card(slug, cat, date, title, desc, pic, cls=''):
 
 
 AI_NOTE = '<p class="src">記事の写真は、AIで作成したイメージです。</p>'
+# コラム記事の下に出す説明会の案内（取材記事には出さない）
+SEMI = (f'<div class="m-semi"><b>中小企業のための、自走する人的資本経営のはじめ方</b>'
+        f'<p>何から始めればいいか。社員一人ひとりとの対話から始める進め方を、月1回の説明会（無料・オンライン・約45分）でお話ししています。社員300名以下の会社の経営者・人事の方が対象です。</p>'
+        f'<a class="btn btn-primary" href="{SEMINAR_URL}">説明会の日程を見る</a></div>')
 
 
 def article(a, cat, body):
@@ -323,8 +335,8 @@ def article(a, cat, body):
     rh = '<div class="m-rel"><h2>あわせて読む</h2><ul>' + ''.join(f'<li><a href="media/{c["slug"]}/">{c["title"]}</a></li>' for c in rel) + '</ul></div>'
     by = '' if a['slug'] == 'hajimeru-riyu' else f'　文：{NAME} 編集部（株式会社リミー）'
     out(a['slug'], (a.get('seo') or a['title']) + '｜' + NAME, a['desc'], f'''<div class="m-band"><div class="wrap"><a href="media/">{NAME}<span>{SUB}</span></a>{OWN}</div></div><article class="art"><div class="narrow"><p class="src"><a href="media/">記事一覧</a>　/　{cat}　{a['date']}{by}</p><h1>{a['title']}</h1>{body}{AI_NOTE if 'wwl_' in body.replace('wwl_editor', '') else ''}{fh}{rh}
-<div class="m-note"><b>お話を聞かせてくださる会社を探しています。</b><br>公開を記念して、1記事は取材も掲載も無料です。オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div>
-<div class="m-pub"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"><div>「{NAME}（{SUB}）」は、<a href="company.html">株式会社リミー</a>が運営するメディアです。リミーは、社員の状態を90日ごとに確かめ、面談につなげる<a href="reme/">定着診断ツール「リミー」</a>を開発・運営しています。</div></div></div></article>''', graph, og, iso)
+{SEMI if a in COLUMNS else ''}<div class="m-note"><b>お話を聞かせてくださる会社・専門家の方を探しています。</b><br>公開を記念して、1記事は取材も掲載も無料です。オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div>
+<div class="m-pub"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"><div>「{NAME}（{SUB}）」は、<a href="company.html">株式会社リミー</a>が運営するメディアです。リミーは、中小企業が社員一人ひとりとの対話から人的資本経営を進めるための Webツール「<a href="reme/">リミー</a>」を開発・運営しています。</div></div></div></article>''', graph, og, iso)
 
 
 def pic(k, alt, num=''):
@@ -349,18 +361,20 @@ ivs = ''.join(card(i['slug'], i['industry'], i['date'], i['title'], i['company']
                    '<img src="' + i['img'] + '" alt="">') for i in INTERVIEWS)
 iv_sec = f'<section class="m-sec"><div class="wrap"><h2>取材</h2><div class="m-grid">{ivs}</div></div></section>' if ivs else ''
 qs = ''.join(f'<li>{q}</li>' for q in QUESTIONS)
+qs_pro = ''.join(f'<li>{q}</li>' for q in QUESTIONS_PRO)
 
 if __name__ == '__main__':
-    out('', f'{NAME}（{SUB}）｜人が続く会社のメディア｜株式会社リミー', f'{NAME}（{SUB}）。{TAG}経営者・人事・現場の方に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
+    out('', f'{NAME}（{SUB}）｜中小企業の人的資本経営メディア｜株式会社リミー', f'{NAME}（{SUB}）。{TAG}中小企業の経営者・人事の方と、人的資本経営を支える社会保険労務士などの専門家に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
 <header class="m-hero"><div class="wrap"><div>{OWN}<h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p></div><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div></header>
 {top}{more}{iv_sec}<div style="height:56px;background:#FAFAF7"></div>
 <section class="soft" id="shuzai"><div class="wrap">
-<div class="eyebrow">For companies</div><h2>お話を聞かせてくださる会社を探しています</h2>
-<p class="lead">大きな制度や、きれいな数字は要りません。業種も規模も問いません。公開を記念して、1記事は取材も掲載も無料です。</p>
+<div class="eyebrow">For companies &amp; experts</div><h2>お話を聞かせてくださる会社・専門家の方を探しています</h2>
+<p class="lead">中小企業の人的資本経営の実践を、経営者・人事の方と、それを支える社会保険労務士・コンサルタントの方に伺います。大きな制度や、きれいな数字は要りません。公開を記念して、1記事は取材も掲載も無料です。</p>
+<p style="font-size:14px;color:var(--muted)">取材は営業とは分けています。取材をきっかけに、リミーのご案内や営業のご連絡をすることはありません。</p>
 <ol class="m-steps"><li><b>ご連絡</b>メールで一言ください。日程を決めます。</li><li><b>取材 30分</b>オンラインで四戸がお話を伺います。</li><li><b>原稿の確認</b>公開の前に、原稿を見ていただきます。</li><li><b>公開</b>社名とサイトへのリンクを載せます。</li></ol>
-<div class="m-ask"><div><h3>お聞きすること</h3><ol class="m-q">{qs}</ol></div><img class="fig" src="assets/wwl_shuzai.webp" width="1200" height="670" alt="向かい合った2脚の椅子とマイク（AIで作成したイメージ）" loading="lazy"></div>
+<div class="m-ask"><div><h3>お聞きすること（会社の方）</h3><ol class="m-q">{qs}</ol><h3 style="margin-top:22px">お聞きすること（専門家の方）</h3><ol class="m-q">{qs_pro}</ol></div><img class="fig" src="assets/wwl_shuzai.webp" width="1200" height="670" alt="向かい合った2脚の椅子とマイク（AIで作成したイメージ）" loading="lazy"></div>
 <p style="margin-top:24px"><a class="btn btn-primary" href="{MAIL}">取材について連絡する</a></p></div></section>
-<section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、社員の定着を支える診断ツール「<a href="reme/">リミー</a>」を開発・運営する<a href="company.html">株式会社リミー</a>が運営しています。</p></div></section>''',
+<section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、中小企業の人的資本経営を、社員一人ひとりとの対話から進める Webツール「<a href="reme/">リミー</a>」を開発・運営する<a href="company.html">株式会社リミー</a>が運営しています。</p></div></section>''',
         [{'@type': 'CollectionPage', '@id': BASE + 'media/#page', 'name': NAME, 'url': BASE + 'media/', 'publisher': {'@id': ORG['@id']}, 'isPartOf': {'@id': SITE['@id']}, 'hasPart': [{'@type': 'Article', 'headline': c['title'], 'url': BASE + f"media/{c['slug']}/"} for c in COLUMNS]}], BASE + 'assets/wws_og_top.jpg')
     for c in COLUMNS:
         article(c, c['cat'], ART[c['slug']])

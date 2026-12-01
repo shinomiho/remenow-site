@@ -11,6 +11,9 @@ import bizbar
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INQUIRY = 'https://belong-workers.remeops.workers.dev/public/inquiry'   # 問い合わせ台帳（Cloudflare Workers）
 RISK = 'https://reme-risk-diagnosis.pages.dev/'                          # 3分の簡易リスク診断（無料）
+# 月1回の説明会の申込先（Peatix の定期開催ページ）。説明会のページを作り直したらここだけ直す
+SEMINAR = 'https://peatix.com/event/5286234'
+SEMINAR_TITLE = '中小企業のための、自走する人的資本経営のはじめ方'
 DRAFT = '--draft' in sys.argv
 src = open(os.path.join(ROOT, '_build', 'index.draft.src.html' if DRAFT else 'index.src.html'), encoding='utf-8').read()
 s = src
@@ -19,15 +22,15 @@ s = src
 #    HTML の節（#about）と FAQPage の JSON-LD を同じ文から作る。料金の金額は書かない（社則）。
 ABOUT_QA = [
   ("RE:Me（リミー）は何をするサービスですか",
-   "本人と上司が90日ごとに話すきっかけをつくる定着診断です。全社員が30問（約10分）に答えると、本人向けと上司向けのレポートが回答直後に届きます。それをもとに1on1で次の90日の一手を決め、90日後にもう一度測って変化を確かめます。"),
+   "中小企業が、社員一人ひとりとの対話から人的資本経営を進めるための Webツールです。全社員が90日ごとに30問（約10分）に答えると、本人・上司・会社にレポートが届きます。それをもとに上司と本人が次の90日の一手を決め、90日後にもう一度測って変化を確かめます。"),
   ("対象はだれですか",
-   "対象は従業員全員です。新入社員だけではありません。採用・定着に悩む中小〜中堅企業、人が増えて社長の目が届かなくなった会社、部署ごとに離職のばらつきがある会社などで、会社の規模や上場の有無は問いません。"),
+   "社員300名以下の会社の、従業員全員です。新入社員だけではありません。301名以上の会社には、同じ仕組みを株式会社オルタナの「be-long」としてご案内しています。"),
   ("なぜ90日ごとに測るのですか",
-   "人の状態は、辞める前から少しずつ動いているからです。90日あれば、診断・レビュー・面談・前進のひとまわりが四半期に収まり、話して決めた一手が効いたかを次の診断で確かめられます。周期は3か月を推奨していますが、回数と間隔は会社が決められます。"),
-  ("無料で使える期間はありますか",
-   "無償のお試し期間はありません。最初はスターター（診断1回＋90日間の改善フォロー＋結果報告会）から始め、その分は本契約の初回に充当します。無料で使えるのは、30分の個別相談（オンライン）、3分の離職リスク簡易診断、指標定義書（PDF）です。"),
+   "人の状態は、辞める前から少しずつ動いているからです。90日あれば、測る・話す・動く・確かめるのひとまわりが四半期に収まり、話して決めた一手が効いたかを次の回で確かめられます。周期は3か月を推奨していますが、回数と間隔は会社が決められます。"),
+  ("専門家の支援は必要ですか",
+   "必要ありません。会社の中で回し続けられるように作っています。もっと早く進めたい会社には、人的資本経営に詳しい社会保険労務士などの専門家をご紹介します。"),
   ("運営会社はどこですか",
-   "株式会社リミー（英文表記 ReMe Inc.、東京都豊島区東池袋、2026年10月1日設立・2025年1月より個人事業として開始、代表取締役 四戸美穂）が開発・運営しています。株式会社オルタナのネットワーク向けには、同じ6因子・同じ仕組みを「be-long」の名称で提供しています（販売：株式会社オルタナ／開発・運営：株式会社リミー）。"),
+   "株式会社リミー（英文表記 ReMe Inc.、東京都豊島区東池袋、2026年10月1日設立・2025年1月より個人事業として開始、代表取締役 四戸美穂）が開発・運営しています。"),
 ]
 FAQPAGE = {"@type": "FAQPage", "@id": "https://remenow.tokyo/reme/#about",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ABOUT_QA]}
@@ -44,8 +47,8 @@ about_html = '''<!-- 12b RE:Meとは -->
 
 '''
 
-TITLE = 'リミー（RE:Me）｜採用しても、辞めない会社へ。'
-DESC = '採用しても、辞めない会社へ。定着診断 リミー（RE:Me）は、本人と上司が90日ごとに話すきっかけをつくる道具です。全社員が10分で答え、本人と上司にレポートが届き、1on1で次の一手を決め、90日後に確かめます。'
+TITLE = 'リミー（RE:Me）｜中小企業の人的資本経営は、社員一人ひとりとの対話から。'
+DESC = '中小企業の人的資本経営は、社員一人ひとりとの対話から。リミー（RE:Me）は、90日ごとに社員の状態を測り、変化と次に話すべきことを見えるようにする Webツールです。採用・定着・育成を、会社の中で回し続ける仕組みに。月1回の説明会（無料）を開いています。'
 
 # ── head
 head_extra = f'''{GA}
@@ -53,7 +56,7 @@ head_extra = f'''{GA}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
-<meta name="keywords" content="リミー,RE:Me,Remenow,四戸美穂,定着診断,1on1,90日サイクル,エンゲージメント,6因子,離職,人的資本">
+<meta name="keywords" content="リミー,RE:Me,人的資本経営,中小企業,自走する人的資本経営,採用,定着,育成,1on1,90日,社会保険労務士,四戸美穂">
 <link rel="canonical" href="https://remenow.tokyo/reme/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remenow.tokyo/reme/">
@@ -150,43 +153,38 @@ function submitWhitepaper(e) {{
 }}
 </script>
 '''
-s = s.replace('<!-- 09 導入で変わること -->', whitepaper + '\n<!-- 09 導入で変わること -->')
+# 2026-12-01 人的資本経営寄りの作り直しで、LP から指標定義書の節は外した（PDF 自体は docs/ に残す）
 s = s.replace('<!-- 13 FAQ -->', about_html + '<!-- 13 FAQ -->')   # 「RE:Meとは」を FAQ の直前に
 
 # ── 最終CTA：予約カレンダーを埋め込む
-contact_new = f'''<!-- 14 最終CTA -->
-<section id="contact" class="deep">
+contact_new = f'''<!-- 14 最終CTA：説明会 -->
+<section id="seminar" class="deep">
   <div class="wrap">
-    <div class="eyebrow">Contact</div>
-    <h2>まず、御社の先行指標を1枚に。</h2>
-    <p class="lead" style="color:#D9D6EE;">30分の個別相談（無料・オンライン）で、次の5点を1枚にまとめてお渡しします。ご都合の良い日時をお選びください。</p>
-    <div class="grid g2" style="max-width:760px;">
-      <ul class="plain" style="font-size:15px;">
-        <li>御社で測る対象と、導入方法</li>
-        <li>90日サイクルの運用イメージ</li>
-        <li>費用感とスケジュール</li>
-      </ul>
-      <ul class="plain" style="font-size:15px;">
-        <li>データの取り扱い範囲</li>
-        <li>活用できる補助金・助成金の候補</li>
-      </ul>
-    </div>
-    <div style="margin-top:32px;background:#fff;border-radius:8px;padding:12px;">
-      <iframe src="{BOOK_EMBED}" style="border:0;width:100%;height:680px;display:block;border-radius:6px;" title="30分個別相談の予約カレンダー" loading="lazy"></iframe>
-    </div>
-    <p style="font-size:13px;color:#BDB9D8;margin-top:12px;">カレンダーが表示されない場合は <a href="{BOOK_LINK}" target="_blank" rel="noopener" style="color:#fff;">こちら</a> から直接ご予約ください。日程が合わない方は <a href="contact.html#form" style="color:#fff;">フォーム</a> からどうぞ。</p>
-    <div class="actions">
-      <a href="{BOOK_LINK}" target="_blank" rel="noopener" class="btn btn-primary" style="background:#FFFFFF;color:var(--navy);">別ウィンドウで予約する</a>
-      <a href="#whitepaper" class="btn btn-secondary">指標定義書を受け取る</a>
-    </div>
-    <div style="margin-top:40px;padding:24px 28px;border:1px solid rgba(255,255,255,.25);border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;">
-      <div style="flex:1 1 360px;">
-        <div class="eyebrow" style="color:#BDB9D8;">Free Check</div>
-        <h3 style="font-family:'Noto Sans JP',sans-serif;font-size:18px;color:#fff;margin:6px 0 6px;">相談の前に、まず3分で。御社の離職リスク簡易診断（無料）</h3>
-        <p style="font-size:14px;color:#D9D6EE;margin:0;">いくつかの質問に答えるだけで、いま御社のどこに離職リスクが偏っているかの目安が出ます。結果をもとに個別相談へ進めます。</p>
+    <div class="eyebrow">Seminar</div>
+    <h2>まず、月1回の説明会へ。</h2>
+    <div class="seminar">
+      <div>
+        <p class="lead" style="color:#D9D6EE;">「{SEMINAR_TITLE}」。人的資本経営を、何から始めればいいか。社員一人ひとりとの対話から始める進め方と、リミーの実際の画面を45分でご紹介します。</p>
+        <ul class="plain" style="font-size:15px;color:#fff">
+          <li>中小企業の人的資本経営は、何から始めるか</li>
+          <li>90日ごとに測って、話して、動く仕組み</li>
+          <li>専門家と組むときの進め方と、料金</li>
+        </ul>
       </div>
-      <a href="{RISK}" target="_blank" rel="noopener" class="btn btn-secondary" style="flex:0 0 auto;">3分で簡易診断する</a>
+      <div class="card">
+        <dl><dt>開催</dt><dd>月1回・平日のお昼（約45分）</dd><dt>場所</dt><dd>オンライン（Zoom）</dd><dt>参加費</dt><dd>無料</dd><dt>対象</dt><dd>社員300名以下の会社の経営者・人事の方</dd></dl>
+        <a href="{SEMINAR}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:18px;">説明会の日程を見て申し込む</a>
+        <p class="note" style="margin:10px 0 0">申込は Peatix のページで受け付けています。</p>
+      </div>
     </div>
+    <details style="margin-top:36px;background:transparent;border-color:rgba(255,255,255,.3);color:#fff">
+      <summary>日程が合わない方は、30分の個別相談（無料・オンライン）</summary>
+      <div style="background:#fff;border-radius:8px;padding:12px;">
+        <iframe src="{BOOK_EMBED}" style="border:0;width:100%;height:680px;display:block;border-radius:6px;" title="30分個別相談の予約カレンダー" loading="lazy"></iframe>
+      </div>
+      <p style="font-size:13px;color:#BDB9D8;">カレンダーが表示されない場合は <a href="{BOOK_LINK}" target="_blank" rel="noopener" style="color:#fff;">こちら</a> から直接ご予約ください。</p>
+    </details>
+    <p style="font-size:13.5px;color:#D9D6EE;margin-top:22px;">相談の前に、まず3分で。<a href="{RISK}" target="_blank" rel="noopener" style="color:#fff;">御社の離職リスク簡易診断（無料）</a>　／　専門家の方は<a href="#supporters" style="color:#fff;">支援者の方へ</a></p>
   </div>
 </section>
 '''
@@ -208,7 +206,7 @@ footer_new = f'''<section style="padding:48px 0;border-top:1px solid var(--line)
   <div class="wrap">
     <div>
       <img src="assets/logo_reme.png" alt="リミー（RE:Me）" style="height:30px;width:auto;display:block;margin-bottom:8px;">
-      <div>採用しても、辞めない会社へ。｜90日ごとの人の先行指標</div>
+      <div>中小企業の人的資本経営は、社員一人ひとりとの対話から。｜採用しても、辞めない会社へ。</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
       <div>CEO &amp; Founder　四戸美穂　{EMAIL}</div>
     </div>
@@ -236,7 +234,7 @@ s = re.sub(r'<footer>.*?</footer>\n', footer_new, s, count=1, flags=re.S)
 s = s.replace('<!-- TODO(CEO判断): 法人名（株式会社リミー）の表記は登記確認後に差し替え -->\n', '')
 
 
-assert '#contact' in s and 'id="whitepaper"' in s and BOOK_EMBED in s
+assert '#seminar' in s and SEMINAR in s and BOOK_EMBED in s
 
 # ── 事業の切り替えバー（一番上に固定）。nav はその下に固定する
 s = s.replace('nav { position: sticky; top: 0;', f'nav {{ position: sticky; top: {bizbar.HEIGHT}px;', 1)
