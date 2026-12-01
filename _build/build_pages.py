@@ -104,7 +104,7 @@ NAV = '''<nav class="site">
     <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
     <ul id="navMenu">
       <li class="nav-biz"><span class="nav-lbl">事業</span><a href="reme/">人的資本経営 リミー</a><a href="mei/">ESG経営支援 メイ</a><a href="shien.html">個人事業のご支援</a></li>
-      <li class="nav-co"><span class="nav-lbl">会社</span><a href="media/">WHY WE STAY</a><a href="news.html">最新情報</a><a href="company.html">会社概要</a></li>
+      <li class="nav-co"><span class="nav-lbl">会社</span><a href="media/" class="nav-media"><small>メディア</small>WHY WE STAY</a><a href="news.html">最新情報</a><a href="company.html">会社概要</a></li>
       <li><a href="contact.html" class="btn btn-primary">お問い合わせ</a></li>
     </ul>
   </div>

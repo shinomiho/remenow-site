@@ -150,6 +150,8 @@ nav.site .nav-co { padding-left: 20px; border-left: 1px solid var(--line); }
 nav.site .nav-lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
 nav.site .nav-biz .nav-lbl { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
 nav.site .nav-co .nav-lbl { display: none; }
+nav.site .nav-co a.nav-media { display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap; }
+nav.site .nav-co a.nav-media small { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--accent, var(--muted)); }
 @media (max-width: 900px) {
   nav.site .nav-biz, nav.site .nav-co { flex-direction: column; align-items: flex-start; gap: 12px; background: none; border: 0; border-radius: 0; padding: 12px 24px; }
   nav.site .nav-co { border-top: 1px solid var(--line); }
@@ -157,4 +159,5 @@ nav.site .nav-co .nav-lbl { display: none; }
   nav.site ul li.nav-biz, nav.site ul li.nav-co { padding: 12px 24px; }
   nav.site ul { align-items: stretch; }
   nav.site ul li { width: 100%; }
+  nav.site .nav-co a.nav-media { flex-direction: row; gap: 6px; align-items: baseline; }
 }
