@@ -6,7 +6,12 @@
 画像は reme/sample/img/ にある。本番の見せ方に合わせた5問デモ（~/reme-demo）の画面を、
 架空の会社・架空の人物で撮り、要点だけに切ったもの。設問の文章と面談の3つの質問は載せない。
 """
+import html as H
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from reme_fulltext import DOCS, NOTES, PERSON  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TITLE = 'サンプルレポート｜リミー（RE:Me）'
@@ -19,11 +24,11 @@ STEPS = [
      [('mail_person.jpg', '本人に届くメールの見本')]),
     ('本人のレポート', 'メールを開くと、自分の状態が分かります',
      ['6つの因子をレーダーチャートと点数で見られます。',
-      '続けて、強みと気をつけたい点を文章で返します。ここでお見せしているのは冒頭までです。'],
+      '続けて、状態の読み取りと次の一歩を文章で返します。文章の全文は、このページの下でご覧いただけます。'],
      [('report.jpg', '本人のレポートの見本。6因子のレーダーチャートと点数')]),
     ('上司に届くメール', '上司にも、部下ごとのレポートが届きます',
      ['6因子の点数と、いま何に注目するかをまとめて届けます。',
-      '続けて、因子ごとのコメントと次の一手が届きます。1問ごとの回答は、上司にも見せません。'],
+      '因子ごとのコメントと今週のアクションまで、全文を下に載せています。1問ごとの回答は、上司にも見せません。'],
      [('mail_manager.jpg', '上司に届くメールの見本')]),
     ('1on1の記録', '面談のあとは、3行で記録します',
      ['スコアの一部が低いときは、担当の上司に15分の面談をお願いします。',
@@ -64,6 +69,30 @@ h2{font-family:'Noto Serif JP',serif;font-size:23px;line-height:1.5;color:var(--
 .cta{background:var(--navy);color:#fff;text-align:center;padding:60px 0}.cta h2{color:#fff}.cta p{margin:0 0 22px}
 .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:8px}
 footer{padding:22px 0;text-align:center;font-size:13px;color:var(--muted)}
+.full{padding:64px 0;background:#fff}
+.full h2.big{font-family:'Noto Serif JP',serif;font-size:clamp(24px,3.6vw,32px);color:var(--navy);margin:6px 0 12px;line-height:1.45}
+.full .intro{color:var(--muted);font-size:15px;margin:0 0 10px;max-width:760px}
+.full ul.nt{margin:0 0 26px;padding-left:20px;font-size:13.5px;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.toc a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:14px;text-decoration:none;color:var(--navy);background:var(--soft)}
+.doc{border:1px solid var(--line);border-radius:12px;margin:0 0 30px;overflow:hidden;box-shadow:0 6px 24px rgba(45,45,107,.06);scroll-margin-top:16px}
+.doc .hd{background:var(--soft);padding:16px 20px;border-bottom:1px solid var(--line)}
+.doc .tg{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-right:6px}
+.doc .tg.w{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.doc h3{font-size:19px;color:var(--navy);margin:8px 0 4px}
+.doc .ld{font-size:14px;color:var(--muted);margin:0}
+.doc .sj{padding:12px 20px;border-bottom:1px dashed var(--line);font-size:14px}
+.doc .sj b{color:var(--muted);font-weight:500;margin-right:8px}
+.doc .bd{padding:18px 22px 22px;font-size:15px;line-height:1.85;position:relative}
+.doc .bd p{margin:0}
+.doc .bd .sp{height:.8em}
+.doc .bd .rule{border-top:1px solid var(--line);margin:12px 0}
+.doc .bd .h{font-weight:700;color:var(--navy);font-size:16px;margin-top:6px}
+.doc .bd .sh{font-weight:700;color:var(--accent);margin-top:4px}
+.doc .bd .btn2{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:6px 18px;font-weight:700;font-size:14px;margin:4px 0}
+.doc .bd .warn{background:#F9E3E3;color:#8C2B2B;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px}
+.doc .bd .ph2{color:var(--muted);font-size:13px}
+@media (max-width:760px){.full{padding:44px 0}.doc .bd{padding:16px}}
 @media (max-width:760px){.step{padding:44px 0}.step .wrap{grid-template-columns:1fr;gap:20px}.txt{position:static}.zoom{display:block}}
 """
 
@@ -76,6 +105,54 @@ def step(i, s):
   <div class="txt"><span class="n">{i}</span><p class="lb">{label}</p><h2>{head}</h2>{ps}</div>
   <div>{fig}</div>
 </div></section>'''
+
+
+def line_html(t):
+    if t == '':
+        return '<div class="sp"></div>'
+    if set(t) == {'━'}:
+        return '<div class="rule"></div>'
+    e = H.escape(t)
+    if t.startswith('▼'):
+        return f'<p class="h">{e}</p>'
+    if t.startswith('［') and t.endswith('］'):
+        return f'<p><span class="btn2">{H.escape(t.strip("［］ "))}</span></p>'
+    if t.startswith('⚠️'):
+        return f'<p class="warn">{e}</p>'
+    if t.startswith('（') and t.endswith('）'):
+        return f'<p class="ph2">{e}</p>'
+    if t.startswith('【') and t.endswith('】'):
+        return f'<p class="sh">{e}</p>'
+    return f'<p>{e}</p>'
+
+
+def doc_html(d):
+    lines = d['body']
+    # 連続する区切り線・空行を1つにまとめる
+    out, prev = [], None
+    for t in lines:
+        k = 'rule' if t and set(t) == {'━'} else ('sp' if t == '' else 'x')
+        if k != 'x' and k == prev:
+            continue
+        if k == 'sp' and prev == 'rule':
+            continue
+        out.append(t)
+        prev = k
+    bd = ''.join(line_html(t) for t in out)
+    return f"""<article class="doc" id="{d['key']}"><div class="hd"><span class="tg">{d['who']}に</span><span class="tg w">{d['when']}</span>
+<h3>{d['title']}</h3><p class="ld">{d['lead']}</p></div>
+<div class="sj"><b>{"画面" if d["key"].startswith("report") else "件名"}</b>{H.escape(d["subject"])}</div>
+<div class="bd"><span class="mark">見本（架空の例）</span>{bd}</div></article>"""
+
+
+full = f"""<section class="full" id="full"><div class="wrap">
+  <p class="lb">Full text</p>
+  <h2 class="big">本人と上司に届く文章を、全文でご覧ください。</h2>
+  <p class="intro">見本の人物（{PERSON}さん・営業・中途・2回目の診断）に届く文章です。抜粋ではなく、件名から次の一歩まで、実際に届く形のまま載せています。</p>
+  <ul class="nt">{''.join(f'<li>{n}</li>' for n in NOTES)}</ul>
+  <ul class="toc">{''.join(f'<li><a href="#{d["key"]}">{d["title"]}</a></li>' for d in DOCS)}</ul>
+  {''.join(doc_html(d) for d in DOCS)}
+</div></section>"""
 
 
 flow = ''.join(f'<li><a href="#s{i}">{i}. {s[0]}</a></li>' for i, s in enumerate(STEPS, 1))
@@ -95,13 +172,14 @@ html = f'''<!DOCTYPE html>
 <section class="lead-sec"><div class="wrap">
   <p class="eyebrow">Sample report</p>
   <h1>実際に届くものを、<br>順番にご覧ください。</h1>
-  <p class="t">回答すると、本人と上司にメールが届き、面談を記録し、ダッシュボードで経過を見られます。架空の会社のデータで、要点をお見せします。</p>
-  <ol class="flow">{flow}</ol>
+  <p class="t">回答すると、本人と上司にメールが届き、面談を記録し、ダッシュボードで経過を見られます。架空の会社のデータでお見せします。本人と上司に届く文章は、抜粋ではなく全文を載せています。</p>
+  <ol class="flow">{flow}<li><a href="#full">届く文章の全文</a></li></ol>
 </div></section>
 {body}
+{full}
 <section class="note"><div class="wrap"><ul>
   <li>会社名・人物名・数値はすべて架空です。</li>
-  <li>実際の画面の要点を抜き出しています。全体は個別相談でご覧いただけます。</li>
+  <li>画面写真は要点を切り出しています。本人と上司に届く文章は、下の「届く文章の全文」にすべて載せています。</li>
   <li>スコアは1〜5点で、数字が大きいほど良い状態です。3.5以上が良好、2.5未満は注意のサインです。</li>
   <li>1問ごとの回答は、経営者・人事・上司にもお見せしません。</li>
 </ul></div></section>
