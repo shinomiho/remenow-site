@@ -282,16 +282,26 @@ ART['rishokuritsu-keisan'] = f'''
 
 BASE = 'https://remenow.tokyo/'
 OWN = '<p class="m-own"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"><span>株式会社リミーが運営するメディア</span></p>'
-SITE = {'@type': 'WebSite', '@id': BASE + 'media/#website', 'name': NAME, 'alternateName': ['WHY WE STAY いる理由', SUB], 'url': BASE + 'media/', 'inLanguage': 'ja', 'publisher': {'@id': ORG['@id']}}
+# 2026-12-01 AIO/SEO：編集長（Person）と発行元（Organization）を機械に読める形で全ページに入れる。PERSON の @id は会社サイトと同じ
+EDITOR = {**PERSON, 'jobTitle': ['代表取締役', f'{NAME} 編集長']}
+TEAM = {'@type': 'Organization', '@id': BASE + 'media/#editorial', 'name': NAME + ' 編集部', 'url': BASE + 'media/', 'parentOrganization': {'@id': ORG['@id']}}
+SITE = {'@type': 'WebSite', '@id': BASE + 'media/#website', 'name': NAME, 'alternateName': ['WHY WE STAY いる理由', SUB], 'url': BASE + 'media/', 'inLanguage': 'ja',
+        'description': TAG, 'about': {'@type': 'Thing', 'name': '人的資本経営'}, 'audience': {'@type': 'BusinessAudience', 'name': '中小企業の経営者・人事担当者・社会保険労務士'},
+        'publisher': {'@id': ORG['@id']}, 'editor': {'@id': PERSON['@id']}}
 
 
-def out(slug, title, desc, body, graph=(), img='', date=''):
+def iso(d):
+    return d.replace('.', '-')
+
+
+def out(slug, title, desc, body, graph=(), img='', date='', mod='', sec=''):
     path = 'media/' + (slug + '/' if slug else '')
-    ld = json.dumps({'@context': 'https://schema.org', '@graph': [ORG, PERSON, SITE, *graph]}, ensure_ascii=False).replace('</', '<\\/')
+    ld = json.dumps({'@context': 'https://schema.org', '@graph': [ORG, EDITOR, TEAM, SITE, *graph]}, ensure_ascii=False).replace('</', '<\\/')
     extra = CSS + f'\n<link rel="alternate" type="application/rss+xml" title="{NAME}" href="https://remenow.tokyo/media/feed.xml">\n<script type="application/ld+json">{ld}</script>'
     h = head(title, desc, path, extra).replace('content="リミー">', f'content="{NAME}｜株式会社リミー">')
     if slug:
-        h = h.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{date}">')
+        h = h.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{date}">'
+                      f'\n<meta property="article:modified_time" content="{mod or date}">\n<meta property="article:section" content="{sec}">\n<meta name="author" content="{NAME} 編集部（株式会社リミー）">')
     if img:
         h = h.replace(BASE + 'ogp.jpg', img)
     html = h + NAV + body + FOOTER
@@ -305,7 +315,7 @@ def out(slug, title, desc, body, graph=(), img='', date=''):
 
 
 def card(slug, cat, date, title, desc, pic, cls=''):
-    return (f'<a class="m-card{cls}" href="media/{slug}/"><div class="pic">{pic}</div><div class="t"><small><b>{cat}</b>{date}</small>'
+    return (f'<a class="m-card{cls}" href="media/{slug}/"><div class="pic">{pic}</div><div class="t"><small><b>{cat}</b><time datetime="{iso(date)}">{date}</time></small>'
             f'<h3>{title}</h3><p>{desc}</p></div></a>')
 
 
@@ -316,15 +326,43 @@ SEMI = (f'<div class="m-semi"><b>中小企業のための、自走する人的�
         f'<a class="btn btn-primary" href="{SEMINAR_URL}">無料相談を予約する</a></div>')
 
 
+def plain(s):
+    return re.sub(r'<[^>]+>', '', s).strip()
+
+
+def sources(body):
+    """本文の出典（国の一次資料へのリンク）を、そのまま citation にする。出典の文は本文の <p class="src"> が正"""
+    seen, o = set(), []
+    for u, n in re.findall(r'<a href="(https://www\.mhlw\.go\.jp/[^"]+)"[^>]*>([^<]+)</a>', body):
+        if u not in seen:
+            seen.add(u)
+            o.append({'@type': 'CreativeWork', 'name': n, 'url': u, 'publisher': {'@type': 'GovernmentOrganization', 'name': '厚生労働省', 'url': 'https://www.mhlw.go.jp/'}})
+    return o
+
+
 def article(a, cat, body):
-    url, iso = BASE + f"media/{a['slug']}/", a['date'].replace('.', '-')
+    url, pub = BASE + f"media/{a['slug']}/", iso(a['date'])
+    mod = iso(a.get('upd', a['date']))
     og = BASE + f"assets/wws_og_{a['slug']}.jpg"
     faq = a.get('faq') or []
     if 'wwl_' in PICS.get(a['slug'], '') and 'wwl_editor' not in PICS[a['slug']]:
-        body = PICS[a['slug']].split('<b class')[0].replace('<img ', '<img class="fig" ') + body
-    graph = [{'@type': 'Article', '@id': url + '#article', 'headline': a['title'], 'description': a['desc'], 'image': og, 'datePublished': iso, 'dateModified': a.get('upd', a['date']).replace('.', '-'),
-              'articleSection': cat, 'inLanguage': 'ja', 'mainEntityOfPage': url, 'author': {'@id': PERSON['@id']} if a['slug'] == 'hajimeru-riyu' else {'@type': 'Organization', 'name': NAME + ' 編集部', 'url': BASE + 'media/', 'parentOrganization': {'@id': ORG['@id']}},
-              'publisher': {'@id': ORG['@id']}, 'isPartOf': {'@id': SITE['@id']}},
+        body = PICS[a['slug']].split('<b class')[0].replace('<img ', '<img class="fig" fetchpriority="high" ') + body
+    m = re.search(r'<div class="m-ans">.*?</div>', body)  # 「この記事のまとめ」を abstract にも使う
+    summ = [plain(x) for x in re.findall(r'<li>(.*?)</li>', m.group(0))] if m else []
+    own = a['slug'] == 'hajimeru-riyu'
+    art = {'@type': 'Article', '@id': url + '#article', 'headline': a['title'], 'description': a['desc'], 'image': og, 'datePublished': pub, 'dateModified': mod,
+           'articleSection': cat, 'inLanguage': 'ja', 'mainEntityOfPage': url, 'url': url,
+           'author': {'@id': PERSON['@id']} if own else {'@id': TEAM['@id']}, 'editor': {'@id': PERSON['@id']},
+           'publisher': {'@id': ORG['@id']}, 'copyrightHolder': {'@id': ORG['@id']}, 'copyrightYear': int(pub[:4]), 'isPartOf': {'@id': SITE['@id']},
+           'about': {'@type': 'Thing', 'name': '人的資本経営'}, 'isAccessibleForFree': True}
+    if a.get('seo'):
+        art['alternativeHeadline'] = a['seo']
+    if summ:
+        art['abstract'] = '。'.join(s.rstrip('。') for s in summ) + '。'
+    cite = sources(body)
+    if cite:
+        art['citation'] = cite
+    graph = [art,
              {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': n, 'item': u} for k, (n, u) in enumerate([('リミー', BASE), (NAME, BASE + 'media/'), (a['title'], url)])]}]
     fh = ''
     if faq:
@@ -333,10 +371,11 @@ def article(a, cat, body):
     k = [c['slug'] for c in COLUMNS].index(a['slug']) if a in COLUMNS else -1
     rel = [COLUMNS[(k + n) % len(COLUMNS)] for n in (1, 2, 3)]
     rh = '<div class="m-rel"><h2>あわせて読む</h2><ul>' + ''.join(f'<li><a href="media/{c["slug"]}/">{c["title"]}</a></li>' for c in rel) + '</ul></div>'
-    by = '' if a['slug'] == 'hajimeru-riyu' else f'　文：{NAME} 編集部（株式会社リミー）'
-    out(a['slug'], (a.get('seo') or a['title']) + '｜' + NAME, a['desc'], f'''<div class="m-band"><div class="wrap"><a href="media/">{NAME}<span>{SUB}</span></a>{OWN}</div></div><article class="art"><div class="narrow"><p class="src"><a href="media/">記事一覧</a>　/　{cat}　{a['date']}{by}</p><h1>{a['title']}</h1>{body}{AI_NOTE if 'wwl_' in body.replace('wwl_editor', '') else ''}{fh}{rh}
+    when = f'公開 <time datetime="{pub}">{a["date"]}</time>' + (f'　更新 <time datetime="{mod}">{a["upd"]}</time>' if a.get('upd') and a['upd'] != a['date'] else '')
+    by = '文：<a href="representative">四戸美穂</a>（編集長）' if own else f'文：{NAME} 編集部（株式会社リミー）　編集・確認：<a href="representative">四戸美穂</a>（編集長）'
+    out(a['slug'], (a.get('seo') or a['title']) + '｜' + NAME, a['desc'], f'''<div class="m-band"><div class="wrap"><a href="media/">{NAME}<span>{SUB}</span></a>{OWN}</div></div><article class="art"><div class="narrow"><p class="src"><a href="media/">記事一覧</a>　/　{cat}　{when}<br>{by}</p><h1>{a['title']}</h1>{body}{AI_NOTE if 'wwl_' in body.replace('wwl_editor', '') else ''}{fh}{rh}
 {SEMI if a in COLUMNS else ''}<div class="m-note"><b>お話を聞かせてくださる会社・専門家の方を探しています。</b><br>公開を記念して、1記事は取材も掲載も無料です。オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div>
-<div class="m-pub"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"><div>「{NAME}（{SUB}）」は、<a href="company.html">株式会社リミー</a>が運営するメディアです。リミーは、中小企業が社員一人ひとりとの対話から人的資本経営を進めるための Webツール「<a href="reme/">リミー</a>」を開発・運営しています。</div></div></div></article>''', graph, og, iso)
+<div class="m-pub"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"><div>「{NAME}（{SUB}）」は、<a href="company.html">株式会社リミー</a>が運営するメディアです。リミーは、中小企業が社員一人ひとりとの対話から人的資本経営を進めるための Webツール「<a href="reme/">リミー</a>」を開発・運営しています。</div></div></div></article>''', graph, og, pub, mod, cat)
 
 
 def pic(k, alt, num=''):
@@ -354,7 +393,8 @@ PICS = {'rishokuritsu-2025': pic('gyoshu', '高さの違う台に並んだ、さ
 # 並べ方：1本目を大きく、2〜4本目を右に、5本目から4列（最後の枠は取材の募集）。取材記事は別の段にまとめる
 CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wwl_shuzai.webp" alt=""></div>'
         '<div class="t"><small>取材のご案内</small><h3>お話を聞かせてくださる会社を探しています</h3></div></a>')
-allc = [card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']], ' lead' if k == 0 else '') for k, c in enumerate(COLUMNS)]
+# 画面の下の方（5本目から）の絵は遅れて読む
+allc = [card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']].replace('<img ', '<img loading="lazy" ') if k >= 4 else PICS[c['slug']], ' lead' if k == 0 else '') for k, c in enumerate(COLUMNS)]
 top = f'<section class="m-sec"><div class="wrap"><div class="m-top">{allc[0]}<div class="m-side">{"".join(allc[1:4])}</div></div></div></section>'
 more = f'<section class="m-sec"><div class="wrap"><h2>最新記事</h2><div class="m-grid">{"".join(allc[4:])}{CALL}</div>{AI_NOTE}</div></section>'
 ivs = ''.join(card(i['slug'], i['industry'], i['date'], i['title'], i['company'] + '　' + i['person'],
@@ -375,7 +415,8 @@ if __name__ == '__main__':
 <div class="m-ask"><div><h3>お聞きすること（会社の方）</h3><ol class="m-q">{qs}</ol><h3 style="margin-top:22px">お聞きすること（専門家の方）</h3><ol class="m-q">{qs_pro}</ol></div><img class="fig" src="assets/wwl_shuzai.webp" width="1200" height="670" alt="向かい合った2脚の椅子とマイク（AIで作成したイメージ）" loading="lazy"></div>
 <p style="margin-top:24px"><a class="btn btn-primary" href="{MAIL}">取材について連絡する</a></p></div></section>
 <section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、中小企業の人的資本経営を、社員一人ひとりとの対話から進める Webツール「<a href="reme/">リミー</a>」を開発・運営する<a href="company.html">株式会社リミー</a>が運営しています。</p></div></section>''',
-        [{'@type': 'CollectionPage', '@id': BASE + 'media/#page', 'name': NAME, 'url': BASE + 'media/', 'publisher': {'@id': ORG['@id']}, 'isPartOf': {'@id': SITE['@id']}, 'hasPart': [{'@type': 'Article', 'headline': c['title'], 'url': BASE + f"media/{c['slug']}/"} for c in COLUMNS]}], BASE + 'assets/wws_og_top.jpg')
+        [{'@type': 'CollectionPage', '@id': BASE + 'media/#page', 'name': f'{NAME}（{SUB}）', 'url': BASE + 'media/', 'inLanguage': 'ja', 'publisher': {'@id': ORG['@id']}, 'isPartOf': {'@id': SITE['@id']},
+          'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'url': BASE + f"media/{c['slug']}/", 'name': c['title']} for k, c in enumerate(COLUMNS + INTERVIEWS)]}}], BASE + 'assets/wws_og_top.jpg')
     for c in COLUMNS:
         article(c, c['cat'], ART[c['slug']])
     for i in INTERVIEWS:
@@ -386,9 +427,24 @@ if __name__ == '__main__':
     from xml.sax.saxutils import escape
     items = ''.join(f"<item><title>{escape(c['title'])}</title><link>{BASE}media/{c['slug']}/</link><guid>{BASE}media/{c['slug']}/</guid><description>{escape(c['desc'])}</description><pubDate>{format_datetime(datetime.strptime(c['date'], '%Y.%m.%d').replace(tzinfo=timezone(timedelta(hours=9))))}</pubDate></item>" for c in COLUMNS + INTERVIEWS)
     with open(os.path.join(ROOT, 'media/feed.xml'), 'w', encoding='utf-8') as f:
-        f.write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{NAME}（{SUB}）｜株式会社リミー</title><link>{BASE}media/</link><description>{TAG}</description><language>ja</language>{items}</channel></rss>\n')
+        last = format_datetime(datetime.strptime(max(c.get('upd', c['date']) for c in COLUMNS + INTERVIEWS), '%Y.%m.%d').replace(tzinfo=timezone(timedelta(hours=9))))
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{NAME}（{SUB}）｜株式会社リミー</title><link>{BASE}media/</link>'
+                f'<atom:link href="{BASE}media/feed.xml" rel="self" type="application/rss+xml"/><description>{TAG}</description><language>ja</language><lastBuildDate>{last}</lastBuildDate>{items}</channel></rss>\n')
     sp = os.path.join(ROOT, 'sitemap.xml')
     sm = re.sub(r'  <url><loc>https://remenow.tokyo/media/.*\n', '', open(sp, encoding='utf-8').read())
-    rows = [('media/', max(c['date'] for c in COLUMNS + INTERVIEWS))] + [(f"media/{c['slug']}/", c.get('upd', c['date'])) for c in COLUMNS + INTERVIEWS]
+    rows = [('media/', max(c.get('upd', c['date']) for c in COLUMNS + INTERVIEWS))] + [(f"media/{c['slug']}/", c.get('upd', c['date'])) for c in COLUMNS + INTERVIEWS]
     sm = sm.replace('</urlset>', ''.join(f"  <url><loc>{BASE}{u}</loc><lastmod>{d.replace('.', '-')}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n" for u, d in rows) + '</urlset>')
     open(sp, 'w', encoding='utf-8').write(sm)
+    # AI検索向けの案内 /llms.txt（2026-12-01）。会社の公開ページとメディアの記事だけを並べる。
+    # 限定公開のページ（business-design・genba・apply・yameru・ai-shain など）は絶対に載せない
+    ll = [f'# 株式会社リミー（RE:Me）', '',
+          '> 中小企業の人的資本経営を、企業価値に。株式会社リミーは、社員一人ひとりとの対話から人的資本経営を進める Webツール「リミー」を開発・運営し、メディア「WHY WE STAY（いる理由）」を発行しています。東京都豊島区。2026年10月1日設立。', '',
+          '## 会社', '',
+          f'- [株式会社リミー]({BASE}): 会社の入口', f'- [会社概要]({BASE}company): 所在地・設立・事業', f'- [代表 四戸美穂]({BASE}representative): 代表取締役・{NAME} 編集長',
+          f'- [リミー]({BASE}reme/): 社員300名以下の中小企業向け。社員の状態を90日ごとに測り、対話から人的資本経営を進める Webツール', f'- [メイ]({BASE}mei/): ESG経営支援ツール', '',
+          f'## {NAME}（{SUB}）', '', f'{TAG}発行：株式会社リミー。編集長：四戸美穂。数字は厚生労働省などの一次資料に基づき、各記事に出典を載せています。', '',
+          f'- [記事一覧]({BASE}media/)', f'- [RSS]({BASE}media/feed.xml)']
+    for c in COLUMNS + INTERVIEWS:
+        ll.append(f"- [{c['title']}]({BASE}media/{c['slug']}/): {c['desc']}")
+    ll += ['', '## 引用について', '', f'記事の数字を引用するときは、記事の URL と、記事に書いた国の一次資料（出典）をあわせて示してください。']
+    open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(ll) + '\n')
