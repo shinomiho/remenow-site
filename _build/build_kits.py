@@ -492,8 +492,8 @@ KITS['kouza'] = dict(
   h1='撮らない、<br>編集しない。<br><span class="mk">AIでサクッと</span><br>Udemy講座。',
   sub='構成・台本・声・動画・紹介文・審査前の点検まで。<br>あなたは話して、確かめて、OK を出すだけ。',
   visual='''<figure class="flow" aria-label="できあがるコース画像と、審査の前の点検の例">
-    <div class="pic" style="margin-top:0"><img src="/kit/kouza/sample-course.jpg" alt="Udemy のコース画像の見本。講座名「スマホで撮る商品写真入門」" width="750" height="422" style="display:block;width:100%;height:auto"></div>
-    <figcaption>キットが作る、Udemy に出すコース画像（750×422）。講座の中身は、あなたの得意なこと。これは架空の講座「スマホで撮る商品写真入門」で作った例です。</figcaption>
+    <div class="pic" style="margin-top:0"><img src="/kit/kouza/sample-course-seo.jpg" alt="Udemy のコース画像の見本。講座名「はじめてのSEO対策」" width="750" height="422" style="display:block;width:100%;height:auto"></div>
+    <figcaption>キットが作る、Udemy に出すコース画像（750×422）。講座の中身は、あなたの得意なこと。これは架空の講座「はじめてのSEO対策」で作った例です。</figcaption>
   </figure>''',
   what=['<b>企画</b>：Udemy で売れている講座を調べて、需要を確かめてから、はじめに＋全10話の構成に',
         '<b>台本</b>：全話を通しで読める確認用ページつき。あなたが話していないことは書かない',
@@ -515,7 +515,7 @@ KITS['kouza'] = dict(
   media_note='',
   extra_h='実際に3本出して、つまずいたことを全部入れました。',
   extra='作り手の私たちが、このやり方で Udemy に講座を3本出しました。無料プレビューが多すぎて差し戻された、AI を使っていることの表示を指摘された、声の速さを変えたら音と画面がずれた──そうしたことを、キットの点検が審査の前に止めます。キットはあなたのパソコンで動き、台本・声・動画・鍵はリミーのサーバーを通りません。',
-  sample_html='''<div class="pic"><img src="/kit/kouza/sample-check.jpg" alt="審査の前の点検の画面。項目ごとに✔と✖が並び、✖には直し方が出る" width="1000" height="940" style="display:block;width:100%;height:auto"></div>
+  sample_html='''<div class="pic"><img src="/kit/kouza/sample-check-seo.jpg" alt="審査の前の点検の画面。項目ごとに✔と✖が並び、✖には直し方が出る" width="1000" height="940" style="display:block;width:100%;height:auto"></div>
   <p class="btn-note">審査の前の点検の例（短い見本の講座で動かしたので、合計30分に足りないなどの ✖ が出ています）。✖ には直し方が出て、AI がそのとおりに直します。</p>''',
   need=['パソコン（Mac・Windows）。空き容量 10GB 以上。スマホでは動きません', 'Claude のデスクトップアプリの「Code」（Claude の有料プランで使えます。ChatGPT などのチャットでは動きません）', 'Udemy の講師アカウント（有料で売るには、Udemy の「プレミアム講師」の申請が要ります。ご本人の手続きです）', '声は3つから：AI の既製の声（Google AI Studio の鍵。無料の範囲で使えます）／自分で録音（パソコンのマイクで可）／自分の声のクローン（ElevenLabs の有料プラン）', '届けたい人の実際の声（相談やセミナーで聞いた質問・勘違いのメモ）'],
   ok=['教えられることはあるのに、講座の形にできていない', 'Udemy で講座を出してみたい（または、出したけれど2本目が止まっている）', '顔出しなしで、声と図解で伝えたい', 'Claude のアプリに、ひと言送るくらいならできる'],
