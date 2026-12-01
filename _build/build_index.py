@@ -184,7 +184,7 @@ contact_new = f'''<!-- 14 最終CTA：30分の無料相談（2026-12-01 説明�
       <iframe src="{BOOK_EMBED}" style="border:0;width:100%;height:680px;display:block;border-radius:6px;" title="30分の無料相談の予約カレンダー" loading="lazy"></iframe>
     </div>
     <p style="font-size:13px;color:#BDB9D8;">カレンダーが表示されない場合は <a href="{BOOK_LINK}" target="_blank" rel="noopener" style="color:#fff;">こちら</a> から直接ご予約ください。</p>
-    <p style="font-size:13.5px;color:#D9D6EE;margin-top:22px;">相談の前に、まず3分で。<a href="{RISK}" target="_blank" rel="noopener" style="color:#fff;">御社の離職リスク簡易診断（無料）</a>　／　専門家の方は<a href="#supporters" style="color:#fff;">支援者の方へ</a></p>
+    <p style="font-size:13.5px;color:#D9D6EE;margin-top:22px;">相談の前に、まず3分で。<a href="{RISK}" target="_blank" rel="noopener" style="color:#fff;">御社の離職リスク簡易診断（無料）</a>　／　専門家の方は<a href="#supporters" style="color:#fff;">専門家の方へ</a></p>
   </div>
 </section>
 '''
