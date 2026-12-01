@@ -483,8 +483,8 @@ KITS['nyumon'] = dict(
 #   渡すのはプロンプトライブラリーのコース kouza（受け取りページ /tools/kouza.html・指示文 141・142）。
 KITS['kouza'] = dict(
   name='止まらない講座',
-  kind='Udemy の講座づくり',
-  title='止まらない講座｜Udemy の動画講座を、企画から審査に出す手前まで AI と作る',
+  kind='AIで作るUdemy講座',
+  title='止まらない講座｜AIで作るUdemy講座',
   desc='撮影も、動画の編集もなし。届けたいことを AI に話すと、全10話ほどの構成・台本・声・図解アニメの動画、Udemy に貼る紹介文とコース画像、審査の前の点検まで。実際に Udemy で講座を出して、差し戻されたことまで入れたキット。買い切り・何講座でも。',
   terms_version='2026-12-01',
   theme={'cream': '#EEF4FB', 'cream-2': '#DCE8F6', 'yellow': '#A9C7EC', 'coral': '#2F5FB3', 'line': '#D5E2F2', 'mint': '#2F5FB3', 'ng': '#C0392B'},
