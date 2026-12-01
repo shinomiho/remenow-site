@@ -31,6 +31,7 @@ LINKS = [
     ('止まらない投稿（インスタ＆スレッズ 自動投稿）', 'https://remenow.tokyo/post/'),
     ('止まらない配信（LINE 自動配信）', 'https://remenow.tokyo/kit/line/'),
     ('止まらない動画（自分の声で動画）', 'https://remenow.tokyo/kit/douga/'),
+    ('止まらない講座（AIで作るUdemy講座）', 'https://remenow.tokyo/kit/kouza/'),
     ('まとめて告知', 'https://remenow.tokyo/kit/kokuchi/'),
     ('止まらない3点セット（投稿・配信・動画）', 'https://remenow.tokyo/kit/set3/'),
     ('めんどくさがり屋さんのCS', 'https://remenow.tokyo/cs/'),
