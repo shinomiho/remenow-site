@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEIGHT = 36   # バーの高さ(px)。各LPの固定ヘッダーはこの分だけ下にずらす
 
 # (キー, リンク, パソコンでの名前, スマホでの短い名前)
-ITEMS = [('reme', '../reme/', '定着診断 リミー', '定着診断'),
+ITEMS = [('reme', '../reme/', '人的資本経営 リミー', '人的資本経営'),
          ('mei', '../mei/', 'ESG経営支援 メイ', 'メイ'),
          ('100nen', '../shien', '個人事業のご支援', '個人事業')]
 

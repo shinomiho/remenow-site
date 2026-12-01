@@ -45,7 +45,7 @@ ORG = {
   "alternateName": ["RE:Me", "リミー", "ReMe Inc.", "Remenow"],
   "url": "https://remenow.tokyo/",
   "logo": "https://remenow.tokyo/assets/logo_reme.png", "image": "https://remenow.tokyo/ogp.jpg",
-  "description": "採用しても、辞めない会社へ。全社員を90日ごとに6つの因子で測る定着診断リミー（RE:Me）の開発・運営。ESG経営支援ツール メイ、人生100年時代の事業の続け方も提供。",
+  "description": "採用しても、辞めない会社へ。全社員を90日ごとに6つの因子で測る人的資本経営ツール リミー（RE:Me）の開発・運営。ESG経営支援ツール メイ、人生100年時代の事業の続け方も提供。",
   "foundingDate": "2026-10-01",
   "founder": {"@id": "https://remenow.tokyo/representative#person"},
   "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "豊島区", "addressCountry": "JP",
@@ -103,7 +103,7 @@ NAV = '''<nav class="site">
     <a href="index.html" class="logo"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"></a>
     <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
     <ul id="navMenu">
-      <li class="nav-biz"><span class="nav-lbl">事業</span><a href="reme/">定着診断 リミー</a><a href="mei/">ESG経営支援 メイ</a><a href="shien.html">個人事業のご支援</a></li>
+      <li class="nav-biz"><span class="nav-lbl">事業</span><a href="reme/">人的資本経営 リミー</a><a href="mei/">ESG経営支援 メイ</a><a href="shien.html">個人事業のご支援</a></li>
       <li class="nav-co"><span class="nav-lbl">会社</span><a href="media/">WHY WE STAY</a><a href="news.html">最新情報</a><a href="company.html">会社概要</a></li>
       <li><a href="contact.html" class="btn btn-primary">お問い合わせ</a></li>
     </ul>
@@ -121,7 +121,7 @@ FOOTER = f'''<footer class="site">
     </div>
     <div class="foot-cols">
       <ul>
-        <li class="h"><a href="reme/">定着診断 リミー</a></li>
+        <li class="h"><a href="reme/">人的資本経営 リミー</a></li>
         <li><a href="service.html">サービス内容</a></li>
         <li><a href="works.html">実績</a></li>
         <li><a href="faq.html">よくある質問</a></li>
@@ -392,10 +392,10 @@ pages['company.html'] = (
     <dt>代表者</dt><dd>{REP_TITLE}</dd>
     <dt>所在地</dt><dd>{ADDRESS}</dd>
     <dt>設立・開始</dt><dd>{FOUNDED}</dd>{'<dt>資本金</dt><dd>100万円</dd>' if INCORPORATED else ''}
-    <dt>事業内容</dt><dd>・<a href="reme/">定着診断「リミー」</a>の開発・運営（全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを本人・上司・経営者に返す。測った結果は人的資本の指標としても使える。株式会社オルタナのネットワーク向けには「<a href="belong/">be-long</a>」の名称で提供）<br>・<a href="mei/">ESG経営支援ツール「メイ」</a>の開発・運営（サステナビリティ推進部・ESG担当者が、役員会と稟議でそのまま使える一言と根拠を1枚にまとめるためのツール。根拠は法令と官公庁の統計）<br>・<a href="shien.html">個人事業のご支援</a>（個人事業主・経営者向け。休んでも止まらない、経営者が抜けても回る事業の形に整えるコンサルティング「人生100年時代の、事業の続け方」、顧客管理を AI で回す仕組み「めんどくさがり屋さんのCS」、インスタ投稿の自動化「止まらない投稿」）<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応、開示文書の代筆は行いません（専門家・監査法人と連携）</dd>
+    <dt>事業内容</dt><dd>・<a href="reme/">人的資本経営ツール「リミー」</a>の開発・運営（全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを本人・上司・経営者に返す。測った結果は人的資本の指標としても使える。株式会社オルタナのネットワーク向けには「<a href="belong/">be-long</a>」の名称で提供）<br>・<a href="mei/">ESG経営支援ツール「メイ」</a>の開発・運営（サステナビリティ推進部・ESG担当者が、役員会と稟議でそのまま使える一言と根拠を1枚にまとめるためのツール。根拠は法令と官公庁の統計）<br>・<a href="shien.html">個人事業のご支援</a>（個人事業主・経営者向け。休んでも止まらない、経営者が抜けても回る事業の形に整えるコンサルティング「人生100年時代の、事業の続け方」、顧客管理を AI で回す仕組み「めんどくさがり屋さんのCS」、インスタ投稿の自動化「止まらない投稿」）<br>・上記に関連する研修・登壇<br>※評価制度の設計、監査・財務・J-SOX対応、開示文書の代筆は行いません（専門家・監査法人と連携）</dd>
     <dt>連絡先</dt><dd><a href="contact.html">お問い合わせフォーム</a>／{EMAIL}</dd>
     <dt>業務提携先</dt><dd>・<a href="https://www.alterna.co.jp/" target="_blank" rel="noopener">株式会社オルタナ</a>（be-long の販売パートナー。開発・運営は株式会社リミー）<br>・一般社団法人サステナ経営協会</dd>
-    <dt>主な対象</dt><dd>定着診断 リミー：採用・定着に悩む中小〜中堅企業<br>ESG経営支援ツール メイ：サステナビリティ推進部・ESG担当のいる中堅企業<br>人生100年時代の、事業の続け方：個人事業主・経営者</dd>
+    <dt>主な対象</dt><dd>人的資本経営 リミー：採用・定着に悩む中小〜中堅企業<br>ESG経営支援ツール メイ：サステナビリティ推進部・ESG担当のいる中堅企業<br>人生100年時代の、事業の続け方：個人事業主・経営者</dd>
   </dl>
   <div style="margin-top:36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:20px 24px;background:var(--soft);">
     <img src="assets/logo_alterna.png" alt="alterna" style="height:24px;"><span style="color:var(--accent);font-weight:700;">×</span><img src="assets/logo_reme.png" alt="リミー" style="height:32px;"><span style="color:var(--muted);">＝</span><a href="belong/"><img src="assets/logo_belong.png" alt="be-long" style="height:24px;display:block;"></a>
@@ -407,13 +407,13 @@ pages['company.html'] = (
 # ───────────────────────── contact
 pages['contact.html'] = (
  'お問い合わせ｜株式会社リミー',
- '株式会社リミーへのお問い合わせ。定着診断リミー・ESG経営支援ツール メイ・人生100年時代の事業の続け方について、フォームまたは30分の個別相談で受け付けています。',
- hero('CONTACT', 'お問い合わせ', '定着診断 リミー・ESG経営支援ツール メイ・人生100年時代の、事業の続け方。どの事業についても、こちらで受け付けています。') + f'''
+ '株式会社リミーへのお問い合わせ。人的資本経営 リミー・ESG経営支援ツール メイ・人生100年時代の事業の続け方について、フォームまたは30分の個別相談で受け付けています。',
+ hero('CONTACT', 'お問い合わせ', '人的資本経営 リミー・ESG経営支援ツール メイ・人生100年時代の、事業の続け方。どの事業についても、こちらで受け付けています。') + f'''
 <section id="book">
   <div class="wrap">
     <div class="eyebrow">Book a meeting</div>
     <h2>30分個別相談（無料・オンライン）</h2>
-    <p class="lead">代表 四戸美穂が直接お話しします。ご都合の良い日時をお選びください。定着診断 リミーの場合は、測る対象と導入方法・90日サイクルの運用イメージ・費用感を1枚にまとめてお渡しします。</p>
+    <p class="lead">代表 四戸美穂が直接お話しします。ご都合の良い日時をお選びください。人的資本経営 リミーの場合は、測る対象と導入方法・90日サイクルの運用イメージ・費用感を1枚にまとめてお渡しします。</p>
     <div style="max-width:900px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;">
       <iframe src="{BOOK_EMBED}" style="border:0;width:100%;height:720px;display:block;border-radius:6px;" title="30分個別相談の予約カレンダー" loading="lazy"></iframe>
     </div>
@@ -432,7 +432,7 @@ pages['contact.html'] = (
       </div>
       <div class="form" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;">
         <form id="inquiryForm">
-          <label>どの事業について</label><select name="topic" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;font-size:15px;background:#fff;"><option value="">選んでください</option><option>定着診断 リミー（be-long を含む）</option><option>ESG経営支援ツール メイ</option><option>人生100年時代の、事業の続け方</option><option>その他（登壇・取材など）</option></select>
+          <label>どの事業について</label><select name="topic" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;font-size:15px;background:#fff;"><option value="">選んでください</option><option>人的資本経営 リミー（be-long を含む）</option><option>ESG経営支援ツール メイ</option><option>人生100年時代の、事業の続け方</option><option>その他（登壇・取材など）</option></select>
           <label>会社名</label><input type="text" name="company" placeholder="株式会社〇〇">
           <label>お名前<span class="req">必須</span></label><input type="text" name="name" required maxlength="200">
           <label>メールアドレス<span class="req">必須</span></label><input type="email" name="email" required maxlength="300">
@@ -625,7 +625,7 @@ pages['tokushoho.html'] = (
 # ───────────────────────── 会社のトップ（3つの事業の入口）
 pages['index.html'] = (
  '株式会社リミー｜採用しても、辞めない会社へ。',
- '採用しても、辞めない会社へ。株式会社リミーは、全社員を90日ごとに6つの因子で測る定着診断リミー（RE:Me）を開発・運営しています。ESG経営支援ツール メイ、人生100年時代の事業の続け方も提供しています。',
+ '採用しても、辞めない会社へ。株式会社リミーは、全社員を90日ごとに6つの因子で測る人的資本経営ツール リミー（RE:Me）を開発・運営しています。ESG経営支援ツール メイ、人生100年時代の事業の続け方も提供しています。',
  f'''<header class="top-hero">
   <div class="wrap">
     <div class="eyebrow">{COMPANY}</div>
@@ -640,11 +640,11 @@ pages['index.html'] = (
     <div class="biz">
       <a class="biz-card reme" href="reme/">
         <span class="for">経営者・人事の方へ</span>
-        <span class="name">定着診断 リミー</span>
+        <span class="name">人的資本経営 リミー</span>
         <span class="copy">採用しても、辞めない会社へ。</span>
         <span class="desc">全社員を90日ごとに6つの因子で測り、辞める予兆と活躍の度合いを、本人・上司・経営者に返します。測った結果は、人的資本の指標としても使えます。</span>
         <span class="note">株式会社オルタナのネットワーク向けには「be-long」の名称で提供しています（販売：株式会社オルタナ／開発・運営：株式会社リミー）。</span>
-        <span class="go">定着診断 リミーを見る →</span>
+        <span class="go">人的資本経営 リミーを見る →</span>
       </a>
       <a class="biz-card mei" href="mei/">
         <span class="for">サステナビリティ推進部・ESG担当の方へ</span>

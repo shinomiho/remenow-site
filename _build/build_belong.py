@@ -692,7 +692,7 @@ def page():
 
 <footer><div class="wrap">
   <span>監修・販売：株式会社オルタナ／開発・運営：<a href="../" style="margin:0">株式会社リミー</a></span>
-  <span><a href="../reme/">定着診断 リミー</a><a href="../privacy">プライバシーポリシー</a><a href="../company">会社概要</a></span>
+  <span><a href="../reme/">人的資本経営 リミー</a><a href="../privacy">プライバシーポリシー</a><a href="../company">会社概要</a></span>
 </div></footer>
 <script>{JS}</script>
 </body>
