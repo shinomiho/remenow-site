@@ -47,8 +47,8 @@ about_html = '''<!-- 12b RE:Meとは -->
 
 '''
 
-TITLE = 'リミー（RE:Me）｜中小企業の人的資本経営は、社員一人ひとりとの対話から。'
-DESC = '中小企業の人的資本経営は、社員一人ひとりとの対話から。リミー（RE:Me）は、90日ごとに社員の状態を測り、変化と次に話すべきことを見えるようにする Webツールです。採用・定着・育成を、会社の中で回し続ける仕組みに。月1回の説明会（無料）を開いています。'
+TITLE = 'リミー（RE:Me）｜中小企業の人的資本経営を、企業価値に。'
+DESC = '中小企業の人的資本経営を、企業価値に。リミー（RE:Me）は、90日ごとに社員の状態を測り、変化と次に話すべきことを見えるようにする Webツールです。採用・定着・育成を、会社の中で回し続ける仕組みに。月1回の説明会（無料）を開いています。'
 
 # ── head
 head_extra = f'''{GA}
@@ -206,7 +206,7 @@ footer_new = f'''<section style="padding:48px 0;border-top:1px solid var(--line)
   <div class="wrap">
     <div>
       <img src="assets/logo_reme.png" alt="リミー（RE:Me）" style="height:30px;width:auto;display:block;margin-bottom:8px;">
-      <div>中小企業の人的資本経営は、社員一人ひとりとの対話から。｜採用しても、辞めない会社へ。</div>
+      <div>中小企業の人的資本経営を、企業価値に。｜採用しても、辞めない会社へ。</div>
       <div style="margin-top:6px;">{COMPANY}　{ADDRESS}</div>
       <div>CEO &amp; Founder　四戸美穂　{EMAIL}</div>
     </div>
