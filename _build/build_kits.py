@@ -492,8 +492,8 @@ KITS['kouza'] = dict(
   h1='<span class="mk">AIで作る</span><br>Udemy講座。',
   sub='構成・台本・声・動画・紹介文・審査前の点検まで。<br>撮影も編集もなし。あなたは話して、確かめて、OK を出すだけ。',
   visual='''<figure class="flow" aria-label="できあがるコース画像と、審査の前の点検の例">
-    <div class="pic" style="margin-top:0"><img src="/kit/kouza/sample-course.jpg" alt="コース画像の見本。講座名「ひとり商いのはじめ方」" width="750" height="422" style="display:block;width:100%;height:auto"></div>
-    <figcaption>キットが作るコース画像（750×422）の見本。色と講座名は、最初に決めます（架空の講座で作った例です）。</figcaption>
+    <div class="pic" style="margin-top:0"><img src="/kit/kouza/sample-course.jpg" alt="Udemy のコース画像の見本。講座名「スマホで撮る商品写真入門」" width="750" height="422" style="display:block;width:100%;height:auto"></div>
+    <figcaption>キットが作る、Udemy に出すコース画像（750×422）。講座の中身は、あなたの得意なこと。これは架空の講座「スマホで撮る商品写真入門」で作った例です。</figcaption>
   </figure>''',
   what=['<b>企画</b>：Udemy で売れている講座を調べて、需要を確かめてから、はじめに＋全10話の構成に',
         '<b>台本</b>：全話を通しで読める確認用ページつき。あなたが話していないことは書かない',
