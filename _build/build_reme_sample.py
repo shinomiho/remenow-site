@@ -73,6 +73,7 @@ footer{padding:22px 0;text-align:center;font-size:13px;color:var(--muted)}
 .full h2.big{font-family:'Noto Serif JP',serif;font-size:clamp(24px,3.6vw,32px);color:var(--navy);margin:6px 0 12px;line-height:1.45}
 .full .intro{color:var(--muted);font-size:15px;margin:0 0 10px;max-width:760px}
 .full ul.nt{margin:0 0 26px;padding-left:20px;font-size:13.5px;color:var(--muted)}
+.grp{font-family:'Noto Serif JP',serif;font-size:24px;color:var(--navy);margin:44px 0 6px;padding-top:18px;border-top:3px solid var(--accent)}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
 .toc a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:14px;text-decoration:none;color:var(--navy);background:var(--soft)}
 .doc{border:1px solid var(--line);border-radius:12px;margin:0 0 30px;overflow:hidden;box-shadow:0 6px 24px rgba(45,45,107,.06);scroll-margin-top:16px}
@@ -116,7 +117,8 @@ def line_html(t):
     if t.startswith('▼'):
         return f'<p class="h">{e}</p>'
     if t.startswith('［') and t.endswith('］'):
-        return f'<p><span class="btn2">{H.escape(t.strip("［］ "))}</span></p>'
+        parts = [x.strip('［］ ') for x in t.split('］［')]
+        return '<p>' + ' '.join(f'<span class="btn2">{H.escape(x)}</span>' for x in parts) + '</p>'
     if t.startswith('⚠️'):
         return f'<p class="warn">{e}</p>'
     if t.startswith('（') and t.endswith('）'):
@@ -141,17 +143,24 @@ def doc_html(d):
     bd = ''.join(line_html(t) for t in out)
     return f"""<article class="doc" id="{d['key']}"><div class="hd"><span class="tg">{d['who']}に</span><span class="tg w">{d['when']}</span>
 <h3>{d['title']}</h3><p class="ld">{d['lead']}</p></div>
-<div class="sj"><b>{"画面" if d["key"].startswith("report") else "件名"}</b>{H.escape(d["subject"])}</div>
+<div class="sj"><b>{"画面" if "画面" in d["subject"] or d["key"].startswith("report") else "件名"}</b>{H.escape(d["subject"])}</div>
 <div class="bd"><span class="mark">見本（架空の例）</span>{bd}</div></article>"""
+
+
+def group(who, head, sub):
+    ds = [d for d in DOCS if d['who'] == who]
+    toc = ''.join(f'<li><a href="#{d["key"]}">{d["title"]}</a></li>' for d in ds)
+    return (f'<h3 class="grp" id="for-{"person" if who == "本人" else "boss"}">{head}</h3><p class="intro">{sub}</p>'
+            f'<ul class="toc">{toc}</ul>' + ''.join(doc_html(d) for d in ds))
 
 
 full = f"""<section class="full" id="full"><div class="wrap">
   <p class="lb">Full text</p>
-  <h2 class="big">本人と上司に届く文章を、全文でご覧ください。</h2>
-  <p class="intro">見本の人物（{PERSON}さん・営業・中途・2回目の診断）に届く文章です。抜粋ではなく、件名から次の一歩まで、実際に届く形のまま載せています。</p>
+  <h2 class="big">本人と上司に届く言葉を、全部ご覧ください。</h2>
+  <p class="intro">見本の人物（{PERSON}さん・営業・中途・2回目の診断）に届く文章です。抜粋ではなく、メール・レポート・画面の言葉を、実際に届く形のまま全部載せています。</p>
   <ul class="nt">{''.join(f'<li>{n}</li>' for n in NOTES)}</ul>
-  <ul class="toc">{''.join(f'<li><a href="#{d["key"]}">{d["title"]}</a></li>' for d in DOCS)}</ul>
-  {''.join(doc_html(d) for d in DOCS)}
+  {group('本人', '本人に届く言葉', 'レポートの全文から、次の一歩の選び方、面談のあとの3問まで。')}
+  {group('上司', '上司に届く言葉', '部下とどう向き合うか。レポートの全文、面談で聞く3つ、記録の書き方、その後の知らせ、チームで1つ変えることの例文まで。')}
 </div></section>"""
 
 
