@@ -206,7 +206,7 @@ def build_apply(src):
 
 <div id="formbox">
 <div class="card">
-<p style="margin:0">お支払いは、クレジットカード（カード会社の分割払いも可）か、銀行振込（一括または3回の分割）から選べます。<strong>カードは、申し込むとそのままお支払い画面に進みます。銀行振込は、振込先・金額・期限を控えのメールでお送りします。</strong>最初のお支払いを確認した時点でご契約が成り立ち、スターターキット（公式LINE・初回面談の予約・プロンプトライブラリー）をメールでお送りします。</p>
+<p style="margin:0">お支払いは、クレジットカード（一括、または2〜12回の分割。分割の手数料はかかりません）か、銀行振込（一括または3回の分割）から選べます。<strong>カードは、申し込むとそのままお支払い画面に進みます。銀行振込は、振込先・金額・期限を控えのメールでお送りします。</strong>最初のお支払いを確認した時点でご契約が成り立ち、スターターキット（公式LINE・初回面談の予約・プロンプトライブラリー）をメールでお送りします。</p>
 </div>
 
 <form id="f" novalidate>
@@ -223,7 +223,12 @@ def build_apply(src):
 
 <div class="row"><span class="lb">お支払い方法<span class="req">必須</span></span>
 <div class="choices">
-<label class="choice"><input type="radio" name="pay" value="card" checked><span><span class="t">クレジットカード</span><span class="d"><br>請求書のメールからお支払い。カード会社の分割払いもご利用いただけます。</span></span></label>
+<label class="choice"><input type="radio" name="pay" value="card" checked><span><span class="t">クレジットカード</span><span class="d"><br>申し込むと、そのままお支払い画面に進みます。一括のほか、2〜12回の分割も選べます（毎月同じカードから自動・手数料なし）。</span></span></label>
+<div id="cardN" style="margin:4px 0 8px 30px">
+<label class="lb" for="n" style="font-size:14px">カードのお支払い回数</label>
+<select id="n" name="n" style="width:100%;font-size:16px;padding:10px;border:1px solid var(--line, #d9d4c7);border-radius:8px;background:#fff"></select>
+<label id="splitAgree" hidden style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px;line-height:1.6"><input type="checkbox" id="agreeSplit" style="width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--navy)"> <span>分割払いは、毎月同じカードから自動でお支払いいただくことを確認しました（選んだ回数が終わると自動で止まります。途中で解約したときの扱いはご利用約款 第6条のとおり）</span></label>
+</div>
 <label class="choice"><input type="radio" name="pay" value="once"><span><span class="t">銀行振込（一括）</span><span class="d"><br>「お振込みのご案内」から7日以内に全額。振込手数料はご負担ください。</span></span></label>
 <label class="choice"><input type="radio" name="pay" value="split"><span><span class="t">銀行振込（3回の分割）</span><span class="d"><br>料金の3分の1ずつ。1回目は「お振込みのご案内」から7日以内、2回目・3回目はその1か月後・2か月後。振込手数料はご負担ください。</span></span></label>
 </div>
@@ -286,13 +291,33 @@ def build_apply(src):
   }} else if (qs.get('canceled')) {{
     msg.textContent = 'カードのお支払いは終わっていません。お手数ですが、もう一度お申し込みください。';
   }}
+  // カードの分割（2〜12回）。端数は1回目にのせる（Worker と同じ計算）
+  var nSel = document.getElementById('n'), cardN = document.getElementById('cardN'), splitAgree = document.getElementById('splitAgree');
+  function yen(v){{ return v.toLocaleString('ja-JP') + '円'; }}
+  function total(){{ var c = f.querySelector('input[name=course]:checked'); return c ? parseInt(c.closest('label').querySelector('.js-price').getAttribute('data-r').replace(/,/g, ''), 10) : 0; }}
+  function fillN(){{
+    var t = total(), cur = nSel.value || '1', h = '';
+    for (var i = 1; i <= 12; i++) {{
+      if (i === 1) {{ h += '<option value="1">1回（一括）' + (t ? '　' + yen(t) : '') + '</option>'; continue; }}
+      var each = Math.floor(t / i), first = t - each * (i - 1);
+      h += '<option value="' + i + '">' + i + '回払い' + (t ? '　毎月 ' + yen(each) + (first > each ? '（1回目 ' + yen(first) + '）' : '') : '') + '</option>';
+    }}
+    nSel.innerHTML = h; nSel.value = cur;
+  }}
+  function showN(){{ var card = f.pay.value === 'card'; cardN.hidden = !card; splitAgree.hidden = !(card && nSel.value !== '1'); }}
+  fillN(); showN();
+  f.querySelectorAll('input[name=course]').forEach(function(el){{ el.addEventListener('change', fillN); }});
+  f.querySelectorAll('input[name=pay]').forEach(function(el){{ el.addEventListener('change', showN); }});
+  nSel.addEventListener('change', showN);
   var LABEL = {{course:'コース', name:'お名前', kana:'ふりがな', email:'メールアドレス', phone:'電話番号', zip:'郵便番号', address:'ご住所'}};
   f.addEventListener('submit', function(e){{
     e.preventDefault(); msg.textContent = '';
     var d = {{}}; ['name','kana','biz','email','phone','zip','address','line','note','website'].forEach(function(k){{ d[k] = f[k].value.trim(); }}); d.noLine = document.getElementById('noLine').checked;
     d.course = f.course.value; d.price_type = f.price_type.value; d.pay = f.pay.value; d.agree = document.getElementById('agree').checked;
+    d.n = d.pay === 'card' ? parseInt(nSel.value, 10) || 1 : 1; d.agreeSplit = document.getElementById('agreeSplit').checked;
     for (var k in LABEL) {{ if (!d[k]) {{ msg.textContent = '「' + LABEL[k] + '」を入力してください。'; return; }} }}
     if (!d.line && !d.noLine) {{ msg.textContent = '「LINE の表示名」を入れてください。まだ公式LINEに登録していない方は「まだ登録していない」にチェックを入れてください。'; return; }}
+    if (d.n > 1 && !d.agreeSplit) {{ msg.textContent = 'カードの分割払いの確認にチェックを入れてください。'; return; }}
     if (!d.agree) {{ msg.textContent = 'ご利用約款とプライバシーポリシーへの同意にチェックを入れてください。'; return; }}
     go.disabled = true; go.textContent = '送信しています…';
     fetch(API + '/apply', {{ method:'POST', headers:{{'Content-Type':'application/json'}}, body: JSON.stringify(d) }})
