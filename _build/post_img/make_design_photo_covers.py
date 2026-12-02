@@ -1,3 +1,4 @@
+# （2026-12-02 以降は使わない：LP の P-A〜P-H は reme-post の photoCoverStyled_ で作った本物の画像 _build/post_img/real/ に差し替えた）
 # 止まらない投稿：8つのデザインそれぞれに写真を入れ込んだ表紙の見本（LP 用）。
 # 仕組み（reme-post v2 の写真が表紙）も、この配置（PHOTO_STYLES）に合わせて作る。
 # 出力：post/img/P-A.jpg 〜 P-H.jpg（540x675）。写真は _build/post_img/photos/（Gemini で作った人なしの写真）
