@@ -32,7 +32,7 @@
 <style>
 /* 2026-11-15 be-long の LP と同じ「1節1つ・図で見せる・細かい所はたたむ」型で組み直した下書き。
    文言は今の /reme/（index.src.html）のまま。build_index.py --draft が会社の部品（指標定義書・RE:Meとは・予約カレンダー・フッター・切り替えバー）を差し込む。 */
-:root{--navy:#2D2D6B;--navy-deep:#1E1E4A;--ink:#1F2340;--muted:#5E6080;--line:#E0DDF0;--soft:#F5F4FA;--accent:#7B3F78;--accent-soft:#F3EEF5;--good:#1F7A57;--warn:#B5452B;--tint:#ECEBF7}
+:root{--navy:#2D2D6B;--navy-deep:#1E1E4A;--ink:#1F2340;--muted:#5E6080;--line:#E0DDF0;--soft:#F5F4FA;--accent:#1F6F6B;--accent-soft:#E6F2F0;--good:#1F7A57;--warn:#B5452B;--tint:#ECEBF7}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;color:var(--ink);background:#fff;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
@@ -83,12 +83,12 @@ h3{font-size:18px;margin:0 0 8px;line-height:1.5}
 .hero .btn-primary{background:var(--accent)}
 .hero .btn-secondary{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .hero .fork{margin:22px 0 0}
-.hero .fork a{display:inline-block;color:#fff;font-size:15px;font-weight:700;text-decoration:none;padding:10px 20px;border:2px solid #F0C8EC;border-radius:999px;background:rgba(240,200,236,.16);line-height:1.6}
-.hero .fork a:hover{background:#F0C8EC;color:var(--navy-deep)}
+.hero .fork a{display:inline-block;color:#fff;font-size:15px;font-weight:700;text-decoration:none;padding:10px 20px;border:2px solid #A8E3D6;border-radius:999px;background:rgba(240,200,236,.16);line-height:1.6}
+.hero .fork a:hover{background:#A8E3D6;color:var(--navy-deep)}
 @media(max-width:520px){.hero .fork a{font-size:13.5px;padding:9px 14px}}
 .hero .tagline{display:inline-block;font-size:13.5px;font-weight:700;color:var(--navy);background:#fff;padding:3px 12px;border-radius:999px;margin-bottom:14px}
 .hero h1{font-size:clamp(28px,4.4vw,50px);line-height:1.3;margin:0 0 18px;font-weight:900;color:#fff}
-.hero h1 em{font-style:normal;color:#F0C8EC}
+.hero h1 em{font-style:normal;color:#A8E3D6}
 .hero .toolline{font-size:18px;font-weight:700;margin:0 0 20px}
 .stats{display:flex;gap:12px;margin:0 0 4px;flex-wrap:wrap}
 .hero .stats{margin-bottom:6px}
@@ -118,7 +118,7 @@ h3{font-size:18px;margin:0 0 8px;line-height:1.5}
 .cycle{display:flex;margin:22px 0 8px}
 .cycle span{flex:1;min-width:0;text-align:center;background:var(--navy);color:#fff;font-weight:700;padding:12px 4px;position:relative;margin-right:14px;border-radius:8px;font-size:15px;line-height:1.35}
 .cycle span:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:12px solid #B9B7DD}
-.cycle span:nth-child(2){background:#3E3E80}.cycle span:nth-child(3){background:#5A4A8C}.cycle span:nth-child(4){background:var(--accent);margin-right:0}
+.cycle span:nth-child(2){background:#3E3E80}.cycle span:nth-child(3){background:#2F6F80}.cycle span:nth-child(4){background:var(--accent);margin-right:0}
 .cycle small{display:block;font-weight:400;font-size:12px;opacity:.85}
 @media(max-width:600px){.cycle span{font-size:13px;margin-right:10px;padding:10px 2px}.cycle span:not(:last-child)::after{right:-10px;border-width:7px;border-left-width:8px}.cycle small{font-size:10.5px}}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
@@ -238,7 +238,7 @@ table.kpi td.b{font-size:18px;color:var(--navy);font-weight:900}
 /* 最終CTA（差し込まれる部品用） */
 section.deep{background:var(--navy-deep);color:#fff}
 section.deep h2{border-color:#fff;color:#fff}
-section.deep .eyebrow{color:#C9B6D8}
+section.deep .eyebrow{color:#B6D8D2}
 section.deep ul.plain li::before{color:#fff}
 /* フッター（差し込まれる部品用） */
 footer{background:var(--navy-deep);color:#C9CCE3;padding:36px 0 44px;font-size:13px}
@@ -256,10 +256,10 @@ footer a{color:#fff}
 .motto span{display:inline-block}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .roles .card{padding:18px 20px;border-top:6px solid var(--navy)}
-.roles .card:nth-child(2){border-top-color:#5A4A8C}
+.roles .card:nth-child(2){border-top-color:#2F6F80}
 .roles .card:nth-child(3){border-top-color:var(--accent)}
 .roles .who{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy);padding:1px 10px;border-radius:999px;margin-bottom:6px}
-.roles .card:nth-child(2) .who{background:#5A4A8C}
+.roles .card:nth-child(2) .who{background:#2F6F80}
 .roles .card:nth-child(3) .who{background:var(--accent)}
 .roles p{font-size:14.5px;margin:0}
 @media(max-width:820px){.roles{grid-template-columns:1fr}}

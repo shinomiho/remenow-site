@@ -175,6 +175,15 @@ BODY = '''<!-- 01 ファーストビュー（外国人社員がいる会社へ�
 '''
 
 
+COLOR_SWAP = {
+    '#7B3F78': '#1F6F6B',  # 差し色（紫 → 青緑）
+    '#F3EEF5': '#E6F2F0',  # 差し色のうすい地
+    '#F0C8EC': '#A8E3D6',  # ヒーローの強調文字・縁（ピンク → ミント）
+    '#5A4A8C': '#2F6F80',  # 図の3段目
+    '#C9B6D8': '#B6D8D2',
+}
+
+
 def main():
     src = open(os.path.join(ROOT, 'reme', 'index.html'), encoding='utf-8').read()
     s = src
@@ -193,6 +202,9 @@ def main():
     # 1階層深いので、相対パスを ../ → ../../ に（切り替えバー・フッター・画像すべて）
     s = re.sub(r'\b(href|src|poster)="\.\./', r'\1="../../', s)
     s = s.replace("url('../", "url('../../")
+    # 色味（社長 12/3「ちょっと変えて」）：紺はリミーのまま、差し色を紫→青緑にしてこのページらしさを出す
+    for a, b in COLOR_SWAP.items():
+        s = s.replace(a, b)
     out = os.path.join(ROOT, 'reme', 'gaikoku')
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(s)
