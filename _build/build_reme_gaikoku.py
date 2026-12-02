@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """リミーの「外国人社員がいる会社へ」LP（reme/gaikoku/index.html）を作る。2026-12-03 社長「話すのに LP が必要」。
 軸（社長 12/3）：外国人も含めて、会社全体で人的資本経営を見える化し、企業価値を上げる。外国人だけの別商品にしない。
+      ただし「外国人だけで状態を見たいときもある。最終目標は全員で」（社長 12/3）→ 外国人社員だけで始めてよい、と書く。
+      全員で使ったときに外国人だけを取り出して見る区分（国籍の属性）はリミーにまだ無い（attr-aggregate.js の軸は部門・年代・性別・職種・入社形態）→ 準備中と書いてある。
 作り方：build_index.py が作った reme/index.html の head・CSS・切り替えバー・最終CTA（30分の無料相談）・フッターをそのまま使い、
         メニューと本文（01〜13）だけを差し替える。見た目と予約の入口は /reme/ と同じになる。
 実行：python3 _build/build_index.py（最後にこれも呼ぶ）。単独なら python3 _build/build_reme_gaikoku.py（reme/index.html を先に作っておく）
@@ -37,11 +39,11 @@ BODY = '''<!-- 01 ファーストビュー（外国人社員がいる会社へ�
       <span class="tagline">外国人社員がいる会社へ</span>
       <h1><span class="nb">日本人も、外国人も。</span><br><em><span class="nb">同じ物差しで、</span><span class="nb">企業価値に。</span></em></h1>
       <p class="sub">言葉の壁で見えにくい一人ひとりの状態を、日本人と同じ30問・同じ90日で測り、会社全体の人的資本として見えるようにします。</p>
-      <p class="sub2">外国人だけを別に見る道具ではありません。外国人社員も含めた会社全体の人的資本経営を、会社の中で回し続ける仕組みです。</p>
+      <p class="sub2">まずは外国人社員だけで、状態を見ることから始められます。目指すのは、日本人も含めた全員で人的資本経営を回し続ける会社です。</p>
       <div class="stats">
         <div style="--c:var(--navy)"><b>30<small>問</small></b><span>全員が同じ設問</span></div>
         <div style="--c:#3E3E80"><b>90<small>日</small></b><span>ごとに測る</span></div>
-        <div style="--c:var(--accent)"><b>全員<small></small></b><span>国籍で分けない</span></div>
+        <div style="--c:var(--accent)"><b>全員<small>へ</small></b><span>外国人から始めてもいい</span></div>
       </div>
       <div class="actions">
         <a href="#contact" class="btn btn-primary">30分の無料相談を予約する</a>
@@ -90,6 +92,14 @@ BODY = '''<!-- 01 ファーストビュー（外国人社員がいる会社へ�
       <div class="out"><div class="ph"><img src="../reme/sample/img/dashboard.jpg" alt="経営・人事が見るダッシュボードの画面" loading="lazy"></div><div class="bd"><span class="to">経営・人事に</span><p>部署ごとの状態と、前回からの変化。外国人社員の多い部署も、そうでない部署も、同じ画面で比べられます。</p></div></div>
     </div>
     <p class="note" style="margin-top:10px">画面は見本です（人名・数字は架空）。<a href="../reme/sample/">サンプルレポートを見る →</a></p>
+
+    <h3 style="margin:28px 0 10px">始め方は、外国人社員だけからでも</h3>
+    <div class="roles">
+      <div class="card"><span class="who">はじめ</span><h3>外国人社員だけで始める</h3><p>いちばん気になっている人たちの状態から見ます。受け入れの部署や支援機関の方と一緒に、小さく始められます。</p></div>
+      <div class="card"><span class="who">つぎ</span><h3>同じ職場の日本人社員にも広げる</h3><p>同じ30問なので、あとから加わっても比べられます。「外国人の問題」ではなく「職場の状態」として話せるようになります。</p></div>
+      <div class="card"><span class="who">ゴール</span><h3>全員で、会社全体の人的資本経営に</h3><p>日本人も外国人も同じ物差しで90日ごとに見て、経営会議で企業価値の話としてあつかいます。</p></div>
+    </div>
+    <p class="note" style="margin-top:10px">全員で使いながら、外国人社員だけを取り出して見る区分は準備中です（いまは部署・年代・職種・入社の形で分けて見られます）。どの分け方でも、答えた人が5名未満のまとまりは、本人が分からないように数字を出しません。</p>
 
     <div class="card" style="padding:18px 22px;margin-top:22px;border-left:6px solid var(--accent)">
       <h3 style="margin:0 0 4px">回答の言語について</h3>
@@ -154,7 +164,7 @@ BODY = '''<!-- 01 ファーストビュー（外国人社員がいる会社へ�
   <div class="wrap narrow">
     <div class="eyebrow">FAQ</div>
     <h2>よくあるご質問</h2>
-    <details><summary>外国人社員だけで使えますか</summary><p>会社全体で、日本人社員と一緒に使うことをおすすめしています。同じ物差しで比べられることが、リミーの強みだからです。また、5名未満の部署は集計しません。</p></details>
+    <details><summary>外国人社員だけで使えますか</summary><p>使えます。まず外国人社員だけで状態を見て、そのあと日本人社員にも広げる始め方をおすすめしています。同じ30問なので、あとから全員で比べられます。なお、答えた人が5名未満のまとまりは、本人が分からないように数字を出しません。</p></details>
     <details><summary>外国語で答えられますか</summary><p>いまの回答画面は日本語です。ベトナム語とやさしい日本語から準備を進めています。必要な言語と時期は、無料相談でお聞きします。</p></details>
     <details><summary>料金はいくらですか</summary><p>リミーと同じ料金（年額・社員数に応じた料金）です。外国人社員がいても、追加の料金はかかりません。<a href="../reme/#price">料金を見る →</a></p></details>
     <details><summary>今お願いしている登録支援機関と一緒に使えますか</summary><p>使えます。支援機関の方と結果を見ながら、面談や受け入れの支えにつなげられます。データをどこまで共有するかは、会社が決めます。</p></details>
