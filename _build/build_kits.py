@@ -505,6 +505,12 @@ KITS['kouza'] = dict(
   pains=['教えられることはあるのに、構成を考えるところで止まる', '1話撮るたびに、言い間違いで撮り直し', '動画の編集と、Udemy の登録画面で力尽きる', '審査で差し戻されて、何を直せばいいか分からない'],
   big='講座を止めないために、<br><span class="mk">撮らない・編集しない・迷わない。</span>',
   steps_h='話して、確かめて、<br>OK を押すだけ。',
+  # 2026-12-02 社長「みなさんキットの中身を知ってから購入したい。LP にキットの中身とどうやって作るのかの動画を」。
+  #   原本 ~/belong-diagnosis/reme-brand-2026-09/100nen-audio/scripts/kz001.json（声）・100nen-video/remotion/boards/kz001.json（絵）→ out/kz001.mp4 を 720p にしたもの
+  steps_video='''<figure class="flow" style="margin:0 0 28px" aria-label="キットの中身と作り方の動画">
+    <div class="pic" style="margin-top:0"><video controls playsinline preload="none" poster="/kit/kouza/nakami-poster.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;background:#EEF4FB"><source src="/kit/kouza/nakami.mp4" type="video/mp4"></video></div>
+    <figcaption>動画で見る：キットの中身と、作り方（3分）。キットに入っているもの、4つの手順、できる登録シートと審査の前の点検の画面まで。</figcaption>
+  </figure>''',
   steps=[('最初の準備をする', 'キットを保存して、Claude のデスクトップアプリ（Code）で開き、指示文を貼るだけ。道具はキットのフォルダの中に入るので、パソコンのパスワードは要りません。講座の色・声の作り方も、ここで決めます。15分ほどです。'),
          ('AI と企画する', 'AI が1問ずつ聞いてきます（テーマ・届けたい人・その人の実際の質問・あなたの実例）。Udemy で売れている講座を調べて需要を確かめ、はじめに＋全10話の構成と講座名の案を出します。'),
          ('台本・声・動画を確かめる', '全話の台本は、通しで読める確認用ページで。1話目の声と動画を確かめて OK すれば、あとは全話とプロモーション動画を書き出します。有料の声（ElevenLabs）は、作る前に何文字ぶんかかるかが出て、OK するまで作りません。'),
@@ -796,6 +802,7 @@ def lp(k, c):
 <section><div class="wrap">
   <span class="tag">使い方</span>
   <h2 class="h2">{c.get('steps_h', 'あなたの AI に、<br>貼るだけ。')}</h2>
+  {c.get('steps_video', '')}
   <div class="steps">{steps}</div>
 </div></section>
 
