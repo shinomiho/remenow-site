@@ -16,45 +16,49 @@ SEMINAR_URL = 'reme/#contact'  # 30分の無料相談（2026-12-01 説明会を�
 # dict(slug, company, industry, person, title, desc, img, date, body)
 INTERVIEWS = []
 # 先頭が表紙の大きい枠。seo＝検索に出る題（空なら title）。faq は本文に出し、同じ文から JSON-LD も作る
+# テーマ（2026-12-02 社長「人的資本経営・定着と離職・採用で見出しを分けて管理」）。記事の themes に key を1〜2個。先頭が主のテーマ。
+# cat（データ・現場で使う・制度を読む・編集部から）は記事の種類、themes は中身の分野。一覧の切り替えと検索に使う
+THEMES = [('jinteki', '人的資本経営'), ('teichaku', '定着・離職'), ('saiyo', '採用'), ('taiwa', '職場と対話')]
+TN = dict(THEMES)
 COLUMNS = [
- dict(slug='kashika-shishin-2026', cat='制度を読む', date='2026.12.02', title='人的資本可視化指針が2026年3月に改訂。中小企業は、どこを読めばいいか',
+ dict(slug='kashika-shishin-2026', themes=['jinteki'], cat='制度を読む', date='2026.12.02', title='人的資本可視化指針が2026年3月に改訂。中小企業は、どこを読めばいいか',
       seo='人的資本可視化指針の改訂（2026年3月）を中小企業向けに要約｜変わった点と、読むべき3つの箇所',
       desc='2026年3月23日、内閣官房・金融庁・経済産業省が「人的資本可視化指針」の改訂版を公表しました。2022年の初版から何が変わったのか、上場していない中小企業はどこを読めばいいのかを、原本に沿ってまとめました。',
       faq=[('人的資本可視化指針は、いつ改訂されましたか。','2026年（令和8年）3月23日に、内閣官房・金融庁・経済産業省が改訂版を公表しました。初版は2022年8月です。'),
            ('中小企業も、この指針に従う義務がありますか。','指針は法令ではなく、考え方を示した手引きです。有価証券報告書での人的資本の記載が義務になっているのは上場会社などで、上場していない中小企業に直接の義務はありません。ただし改訂版は「企業規模に関わらず」様々な企業に向けたものだと書いています。'),
            ('改訂で、いちばん変わったのはどこですか。','初版では重要性の指摘にとどまっていた「経営戦略と人材戦略の連動」について、検討の手順（3つのステップ）と、「人的資本への依存・影響」「人的資本関連のリスク・機会」という2つの見方が加わりました。')]),
- dict(slug='nyusha-90nichi', cat='現場で使う', date='2026.11.24', title='入社後3か月の面談で、何を聞くか。1か月目・2か月目・3か月目の質問リスト',
+ dict(slug='nyusha-90nichi', themes=['teichaku', 'taiwa'], cat='現場で使う', date='2026.11.24', title='入社後3か月の面談で、何を聞くか。1か月目・2か月目・3か月目の質問リスト',
       seo='入社後3か月の面談で何を聞くか｜1か月目・2か月目・3か月目の質問例15',
       desc='新しく入った人との面談（1on1）で使える質問を、1か月目・2か月目・3か月目に分けて5つずつまとめました。面談のあとにすることと、避けたい聞き方も書いています。',
       faq=[('入社後の面談は、いつやるとよいですか。','決まった正解はありません。この記事では、慣れる1か月目、手ごたえが出る2か月目、先を考える3か月目の3回を区切りにしています。'),
            ('面談には、どのくらいの時間が必要ですか。','30分を目安にしています。全部の質問をする必要はなく、その日の様子を見て2つか3つ選べば足ります。'),
            ('面談で聞いたことを、人事評価に使ってもよいですか。','おすすめしません。評価に使われると思うと、本音を話しにくくなります。何を誰に伝えるかは、話を聞く前に本人に伝えておきます。')]),
- dict(slug='hajimeru-riyu', cat='編集部から', date='2026.11.24', title='辞めた理由ではなく、続いている理由を聞きたい', seo='',
+ dict(slug='hajimeru-riyu', themes=['teichaku'], cat='編集部から', date='2026.11.24', title='辞めた理由ではなく、続いている理由を聞きたい', seo='',
       desc='このメディアを始める理由を、編集長の四戸美穂が書きました。'),
- dict(slug='rishokuritsu-2025', cat='データ', date='2026.11.24', title='離職率が高い業種、低い業種。16業種を並べると何が見えるか',
+ dict(slug='rishokuritsu-2025', themes=['teichaku'], cat='データ', date='2026.11.24', title='離職率が高い業種、低い業種。16業種を並べると何が見えるか',
       seo='離職率の業種別ランキング【2025年・最新】16業種の一覧と全体平均13.7%',
       desc='2025年（令和7年）の離職率は全体で13.7%。最も高い宿泊・飲食は23.7%、最も低い金融・保険は6.6%。厚生労働省の雇用動向調査から16業種を順に並べました。',
       faq=[('2025年の離職率の平均は何%ですか。','厚生労働省の令和7（2025）年雇用動向調査では、全体で13.7%です。前年の14.2%から0.5ポイント下がりました。'),
            ('離職率がいちばん高い業種はどこですか。','16業種の中では「宿泊業、飲食サービス業」の23.7%です。パートタイムを含む常用労働者の数字です。'),
            ('離職率がいちばん低い業種はどこですか。','16業種の中では「金融業、保険業」の6.6%です。')]),
- dict(slug='shinsotsu-3nen', cat='データ', date='2026.11.24', title='新卒の3年以内離職率は大卒31.2%。会社の規模で、どれだけ違うか',
+ dict(slug='shinsotsu-3nen', themes=['saiyo', 'teichaku'], cat='データ', date='2026.11.24', title='新卒の3年以内離職率は大卒31.2%。会社の規模で、どれだけ違うか',
       seo='新卒の3年以内離職率【2026年10月公表・最新】大卒31.2%・高卒36.9%、会社の規模別の一覧',
       desc='2023年3月卒の3年以内離職率は大卒31.2%、高卒36.9%。事業所の規模別では、5人未満の大卒58.2%から1,000人以上の24.2%まで差があります。厚生労働省の2026年10月公表分をまとめました。',
       faq=[('新卒の3年以内離職率は何%ですか。','2023年（令和5年）3月卒では、大卒31.2%、高卒36.9%、短大等卒43.1%、中卒54.5%です。厚生労働省が2026年10月23日に公表しました。'),
            ('小さな会社ほど、新卒は辞めやすいのですか。','大卒の3年以内離職率は、5人未満の事業所で58.2%、1,000人以上で24.2%と、規模が小さいほど高くなっています。ただし、規模そのものが理由だと示した数字ではありません。'),
            ('新卒の離職率は上がっていますか。','2023年3月卒は、前の年の卒業者と比べて、大卒が2.6ポイント、高卒が1.0ポイント下がりました。')]),
- dict(slug='yameru-riyu', cat='データ', date='2026.11.24', title='前の会社を辞めた理由。男性と女性では、上位が違います',
+ dict(slug='yameru-riyu', themes=['teichaku', 'saiyo'], cat='データ', date='2026.11.24', title='前の会社を辞めた理由。男性と女性では、上位が違います',
       seo='仕事を辞めた理由ランキング【2025年・男女別】厚生労働省の調査から',
       desc='転職した人が前の仕事を辞めた理由を男女別にまとめました。「その他」と定年などを除くと、男性は「給料等収入が少なかった」9.9%、女性は「労働時間、休日等の労働条件が悪かった」12.9%が最多です。',
       faq=[('仕事を辞めた理由で多いものは何ですか。','「その他の個人的理由」や定年・契約期間の満了などを除くと、男性は「給料等収入が少なかった」9.9%、女性は「労働時間、休日等の労働条件が悪かった」12.9%が最も多い理由です（2025年）。'),
            ('人間関係で辞める人はどのくらいいますか。','転職して入社した人のうち、「職場の人間関係が好ましくなかった」を前職を辞めた理由に挙げた割合は、男性8.9%、女性11.5%です（2025年）。')]),
- dict(slug='sodan', cat='データ', date='2026.11.24', title='相談できる人がいる人は94.8%。では、実際に相談した人は？',
+ dict(slug='sodan', themes=['taiwa', 'teichaku'], cat='データ', date='2026.11.24', title='相談できる人がいる人は94.8%。では、実際に相談した人は？',
       seo='職場のストレスを「相談できる人がいる」94.8%、「実際に相談した」71.2%｜厚生労働省 2025年',
       desc='仕事のストレスを相談できる人がいる人は94.8%。そのうち実際に相談したことがある人は71.2%でした。相談した相手や年代による違いを、厚生労働省の調査からまとめました。',
       faq=[('仕事のストレスを相談できる人がいる割合は何%ですか。','厚生労働省の令和7（2025）年労働安全衛生調査では94.8%です。そのうち、実際に相談したことがある人は71.2%、相談したことはない人は9.5%でした（残りは不明）。'),
            ('仕事のストレスは、誰に相談する人が多いですか。','実際に相談したことがある人では、「家族・友人」68.3%、「上司」56.6%、「同僚」53.8%です（複数回答）。'),
            ('強いストレスを感じている人はどのくらいいますか。','仕事や職業生活で強い不安、悩み、ストレスと感じる事柄がある人は67.5%です（2025年）。')]),
- dict(slug='rishokuritsu-keisan', cat='現場で使う', date='2026.11.24', title='離職率の計算方法。国の式と、自社で使うときの3つの注意',
+ dict(slug='rishokuritsu-keisan', themes=['teichaku', 'jinteki'], cat='現場で使う', date='2026.11.24', title='離職率の計算方法。国の式と、自社で使うときの3つの注意',
       seo='離職率の計算方法｜計算式と例、定着率との違い、自社で出すときの3つの注意',
       desc='離職率の計算式は「1年間の離職者数÷年初の人数×100」（雇用動向調査の場合）。計算例と、定着率・3年以内離職率との違い、自社の数字を業種平均と比べるときの注意をまとめました。',
       faq=[('離職率の計算式を教えてください。','厚生労働省の雇用動向調査では「離職者数÷1月1日現在の常用労働者数×100」です。年初に50人いて、1年間に6人が離職したら12.0%になります。'),
@@ -118,6 +122,18 @@ section a:not(.btn):not(.m-card),.art a{color:#111214}
 @media(max-width:860px){.m-top{grid-template-columns:minmax(0,1fr)}.m-grid{grid-template-columns:1fr 1fr}.m-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.m-side .pic img[src*=editor]{object-position:86% 50%}.m-card .pic .num{font-size:17px;padding:6px 8px}.m-ask,.m-grid{grid-template-columns:minmax(0,1fr)}.m-card.lead .t{padding:18px}.m-card.lead h3{font-size:21px}.m-side .pic{width:44%}.m-band .m-own span{letter-spacing:0}.m-side h3{font-size:14.5px}.m-pub{flex-direction:column;align-items:flex-start}.m-tbl{font-size:13.5px}.m-tbl th,.m-tbl td{padding:7px 8px}}
 @media(max-width:480px){.m-steps{grid-template-columns:1fr}}
+/* 2026-12-02 テーマの切り替えと記事の検索 */
+.m-card small i{font-style:normal;font-size:12px;border:1px solid #D9D9D2;padding:0 8px;border-radius:3px;color:#55565A}
+.m-find{background:#fff;border-bottom:1px solid #D9D9D2;padding:16px 0} .m-find .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.m-chips{display:flex;gap:8px;flex-wrap:wrap} .m-chips button{font:700 14px "Noto Sans JP",sans-serif;background:#fff;color:#111214;border:1px solid #111214;border-radius:999px;padding:7px 16px;cursor:pointer} .m-chips button small{font-weight:400;color:#55565A;margin-left:4px}
+.m-chips button[aria-pressed=true]{background:#111214;color:#fff} .m-chips button[aria-pressed=true] small{color:#C6E22E}
+.m-sf{display:flex;align-items:center;border:1px solid #111214;border-radius:999px;background:#fff;padding:0 6px 0 16px;min-width:260px;margin:0} .m-sf input{border:0;outline:0;background:transparent;font:16px "Noto Sans JP",sans-serif;padding:9px 0;flex:1;min-width:0;color:#111214;box-shadow:none}
+.m-sf button{border:0;background:#111214;color:#fff;border-radius:999px;font:700 13px "Noto Sans JP",sans-serif;padding:6px 14px;cursor:pointer;flex:none}
+.m-band .m-sf{min-width:0;border-color:#fff;background:transparent} .m-band .m-sf input{color:#fff;font-size:14px;padding:6px 0;width:150px} .m-band .m-sf input::placeholder{color:#B9BAB5} .m-band .m-sf button{background:#C6E22E;color:#111214}
+#m-res .m-card p{display:block;font-size:14px;color:#55565A;margin-top:6px} #m-res .hit{font-size:13.5px;color:#55565A;margin-top:6px;display:block} #m-res mark{background:#E9F5B5;color:inherit}
+.m-res-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap} .m-res-h a{font-size:14px;cursor:pointer} .m-none{background:#fff;border:1px solid #D9D9D2;border-radius:6px;padding:24px}
+.art .m-th{margin-top:6px} .art .m-th a{display:inline-block;font-size:12.5px;border:1px solid #111214;border-radius:999px;padding:1px 10px;margin-right:6px;text-decoration:none}
+@media(max-width:700px){.m-sf{min-width:0;width:100%}.m-band .m-sf{width:100%}.m-band .m-sf input{width:auto}}
 </style>'''
 MAIL = 'mailto:miho.shinohe@remenow.com?subject=%E5%8F%96%E6%9D%90%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6'  # 件名「取材について」
 # 厚生労働省 令和7(2025)年雇用動向調査結果の概況 表4-2「計」の離職率（2026-11-24 に PDF と照合）
@@ -320,11 +336,13 @@ def out(slug, title, desc, body, graph=(), img='', date='', mod='', sec=''):
     print('wrote', path)
 
 
-def card(slug, cat, date, title, desc, pic, cls=''):
-    return (f'<a class="m-card{cls}" href="media/{slug}/"><div class="pic">{pic}</div><div class="t"><small><b>{cat}</b><time datetime="{iso(date)}">{date}</time></small>'
+def card(slug, cat, date, title, desc, pic, cls='', th=()):
+    tg = ''.join(f'<i>{TN[t]}</i>' for t in th)
+    return (f'<a class="m-card{cls}" href="media/{slug}/" data-slug="{slug}" data-th="{" ".join(th)}"><div class="pic">{pic}</div><div class="t"><small><b>{cat}</b>{tg}<time datetime="{iso(date)}">{date}</time></small>'
             f'<h3>{title}</h3><p>{desc}</p></div></a>')
 
 
+SF = '<form class="m-sf" action="/media/" role="search"><input type="search" name="q" placeholder="記事を検索（例：離職率）" aria-label="記事を検索" autocomplete="off"><button>検索</button></form>'
 AI_NOTE = '<p class="src">記事の写真は、AIで作成したイメージです。</p>'
 # コラム記事の下に出す説明会の案内（取材記事には出さない）
 SEMI = (f'<div class="m-semi"><b>中小企業のための、自走する人的資本経営のはじめ方</b>'
@@ -395,6 +413,8 @@ def article(a, cat, body):
            'author': {'@id': PERSON['@id']} if own else {'@id': TEAM['@id']}, 'editor': {'@id': PERSON['@id']},
            'publisher': {'@id': ORG['@id']}, 'copyrightHolder': {'@id': ORG['@id']}, 'copyrightYear': int(pub[:4]), 'isPartOf': {'@id': SITE['@id']},
            'about': {'@type': 'Thing', 'name': '人的資本経営'}, 'isAccessibleForFree': True}
+    if a.get('themes'):
+        art['keywords'] = [TN[t] for t in a['themes']]
     if a.get('seo'):
         art['alternativeHeadline'] = a['seo']
     if summ:
@@ -412,8 +432,9 @@ def article(a, cat, body):
     rel = [COLUMNS[(k + n) % len(COLUMNS)] for n in (1, 2, 3)]
     rh = '<div class="m-rel"><h2>あわせて読む</h2><ul>' + ''.join(f'<li><a href="media/{c["slug"]}/">{c["title"]}</a></li>' for c in rel) + '</ul></div>'
     when = f'公開 <time datetime="{pub}">{a["date"]}</time>' + (f'　更新 <time datetime="{mod}">{a["upd"]}</time>' if a.get('upd') and a['upd'] != a['date'] else '')
+    thl = ('<p class="m-th">' + ''.join(f'<a href="media/?theme={t}">{TN[t]}</a>' for t in a.get('themes', [])) + '</p>') if a.get('themes') else ''
     by = '文：<a href="representative">四戸美穂</a>（編集長）' if own else f'文：{NAME} 編集部（株式会社リミー）　編集・確認：<a href="representative">四戸美穂</a>（編集長）'
-    out(a['slug'], (a.get('seo') or a['title']) + '｜' + NAME, a['desc'], f'''<div class="m-band"><div class="wrap"><a href="media/">{NAME}<span>{SUB}</span></a>{OWN}</div></div><article class="art"><div class="narrow"><p class="src"><a href="media/">記事一覧</a>　/　{cat}　{when}<br>{by}</p><h1>{a['title']}</h1>{body}{AI_NOTE if 'wwl_' in body.replace('wwl_editor', '') else ''}{fh}{rh}
+    out(a['slug'], (a.get('seo') or a['title']) + '｜' + NAME, a['desc'], f'''<div class="m-band"><div class="wrap"><a href="media/">{NAME}<span>{SUB}</span></a>{SF}</div></div><article class="art"><div class="narrow"><p class="src"><a href="media/">記事一覧</a>　/　{cat}　{when}<br>{by}</p><h1>{a['title']}</h1>{thl}{body}{AI_NOTE if 'wwl_' in body.replace('wwl_editor', '') else ''}{fh}{rh}
 {SEMI if a in COLUMNS else ''}<div class="m-note"><b>お話を聞かせてくださる会社・専門家の方を探しています。</b><br>公開を記念して、1記事は取材も掲載も無料です。オンラインで30分です。<a href="media/#shuzai">取材について見る</a></div>
 <div class="m-pub"><img src="assets/logo_reme.png" alt="リミー（RE:Me）"><div>「{NAME}（{SUB}）」は、<a href="company.html">株式会社リミー</a>が運営するメディアです。リミーは、中小企業が社員一人ひとりとの対話から人的資本経営を進めるための Webツール「<a href="reme/">リミー</a>」を開発・運営しています。</div></div></div></article>''', graph, og, pub, mod, cat)
 
@@ -435,7 +456,37 @@ PICS = {'rishokuritsu-2025': pic('gyoshu', '高さの違う台に並んだ、さ
 CALL = ('<a class="m-card call" href="media/#shuzai"><div class="pic"><img src="assets/wwl_shuzai.webp" alt=""></div>'
         '<div class="t"><small>取材のご案内</small><h3>お話を聞かせてくださる会社を探しています</h3></div></a>')
 # 画面の下の方（5本目から）の絵は遅れて読む
-allc = [card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']].replace('<img ', '<img loading="lazy" ') if k >= 4 else PICS[c['slug']], ' lead' if k == 0 else '') for k, c in enumerate(COLUMNS)]
+allc = [card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']].replace('<img ', '<img loading="lazy" ') if k >= 4 else PICS[c['slug']], ' lead' if k == 0 else '', c['themes']) for k, c in enumerate(COLUMNS)]
+# テーマ・検索の結果に使う控え（全記事を同じ大きさのカードで）。JS が複製して並べる
+pool = ''.join(card(c['slug'], c['cat'], c['date'], c['title'], c['desc'], PICS[c['slug']].replace('<img ', '<img loading="lazy" '), '', c['themes']) for c in COLUMNS)
+cnt = {k: sum(k in c['themes'] for c in COLUMNS) for k, _ in THEMES}
+chips = f'<button type="button" data-t="" aria-pressed="true">すべて<small>{len(COLUMNS)}</small></button>' + ''.join(
+    f'<button type="button" data-t="{k}" aria-pressed="false">{n}<small>{cnt[k]}</small></button>' for k, n in THEMES if cnt[k])
+find = f'<div class="m-find"><div class="wrap"><div class="m-chips" role="group" aria-label="テーマで絞る">{chips}</div>{SF}</div></div>'
+res = (f'<section class="m-sec" id="m-res" hidden><div class="wrap"><div class="m-res-h"><h2 id="m-res-t"></h2><a id="m-res-x">すべての記事に戻る</a></div>'
+       f'<div class="m-grid" id="m-res-g"></div><div class="m-none" id="m-res-0" hidden>見つかりませんでした。言葉を短くするか、ほかの言葉でお試しください。</div></div></section><template id="m-pool">{pool}</template>')
+FIND_JS = '''<script>
+(()=>{const T=%s,pool=document.getElementById('m-pool').content,sec=document.getElementById('m-res'),g=document.getElementById('m-res-g'),h=document.getElementById('m-res-t'),none=document.getElementById('m-res-0'),
+main=[...document.querySelectorAll('section.m-sec')].filter(e=>e!==sec),inp=document.querySelector('.m-find input'),bs=[...document.querySelectorAll('.m-chips button')];let idx=null,th='';
+const nz=s=>(s||'').normalize('NFKC').toLowerCase();
+const load=()=>idx||(idx=fetch('/media/search.json').then(r=>r.json()));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function snip(t,w){const i=nz(t).indexOf(w);if(i<0)return'';const a=Math.max(0,i-30);return(a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+w.length))+'</mark>'+esc(t.slice(i+w.length,i+w.length+50))+'…'}
+async function run(push){const q=inp.value.trim();bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===th));
+ const u=new URL(location.href);u.search='';if(th)u.searchParams.set('theme',th);if(q)u.searchParams.set('q',q);history.replaceState(null,'',u.pathname+u.search+u.hash);
+ if(!th&&!q){sec.hidden=true;main.forEach(e=>e.hidden=false);return}
+ let rows=[...pool.querySelectorAll('.m-card')].map(c=>({c,slug:c.dataset.slug,th:c.dataset.th.split(' ')}));if(th)rows=rows.filter(r=>r.th.includes(th));
+ const hits={};if(q){const d=await load(),ws=nz(q).split(/\\s+/).filter(Boolean);rows=rows.filter(r=>{const a=d.find(x=>x.slug===r.slug);if(!a)return false;const all=nz(a.title+' '+a.desc+' '+a.themes+' '+a.cat+' '+a.text);
+  if(!ws.every(w=>all.includes(w)))return false;const w=ws[0];hits[r.slug]=nz(a.title+a.desc).includes(w)?'':snip(a.text,w);return true})}
+ g.innerHTML='';rows.forEach(r=>{const c=r.c.cloneNode(true);if(hits[r.slug]){const s=document.createElement('span');s.className='hit';s.innerHTML=hits[r.slug];c.querySelector('.t').appendChild(s)}g.appendChild(c)});
+ h.textContent=(th?'「'+T[th]+'」の記事':'')+(q?(th?'から':'')+'「'+q+'」の検索結果':'')+'　'+rows.length+'件';none.hidden=rows.length>0;
+ sec.hidden=false;main.forEach(e=>e.hidden=true);if(push)sec.scrollIntoView({block:'start'})}
+bs.forEach(b=>b.onclick=()=>{th=b.dataset.t;run(true)});
+document.querySelector('.m-find form').onsubmit=e=>{e.preventDefault();inp.blur();run(true)};
+let tm;inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>run(false),250)});inp.addEventListener('focus',load,{once:true});
+document.getElementById('m-res-x').onclick=()=>{th='';inp.value='';run(false)};
+const p=new URLSearchParams(location.search);th=T[p.get('theme')]?p.get('theme'):'';inp.value=p.get('q')||'';if(th||inp.value)run(false)})();
+</script>''' % json.dumps(TN, ensure_ascii=False)
 top = f'<section class="m-sec"><div class="wrap"><div class="m-top">{allc[0]}<div class="m-side">{"".join(allc[1:4])}</div></div></div></section>'
 more = f'<section class="m-sec"><div class="wrap"><h2>最新記事</h2><div class="m-grid">{"".join(allc[4:])}{CALL}</div>{AI_NOTE}</div></section>'
 ivs = ''.join(card(i['slug'], i['industry'], i['date'], i['title'], i['company'] + '　' + i['person'],
@@ -447,7 +498,7 @@ qs_pro = ''.join(f'<li>{q}</li>' for q in QUESTIONS_PRO)
 if __name__ == '__main__':
     out('', f'{NAME}（{SUB}）｜中小企業の人的資本経営メディア｜株式会社リミー', f'{NAME}（{SUB}）。{TAG}中小企業の経営者・人事の方と、人的資本経営を支える社会保険労務士などの専門家に、何を変えたら人が続くようになったのかを伺います。株式会社リミー発行。', f'''
 <header class="m-hero"><div class="wrap"><div>{OWN}<h1 lang="en">{NAME}</h1><p class="sub">{SUB}</p><p class="tag">{TAG}</p></div><a class="btn btn-primary" href="#shuzai">取材を受ける</a></div></header>
-{top}{more}{iv_sec}<div style="height:56px;background:#FAFAF7"></div>
+{find}{res}{top}{more}{iv_sec}<div style="height:56px;background:#FAFAF7"></div>
 <section class="soft" id="shuzai"><div class="wrap">
 <div class="eyebrow">For companies &amp; experts</div><h2>お話を聞かせてくださる会社・専門家の方を探しています</h2>
 <p class="lead">中小企業の人的資本経営の実践を、経営者・人事の方と、それを支える社会保険労務士・コンサルタントの方に伺います。大きな制度や、きれいな数字は要りません。公開を記念して、1記事は取材も掲載も無料です。</p>
@@ -455,13 +506,20 @@ if __name__ == '__main__':
 <ol class="m-steps"><li><b>ご連絡</b>メールで一言ください。日程を決めます。</li><li><b>取材 30分</b>オンラインで四戸がお話を伺います。</li><li><b>原稿の確認</b>公開の前に、原稿を見ていただきます。</li><li><b>公開</b>社名とサイトへのリンクを載せます。</li></ol>
 <div class="m-ask"><div><h3>お聞きすること（会社の方）</h3><ol class="m-q">{qs}</ol><h3 style="margin-top:22px">お聞きすること（専門家の方）</h3><ol class="m-q">{qs_pro}</ol></div><img class="fig" src="assets/wwl_shuzai.webp" width="1200" height="670" alt="向かい合った2脚の椅子とマイク（AIで作成したイメージ）" loading="lazy"></div>
 <p style="margin-top:24px"><a class="btn btn-primary" href="{MAIL}">取材について連絡する</a></p></div></section>
-<section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、中小企業の人的資本経営を、社員一人ひとりとの対話から進める Webツール「<a href="reme/">リミー</a>」を開発・運営する<a href="company.html">株式会社リミー</a>が運営しています。</p></div></section>''',
+{FIND_JS}<section style="padding:32px 0"><div class="wrap"><p class="src">「{NAME}（{SUB}）」は、中小企業の人的資本経営を、社員一人ひとりとの対話から進める Webツール「<a href="reme/">リミー</a>」を開発・運営する<a href="company.html">株式会社リミー</a>が運営しています。</p></div></section>''',
         [{'@type': 'CollectionPage', '@id': BASE + 'media/#page', 'name': f'{NAME}（{SUB}）', 'url': BASE + 'media/', 'inLanguage': 'ja', 'publisher': {'@id': ORG['@id']}, 'isPartOf': {'@id': SITE['@id']},
           'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'url': BASE + f"media/{c['slug']}/", 'name': c['title']} for k, c in enumerate(COLUMNS + INTERVIEWS)]}}], BASE + 'assets/wws_og_top.jpg')
     for c in COLUMNS:
         article(c, c['cat'], ART[c['slug']])
     for i in INTERVIEWS:
         article(i, i['industry'], i['body'])
+    # 記事の検索用（2026-12-02）。本文の文字だけ。記事を足せば自動で入る
+    def txt(b):
+        b = re.sub(r'<(script|style|svg)[\s\S]*?</\1>', ' ', b)
+        return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', b)).replace('&amp;', '&').strip()
+    with open(os.path.join(ROOT, 'media/search.json'), 'w', encoding='utf-8') as f:
+        json.dump([{'slug': c['slug'], 'title': c['title'], 'desc': c['desc'], 'cat': c['cat'], 'themes': ' '.join(TN[t] for t in c.get('themes', [])),
+                    'text': txt(ART[c['slug']]) + ' ' + ' '.join(q + ' ' + t for q, t in c.get('faq') or [])} for c in COLUMNS], f, ensure_ascii=False, separators=(',', ':'))
     # RSS と sitemap（記事を足せば自動で入る）
     from email.utils import format_datetime
     from datetime import datetime, timezone, timedelta
