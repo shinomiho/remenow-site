@@ -212,6 +212,7 @@ footer_new = f'''<section style="padding:48px 0;border-top:1px solid var(--line)
     </div>
     <ul>
       <li><a href="service.html">サービス内容</a></li>
+      <li><a href="reme/gaikoku/">外国人社員がいる会社へ</a></li>
       <li><a href="news.html">最新情報</a></li>
       <li><a href="works.html">実績</a></li>
       <li><a href="faq.html">よくある質問</a></li>
@@ -251,3 +252,8 @@ if DRAFT:
 os.makedirs(os.path.join(ROOT, OUT), exist_ok=True)
 open(os.path.join(ROOT, OUT, 'index.html'), 'w', encoding='utf-8').write(s)
 print(f'wrote {OUT}/index.html', len(s))
+
+# ── 外国人社員がいる会社へ（/reme/gaikoku/）。今できた reme/index.html の部品を使うので、最後に作る（2026-12-03）
+if not DRAFT:
+    import build_reme_gaikoku
+    build_reme_gaikoku.main()

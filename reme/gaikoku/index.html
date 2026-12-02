@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQ9HFMXHJV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EQ9HFMXHJV');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リミー（RE:Me）｜外国人社員がいる会社の、人的資本経営</title>
+<meta name="description" content="日本人も、外国人も、同じ物差しで。リミー（RE:Me）は、外国人社員を含む社員全員の状態を90日ごとに測り、会社全体の人的資本を企業価値につなげる Webツールです。社員300名以下の会社向け。30分の無料相談（オンライン）を受け付けています。">
+<meta name="keywords" content="リミー,RE:Me,外国人社員,外国人材,定着,人的資本経営,中小企業,育成就労,特定技能,登録支援機関">
+<link rel="canonical" href="https://remenow.tokyo/reme/gaikoku/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://remenow.tokyo/reme/gaikoku/">
+<meta property="og:title" content="リミー（RE:Me）｜外国人社員がいる会社の、人的資本経営">
+<meta property="og:description" content="日本人も、外国人も、同じ物差しで。リミー（RE:Me）は、外国人社員を含む社員全員の状態を90日ごとに測り、会社全体の人的資本を企業価値につなげる Webツールです。社員300名以下の会社向け。30分の無料相談（オンライン）を受け付けています。">
+<meta property="og:image" content="https://remenow.tokyo/ogp.jpg">
+<meta property="og:site_name" content="リミー">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="リミー（RE:Me）｜外国人社員がいる会社の、人的資本経営">
+<meta name="twitter:description" content="日本人も、外国人も、同じ物差しで。リミー（RE:Me）は、外国人社員を含む社員全員の状態を90日ごとに測り、会社全体の人的資本を企業価値につなげる Webツールです。社員300名以下の会社向け。30分の無料相談（オンライン）を受け付けています。">
+<meta name="twitter:image" content="https://remenow.tokyo/ogp.jpg">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+/* 2026-11-15 be-long の LP と同じ「1節1つ・図で見せる・細かい所はたたむ」型で組み直した下書き。
+   文言は今の /reme/（index.src.html）のまま。build_index.py --draft が会社の部品（指標定義書・RE:Meとは・予約カレンダー・フッター・切り替えバー）を差し込む。 */
+:root{--navy:#2D2D6B;--navy-deep:#1E1E4A;--ink:#1F2340;--muted:#5E6080;--line:#E0DDF0;--soft:#F5F4FA;--accent:#7B3F78;--accent-soft:#F3EEF5;--good:#1F7A57;--warn:#B5452B;--tint:#ECEBF7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;color:var(--ink);background:#fff;font-size:16.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto}
+a{color:var(--navy)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:840px}
+p{margin:0 0 14px}
+ul.plain{list-style:none;display:grid;gap:6px}
+ul.plain li{padding-left:1.3em;position:relative}
+ul.plain li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.src,.note{font-size:12.5px;color:var(--muted);line-height:1.7}
+.nb{display:inline-block}
+/* ナビ */
+nav { position: sticky; top: 36px; z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+nav .logo img{height:32px;display:block}
+nav ul{list-style:none;display:flex;gap:18px;align-items:center;font-size:14px}
+nav ul a{color:var(--ink);text-decoration:none}
+nav ul a.btn{color:#fff;padding:8px 18px;font-size:14px}
+nav ul a.nav-pro{display:inline-block;color:var(--accent);font-weight:700;padding:6px 14px;border:2px solid var(--accent);border-radius:999px;background:var(--accent-soft);white-space:nowrap}
+nav ul a.nav-pro:hover{background:var(--accent);color:#fff}
+@media(max-width:860px){nav ul li:not(:last-child):not(.li-pro){display:none}}
+@media(max-width:520px){nav ul li.li-pro{display:none}}
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;font-size:16px;line-height:1.4;border:0;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-secondary{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn:hover{filter:brightness(1.12)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+/* 見出し */
+section{padding:68px 0}
+section.soft{background:var(--soft)}
+.eyebrow{font-size:12.5px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin:0 0 6px;text-transform:uppercase}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.45;margin:0 0 18px;padding-left:14px;border-left:6px solid var(--navy);font-weight:900}
+h3{font-size:18px;margin:0 0 8px;line-height:1.5}
+.lead{font-size:17.5px}
+.grid.g2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:820px){.grid.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+/* ファーストビュー */
+/* 背景は以前の /reme/ と同じオフィスの写真＋紺のグラデーション（2026-11-15 社長） */
+.hero{position:relative;padding:96px 0 92px;color:#fff;background:#151443 url('../../assets/hero_office.jpg') right center / cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,20,67,.93) 0%,rgba(21,20,67,.75) 45%,rgba(21,20,67,.08) 80%)}
+.hero .wrap{position:relative}
+.hero .wrap > div{max-width:640px}
+.hero .toolline{color:#EDEBF7}
+.hero .btn-primary{background:var(--accent)}
+.hero .btn-secondary{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hero .fork{margin:22px 0 0}
+.hero .fork a{display:inline-block;color:#fff;font-size:15px;font-weight:700;text-decoration:none;padding:10px 20px;border:2px solid #F0C8EC;border-radius:999px;background:rgba(240,200,236,.16);line-height:1.6}
+.hero .fork a:hover{background:#F0C8EC;color:var(--navy-deep)}
+@media(max-width:520px){.hero .fork a{font-size:13.5px;padding:9px 14px}}
+.hero .tagline{display:inline-block;font-size:13.5px;font-weight:700;color:var(--navy);background:#fff;padding:3px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,4.4vw,50px);line-height:1.3;margin:0 0 18px;font-weight:900;color:#fff}
+.hero h1 em{font-style:normal;color:#F0C8EC}
+.hero .toolline{font-size:18px;font-weight:700;margin:0 0 20px}
+.stats{display:flex;gap:12px;margin:0 0 4px;flex-wrap:wrap}
+.hero .stats{margin-bottom:6px}
+.stats div{border:3px solid var(--c);box-shadow:0 0 0 2px #fff;border-radius:12px;padding:6px 14px;text-align:center;background:#fff;min-width:112px}
+.stats b{display:block;font-size:30px;line-height:1.15;color:var(--c);font-weight:900}
+.stats b small{font-size:15px}
+.stats span{font-size:12.5px;color:var(--muted)}
+.shot{background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(45,45,107,.18);padding:10px;margin:0}
+.shot .clip{max-height:430px;overflow:hidden;border-radius:8px}
+.shot img{display:block;width:100%}
+.shot figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+@media(max-width:860px){.hero{padding:64px 0 60px;background-position:70% center}.hero::before{background:rgba(21,20,67,.8)}}
+@media(max-width:600px){.stats{gap:8px}.stats div{flex:1;min-width:0;padding:6px 4px}.stats b{font-size:24px}.stats span{font-size:11px;line-height:1.4;display:block}}
+/* お悩み→解決 */
+.pairs{display:grid;gap:14px;margin-top:22px}
+.pair{display:grid;grid-template-columns:1fr 46px 1fr;align-items:stretch;gap:0}
+.pair .w,.pair .s{border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.pair .w{background:#fff;border:1px solid var(--line)}
+.pair .s{background:var(--navy);color:#fff}
+.pair .s p{color:#E1E0F2}
+.pair h3{font-size:17px;margin:0 0 2px}
+.pair p{margin:0;font-size:14.5px;line-height:1.65}
+.pair .ar{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:26px;font-weight:900}
+.worry{width:58px;height:54px;flex:none}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.pair .ar{height:30px;transform:rotate(90deg)}}
+/* しくみ */
+.cycle{display:flex;margin:22px 0 8px}
+.cycle span{flex:1;min-width:0;text-align:center;background:var(--navy);color:#fff;font-weight:700;padding:12px 4px;position:relative;margin-right:14px;border-radius:8px;font-size:15px;line-height:1.35}
+.cycle span:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:12px solid #B9B7DD}
+.cycle span:nth-child(2){background:#3E3E80}.cycle span:nth-child(3){background:#5A4A8C}.cycle span:nth-child(4){background:var(--accent);margin-right:0}
+.cycle small{display:block;font-weight:400;font-size:12px;opacity:.85}
+@media(max-width:600px){.cycle span{font-size:13px;margin-right:10px;padding:10px 2px}.cycle span:not(:last-child)::after{right:-10px;border-width:7px;border-left-width:8px}.cycle small{font-size:10.5px}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.steps .card{padding:16px 16px}
+.steps .no{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;align-items:center;justify-content:center;margin-bottom:6px}
+.steps .card:nth-child(4) .no{background:var(--accent)}
+.steps p{font-size:14px;line-height:1.7;margin:0}
+.steps .t{font-size:12px;color:var(--accent);font-weight:700}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+@media(max-width:900px){.outs{grid-template-columns:1fr}}
+.out{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.out .ph{background:#EEEDF6;height:240px;overflow:hidden;border-bottom:1px solid var(--line)}
+.out .ph img{width:100%;display:block}
+.out .bd{padding:16px 18px}
+.out .to{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy);padding:1px 10px;border-radius:999px;margin-bottom:6px}
+.out:nth-child(3) .to{background:var(--accent)}
+.out p{font-size:14.5px;line-height:1.7;margin:0}
+.key{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;background:var(--accent-soft);border-radius:14px;padding:20px 24px;margin-top:22px}
+.key img{border-radius:10px;display:block}
+.key b{color:var(--accent)}
+@media(max-width:700px){.key{grid-template-columns:1fr}}
+figure{margin:0}
+figure figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+/* 数字 */
+.bigstat{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:24px 28px}
+.bigstat .n{font-size:clamp(46px,7vw,68px);font-weight:900;color:var(--warn);line-height:1}
+.bigstat .n small{font-size:.45em}
+@media(max-width:640px){.bigstat{grid-template-columns:1fr;gap:8px}}
+/* 表 */
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;font-size:15px;min-width:560px;table-layout:fixed}
+table.cmp thead th:first-child{width:18%}
+table.cmp tbody th{white-space:normal}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:12px 14px;vertical-align:top;text-align:left;line-height:1.65}
+table.cmp thead th{background:var(--soft);font-size:14px}
+table.cmp thead th.b{background:var(--navy);color:#fff}
+table.cmp tbody th{background:var(--soft);white-space:nowrap;font-size:14px}
+table.cmp td.b{background:var(--tint);font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-top:12px}
+details summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;position:relative;padding-right:28px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";position:absolute;right:0;top:13px;color:var(--accent);font-weight:900}
+details[open] summary::after{content:"−"}
+details > *:not(summary){margin-bottom:14px}
+/* 6因子 */
+.ffig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+@media(max-width:700px){.ffig{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.ffig{grid-template-columns:1fr}}
+.ffig div{background:#fff;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:10px;padding:12px 14px;line-height:1.5}
+.ffig b{display:block;font-size:16.5px;color:var(--navy)}
+.ffig span{font-size:13.5px;color:var(--muted)}
+.outcome{display:flex;gap:14px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:22px}
+.outcome b{white-space:nowrap;background:#fff;color:var(--navy);border-radius:999px;padding:2px 12px;font-size:14px}
+.outcome p{margin:0;font-size:14.5px;color:#E1E0F2}
+@media(max-width:600px){.outcome{flex-direction:column;align-items:flex-start}}
+.theory{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.theory .card{padding:16px 18px}
+.theory .k{font-size:12.5px;font-weight:700;color:var(--accent)}
+.theory p{font-size:14.5px;margin:4px 0 0}
+@media(max-width:700px){.theory{grid-template-columns:1fr}}
+.qx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.qx{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.qx p{font-weight:700;margin:0 0 10px;line-height:1.55}
+.qx-dots{display:flex;gap:6px}
+.qx-dots span{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:6px;font-size:13px;color:var(--muted)}
+@media(max-width:760px){.qx-grid{grid-template-columns:1fr}}
+.qx .no-ask{font-weight:400;font-size:13.5px;color:var(--muted);margin:12px 0 4px}
+.qx .why{font-weight:400;font-size:14.5px;line-height:1.7;margin:0}
+.qx .why b{color:var(--accent);display:block;font-size:13px}
+.whys{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.whys .card{padding:14px 16px}
+.whys b{color:var(--navy)}
+.whys p{font-size:14.5px;line-height:1.7;margin:4px 0 0}
+@media(max-width:760px){.whys{grid-template-columns:1fr}}
+/* 開示の数値 */
+table.kpi{min-width:760px}
+table.kpi thead th:first-child{width:23%}
+table.kpi thead th:nth-child(2),table.kpi thead th:nth-child(3){width:10%}
+table.kpi thead th:last-child{width:22%}
+table.kpi td.n{text-align:center;font-weight:700;white-space:nowrap}
+table.cmp.kpi tbody th{white-space:normal}
+table.kpi td.b{font-size:18px;color:var(--navy);font-weight:900}
+@media(max-width:760px){table.cmp.kpi{min-width:0;display:block;border:0}.kpi tbody{display:block}.kpi thead{display:none}.kpi tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}.kpi tbody th,.kpi tbody td:nth-child(n+4){grid-column:1/-1}table.cmp.kpi th,table.cmp.kpi td{border:0;padding:9px 14px}table.cmp.kpi td.n::before{content:"前期 ";font-size:13px;font-weight:400;color:var(--muted)}table.cmp.kpi td.b::before{content:"当期 "}.kpi td:last-child{font-size:13px;color:var(--muted);padding-top:0!important}.kpi td:last-child br{display:none}.kpi td:last-child::before{content:"区分・関連領域："}}
+.itobox{background:var(--accent-soft);border-radius:12px;padding:16px 20px;margin-top:18px}
+.itobox p{margin:0}
+/* 守り方 */
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trust .card{padding:20px 22px}
+@media(max-width:760px){.trust{grid-template-columns:1fr}}
+.maker{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;margin-top:22px;padding:22px 24px}
+.maker img{border-radius:12px;display:block}
+.maker .role{font-size:13px;color:var(--muted)}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.proof div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55}
+.proof b{display:block;font-size:16px;color:var(--navy)}
+@media(max-width:700px){.maker{grid-template-columns:1fr}.maker img{max-width:150px}.proof{grid-template-columns:1fr}}
+/* 開示 */
+.disc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.disc ul{margin-top:6px}
+@media(max-width:760px){.disc{grid-template-columns:1fr}}
+#whitepaper{background:var(--soft)}
+#whitepaper input{background:#fff}
+/* 始め方 */
+.start{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.start .card{padding:18px 20px;position:relative}
+.start .card:first-child{border:2px solid var(--accent)}
+.start .lbl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--navy);padding:1px 10px;border-radius:999px;margin-bottom:6px}
+.start .card:first-child .lbl{background:var(--accent)}
+.start p{font-size:14.5px;margin:0}
+@media(max-width:820px){.start{grid-template-columns:1fr}}
+.partner{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:26px;padding:20px 24px}
+/* FAQ */
+#about details,#faq details{margin-top:10px}
+#about p,#faq p{font-size:15px}
+/* 最終CTA（差し込まれる部品用） */
+section.deep{background:var(--navy-deep);color:#fff}
+section.deep h2{border-color:#fff;color:#fff}
+section.deep .eyebrow{color:#C9B6D8}
+section.deep ul.plain li::before{color:#fff}
+/* フッター（差し込まれる部品用） */
+footer{background:var(--navy-deep);color:#C9CCE3;padding:36px 0 44px;font-size:13px}
+footer .wrap{display:grid;gap:18px}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:#fff}
+/* 2026-12-01 人的資本経営寄りの作り直しで足した部品 */
+.hero .sub{font-size:19px;font-weight:700;margin:0 0 6px;color:#fff}
+.hero .sub2{font-size:15.5px;color:#EDEBF7;margin:0 0 20px}
+.market{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.market .bigstat{grid-template-columns:1fr;gap:8px;padding:20px 22px}
+.market .bigstat .n{font-size:clamp(40px,5.4vw,56px);color:var(--navy)}
+@media(max-width:820px){.market{grid-template-columns:1fr}}
+.motto{background:var(--navy);color:#fff;border-radius:14px;padding:18px 22px;font-size:clamp(18px,2.4vw,23px);font-weight:900;text-align:center;line-height:1.6;margin:8px 0 22px}
+.motto span{display:inline-block}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.roles .card{padding:18px 20px;border-top:6px solid var(--navy)}
+.roles .card:nth-child(2){border-top-color:#5A4A8C}
+.roles .card:nth-child(3){border-top-color:var(--accent)}
+.roles .who{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy);padding:1px 10px;border-radius:999px;margin-bottom:6px}
+.roles .card:nth-child(2) .who{background:#5A4A8C}
+.roles .card:nth-child(3) .who{background:var(--accent)}
+.roles p{font-size:14.5px;margin:0}
+@media(max-width:820px){.roles{grid-template-columns:1fr}}
+.after{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.after .card{padding:18px 20px}
+.kouka{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:20px 22px;margin-top:22px}
+.kouka h3{margin:0 0 12px;font-size:18px}
+.kn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kn div{background:var(--soft);border-radius:6px;padding:10px 12px}
+.kn b{display:block;font-size:20px;color:var(--accent)}
+.kn span{font-size:14px}
+.kf{font-weight:700;margin:14px 0 6px;font-size:15.5px}
+.kf em{font-style:normal;color:var(--accent)}
+.see{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.see div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px}
+.see b{display:block;font-size:16px}.see span{font-size:13.5px;color:var(--muted)}
+@media(max-width:820px){.see{grid-template-columns:1fr}}
+.kv-h{font-weight:700;font-size:17px;margin:20px 0 10px;padding-top:16px;border-top:1px dashed var(--line)}
+.kv-h em{font-style:normal;color:var(--accent)}
+.kv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:kv}
+.kv li{position:relative;background:var(--soft);border-radius:6px;padding:10px 12px}
+.kv li:last-child{background:var(--accent);color:#fff}
+.kv li+li::before{content:"→";position:absolute;left:-18px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700}
+.kv+.note{margin-top:12px}
+.kv b{display:block;font-size:16px}
+.kv span{font-size:13px}
+@media(max-width:820px){.kn{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:20px}.kv li+li::before{content:"↓";left:50%;top:-18px;transform:translateX(-50%)}}
+.after .k{font-size:13px;font-weight:700;color:var(--accent)}
+.after p{font-size:14.5px;margin:4px 0 0}
+@media(max-width:820px){.after{grid-template-columns:1fr}}
+.supp{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.supp .card{padding:20px 22px}
+.supp .ask{background:var(--accent-soft);border-radius:12px;padding:14px 18px;font-weight:700;color:var(--accent);margin:12px 0}
+@media(max-width:820px){.supp{grid-template-columns:1fr}}
+table.price td{text-align:right;white-space:nowrap}
+table.price td.f{text-align:left;white-space:normal}
+table.price thead th:first-child{width:22%}
+.inc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;list-style:none}
+.inc li{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.big301{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:18px 22px;margin-top:18px}
+.seminar{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.seminar .card{padding:22px 24px;color:var(--ink)}
+.seminar .card dl{display:grid;grid-template-columns:5em 1fr;gap:6px 10px;font-size:15px;margin:0}
+.seminar .card dt{color:var(--muted);font-weight:700}
+.seminar .card dd{margin:0}
+@media(max-width:820px){.seminar{grid-template-columns:1fr}}
+</style>
+<style>html{scroll-padding-top:108px}</style>
+</head>
+<body>
+<!-- bizbar:start -->
+<div class="bizbar" role="navigation" aria-label="株式会社リミーの事業">
+  <div class="bizbar-in"><a href="../../" class="home"><span class="l">株式会社リミー</span><span class="s">トップ</span></a><span class="lbl">事業</span><a href="../../reme/" aria-current="page"><span class="l">人的資本経営 リミー</span><span class="s">人的資本経営</span></a><a href="../../mei/"><span class="l">ESG経営支援 メイ</span><span class="s">メイ</span></a><a href="../../shien"><span class="l">個人事業のご支援</span><span class="s">個人事業</span></a></div>
+</div>
+<style>
+.bizbar{position:sticky;top:0;z-index:200;height:36px;background:#1F2340;font:500 12.5px/36px "Noto Sans JP","Hiragino Sans",sans-serif}
+.bizbar-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.bizbar-in::-webkit-scrollbar{display:none}
+.bizbar a{color:#C9CCE3;text-decoration:none;padding:0 12px}
+.bizbar a:hover{color:#fff}
+.bizbar a.home{color:#fff;font-weight:700;padding-left:0;margin-right:10px}
+.bizbar a[aria-current="page"]{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #fff}
+.bizbar .s{display:none}
+.bizbar .lbl{color:#8E92B5;font-size:11px;font-weight:700;letter-spacing:.08em;padding:0 4px 0 12px;border-left:1px solid #3A3F63}
+@media (max-width:600px){.bizbar .l{display:none}.bizbar .s{display:inline}.bizbar a{padding:0 10px}.bizbar a.home{margin-right:4px}.bizbar .lbl{display:none}}
+</style>
+<!-- bizbar:end -->
+
+<nav>
+  <div class="wrap">
+    <a href="../../index.html" class="logo"><img src="../../assets/logo_reme.png" alt="リミー（RE:Me）"></a>
+    <ul>
+      <li><a href="#for">お悩み</a></li>
+      <li><a href="#how">しくみ</a></li>
+      <li><a href="#after">続けた先</a></li>
+      <li><a href="#trust">守り方</a></li>
+      <li><a href="../../reme/#price">料金</a></li>
+      <li class="li-pro"><a href="#supporters" class="nav-pro" title="外国人材の採用・受け入れを支援している方へ">支援する方へ</a></li>
+      <li><a href="#contact" class="btn btn-primary">無料相談を予約</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 01 ファーストビュー（外国人社員がいる会社へ） -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tagline">外国人社員がいる会社へ</span>
+      <h1><span class="nb">日本人も、外国人も。</span><br><em><span class="nb">同じ物差しで、</span><span class="nb">企業価値に。</span></em></h1>
+      <p class="sub">言葉の壁で見えにくい一人ひとりの状態を、日本人と同じ30問・同じ90日で測り、会社全体の人的資本として見えるようにします。</p>
+      <p class="sub2">外国人だけを別に見る道具ではありません。外国人社員も含めた会社全体の人的資本経営を、会社の中で回し続ける仕組みです。</p>
+      <div class="stats">
+        <div style="--c:var(--navy)"><b>30<small>問</small></b><span>全員が同じ設問</span></div>
+        <div style="--c:#3E3E80"><b>90<small>日</small></b><span>ごとに測る</span></div>
+        <div style="--c:var(--accent)"><b>全員<small></small></b><span>国籍で分けない</span></div>
+      </div>
+      <div class="actions">
+        <a href="#contact" class="btn btn-primary">30分の無料相談を予約する</a>
+        <a href="#how" class="btn btn-secondary">しくみを見る</a>
+      </div>
+      <p class="fork"><a href="#supporters"><span class="nb">外国人材の採用・受け入れを</span><span class="nb">支援している方へ&nbsp;→</span></a></p>
+    </div>
+  </div>
+</header>
+
+<!-- 02 こんな悩みに -->
+<section id="for">
+  <div class="wrap">
+    <div class="eyebrow">For you</div>
+    <h2>こんな悩みに</h2>
+    <p>外国人社員と一緒に働いている、社員300名以下の会社の経営者・人事の方から伺っているお悩みです。</p>
+    <div class="pairs">
+      <div class="pair"><div class="w"><div><h3>不満が言葉にならないまま、ある日いなくなる</h3><p>言葉の壁があると、困りごとは表に出ません。気づいたときには、もう決めている。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>90日ごとに、本人の状態を聞く</h3><p>話しかけられるのを待たずに、全員に同じ30問で聞きます。前回と比べて、変わった人に早く気づけます。</p></div></div></div>
+      <div class="pair"><div class="w"><div><h3>面談はしているのに、本音が分からない</h3><p>通訳越しや遠慮で、「大丈夫です」で終わってしまう。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>言葉より、変化で見る</h3><p>一度の答えではなく、前回の自分との差を見ます。面談で何を聞けばいいかも、レポートに出ます。</p></div></div></div>
+      <div class="pair"><div class="w"><div><h3>外国人と日本人で、見方がばらばら</h3><p>外国人社員のことは受け入れの担当者だけが知っていて、会社全体の話にならない。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>全員を、同じ物差しで見る</h3><p>日本人も外国人も同じ設問なので、どの部署も同じ画面で比べられます。会社全体の人的資本として、経営会議で話せます。</p></div></div></div>
+      <div class="pair"><div class="w"><div><h3>これから、職場を選ばれる側になる</h3><p>制度が変わり、働く人が職場を移りやすくなる。採っても、残ってもらえるかが分からない。</p></div></div><div class="ar" aria-hidden="true">➜</div><div class="s"><div><h3>「残りたい職場か」を、数字で確かめる</h3><p>6つの因子と「ここで続けたい」気持ちを、90日ごとに確かめます。手を打ったら、次の回で効いたかが分かります。</p></div></div></div>
+    </div>
+
+    <div class="market">
+      <div class="bigstat"><div class="n">257<small>万人</small></div><div><p style="margin:0">日本で働く外国人の数です（2025年10月末）。届け出が義務になってから最も多く、外国人を雇う事業所も37万か所を超えました。外国人社員がいることは、もう一部の会社の話ではありません。</p><p class="src" style="margin:6px 0 0">出典：厚生労働省「『外国人雇用状況』の届出状況まとめ（令和7年10月末時点）」</p></div></div>
+      <div class="bigstat"><div class="n">2027<small>年</small></div><div><p style="margin:0">技能実習に代わる「育成就労」が始まる年です（4月から）。一定の条件のもとで、本人の意思で職場を移れるようになります。採ることと同じくらい、残りたいと思える職場であることが問われます。</p><p class="src" style="margin:6px 0 0">出典：出入国在留管理庁「育成就労制度」</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 しくみ -->
+<section id="how" class="soft">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>外国人社員も含めて、会社全体で回す仕組み</h2>
+    <p class="motto"><span>測るのは、リミー。</span><span>動くのは、会社。</span><span>支えるのは、専門家。</span></p>
+    <div class="roles">
+      <div class="card"><span class="who">リミーがやること</span><h3>全員を90日ごとに測って、見えるようにする</h3><p>日本人も外国人も同じ30問で測り、前回からの変化と、次に話すべきことを本人・上司・会社に届けます。</p></div>
+      <div class="card"><span class="who">会社がやること</span><h3>結果をもとに、本人と話して動く</h3><p>上司が本人と話し、この90日で何を変えるかを決めて動きます。次の回で、その一手の変化を確かめます。</p></div>
+      <div class="card"><span class="who">支える人</span><h3>外国人材の受け入れを支える専門家と一緒に</h3><p>登録支援機関や採用の担当の方など、外国人社員を支えている方と一緒に使えます。結果をもとに、面談や生活の支えにつなげます。</p></div>
+    </div>
+
+    <div class="outs">
+      <div class="out"><div class="ph"><img src="../../reme/sample/img/report.jpg" alt="本人に届く診断レポートの画面" loading="lazy"></div><div class="bd"><span class="to">本人に</span><p>自分の状態がわかるフィードバック。強みと伸ばすポイント、次の一歩のヒント。上司に話す前に、自分で振り返れます。</p></div></div>
+      <div class="out"><div class="ph"><img src="../../reme/sample/img/mail_manager.jpg" alt="上司に届くマネジメントレポートの画面" loading="lazy"></div><div class="bd"><span class="to">上司に</span><p>部下ごとの変化と、面談で使える声かけ。下がった人に早めに気づき、何を話せばいいかが分かります。</p></div></div>
+      <div class="out"><div class="ph"><img src="../../reme/sample/img/dashboard.jpg" alt="経営・人事が見るダッシュボードの画面" loading="lazy"></div><div class="bd"><span class="to">経営・人事に</span><p>部署ごとの状態と、前回からの変化。外国人社員の多い部署も、そうでない部署も、同じ画面で比べられます。</p></div></div>
+    </div>
+    <p class="note" style="margin-top:10px">画面は見本です（人名・数字は架空）。<a href="../../reme/sample/">サンプルレポートを見る →</a></p>
+
+    <div class="card" style="padding:18px 22px;margin-top:22px;border-left:6px solid var(--accent)">
+      <h3 style="margin:0 0 4px">回答の言語について</h3>
+      <p style="margin:0">いまの回答画面は日本語です。外国人社員が母語で答えられるよう、ベトナム語とやさしい日本語から準備を進めています。対応の時期と、御社で必要な言語は、無料相談でお聞きします。</p>
+    </div>
+    <p class="note" style="margin-top:12px">いまの評価制度や面談の仕組みは変えません。人事の手作業は、招待メールを送ることだけです。設問と6つの因子の詳しい説明は <a href="../../reme/#factors">リミーの紹介ページ</a> にあります。</p>
+  </div>
+</section>
+
+<!-- 04 続けた先に -->
+<section id="after">
+  <div class="wrap">
+    <div class="eyebrow">What changes</div>
+    <h2>採用しても、辞めない会社へ。</h2>
+    <p>外国人社員も含めて、90日ごとのひとまわりを続けた先で、会社の中に残っていくものです。</p>
+    <div class="after">
+      <div class="card"><span class="k">定着</span><h3>いなくなる前に、話せている</h3><p>変化が出た人に、申し出の前に気づいて面談できます。採用と渡航・教育にかけた費用が、会社に残ります。</p></div>
+      <div class="card"><span class="k">育成</span><h3>上司が、一人ひとりの次の一手を持っている</h3><p>言葉や文化が違っても、本人と決めた一手とその結果が90日ごとに積み上がります。</p></div>
+      <div class="card"><span class="k">信頼</span><h3>取引先に、根拠をもって説明できる</h3><p>大企業は、取引先で働く外国人の働き方を確かめるようになっています。全員を同じ物差しで見ていることが、そのまま説明の土台になります。</p></div>
+    </div>
+    <div class="kouka">
+      <p class="kv-h">その先にあるのが、<em>企業価値</em>です。</p>
+      <ol class="kv"><li><b>人への投資</b><span>全員を、90日ごとに測る・話す・動く</span></li><li><b>辞めない・育つ</b><span>人数で確かめる</span></li><li><b>利益が残る</b><span>採用費と、育てた時間が残る</span></li><li><b>企業価値が上がる</b><span>選ばれ、続く会社に</span></li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 05 守り方 -->
+<section id="trust" class="soft">
+  <div class="wrap narrow">
+    <div class="eyebrow">Trust</div>
+    <h2>本音で答えられるように、守ります。</h2>
+    <p>立場の弱い人ほど、正直に答えると不利になるのではと考えます。だから、答えやすさを先に守ります。</p>
+    <div class="card" style="padding:20px 22px"><ul class="plain" style="font-size:15px">
+      <li>診断の結果は、評価・解雇・懲戒の判断に使いません</li>
+      <li>個人の結果が届くのは、本人と直属の上司。会社の人事担当者も管理画面で見られます。経営への報告は集計値です</li>
+      <li>1問ごとの回答は、上司にも人事にも見えません</li>
+      <li>5名未満の部署は集計しません</li>
+      <li>ご紹介した専門家・販売パートナーは、診断データを受け取りません</li>
+    </ul></div>
+    <p class="note" style="margin-top:12px">外国人社員に始める前に「答えた内容で契約や更新を決めない」ことを、会社から先に伝えていただくようお願いしています。データの守り方の詳細は <a href="../../reme/#trust">リミーの紹介ページ</a> をご覧ください。</p>
+  </div>
+</section>
+
+<!-- 06 支援する方へ -->
+<section id="supporters">
+  <div class="wrap narrow">
+    <div class="eyebrow">For supporters</div>
+    <h2>外国人材の採用・受け入れを支援している方へ</h2>
+    <p>登録支援機関、人材紹介、受け入れ後のケアをしている方と、一緒にご案内しています。定期の面談の前に、本人の変化が分かっていれば、話す中身が変わります。</p>
+    <div class="roles">
+      <div class="card"><h3>面談の前に、変化が分かる</h3><p>90日ごとの結果から、前回より下がった人と、何を聞けばいいかが分かります。</p></div>
+      <div class="card"><h3>受け入れ企業と、同じ画面で話せる</h3><p>会社の人事と同じ結果を見ながら、次の一手を一緒に決められます。</p></div>
+      <div class="card"><h3>ご紹介・販売パートナーとして</h3><p>担当している受け入れ企業へのご紹介の形は、ご相談のうえで決めます。</p></div>
+    </div>
+    <p style="margin-top:16px"><a href="#contact" class="btn btn-secondary">支援する方の無料相談を予約する</a></p>
+  </div>
+</section>
+
+<!-- 07 料金とよくある質問 -->
+<section id="faq" class="soft">
+  <div class="wrap narrow">
+    <div class="eyebrow">FAQ</div>
+    <h2>よくあるご質問</h2>
+    <details><summary>外国人社員だけで使えますか</summary><p>会社全体で、日本人社員と一緒に使うことをおすすめしています。同じ物差しで比べられることが、リミーの強みだからです。また、5名未満の部署は集計しません。</p></details>
+    <details><summary>外国語で答えられますか</summary><p>いまの回答画面は日本語です。ベトナム語とやさしい日本語から準備を進めています。必要な言語と時期は、無料相談でお聞きします。</p></details>
+    <details><summary>料金はいくらですか</summary><p>リミーと同じ料金（年額・社員数に応じた料金）です。外国人社員がいても、追加の料金はかかりません。<a href="../../reme/#price">料金を見る →</a></p></details>
+    <details><summary>今お願いしている登録支援機関と一緒に使えますか</summary><p>使えます。支援機関の方と結果を見ながら、面談や受け入れの支えにつなげられます。データをどこまで共有するかは、会社が決めます。</p></details>
+    <details><summary>対象はどんな会社ですか</summary><p>外国人社員と一緒に働いている、社員300名以下の会社です。製造・介護・食品・建設・外食など、業種は問いません。</p></details>
+  </div>
+</section>
+
+<!-- 14 最終CTA：30分の無料相談（2026-12-01 説明会をやめた） -->
+<section id="contact" class="deep">
+  <span id="seminar"></span>
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>まず、30分の無料相談へ。</h2>
+    <div class="seminar">
+      <div>
+        <p class="lead" style="color:#D9D6EE;">オンラインで30分。御社の状況を伺い、次の5点を1枚にまとめてお渡しします。</p>
+        <ul class="plain" style="font-size:15px;color:#fff">
+          <li>御社で測る対象と、導入の進め方</li>
+          <li>90日ごとのひとまわりの運用イメージ</li>
+          <li>費用の目安とスケジュール</li>
+          <li>データの取り扱いの範囲</li>
+          <li>使えそうな補助金・助成金の候補</li>
+        </ul>
+      </div>
+      <div class="card">
+        <dl><dt>時間</dt><dd>30分</dd><dt>場所</dt><dd>オンライン</dd><dt>費用</dt><dd>無料</dd><dt>対象</dt><dd>社員300名以下の会社の経営者・人事の方</dd></dl>
+        <a href="https://calendar.app.google/fSD6ZbRYG7FcXkXo7" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:18px;">空いている日時を見て予約する</a>
+        <p class="note" style="margin:10px 0 0">下のカレンダーからも予約できます。</p>
+      </div>
+    </div>
+    <div style="margin-top:28px;background:#fff;border-radius:8px;padding:12px;">
+      <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ21DyAxGPOSS3sPLHISz009PLnUrcQ2YzNVMiIFjUfTHGEY7bieWelZd-o8N5877HGsuvsEPLQc?gv=true" style="border:0;width:100%;height:680px;display:block;border-radius:6px;" title="30分の無料相談の予約カレンダー" loading="lazy"></iframe>
+    </div>
+    <p style="font-size:13px;color:#BDB9D8;">カレンダーが表示されない場合は <a href="https://calendar.app.google/fSD6ZbRYG7FcXkXo7" target="_blank" rel="noopener" style="color:#fff;">こちら</a> から直接ご予約ください。</p>
+    <p style="font-size:13.5px;color:#D9D6EE;margin-top:22px;">相談の前に、まず3分で。<a href="https://reme-risk-diagnosis.pages.dev/" target="_blank" rel="noopener" style="color:#fff;">御社の離職リスク簡易診断（無料）</a>　／　専門家の方は<a href="#supporters" style="color:#fff;">専門家の方へ</a></p>
+  </div>
+</section>
+
+<section style="padding:48px 0;border-top:1px solid var(--line);background:#fff;">
+  <div class="wrap">
+    <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:14px;">株式会社リミーの、ほかの事業</div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px 24px;">
+      <a href="../../mei/" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;padding:14px 20px;border:1px solid var(--line);border-radius:10px;min-width:260px;"><b style="font-size:16px;color:var(--navy);">ESG経営支援ツール メイ</b><span style="font-size:13.5px;color:var(--muted);">ESGの予算を、「来期」から「今期」へ。</span></a>
+      <a href="../../shien.html" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;padding:14px 20px;border:1px solid var(--line);border-radius:10px;min-width:260px;"><b style="font-size:16px;color:var(--navy);">個人事業のご支援</b><span style="font-size:13.5px;color:var(--muted);">コンサル・仕組み・インスタ投稿から選べます。</span></a>
+      <a href="../../index.html" style="align-self:center;font-size:14px;font-weight:700;color:var(--navy);">株式会社リミーの事業を見る →</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="../../assets/logo_reme.png" alt="リミー（RE:Me）" style="height:30px;width:auto;display:block;margin-bottom:8px;">
+      <div>中小企業の人的資本経営を、企業価値に。｜採用しても、辞めない会社へ。</div>
+      <div style="margin-top:6px;">株式会社リミー　〒170-0013 東京都豊島区東池袋2丁目62番8号 BIGオフィスプラザ池袋1206</div>
+      <div>CEO &amp; Founder　四戸美穂　miho.shinohe@remenow.com</div>
+    </div>
+    <ul>
+      <li><a href="../../service.html">サービス内容</a></li>
+      <li><a href="../../reme/gaikoku/">外国人社員がいる会社へ</a></li>
+      <li><a href="../../news.html">最新情報</a></li>
+      <li><a href="../../works.html">実績</a></li>
+      <li><a href="../../faq.html">よくある質問</a></li>
+      <li><a href="../../representative.html">代表あいさつ</a></li>
+      <li><a href="../../company.html">会社概要</a></li>
+      <li><a href="../../contact.html">お問い合わせ</a></li>
+      <li><a href="../../privacy.html">プライバシーポリシー</a></li>
+      <li><a href="../../terms.html">利用規約</a></li>
+      <li><a href="../../tokushoho.html">特定商取引法に基づく表記</a></li>
+      <li><a href="../../mei/">ESG経営支援ツール メイ</a></li>
+      <li><a href="../../shien.html">個人事業のご支援</a></li>
+    </ul>
+    <div>© 2026 株式会社リミー</div>
+  </div>
+</footer>
+</body>
+</html>
