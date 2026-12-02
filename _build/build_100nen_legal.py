@@ -23,7 +23,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get('YAKKAN_SRC') or os.path.expanduser('~/remenow-docs/hatarakikata-consul/04_約款_申込書.md')
 API = 'https://shinomiho-line.remeops.workers.dev'
-TERMS_VERSION = '2026-12-02'  # 2026-12-02 値上げ（165,000／330,000／660,000円）。 2026-11-07 コース名を変更。 2026-10-24 モニター料金を廃止（2026-10-10 銀行振込・8日以内の全額返金を追加）
+TERMS_VERSION = '2026-12-02'  # 2026-12-02 値上げ（165,000／330,000／660,000円）・面談1回60分。 2026-11-07 コース名を変更。 2026-10-24 モニター料金を廃止（2026-10-10 銀行振込・8日以内の全額返金を追加）
 MONTHLY_TERMS_VERSION = '2026-10-10'
 MONTHLY_SLUG = 'm3-7hx2q'  # 他の人に見せない専用ページの名前（apply/ と terms/ の下）
 # 契約成立のときに Worker がメールに添付する PDF（3か月モニター ご利用約款）。名前に版を入れる。Worker の MONTHLY.pdf と合わせる
@@ -212,9 +212,9 @@ def build_apply(src):
 <form id="f" novalidate>
 <div class="row"><span class="lb">コース<span class="req">必須</span></span>
 <div class="choices">
-<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">事業戦略</span><span class="d"><br>3ヶ月・月1回90分（全3回）。叶えたい未来から逆算して、やめることとやることを決めます。決めたことは、事業戦略の1枚にします。</span><span class="p js-price" data-r="165,000" data-m="49,500"><br>165,000円（税込）</span></span></label>
-<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">事業戦略＋仕組み化（おすすめ）</span><span class="d"><br>3ヶ月・月2回90分（全6回）。事業戦略を決めて、残した仕事を型（手順書・定型文・マニュアル）にします。AIプロンプト「芯の20本」も、そのままお渡しします。</span><span class="p js-price" data-r="330,000" data-m="99,000"><br>330,000円（税込）</span></span></label>
-<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">事業戦略＋仕組み化＋AIに渡す</span><span class="d"><br>6ヶ月・月2回90分（全12回）。事業戦略を決めて、型にして、人とAIに渡します。あなたの事業用に「めんどくさがり屋さんのCS」（申込から入金・顧客管理・面談のあとまで回る仕組み）を一緒に作ります。AIプロンプト「全部」（更新1年）も、そのままお渡しします。SoloCast と私のAIエージェントも使えます。</span><span class="p js-price" data-r="660,000" data-m="198,000"><br>660,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="herasu"><span><span class="t">事業戦略</span><span class="d"><br>3ヶ月・月1回60分（全3回）。叶えたい未来から逆算して、やめることとやることを決めます。決めたことは、事業戦略の1枚にします。</span><span class="p js-price" data-r="165,000" data-m="49,500"><br>165,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="totonoeru"><span><span class="t">事業戦略＋仕組み化（おすすめ）</span><span class="d"><br>3ヶ月・月2回60分（全6回）。事業戦略を決めて、残した仕事を型（手順書・定型文・マニュアル）にします。AIプロンプト「芯の20本」も、そのままお渡しします。</span><span class="p js-price" data-r="330,000" data-m="99,000"><br>330,000円（税込）</span></span></label>
+<label class="choice"><input type="radio" name="course" value="tomaranai"><span><span class="t">事業戦略＋仕組み化＋AIに渡す</span><span class="d"><br>6ヶ月・月2回60分（全12回）。事業戦略を決めて、型にして、人とAIに渡します。あなたの事業用に「めんどくさがり屋さんのCS」（申込から入金・顧客管理・面談のあとまで回る仕組み）を一緒に作ります。AIプロンプト「全部」（更新1年）も、そのままお渡しします。SoloCast と私のAIエージェントも使えます。</span><span class="p js-price" data-r="660,000" data-m="198,000"><br>660,000円（税込）</span></span></label>
 </div>
 <p class="hint">どのコースにも、LINEでのご質問（回数の制限なし）、毎回の議事録（宿題・次回つき）、e-learning（AIプロンプトと動画のプロンプトライブラリー。コースに合わせたページ）、受講生用グループチャットが付きます。AI に仕事を渡すところは「事業戦略＋仕組み化＋AIに渡す」の内容です。</p>
 </div>
@@ -257,9 +257,9 @@ def build_apply(src):
 <li class="pay-bank" hidden><strong>控えとお振込先</strong>：お振込先・金額・期限を、控えのメールでお送りしました（届いていなければ迷惑メールもご確認ください）</li>
 <li class="pay-bank" hidden><strong>お振込み</strong>：お申込みから7日以内に<span class="pay-split" hidden>1回目を（2回目・3回目は1か月後・2か月後。期限の7日前にメールでご案内します）</span><span class="pay-once">全額を</span>お振込みください。<strong>振込名義はお申込みのお名前（カタカナ）と同じにしてください</strong>。口座の明細には振込名義しか出ないため、お名前で照らし合わせてご入金を確認します。別の名義で振り込む場合は、先にメールでお知らせください</li>
 <li class="pay-bank" hidden><strong>ご契約成立とスターターキット</strong>：最初のご入金を確認した時点でご契約が成り立ち（<a href="../terms/">ご利用約款</a> 第3条）、スターターキット（公式LINE・初回面談の予約・プロンプトライブラリー）をメールでお送りします</li>
-<li><strong>初回面談の予約</strong>：スターターキットの予約ページ（Googleカレンダー）から、まず1回目だけご予約ください。<strong>※予約の枠は30分単位です。1回90分なので、続けて3枠ご予約ください</strong></li>
+<li><strong>初回面談の予約</strong>：スターターキットの予約ページ（Googleカレンダー）から、まず1回目だけご予約ください。<strong>※予約の枠は1回60分です。1枠ご予約ください</strong></li>
 <li><strong>公式LINE「しのみほ」への登録</strong>：いろいろな情報の共有と、個別のご連絡のために使います。下のボタンから、今のうちに友だち追加をお願いします。<strong>友だち追加のあと、この画面の受付番号をトークで1回送ってください</strong>（お申込みと LINE がつながります）</li>
-<li><strong>面談</strong>：お申込みのコースの回数で進めます（1回90分・オンライン）</li>
+<li><strong>面談</strong>：お申込みのコースの回数で進めます（1回60分・オンライン）</li>
 </ol>
 <p style="margin:14px 0 4px"><a href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none">公式LINE「しのみほ」を友だち追加する</a></p>
 
