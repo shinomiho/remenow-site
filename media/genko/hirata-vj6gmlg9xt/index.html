@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>原稿のご確認｜WHY WE STAY</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap">
+<!-- 2026-12-03 取材先の方が原稿をその場で直して送るページ。どこからもリンクしない・sitemap に載せない。
+     保存先は shinomiho-line Worker の /genko/<id>（src/genko.js）。元の原稿はこのページの文で、直しだけが保存される。
+     次の取材はこのフォルダを複製し、id を変えて、src/genko.js の GENKO に1件足す。 -->
+<style>
+:root{--bg:#FAFAF7;--ink:#1d1b18;--mute:#6b665d;--sumi:#1d1b18;--kara:#D9A81E;--chk:#fff4cc;--chkb:#d9a81e;--line:#e3ded3;--edit:#fffbe8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.95 "Noto Sans JP",sans-serif;overflow-x:clip}
+.guide{background:#fff;border-bottom:1px solid var(--line);padding:18px max(5vw,16px)}
+.guide .in{max-width:720px;margin:0 auto;font-size:15px;line-height:1.8}
+.guide ol{margin:6px 0 0;padding-left:1.4em}
+.hero{background:var(--sumi);color:#f4f0e6;padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.hero .in,.body{max-width:720px;margin:0 auto}
+.brand{font-size:13px;color:var(--kara);font-weight:700;margin:0 0 16px}
+.cat{display:inline-block;border:1px solid var(--kara);color:var(--kara);font-size:13px;padding:2px 10px;margin-bottom:12px}
+.body{padding:clamp(24px,4vw,48px) max(5vw,16px) 140px}
+h2{font:700 20px/1.55 "Noto Serif JP",serif;margin:44px 0 10px;padding-left:14px;border-left:5px solid var(--kara)}
+.q{color:var(--kara);margin-right:6px}
+.sum{border:2px solid var(--ink);padding:14px 20px;margin:28px 0}
+.prof{border-top:3px solid var(--kara);padding-top:12px;margin:28px 0}
+.after{background:#f1ede4;padding:18px 22px;margin-top:44px}.after h2{margin-top:0}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 2px}
+/* 直せる文 */
+.ed{position:relative;margin:8px 0}
+textarea{display:block;width:100%;font:inherit;color:inherit;background:transparent;border:1px dashed transparent;border-radius:4px;padding:6px 8px;margin:0 -9px;width:calc(100% + 18px);resize:none;overflow:hidden;line-height:inherit}
+textarea:hover{border-color:#cfc8b8;background:var(--edit)}
+textarea:focus{outline:none;border-color:var(--kara);border-style:solid;background:#fff}
+.hero textarea{color:#f4f0e6}.hero textarea:hover,.hero textarea:focus{background:#2c2925;color:#f4f0e6}
+.t1 textarea{font:700 clamp(24px,4.2vw,36px)/1.45 "Noto Serif JP",serif}
+.ed.ch::before{content:"";position:absolute;left:-16px;top:6px;bottom:6px;width:4px;background:var(--kara);border-radius:2px}
+.ed .undo{display:none;position:absolute;right:-6px;top:-24px;font:12px "Noto Sans JP",sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:2px 10px;cursor:pointer;color:var(--mute)}
+.ed.ch .undo{display:block}
+.hero .ed.ch .undo{color:var(--mute)}
+/* 書き足していただくところ */
+.chk{background:var(--chk);border-left:4px solid var(--chkb);padding:10px 14px;margin:14px 0}
+.chk p{margin:0 0 6px;font-size:14.5px;line-height:1.75}
+.chk textarea{background:#fff;border:1px solid #e6d79c;margin:0;width:100%;min-height:84px;font-size:15.5px}
+.chk textarea::placeholder{color:#a69c80}
+/* 下の帯 */
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px max(5vw,16px);box-shadow:0 -4px 16px rgba(0,0,0,.06);z-index:5}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.st{flex:1 1 200px;font-size:13px;color:var(--mute);line-height:1.5}
+button.b{font:700 15px "Noto Sans JP",sans-serif;border-radius:6px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid var(--sumi)}
+.b1{background:#fff;color:var(--sumi)}.b2{background:var(--sumi);color:#fff}
+button.b:disabled{opacity:.5;cursor:default}
+.done{display:none;background:#eef6e8;border:1px solid #b9d6a6;padding:14px 18px;margin:24px 0;font-size:15px}
+.links{font-size:15px}.links a{color:inherit;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+@media(max-width:600px){.ed.ch::before{left:-10px}.b{flex:1}}
+</style></head><body>
+<div class="guide"><div class="in">
+<b>平田さん、原稿のご確認をお願いします。</b><br>
+これまでのお話・ウェブサイト・note をもとに、編集部（四戸）が下書きしました。
+<ol>
+<li>文はどこでも、押すとそのまま直せます。直した段落には左に黄色の線が付きます（「元に戻す」で元の文に戻ります）。</li>
+<li>黄色の枠は、平田さんにしか分からないところです。分かる範囲でご記入ください。</li>
+<li>途中でやめても「途中で保存」を押せば、次にこのページを開いたときに続きから直せます。</li>
+<li>直し終わったら「直し終わったので送る」を押してください。四戸に届きます。</li>
+</ol>
+お写真は、このページではなく LINE でお送りください。公開するのは、平田さんに OK をいただいた文だけです。
+</div></div>
+
+<header class="hero"><div class="in">
+<p class="brand">WHY WE STAY（いる理由）｜取材</p>
+<span class="cat">外国人材の紹介・定着支援</span>
+<div class="ed t1" data-k="title">外国人を初めて雇う会社に、紹介の前から入る。人が続くかを分けるのは「関わり方」</div>
+<div class="ed" data-k="who">株式会社LulianAgency　代表 平田 峻一朗さん</div>
+</div></header>
+
+<main class="body">
+<div class="ed" data-k="lead1">外国人の社員を迎えたものの、言葉の壁があって、会社がその人とうまく向き合えない。福岡で外国人材の紹介をしている株式会社LulianAgency の平田峻一朗さんのもとには、そんな会社からの相談が多く届きます。</div>
+<div class="ed" data-k="lead2">新しいお客さまの8割ほどは、外国人を雇うのが初めての会社。だから平田さんは、人を紹介して終わりにしません。紹介の前に受け入れの進め方を一緒に考え、採用のあとも約半年、会社と本人の両方の話を聞き続けます。</div>
+<div class="ed" data-k="lead3">人が続く会社で、何が変わったのか。5つの質問に、文章で答えていただきました。</div>
+
+<div class="sum"><b>この記事のまとめ</b>
+<div class="ed" data-k="sum1">・外国人を初めて雇う会社が多いので、紹介の前に「受け入れの進め方」から一緒に考える</div>
+<div class="ed" data-k="sum2">・採用後も約半年、会社へのヒアリングと本人との電話の面談を続ける。本人には仕事だけでなく生活のことも聞く</div>
+<div class="ed" data-k="sum3">・人が続くかを分けるのは、仕組みより関わり方。名前を正しい発音で呼ぶ、ミスのときに「どうしようと思ったの」と聞く</div>
+</div>
+
+<div class="prof">
+<div class="ed" data-k="pname"><b>平田 峻一朗（ひらた しゅんいちろう）</b></div>
+<div class="ed" data-k="ptext">株式会社LulianAgency 代表。福岡で、外国人材を中心にした人材紹介をしている。紹介に加えて、受け入れの進め方の助言と、採用後の定着支援を約半年セットにしている。オンラインの1on1交流会も主催し、累計の参加は1000名以上、開催は70回以上。社名の「ルリアン」は、フランス語で「縁・つながり」を意味する Le Lien から。</div>
+<div class="chk"><p>お名前の読み・肩書きの載せ方、交流会の参加人数・回数（最新のもの）を確かめてください。違っていれば上の文を直すか、ここにお書きください。</p><textarea data-k="chk_prof" placeholder="例：読みは合っています／参加は1200名以上、開催は80回以上"></textarea></div>
+</div>
+
+<h2><span class="q">Q1.</span>伴走した会社で、人が続くようになった場面を一つ教えてください。何が変わりましたか。</h2>
+<div class="ed" data-k="a1a">外国人を初めて雇った会社で、最初は言葉の壁もあって、会社が本人と向き合えていませんでした。</div>
+<div class="chk"><p><b>ここが記事でいちばん大事なところです。</b>具体的なお話を一つ教えてください（会社名は伏せます）。<br>どんな業種の会社か／何がきっかけで変わったか／本人のどんな言葉や様子で「この人は続く」と感じたか</p><textarea data-k="chk_q1" placeholder="箇条書きやメモのままで大丈夫です。文章にはこちらで整えて、もう一度お見せします。"></textarea></div>
+<div class="ed" data-k="a1b">変わったのは、仕組みより関わり方です。名前を正しい発音で呼ぶ。ミスをしたときに「なぜ間違えたの」ではなく「どうしようと思ったの」と聞く。そういう小さな関わりで、本人が「この会社で良かった」と思える瞬間が増えていきました。</div>
+
+<h2><span class="q">Q2.</span>会社に入って最初にすることは何ですか。</h2>
+<div class="ed" data-k="a2a">まず、会社の話をじっくり聞きます。どんな人に来てほしいのか、受け入れの準備はどこまでできているのか。</div>
+<div class="ed" data-k="a2b">外国人の雇用が初めての会社が多いので、紹介の前に、受け入れの進め方を一緒に考えるところから始めます。</div>
+<div class="chk"><p>住まいや役所の手続きなど、生活の準備まで最初にお話しされますか。</p><textarea data-k="chk_q2"></textarea></div>
+
+<h2><span class="q">Q3.</span>会社と働く人の間に立つとき、いちばん気をつけていることは何ですか。</h2>
+<div class="ed" data-k="a3a">定期ではありませんが、会社へのヒアリングと、紹介した方との電話の面談をしています。本人には、仕事のことだけでなく、生活のことも聞きます。</div>
+<div class="ed" data-k="a3b">会社には、言葉や文化の違いを「直すもの」ではなく、面白がって活かすものとして見てほしいと伝えています。</div>
+<div class="chk"><p>本人と会社の話が食い違ったとき、どちらに、どう伝えていらっしゃいますか。</p><textarea data-k="chk_q3"></textarea></div>
+
+<h2><span class="q">Q4.</span>支援が終わったあとも、その会社に残っていてほしいものは何ですか。</h2>
+<div class="ed" data-k="a4a">「関わり方」です。定着の本質は、仕組みより関わり方だと思っています。</div>
+<div class="ed" data-k="a4b">入ったあとのキャリアの道筋を、会社と本人が一緒に描ける状態が残っていてほしいです。</div>
+<div class="chk"><p>約半年の支援が終わったあとの会社に、実際に残っていたものの例があれば教えてください。</p><textarea data-k="chk_q4"></textarea></div>
+
+<h2><span class="q">Q5.</span>一緒に組みたいのは、どんな方ですか。</h2>
+<div class="ed" data-k="a5a">紹介した方の教育や、会社の組織づくりを一緒に支えてくださる方です。言葉や文化の壁で、会社が期待するところまで届かない方も多く、教育と組織づくりの大切さを感じています。</div>
+<div class="ed" data-k="a5b">採用だけでなく、定着やキャリアまで見据えた支援は、これからますます大事になると思っています。</div>
+
+<div class="after"><h2>編集後記</h2>
+<div class="ed" data-k="ed1">平田さんの話で印象に残ったのは、「紹介の前」と「採用の後」に、ほとんどの時間を使っていることでした。人材紹介というと、人と会社を引き合わせるところが仕事の中心に見えます。でも平田さんは、受け入れの準備と、入ったあとの面談に時間を割いている。</div>
+<div class="ed" data-k="ed2">名前を正しく呼ぶ、ミスの理由ではなく次にどうしたいかを聞く。外国人の社員に限らず、どの職場でも、人が続くかどうかはこういう小さな関わりの積み重ねで決まるのだと思います。</div>
+<div class="ed" data-k="ed3">12月1日、平田さんが主催するオンラインの1on1交流会に参加しました。会の組み立ても、そこで出会った方々も素敵で、平田さんが「縁・つながり」を社名にした理由が分かった気がしました。</div>
+<p style="text-align:right;margin:0">編集長　四戸 美穂</p></div>
+
+<hr>
+<div class="links"><b>LulianAgency について</b>
+<div class="ed" data-k="link1">株式会社LulianAgency：https://lulianagency.com/</div>
+<div class="ed" data-k="link2">平田さんの note：https://note.com/hiraichiro</div>
+<div class="chk"><p>交流会のご案内として載せたい URL があれば教えてください。ほかに載せたいリンクも、ここにどうぞ。</p><textarea data-k="chk_links"></textarea></div>
+</div>
+
+<hr>
+<div class="lbl">全体へのご意見・四戸へのひとこと（任意）</div>
+<div class="chk" style="background:#fff;border-left-color:var(--line)"><textarea data-k="chk_all" placeholder="例：全体的にもう少しやわらかい言い方に／この話は載せないでほしい など"></textarea></div>
+<div class="done" id="done">ありがとうございました。四戸に届きました。整えた原稿を、あらためてお見せします。このあとも、このページで直して、もう一度送っていただけます。</div>
+<input type="text" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+</main>
+
+<div class="bar"><div class="in">
+<div class="st" id="st">読み込んでいます…</div>
+<button class="b b1" id="save" type="button">途中で保存</button>
+<button class="b b2" id="send" type="button">直し終わったので送る</button>
+</div></div>
+
+<script>
+{
+const API='https://shinomiho-line.remeops.workers.dev/genko/hirata-vj6gmlg9xt';
+const LS='genko-hirata-vj6gmlg9xt';
+const st=document.getElementById('st');
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+// 直せる文を textarea に置き換える（元の文は data に持つ）
+const eds=[...document.querySelectorAll('.ed[data-k]')];
+for(const e of eds){
+  const orig=e.textContent.trim(), bold=!!e.querySelector('b');
+  const t=document.createElement('textarea');t.rows=1;t.value=orig;t.dataset.k=e.dataset.k;t.dataset.o=orig;if(bold)t.style.fontWeight='700';
+  t.setAttribute('aria-label','原稿の文（押すと直せます）');
+  const u=document.createElement('button');u.type='button';u.className='undo';u.textContent='元に戻す';
+  u.onclick=()=>{t.value=orig;mark(t);grow(t);dirty()};
+  e.textContent='';e.append(t,u);
+}
+const all=()=>[...document.querySelectorAll('textarea[data-k]')];
+const mark=t=>{if(t.dataset.o!==undefined)t.parentElement.classList.toggle('ch',t.value.trim()!==t.dataset.o)};
+const changed=()=>all().filter(t=>t.dataset.o!==undefined&&t.value.trim()!==t.dataset.o).map(t=>t.dataset.k);
+const fields=()=>Object.fromEntries(all().map(t=>[t.dataset.k,t.value]));
+const apply=f=>{for(const t of all()){if(f&&Object.hasOwn(f,t.dataset.k))t.value=f[t.dataset.k];mark(t);grow(t)}};
+let unsaved=false;
+const dirty=()=>{unsaved=true;st.textContent='まだ保存していない直しがあります（'+changed().length+'か所）';try{localStorage.setItem(LS,JSON.stringify({at:Date.now(),f:fields()}))}catch(_){}};
+for(const t of all()){t.addEventListener('input',()=>{mark(t);grow(t);dirty()})}
+addEventListener('resize',()=>all().forEach(grow));
+addEventListener('beforeunload',e=>{if(unsaved){e.preventDefault();e.returnValue=''}});
+const fmt=iso=>{const d=new Date(iso);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+// 保存されている直しを読む（手元の未保存の下書きの方が新しければそちら）
+fetch(API).then(r=>r.json()).then(j=>{
+  let f=j.saved&&j.saved.fields, at=j.saved?Date.parse(j.saved.at):0, msg=j.saved?(fmt(j.saved.at)+' に'+(j.saved.done?'送っていただいた':'保存した')+'直しを表示しています'):'まだ直しはありません。文を押すと直せます';
+  try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.at>at+1000){f=l.f;msg='保存していない直しを、この端末から戻しました';unsaved=true}}catch(_){}
+  apply(f);st.textContent=msg+(changed().length?'（直した段落 '+changed().length+'か所）':'');
+}).catch(()=>{apply(null);st.textContent='保存された直しを読み込めませんでした。直すことはできます'});
+// 保存・送信
+const go=done=>{
+  const b1=document.getElementById('save'),b2=document.getElementById('send');b1.disabled=b2.disabled=true;
+  st.textContent=done?'送っています…':'保存しています…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields(),changed:changed(),done,name:'平田さん',website:document.getElementById('website').value})})
+  .then(r=>r.json().then(j=>{if(!r.ok||!j.ok)throw new Error(j.error||'');return j}))
+  .then(j=>{unsaved=false;try{localStorage.removeItem(LS)}catch(_){}
+    st.textContent=fmt(j.at)+(done?' に送りました。ありがとうございました':' に保存しました。続きはいつでもこのページから');
+    if(done){const d=document.getElementById('done');d.style.display='block';d.scrollIntoView({behavior:'smooth',block:'center'})}})
+  .catch(()=>{st.textContent='うまく送れませんでした。少し置いてもう一度押してください（直しはこの端末に残っています）'})
+  .finally(()=>{b1.disabled=b2.disabled=false});
+};
+document.getElementById('save').onclick=()=>go(false);
+document.getElementById('send').onclick=()=>go(true);
+}
+</script>
+</body></html>
