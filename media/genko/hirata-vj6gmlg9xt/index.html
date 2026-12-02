@@ -45,7 +45,7 @@ textarea:focus{outline:none;border-color:var(--kara);border-style:solid;backgrou
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px max(5vw,16px);box-shadow:0 -4px 16px rgba(0,0,0,.06);z-index:5}
 .bar .in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .st{flex:1 1 200px;font-size:13px;color:var(--mute);line-height:1.5}
-button.b{font:700 15px "Noto Sans JP",sans-serif;border-radius:6px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid var(--sumi)}
+button.b,.b{white-space:nowrap;flex:none;font:700 15px "Noto Sans JP",sans-serif;border-radius:6px;padding:11px 18px;min-height:44px;cursor:pointer;border:1px solid var(--sumi)}
 .b1{background:#fff;color:var(--sumi)}.b2{background:var(--sumi);color:#fff}
 button.b:disabled{opacity:.5;cursor:default}
 .done{display:none;background:#eef6e8;border:1px solid #b9d6a6;padding:14px 18px;margin:24px 0;font-size:15px}
@@ -63,7 +63,7 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
 .ph figcaption{padding:6px 8px;font-size:12.5px;line-height:1.5;display:flex;flex-direction:column;gap:4px}
 .ph label{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:700}
 .ph button{font:12px "Noto Sans JP",sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:2px 0;align-self:flex-start}
-@media(max-width:600px){.ed.ch::before{left:-10px}.b{flex:1}}
+@media(max-width:600px){.ed.ch::before{left:-10px}.bar .st{flex-basis:100%}.bar .b{flex:1 1 0;padding:10px 8px}}
 </style></head><body>
 <div class="guide"><div class="in">
 <b>平田さん、原稿のご確認をお願いします。</b><br>
