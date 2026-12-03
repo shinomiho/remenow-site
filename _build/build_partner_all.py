@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""リミー 販売パートナー（全商品・紹介報酬30％）の覚書・登録・マニュアルのページを生成する（2026-11-16）。
+"""リミー 販売パートナー（全商品・紹介報酬30％。2026-12-03 版で条件を明示）の覚書・登録・マニュアルのページを生成する（2026-11-16）。
 
   python3 _build/build_partner_all.py      （どこからでも）
 
@@ -23,7 +23,7 @@ from build_post_legal import page, COMMON_JS  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.expanduser('~/remenow-docs/hanbai-partner/01_販売パートナー覚書.md')
 SLUG = 'pa-v6n2hq'
-VERSION = '2026-11-29'
+VERSION = '2026-12-03'
 PDF = f'partner/{SLUG}/oboegaki_{VERSION}.pdf'
 
 # 紹介リンクを渡す商品（Worker の ALL_LINKS と同じ並び。販売を始めた商品はここと Worker の両方に足す）
@@ -48,7 +48,7 @@ def build_join(memo):
     links = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in LINKS)
     body = f'''<header class="top"><div class="wrap"><p class="eyebrow">PARTNER</p>
 <h1>リミー<br>販売パートナーのご案内</h1>
-<p class="lead">リミーの個人向けの商品を、知り合いやお客さまに紹介・販売していただく取り組みです。<b>全商品、お客さまのお支払いの30％</b>をお支払いします。このページで、<b>確かめる → 登録</b>まで進めます。</p></div></header>
+<p class="lead">リミーの個人向けの商品を、知り合いやお客さまに紹介・販売していただく取り組みです。<b>全商品、お客さまのお支払いの30％</b>をお支払いします（条件は下のとおり）。このページで、<b>確かめる → 登録</b>まで進めます。</p></div></header>
 <main><div class="wrap">
 <div id="formbox">
 <div class="card">
@@ -56,9 +56,12 @@ def build_join(memo):
 <ul class="key">
 <li>対象は、remenow.tokyo の販売ページから買える<b>個人向けの商品すべて</b>（これから出る商品も対象）</li>
 <li>報酬は、お客さまのお支払い（分割払いは総額）の<b>30％</b>。お客さま1人・1商品につき1回（例：39,800円のキットで <b>11,940円</b>、3点セット 99,800円で <b>29,940円</b>）</li>
+<li><b>なぜ30％か</b>：リミーが1つの商品を売るために外にお支払いできる費用（紹介・販売・購入後のサポート）は、代金の30％までです。この30％で全部をまかなうため、紹介からサポートまでを、パートナーさんにお願いしています</li>
+<li><b>30％の条件は次の3つ</b>：①ご自身で紹介する　②ご自身でクロージングする（説明して申込みまで持っていく）　③お支払いから30日のサポートをご自身で担当する（まずはチャットボット「相談」へご案内し、解決しないときはあなたが答える。お金・返金・解約はリミーへ）</li>
+<li>しのみほ（四戸）をマルシェやイベントに呼んで<b>一緒に販売するとき</b>は、しのみほの人手と時間もこの30％の中からかかるため、その場のお申込みの報酬は<b>半分ほど（15％程度）</b>に下がります。割合はお誘いいただいた時点でお伝えします。ご了承ください</li>
 <li>支払いは、お客さまのお支払いを確認した月の<b>翌月末まで</b>に振込（手数料はリミー）</li>
 <li>お客さまの申込は、リミーの<b>共通の申込書</b>から（どの商品ページの「申し込む」からも開きます）。「ご紹介者」であなたを選んでもらうと、あなたのご紹介として記録されます。ご契約と代金の受け取りはリミー</li>
-<li>サポートはお支払いから<b>30日</b>。まずはお客さまを公式LINE「しのみほ」の<b>チャットボット</b>（「相談」）へご案内。どうしても解決しないときは少し相談に乗っていただき、それでも解決しなければ<b>リミーへつなぐ</b>だけ。設定の代行やノルマはありません</li>
+<li>登録すると、<b>全キットの設定のしかた（手順書と動画）</b>をまとめた、あなた専用のページが届きます。ご自身が持っていないキットの設定も確かめられます</li>
 <li>ご自身のお買い物、分割払いの2回目以降、乗り換え・買い直しは報酬の対象外</li>
 <li>やめたいときは、いつでもひと言で。やめる日までのお申込みの報酬はお支払い</li>
 </ul>
@@ -110,7 +113,8 @@ def build_join(memo):
 <p class="refbox">メールは <b>post@mail.remenow.tokyo</b>（しのみほ（リミー））から届きます。数分たっても見当たらないときは、<b>迷惑メールのフォルダ</b>を見てください。</p>
 <h3>お客さまに渡すもの（これだけ）</h3>
 <div id="form1"></div>
-<p class="hint">チラシ「個人事業のご支援 9つ」を渡すか、同じ内容のページを送ってください。申し込むときに、申込書の「ご紹介者」で <b id="mylabel">あなたのお名前</b> を選んでもらってください。お支払いの30％が報酬になります。</p>
+<p class="hint">チラシ「個人事業のご支援 9つ」を渡すか、同じ内容のページを送ってください。申し込むときに、申込書の「ご紹介者」で <b id="mylabel">あなたのお名前</b> を選んでもらってください。お支払いの30％が報酬になります（条件は覚書 第3条2）。</p>
+<div id="mihon1"></div>
 <p><a id="manLink" href="manual/">販売パートナーマニュアル</a>（紹介文の例・よくある質問）</p>
 </div>
 </div></main>'''
@@ -130,6 +134,7 @@ def build_join(memo):
       var row = function(t, u){ return '<p style="margin:10px 0 2px;font-weight:700">' + esc(t) + '</p><div class="link"><code>' + esc(u) + '</code><button type="button" class="cpy">コピー</button></div>'; };
       document.getElementById('form1').innerHTML = (j.flyer ? row('チラシ「個人事業のご支援 9つ」', j.flyer) : '') + (j.shien ? row('同じ内容のページ', j.shien) : '');
       if (j.manual) document.getElementById('manLink').href = j.manual;
+      if (j.mihon) document.getElementById('mihon1').innerHTML = '<h3>全キットの設定のしかた（手順書と動画）</h3><p class="hint">ご自身が持っていないキットの設定も、ここで確かめられます。あなた専用です。ほかの人には渡さないでください。</p><p><a href="' + esc(j.mihon) + '" target="_blank" rel="noopener">手順書の一覧を開く</a></p>';
       document.getElementById('formbox').hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
     }).catch(function(err){ msg.textContent = err.message; go.disabled = false; go.textContent = '覚書に同意して登録する'; });
   });
@@ -159,7 +164,7 @@ def build_manual(man):
 <li><b>同じ内容のページ</b>（LINE・メール・DM で送るとき）<br><a href="https://remenow.tokyo/shien" target="_blank" rel="noopener">https://remenow.tokyo/shien</a></li></ul>
 <p class="hint">QR やページから、各商品の中身と申込みに進めます。申込書の「ご紹介者」であなた（「No.001・K 木名瀬さん」のように番号つきのお名前）を選んでもらうと、あなたのご紹介として自動で記録されます。ご自身では買わないでください（ご自身のお買い物は報酬の対象外です）。</p>
 <h2>報酬</h2>
-<p>申込書の「ご紹介者」であなたが選ばれた（または、以前お渡しした紹介リンクから買った）お客さまの、最初のお支払いの <b>30％</b> を、お客さま1人・1商品につき1回、お支払いを確認した月の翌月末までに振り込みます。</p>
+<p>申込書の「ご紹介者」であなたが選ばれた（または、以前お渡しした紹介リンクから買った）お客さまの最初のお支払いに、<b>30％</b>（条件は下の「報酬（30％）の条件」）を、お客さま1人・1商品につき1回、お支払いを確認した月の翌月末までに振り込みます。</p>
 {man}
 <p class="lead" style="font-size:14px;margin-top:24px">覚書の全文：<a href="../">販売パートナーのご案内と覚書</a>　連絡先：miho.shinohe@remenow.com（登録メールに返信でも届きます）</p>
 </div></main>'''
