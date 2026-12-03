@@ -408,6 +408,18 @@ table.price td{text-align:right;white-space:nowrap}
 table.price td.f{text-align:left;white-space:normal}
 table.price thead th:first-child{width:22%}
 .inc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;list-style:none}
+.pcard{max-width:560px;margin:20px auto 0;border:2px solid var(--tint);border-radius:14px;overflow:hidden;background:#fff}
+.pcard-top{background:var(--tint);text-align:center;padding:20px 16px 18px}
+.pcard-name{font-weight:700;color:var(--navy);font-size:17px}
+.pcard-price{font-size:56px;font-weight:700;color:var(--navy);line-height:1.15;letter-spacing:.01em}
+.pcard-price span{font-size:16px;font-weight:700;margin-left:4px}
+.pcard-month{font-size:16px;font-weight:700;color:var(--accent);margin-top:4px}
+.pcard-month small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.pcard-list{list-style:none;margin:0 auto;padding:18px 24px 6px;max-width:420px}
+.pcard-list li{position:relative;padding:6px 0 6px 34px;font-size:15px}
+.pcard-list li::before{content:"✓";position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pcard-ex{text-align:center;font-size:14px;color:var(--muted);margin:4px 16px 18px}
+@media(max-width:600px){.pcard-price{font-size:44px}}
 .inc li{background:var(--soft);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
 .big301{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:18px 22px;margin-top:18px}
 .seminar{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
@@ -681,20 +693,22 @@ table.price thead th:first-child{width:22%}
   <div class="wrap narrow">
     <div class="eyebrow">Price</div>
     <h2>料金</h2>
-    <p class="pricehead" style="font-size:22px;font-weight:700;color:var(--navy);margin:8px 0 4px">1人1回 3,000円<span style="font-size:15px;font-weight:400">（税抜）</span>　<span style="font-size:17px">月額にすると 1人1,000円</span></p>
-    <p>システム使用料はかかりません。診断を受ける人数分だけです（10名分から）。月額は、90日ごとに年4回測る場合です。社員300名以下の会社が対象で、101名以上の会社は料金をご相談ください。</p>
-    <div class="tablewrap"><table class="cmp price">
-      <thead><tr><th>受ける人数</th><th>1回あたり</th><th class="b">月額（年4回の場合・税抜）</th></tr></thead>
-      <tbody>
-        <tr><th>10名まで</th><td>30,000円</td><td class="b f">10,000円</td></tr>
-        <tr><th>30名</th><td>90,000円</td><td class="b f">30,000円</td></tr>
-        <tr><th>50名</th><td>150,000円</td><td class="b f">50,000円</td></tr>
-        <tr><th>100名</th><td>300,000円</td><td class="b f">100,000円</td></tr>
-        <tr><th>101〜300名</th><td colspan="2" class="b">ご相談ください</td></tr>
-      </tbody>
-    </table></div>
-    <ul class="inc"><li>毎回の診断（実施期間 約1か月）</li><li>本人・上司・会社へのレポート</li><li>改善フォロー・質問対応</li></ul>
-    <p class="note" style="margin-top:12px">人数は、診断を受ける方の人数です（1部門から始める場合は、その部門の人数）。年2回・年3回でも、1回あたりの料金は同じです。補助金・助成金が使えるかも一緒に確かめます（採択・支給を保証するものではありません）。</p>
+    <div class="pcard">
+      <div class="pcard-top">
+        <div class="pcard-name">RE:Me（リミー）</div>
+        <div class="pcard-price">¥3,000<span>/1名・1回（税抜）</span></div>
+        <div class="pcard-month">月額にすると 1名 1,000円<small>（90日ごとに年4回測る場合）</small></div>
+      </div>
+      <ul class="pcard-list">
+        <li>30問の診断（1人約10分・実施期間 約1か月）</li>
+        <li>本人・上司・会社へのレポート</li>
+        <li>気にかけたい人のお知らせと、面談の記録</li>
+        <li>改善フォロー・質問対応</li>
+        <li>システム使用料なし（10名分から）</li>
+      </ul>
+      <p class="pcard-ex">たとえば 50名なら、1回 150,000円（月額 50,000円）</p>
+    </div>
+    <p class="note" style="margin-top:12px">人数は、診断を受ける方の人数です（1部門から始める場合は、その部門の人数）。年2回・年3回でも、1回あたりの料金は同じです。社員101名以上の会社は、料金をご相談ください。補助金・助成金が使えるかも一緒に確かめます（採択・支給を保証するものではありません）。</p>
     <div class="card big301">
       <div style="flex:1 1 360px">
         <h3 style="font-size:16px">社員301名以上の会社は、be-long をご案内しています</h3>
