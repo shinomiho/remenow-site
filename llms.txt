@@ -7,7 +7,7 @@
 - [株式会社リミー](https://remenow.tokyo/): 会社の入口
 - [会社概要](https://remenow.tokyo/company): 所在地・設立・事業
 - [代表 四戸美穂](https://remenow.tokyo/representative): 代表取締役・WHY WE STAY 編集長
-- [リミー](https://remenow.tokyo/reme/): 社員300名以下の中小企業向け。社員の状態を90日ごとに測り、対話から人的資本経営を進める Webツール
+- [リミー](https://remenow.tokyo/reme/): 中小企業向け。社員の状態を90日ごとに測り、対話から人的資本経営を進める Webツール
 - [メイ](https://remenow.tokyo/mei/): ESG経営支援ツール
 
 ## WHY WE STAY（いる理由）

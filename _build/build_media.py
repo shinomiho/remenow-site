@@ -354,7 +354,7 @@ SF = '<form class="m-sf" action="/media/" role="search"><input type="search" nam
 AI_NOTE = '<p class="src">記事の写真は、AIで作成したイメージです。</p>'
 # コラム記事の下に出す説明会の案内（取材記事には出さない）
 SEMI = (f'<div class="m-semi"><b>中小企業のための、自走する人的資本経営のはじめ方</b>'
-        f'<p>何から始めればいいか。社員一人ひとりとの対話から始める進め方を、30分の無料相談（オンライン）でお話ししています。社員300名以下の会社の経営者・人事の方が対象です。</p>'
+        f'<p>何から始めればいいか。社員一人ひとりとの対話から始める進め方を、30分の無料相談（オンライン）でお話ししています。中小企業の経営者・人事の方が対象です。</p>'
         f'<a class="btn btn-primary" href="{SEMINAR_URL}">無料相談を予約する</a></div>')
 
 SHISHIN = 'https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/hizaimu/pdf/2026/shishin.pdf'
@@ -556,7 +556,7 @@ if __name__ == '__main__':
           '> 中小企業の人的資本経営を、企業価値に。株式会社リミーは、社員一人ひとりとの対話から人的資本経営を進める Webツール「リミー」を開発・運営し、メディア「WHY WE STAY（いる理由）」を発行しています。東京都豊島区。2026年10月1日設立。', '',
           '## 会社', '',
           f'- [株式会社リミー]({BASE}): 会社の入口', f'- [会社概要]({BASE}company): 所在地・設立・事業', f'- [代表 四戸美穂]({BASE}representative): 代表取締役・{NAME} 編集長',
-          f'- [リミー]({BASE}reme/): 社員300名以下の中小企業向け。社員の状態を90日ごとに測り、対話から人的資本経営を進める Webツール', f'- [メイ]({BASE}mei/): ESG経営支援ツール', '',
+          f'- [リミー]({BASE}reme/): 中小企業向け。社員の状態を90日ごとに測り、対話から人的資本経営を進める Webツール', f'- [メイ]({BASE}mei/): ESG経営支援ツール', '',
           f'## {NAME}（{SUB}）', '', f'{TAG}発行：株式会社リミー。編集長：四戸美穂。数字は厚生労働省などの一次資料に基づき、各記事に出典を載せています。', '',
           f'- [記事一覧]({BASE}media/)', f'- [RSS]({BASE}media/feed.xml)']
     for c in COLUMNS + INTERVIEWS:
