@@ -763,7 +763,7 @@ ERABU_W = [  # (悩み, 合うもの)
 # 結果のカードの「申し込む」の行き先と値段。api＝申込の口（/info から今の値段と販売中かを読む。値段のずれを防ぐ）、price＝固定の表示
 ERABU_BUY = {
  '100nen/': dict(href='100nen/#plans', cta='3つのコースを見る →', price='料金は、無料の「それ、やめてもいいかも？」を探す会でご説明'),
- 'post/': dict(href='post/#price', cta='料金と申込 →', price='買い切り 50,000円（税込）／5回払いもOK'),
+ 'post/': dict(href='post/#price', cta='料金と申込 →', price='買い切り 50,000円（税込）・月額なし'),
  'kit/prompt/': dict(href='kit/prompt/#buy', cta='申し込む →', price='芯の20本 33,000円／全部 66,000円（税込）'),
  'cs/': dict(href='cs/#buy', cta='申し込む →', api='cs', unit='〜 自走のキット・買い切り（税込）'),
  'kit/kokuchi/': dict(href='kit/kokuchi/#buy', cta='申し込む →', api='kokuchi', unit=' 買い切り・何回でも（税込）'),

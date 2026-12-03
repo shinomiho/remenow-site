@@ -27,7 +27,7 @@ SRC = os.path.expanduser('~/remenow-docs/limee-post/06_販売パートナー覚�
 API = 'https://shinomiho-line.remeops.workers.dev'
 PARTNER_SLUG = 'pt-r8w3k'
 PARTNER_VERSION = '2026-11-29'
-TERMS_VERSION = '2026-11-29'
+TERMS_VERSION = '2026-12-03'  # 12/3 銀行振込の5回払いの新規受付をやめた（社長「カード会社の分割に頼って欲しい」）
 PARTNER_PDF = f'post/partner/{PARTNER_SLUG}/oboegaki_{PARTNER_VERSION}.pdf'
 TERMS_PDF = f'post/terms/kiyaku_{TERMS_VERSION}.pdf'
 
@@ -514,7 +514,7 @@ def build_apply(src):
 <span class="pn">買い切りプラン</span>
 <span class="pp"><b>50,000円</b><small>（税込）・月額なし</small></span>
 <ul>
-<li>月額はかかりません。銀行振込なら <b>5回払い（10,000円×5回）</b>もできます（分割の手数料なし）</li>
+<li>月額はかかりません。分割・リボをご希望の方は、カードの一括でお支払いのうえ、<b>お使いのカード会社の分割払い・リボ払い</b>をご利用ください</li>
 <li>使い方の質問は、公式 LINE でお支払いから<b>30日以内</b>（AI の相談はいつでも）</li>
 <li>お支払いから<b>3か月</b>の間に、インスタや Buffer の仕様が変わって投稿が止まったら、無料で直します</li>
 <li>そのあとの直しや新しい版は、乗り換え価格 <b>30,000円</b>（その版が出てから30日以内。過ぎたら50,000円。設定と記録はそのまま引っ越せます）</li>
@@ -523,13 +523,12 @@ def build_apply(src):
 <fieldset class="payway" id="payway"><legend>お支払い方法</legend>
 <label><input type="radio" name="pay" value="card" checked><span><b>クレジットカード（一括）</b>　すぐに「はじめかた」が届きます</span></label>
 <label><input type="radio" name="pay" value="bank"><span><b>銀行振込（一括）</b>　振込先をメールでお送りします。7日以内にお振込みください（手数料はご負担ください）。入金の確認後に「はじめかた」が届きます（通常1〜2営業日ほど）</span></label>
-<label><input type="radio" name="pay" value="bank5"><span><b>銀行振込（5回払い・10,000円×5回）</b>　1回目は7日以内、2回目からは毎月同じ日までにお振込みください（期限の7日前にメールでご案内します）。1回目の入金の確認後に「はじめかた」が届きます</span></label>
 </fieldset>
 <div class="card">
 <ul>
 <li>お支払いのあと、すぐに「はじめかた」のご案内がメールで届きます（銀行振込は入金の確認後。最初の設定だけパソコンで）</li>
 <li>仕組みはあなたの Google の中で動きます。Google・Buffer・Instagram・Threads などはご自身のアカウントで（この使い方なら無料の範囲の見込み）</li>
-<li>お支払い済みの代金は返金できません。5回払いの途中でやめても、残りの回のお支払いはなくなりません</li>
+<li>お支払い済みの代金は返金できません</li>
 </ul>
 </div>
 <form id="f" novalidate>
@@ -543,7 +542,7 @@ def build_apply(src):
 <div class="row" id="refRow"><label class="lb" for="referrer">ご紹介者<span class="opt">いれば</span></label><input type="text" id="referrer" placeholder="紹介してくれた方のお名前"></div>
 <div class="row"><label class="lb" for="note">ひとこと<span class="opt">任意</span></label><textarea id="note" placeholder="どんなお仕事か、インスタで伝えたいことなど"></textarea></div>
 <div class="hp" aria-hidden="true"><label>website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用規約（規約上の名称：リミーPost）</a>（買い切りプラン＝50,000円・税込、銀行振込は5回払いも可／お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
+<div class="row"><label class="agree"><input type="checkbox" id="agree"><span><a href="../terms/" target="_blank" rel="noopener">ご利用規約（規約上の名称：リミーPost）</a>（買い切りプラン＝50,000円・税込／お支払い済みの代金は返金なし）と<a href="../../privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意して申し込みます。</span></label></div>
 <button class="go" type="submit" id="go">同意して、お支払いへ進む</button>
 <p class="msg" id="msg" role="alert"></p>
 <p class="hint" style="margin-top:10px" id="payhint">ボタンを押すと、カードのお支払い画面（Stripe）が開きます。</p>
@@ -565,7 +564,7 @@ def build_apply(src):
   }
   var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
   var pv = function(n){ return (document.querySelector('input[name=' + n + ']:checked') || {}).value; };
-  var isBank = function(){ return pv('pay') === 'bank' || pv('pay') === 'bank5'; };
+  var isBank = function(){ return pv('pay') === 'bank'; };
   var goLabel = function(){ return isBank() ? '同意して、銀行振込で申し込む' : '同意して、お支払いへ進む'; };
   var syncPay = function(){
     document.getElementById('payhint').textContent = isBank() ? 'ボタンを押すと、振込先がメールで届きます。振込名義は、ふりがなと同じにしてください。' : 'ボタンを押すと、カードのお支払い画面（Stripe）が開きます。';

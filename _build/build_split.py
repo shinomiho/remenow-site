@@ -1,4 +1,7 @@
-"""分割払いの申込書（全商品・2〜6回・カード）。非公開。
+"""キットの共通の申込書（全商品・カード）。非公開。
+
+2026-12-03 社長「やはりキットの分割は辞めたい。カード会社の分割に頼って欲しい」→ 新しい申込は一括だけ（回数は Worker の SPLIT.max=1 から。1回だけのときは回数の欄を隠す）。
+分割・リボはお客さまとカード会社のあいだ。12/3 までの分割のお客さまは Worker がそのまま最後の回まで回す。
 
 2026-11-16 社長「つどつど何回払いって払えるように、一つの URL でできる申込書」。
 - 出力：kit/bunkatsu-r4m8t/index.html（本体）と kit/prompt/split-h7q3k/index.html（旧 2回払いの申込書。同じページで、既定は AIプロンプト全部・2回）
@@ -37,6 +40,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 td{padding:7px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
 td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 tr.sum td{border-bottom:0;font-size:17px;font-weight:900}
+[hidden]{display:none!important}
 label{display:block;font-weight:700;margin:14px 0 4px}
 input[type=text],input[type=email],select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
 .sub{display:block;font-weight:500;font-size:12.5px;color:var(--ink-soft)}
@@ -58,7 +62,7 @@ a{color:#C2410C}
 <div class="wrap">
 <span class="tag">お申込み</span>
 <h1 id="h1">お申込み</h1>
-<p class="lead">商品とお支払いの回数を選んでください。カードで一括、または毎月に分けて（2〜6回）お支払いいただけます。分割の手数料はかかりません。お支払いのあと、すぐにお使いいただけます。</p>
+<p class="lead">商品を選んでください。クレジットカードの一括でお支払いいただけます。お支払いのあと、すぐにお使いいただけます。分割払い・リボ払いをご希望の方は、お使いのカード会社のサービスをご利用ください（回数・手数料はカード会社の決まりによります）。</p>
 
 <div id="done" class="card done" hidden>
 <p><b>お申込みありがとうございます。</b></p>
@@ -70,7 +74,7 @@ a{color:#C2410C}
 <h2>お申込み</h2>
 <p class="refwho" data-ref-who hidden></p>
 <label>商品<select name="item" id="item"><option value="">読み込んでいます…</option></select></label>
-<label>お支払いの回数<select name="n" id="n"></select></label>
+<label id="nRow">お支払いの回数<select name="n" id="n"></select></label>
 <table id="sched" aria-live="polite"></table>
 <p class="note" id="schedNote"></p>
 <label>お名前<input type="text" name="name" autocomplete="name" required></label>
@@ -117,6 +121,7 @@ a{color:#C2410C}
     selI.innerHTML = '<option value="">選んでください</option>' + ITEMS.map(function(i){ return '<option value="' + i.key + '">' + i.name + '（' + yen(i.total) + '）</option>'; }).join('');
     var ns = ''; for (var k = d.min; k <= d.max; k++) ns += '<option value="' + k + '">' + (k === 1 ? '1回（一括）' : k + '回（分割）') + '</option>';
     selN.innerHTML = ns;
+    document.getElementById('nRow').hidden = d.max <= 1;
     var wi = q.get('item') || DEF_ITEM, wn = q.get('n') || DEF_N || '1';
     try { var r = window.remeRef ? window.remeRef() : ''; if (r) document.getElementById('postLink').href = '/post/apply/?ref=' + encodeURIComponent(r); } catch (e) {}
     if (wi) selI.value = wi;
