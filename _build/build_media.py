@@ -15,6 +15,14 @@ TAG = '中小企業の人的資本経営を、人が続く現場に聞く。'
 SEMINAR_URL = 'reme/#contact'  # 30分の無料相談（2026-12-01 説明会をやめた）
 # dict(slug, company, industry, person, title, desc, img, date, body)
 INTERVIEWS = []
+# 公開前の最終確認（2026-12-03 社長「公開する前の状態で最終確認をしたい」）。取材先に見せる「公開したときの姿」。
+# INTERVIEWS と同じ dict に genko=<原稿確認ページの id> を足して入れると media/genko/<id>/kakunin/ に書き出す。
+# 検索に出さない（noindex）。記事一覧・sitemap・RSS・サイト内検索には入らない。OK が出たら同じ dict を INTERVIEWS に移す（genko を消す）。
+# 手順は remenow-docs eigyo/shuzai/00_文章取材の流れ.md
+PREVIEWS = []
+KAKUNIN = ('<div style="background:#fff4cc;border:1px solid #d9a81e;border-radius:6px;padding:14px 18px;margin:0 0 28px;font-size:15px;line-height:1.8">'
+           '<b>公開前の最終確認用のページです（まだ公開していません）。</b><br>公開すると、このままの形で載ります。このままでよければ、メールで「OK」とお返事ください。'
+           '直したいところがあれば、メールでお知らせいただくか、<a href="media/genko/{g}/">前の原稿確認のページ</a>でもう一度直して送ってください。</div>')
 # 先頭が表紙の大きい枠。seo＝検索に出る題（空なら title）。faq は本文に出し、同じ文から JSON-LD も作る
 # テーマ（2026-12-02 社長「人的資本経営・定着と離職・採用で見出しを分けて管理」）。記事の themes に key を1〜2個。先頭が主のテーマ。
 # cat（データ・現場で使う・制度を読む・編集部から）は記事の種類、themes は中身の分野。一覧の切り替えと検索に使う
@@ -513,6 +521,14 @@ if __name__ == '__main__':
         article(c, c['cat'], ART[c['slug']])
     for i in INTERVIEWS:
         article(i, i['industry'], i['body'])
+    for p in PREVIEWS:  # 公開前の最終確認（一覧などには入れない）
+        g = p['genko']
+        article(dict(p, slug=f'genko/{g}/kakunin'), p['industry'], KAKUNIN.format(g=g) + p['body'])
+        f = os.path.join(ROOT, 'media', 'genko', g, 'kakunin', 'index.html')
+        with open(f, encoding='utf-8') as fh:
+            h = fh.read().replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow,noarchive">', 1)
+        with open(f, 'w', encoding='utf-8') as fh:
+            fh.write(h)
     # 記事の検索用（2026-12-02）。本文の文字だけ。記事を足せば自動で入る
     def txt(b):
         b = re.sub(r'<(script|style|svg)[\s\S]*?</\1>', ' ', b)
