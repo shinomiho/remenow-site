@@ -18,16 +18,15 @@ from build_pages import head, NAV, FOOTER, COMPANY  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://belong-workers.remeops.workers.dev'
 TERMS_VERSION = '2026-10-13'
-INITIAL_FEE = 150000
-
-BANDS = [('s20', '〜20名'), ('s100', '21〜100名'), ('s300', '101〜300名'), ('s1000', '301〜1,000名'), ('s3000', '1,001〜3,000名'), ('over', '3,001名〜')]
-# 税抜。None はお見積り
+# 2026-12-03 社長決定：システム使用料・初期費用なし。1人1回3,000円（税抜・10名分から・101名以上はお見積り）
+PER = 3000
+MIN_PEOPLE = 10
+MAX_LISTED = 100
+# (id, 表示名, 説明, 単位, 年の回数)。belong-workers/src/gas/lib/plans.ts の OPEN_PLANS と同じ
 PLANS = [
-    ('starter_early', 'スターター（先行枠）', '診断1回＋90日間の改善フォロー＋結果報告会。先着5社。本契約に進まれた場合、初回のご請求に充当します。', 'once', False, {'flat': 150000}),
-    ('starter', 'スターター', '診断1回＋90日間の改善フォロー＋結果報告会。本契約に進まれた場合、初回のご請求に充当します。', 'once', False, {'flat': 450000}),
-    ('semi', '本契約・年2回計測', '半年ごとに全社員を計測。最低契約期間1年・以後自動更新。', 'year', True, {'s100': 960000, 's300': 1680000, 's1000': 2880000}),
-    ('quarter', '本契約・年4回計測（推奨）', '90日ごとに全社員を計測。打ち手の効果を次の計測で確かめられます。最低契約期間1年・以後自動更新。', 'year', True, {'s20': 960000, 's100': 1800000, 's300': 3000000, 's1000': 4200000, 's3000': 6000000}),
-    ('monthly', '本契約・年4回計測（月払い）', '上と同じ内容を月払いで。最低契約期間1年。毎月1日に前月分の請求書をお送りします。', 'month', True, {'s20': 80000, 's100': 150000, 's300': 250000, 's1000': 350000, 's3000': 500000}),
+    ('quarter', '年4回計測（推奨）', '90日ごとに測ります。決めた一手が効いたかを、次の回で確かめられます。最低契約期間1年・以後自動更新。', 'year', 4),
+    ('monthly', '年4回計測（月払い）', '上と同じ内容を月払いで。最低契約期間1年。毎月1日に前月分の請求書をお送りします。', 'month', 4),
+    ('semi', '年2回計測', '半年ごとに測ります。最低契約期間1年・以後自動更新。', 'year', 2),
 ]
 
 
@@ -37,24 +36,23 @@ def yen(n):
 
 def plan_json():
     import json
-    out = {}
-    for pid, label, desc, unit, init, price in PLANS:
-        out[pid] = {'label': label, 'unit': unit, 'initialFee': INITIAL_FEE if init else 0, 'flat': price.get('flat'), 'byBand': {k: v for k, v in price.items() if k != 'flat'}}
-    return json.dumps(out, ensure_ascii=False)
+    return json.dumps({pid: {'label': label, 'unit': unit, 'rounds': r} for pid, label, desc, unit, r in PLANS}, ensure_ascii=False)
 
 
 def price_table():
     rows = ''
-    for bid, blabel in BANDS:
+    for n in (10, 30, 50, 100):
         cells = ''
-        for pid, label, desc, unit, init, price in PLANS[2:]:
-            v = price.get(bid)
-            cells += f'<td>{yen(v) + ("／月" if unit == "month" else "")}</td>' if v else '<td class="q">お見積り</td>'
-        rows += f'<tr><th>{blabel}</th>{cells}</tr>'
-    return f'''<div class="tbl"><table>
-<thead><tr><th>従業員規模</th><th>年2回計測</th><th>年4回計測（推奨）</th><th>年4回・月払い</th></tr></thead>
+        for pid, label, desc, unit, r in PLANS:
+            v = n * PER * r
+            cells += f'<td>{yen(v // 12) + "／月" if unit == "month" else yen(v) + "／年"}</td>'
+        rows += f'<tr><th>{"10名まで" if n == 10 else f"{n}名"}</th>{cells}</tr>'
+    rows += '<tr><th>101名以上</th><td class="q" colspan="3">お見積り</td></tr>'
+    return f'''<p><strong>1人1回 {yen(PER)}（税抜）</strong> × 人数 × 年間の計測回数。システム使用料・初期費用はかかりません（{MIN_PEOPLE}名分から）。</p>
+<div class="tbl"><table>
+<thead><tr><th>診断を受ける人数</th><th>年4回計測（推奨）</th><th>年4回・月払い</th><th>年2回計測</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
-<p class="src">金額は税抜。本契約には初期費用 {yen(INITIAL_FEE)}（税抜・1回のみ）がかかります。スターターは {yen(150000)}（先行枠・先着5社）または {yen(450000)}。「お見積り」の組み合わせは、お申込み後に金額をご連絡してから契約成立とします。</p>'''
+<p class="src">金額は税抜。101名以上の会社は、お申込み後に金額をご連絡してから契約成立とします。年3回などほかの回数は、ご要望欄にお書きください。</p>'''
 
 
 STYLE = '''
@@ -120,13 +118,13 @@ def build():
 
 <div class="row"><span class="lb">プラン<span class="req">必須</span></span>
 ''' + ''.join(
-        f'<label class="choice"{" id=\"earlyChoice\"" if pid == "starter_early" else ""}><input type="radio" name="plan" value="{pid}"><span><span class="t">{label}</span><br><span class="d">{desc}{" <span id=\"slots\"></span>" if pid == "starter_early" else ""}</span><br><span class="p js-price" data-plan="{pid}"></span></span></label>\n'
-        for pid, label, desc, unit, init, price in PLANS
+        f'<label class="choice"><input type="radio" name="plan" value="{pid}"><span><span class="t">{label}</span><br><span class="d">{desc}</span><br><span class="p js-price" data-plan="{pid}"></span></span></label>\n'
+        for pid, label, desc, unit, r in PLANS
     ) + f'''
 </div>
 
 <div class="grid2">
-<div class="row"><label class="lb" for="headcount">従業員数（正社員・契約社員の合計）<span class="req">必須</span></label><input type="number" id="headcount" name="headcount" min="1" inputmode="numeric" placeholder="例：120"><p class="hint" id="bandHint">人数から規模帯と料金が決まります。</p></div>
+<div class="row"><label class="lb" for="headcount">診断を受ける人数<span class="req">必須</span></label><input type="number" id="headcount" name="headcount" min="1" inputmode="numeric" placeholder="例：50"><p class="hint" id="bandHint">1部門から始める場合は、その部門の人数。人数から料金が決まります。</p></div>
 <div class="row"><label class="lb" for="start_month">開始のご希望<span class="opt">任意</span></label><input type="text" id="start_month" name="start_month" placeholder="例：2026年11月から"></div>
 </div>
 
@@ -180,37 +178,31 @@ def build():
 (function(){{
   var API = new URLSearchParams(location.search).get('api') || '{API}';
   var PLANS = {plan_json()};
-  var BANDS = [['s20',1,20,'〜20名'],['s100',21,100,'21〜100名'],['s300',101,300,'101〜300名'],['s1000',301,1000,'301〜1,000名'],['s3000',1001,3000,'1,001〜3,000名'],['over',3001,1e12,'3,001名〜']];
+  var PER = {PER}, MIN = {MIN_PEOPLE}, MAX = {MAX_LISTED};
   var f = document.getElementById('f'), err = document.getElementById('err');
   function yen(n){{ return n.toLocaleString('ja-JP') + '円'; }}
-  function band(n){{ for (var i=0;i<BANDS.length;i++) if (n>=BANDS[i][1] && n<=BANDS[i][2]) return BANDS[i]; return BANDS[BANDS.length-1]; }}
-  function priceOf(pid, b){{ var p = PLANS[pid]; if (p.flat) return p.flat; var v = p.byBand[b]; return v || null; }}
+  function priceOf(pid, n){{ var p = PLANS[pid]; if (n > MAX) return null; var y = Math.max(n, MIN) * PER * p.rounds; return p.unit === 'month' ? y / 12 : y; }}
   function render(){{
-    var n = parseInt(f.headcount.value, 10); var b = n > 0 ? band(n) : null;
-    document.getElementById('bandHint').textContent = b ? '規模帯：' + b[3] : '人数から規模帯と料金が決まります。';
+    var n = parseInt(f.headcount.value, 10); var has = n > 0;
+    document.getElementById('bandHint').textContent = has ? (n > MAX ? '101名以上はお見積りです。お申込み後に金額をご連絡します。' : (n < MIN ? MIN + '名分の料金になります。' : n + '名分の料金です。')) : '1部門から始める場合は、その部門の人数。人数から料金が決まります。';
     document.querySelectorAll('.js-price').forEach(function(el){{
-      var p = PLANS[el.dataset.plan]; var v = b ? priceOf(el.dataset.plan, b[0]) : (p.flat || null);
-      var unit = p.unit === 'month' ? '／月' : p.unit === 'year' ? '／年' : '';
-      el.textContent = v ? yen(v) + unit + (p.initialFee ? '＋初期費用 ' + yen(p.initialFee) : '') : (b ? 'お見積り' + (p.initialFee ? '＋初期費用 ' + yen(p.initialFee) : '') : '人数を入れると表示されます');
+      var p = PLANS[el.dataset.plan]; var v = has ? priceOf(el.dataset.plan, n) : null;
+      var unit = p.unit === 'month' ? '／月' : '／年';
+      el.textContent = v ? yen(v) + unit : (has ? 'お見積り' : '人数を入れると表示されます');
     }});
     var sel = f.querySelector('input[name=plan]:checked'); var box = document.getElementById('summary');
-    if (sel && b) {{
-      var p = PLANS[sel.value], v = priceOf(sel.value, b[0]);
+    if (sel && has) {{
+      var p = PLANS[sel.value], v = priceOf(sel.value, n);
       box.hidden = false;
-      box.innerHTML = '<b>' + p.label + '</b>（' + b[3] + '）　' + (v ? '料金 ' + yen(v) + (p.unit==='month'?'／月':p.unit==='year'?'／年':'') : '料金はお見積り') + (p.initialFee ? '　＋　初期費用 ' + yen(p.initialFee) : '') + '　※税抜' + (v ? '　初回のご請求（税込）：' + yen(Math.floor(((p.initialFee||0) + v) * 1.1)) : '');
+      box.innerHTML = '<b>' + p.label + '</b>（' + n + '名）　' + (v ? '料金 ' + yen(v) + (p.unit==='month'?'／月':'／年') : '料金はお見積り') + '　※税抜・初期費用なし' + (v ? '　初回のご請求（税込）：' + yen(Math.floor(v * 1.1)) : '');
     }} else box.hidden = true;
   }}
   f.addEventListener('input', render); f.addEventListener('change', render); render();
-  fetch(API + '/public/apply/slots').then(function(r){{ return r.json(); }}).then(function(j){{
-    var s = document.getElementById('slots'), c = document.getElementById('earlyChoice');
-    if (j.starterEarlyLeft > 0) s.textContent = '（残り ' + j.starterEarlyLeft + ' 社）';
-    else {{ s.textContent = '（受付を終了しました）'; c.classList.add('off'); c.querySelector('input').disabled = true; }}
-  }}).catch(function(){{}});
   f.addEventListener('submit', function(ev){{
     ev.preventDefault(); err.hidden = true;
     var d = {{}}; new FormData(f).forEach(function(v, k){{ d[k] = v; }});
     d.agree = f.agree.checked; d.declare = f.declare.checked; d.source = 'remenow.tokyo/apply';
-    var need = [['plan','プラン'],['headcount','従業員数'],['company','会社名'],['contact','ご担当者名'],['email','メールアドレス'],['phone','電話番号'],['zip','郵便番号'],['address','所在地']];
+    var need = [['plan','プラン'],['headcount','診断を受ける人数'],['company','会社名'],['contact','ご担当者名'],['email','メールアドレス'],['phone','電話番号'],['zip','郵便番号'],['address','所在地']];
     for (var i=0;i<need.length;i++) if (!d[need[i][0]]) return fail('「' + need[i][1] + '」を入れてください');
     if (!d.agree) return fail('利用規約とプライバシーポリシーへの同意が必要です');
     if (!d.declare) return fail('反社会的勢力でないことの表明にチェックを入れてください');

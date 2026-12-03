@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
-<link rel="stylesheet" href="../site.css?v=0ebcde97">
+<link rel="stylesheet" href="../site.css?v=04851e31">
 
 <style>
 .apply-wrap{max-width:760px;margin:0 auto;padding:0 24px}
@@ -75,7 +75,7 @@ button.btn[disabled]{opacity:.6;cursor:wait}
     <button class="burger" aria-label="メニュー" onclick="document.getElementById('navMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
     <ul id="navMenu">
       <li class="nav-biz"><span class="nav-lbl">事業</span><a href="../reme/">人的資本経営 リミー</a><a href="../mei/">ESG経営支援 メイ</a><a href="../shien.html">個人事業のご支援</a></li>
-      <li class="nav-co"><span class="nav-lbl">会社</span><a href="../news.html">最新情報</a><a href="../company.html">会社概要</a></li>
+      <li class="nav-co"><span class="nav-lbl">会社</span><a href="media/" class="nav-media"><small>メディア</small>WHY WE STAY</a><a href="../news.html">最新情報</a><a href="../company.html">会社概要</a></li>
       <li><a href="../contact.html" class="btn btn-primary">お問い合わせ</a></li>
     </ul>
   </div>
@@ -91,10 +91,11 @@ button.btn[disabled]{opacity:.6;cursor:wait}
 <div class="step"><b>4</b><div>続けて、企業登録のURLが入った「リミーを始める前に」のメールが届きます。登録は担当者1名・5分。最短2週間で計測が始まります。</div></div>
 
 <h2>料金（税抜）</h2>
+<p><strong>1人1回 3,000円（税抜）</strong> × 人数 × 年間の計測回数。システム使用料・初期費用はかかりません（10名分から）。</p>
 <div class="tbl"><table>
-<thead><tr><th>従業員規模</th><th>年2回計測</th><th>年4回計測（推奨）</th><th>年4回・月払い</th></tr></thead>
-<tbody><tr><th>〜20名</th><td class="q">お見積り</td><td>960,000円</td><td>80,000円／月</td></tr><tr><th>21〜100名</th><td>960,000円</td><td>1,800,000円</td><td>150,000円／月</td></tr><tr><th>101〜300名</th><td>1,680,000円</td><td>3,000,000円</td><td>250,000円／月</td></tr><tr><th>301〜1,000名</th><td>2,880,000円</td><td>4,200,000円</td><td>350,000円／月</td></tr><tr><th>1,001〜3,000名</th><td class="q">お見積り</td><td>6,000,000円</td><td>500,000円／月</td></tr><tr><th>3,001名〜</th><td class="q">お見積り</td><td class="q">お見積り</td><td class="q">お見積り</td></tr></tbody></table></div>
-<p class="src">金額は税抜。本契約には初期費用 150,000円（税抜・1回のみ）がかかります。スターターは 150,000円（先行枠・先着5社）または 450,000円。「お見積り」の組み合わせは、お申込み後に金額をご連絡してから契約成立とします。</p>
+<thead><tr><th>診断を受ける人数</th><th>年4回計測（推奨）</th><th>年4回・月払い</th><th>年2回計測</th></tr></thead>
+<tbody><tr><th>10名まで</th><td>120,000円／年</td><td>10,000円／月</td><td>60,000円／年</td></tr><tr><th>30名</th><td>360,000円／年</td><td>30,000円／月</td><td>180,000円／年</td></tr><tr><th>50名</th><td>600,000円／年</td><td>50,000円／月</td><td>300,000円／年</td></tr><tr><th>100名</th><td>1,200,000円／年</td><td>100,000円／月</td><td>600,000円／年</td></tr><tr><th>101名以上</th><td class="q" colspan="3">お見積り</td></tr></tbody></table></div>
+<p class="src">金額は税抜。101名以上の会社は、お申込み後に金額をご連絡してから契約成立とします。年3回などほかの回数は、ご要望欄にお書きください。</p>
 
 <h2>お申込み内容</h2>
 <div id="formbox">
@@ -102,16 +103,14 @@ button.btn[disabled]{opacity:.6;cursor:wait}
 <form id="f" novalidate>
 
 <div class="row"><span class="lb">プラン<span class="req">必須</span></span>
-<label class="choice" id="earlyChoice"><input type="radio" name="plan" value="starter_early"><span><span class="t">スターター（先行枠）</span><br><span class="d">診断1回＋90日間の改善フォロー＋結果報告会。先着5社。本契約に進まれた場合、初回のご請求に充当します。 <span id="slots"></span></span><br><span class="p js-price" data-plan="starter_early"></span></span></label>
-<label class="choice"><input type="radio" name="plan" value="starter"><span><span class="t">スターター</span><br><span class="d">診断1回＋90日間の改善フォロー＋結果報告会。本契約に進まれた場合、初回のご請求に充当します。</span><br><span class="p js-price" data-plan="starter"></span></span></label>
-<label class="choice"><input type="radio" name="plan" value="semi"><span><span class="t">本契約・年2回計測</span><br><span class="d">半年ごとに全社員を計測。最低契約期間1年・以後自動更新。</span><br><span class="p js-price" data-plan="semi"></span></span></label>
-<label class="choice"><input type="radio" name="plan" value="quarter"><span><span class="t">本契約・年4回計測（推奨）</span><br><span class="d">90日ごとに全社員を計測。打ち手の効果を次の計測で確かめられます。最低契約期間1年・以後自動更新。</span><br><span class="p js-price" data-plan="quarter"></span></span></label>
-<label class="choice"><input type="radio" name="plan" value="monthly"><span><span class="t">本契約・年4回計測（月払い）</span><br><span class="d">上と同じ内容を月払いで。最低契約期間1年。毎月1日に前月分の請求書をお送りします。</span><br><span class="p js-price" data-plan="monthly"></span></span></label>
+<label class="choice"><input type="radio" name="plan" value="quarter"><span><span class="t">年4回計測（推奨）</span><br><span class="d">90日ごとに測ります。決めた一手が効いたかを、次の回で確かめられます。最低契約期間1年・以後自動更新。</span><br><span class="p js-price" data-plan="quarter"></span></span></label>
+<label class="choice"><input type="radio" name="plan" value="monthly"><span><span class="t">年4回計測（月払い）</span><br><span class="d">上と同じ内容を月払いで。最低契約期間1年。毎月1日に前月分の請求書をお送りします。</span><br><span class="p js-price" data-plan="monthly"></span></span></label>
+<label class="choice"><input type="radio" name="plan" value="semi"><span><span class="t">年2回計測</span><br><span class="d">半年ごとに測ります。最低契約期間1年・以後自動更新。</span><br><span class="p js-price" data-plan="semi"></span></span></label>
 
 </div>
 
 <div class="grid2">
-<div class="row"><label class="lb" for="headcount">従業員数（正社員・契約社員の合計）<span class="req">必須</span></label><input type="number" id="headcount" name="headcount" min="1" inputmode="numeric" placeholder="例：120"><p class="hint" id="bandHint">人数から規模帯と料金が決まります。</p></div>
+<div class="row"><label class="lb" for="headcount">診断を受ける人数<span class="req">必須</span></label><input type="number" id="headcount" name="headcount" min="1" inputmode="numeric" placeholder="例：50"><p class="hint" id="bandHint">1部門から始める場合は、その部門の人数。人数から料金が決まります。</p></div>
 <div class="row"><label class="lb" for="start_month">開始のご希望<span class="opt">任意</span></label><input type="text" id="start_month" name="start_month" placeholder="例：2026年11月から"></div>
 </div>
 
@@ -164,38 +163,32 @@ button.btn[disabled]{opacity:.6;cursor:wait}
 <script>
 (function(){
   var API = new URLSearchParams(location.search).get('api') || 'https://belong-workers.remeops.workers.dev';
-  var PLANS = {"starter_early": {"label": "スターター（先行枠）", "unit": "once", "initialFee": 0, "flat": 150000, "byBand": {}}, "starter": {"label": "スターター", "unit": "once", "initialFee": 0, "flat": 450000, "byBand": {}}, "semi": {"label": "本契約・年2回計測", "unit": "year", "initialFee": 150000, "flat": null, "byBand": {"s100": 960000, "s300": 1680000, "s1000": 2880000}}, "quarter": {"label": "本契約・年4回計測（推奨）", "unit": "year", "initialFee": 150000, "flat": null, "byBand": {"s20": 960000, "s100": 1800000, "s300": 3000000, "s1000": 4200000, "s3000": 6000000}}, "monthly": {"label": "本契約・年4回計測（月払い）", "unit": "month", "initialFee": 150000, "flat": null, "byBand": {"s20": 80000, "s100": 150000, "s300": 250000, "s1000": 350000, "s3000": 500000}}};
-  var BANDS = [['s20',1,20,'〜20名'],['s100',21,100,'21〜100名'],['s300',101,300,'101〜300名'],['s1000',301,1000,'301〜1,000名'],['s3000',1001,3000,'1,001〜3,000名'],['over',3001,1e12,'3,001名〜']];
+  var PLANS = {"quarter": {"label": "年4回計測（推奨）", "unit": "year", "rounds": 4}, "monthly": {"label": "年4回計測（月払い）", "unit": "month", "rounds": 4}, "semi": {"label": "年2回計測", "unit": "year", "rounds": 2}};
+  var PER = 3000, MIN = 10, MAX = 100;
   var f = document.getElementById('f'), err = document.getElementById('err');
   function yen(n){ return n.toLocaleString('ja-JP') + '円'; }
-  function band(n){ for (var i=0;i<BANDS.length;i++) if (n>=BANDS[i][1] && n<=BANDS[i][2]) return BANDS[i]; return BANDS[BANDS.length-1]; }
-  function priceOf(pid, b){ var p = PLANS[pid]; if (p.flat) return p.flat; var v = p.byBand[b]; return v || null; }
+  function priceOf(pid, n){ var p = PLANS[pid]; if (n > MAX) return null; var y = Math.max(n, MIN) * PER * p.rounds; return p.unit === 'month' ? y / 12 : y; }
   function render(){
-    var n = parseInt(f.headcount.value, 10); var b = n > 0 ? band(n) : null;
-    document.getElementById('bandHint').textContent = b ? '規模帯：' + b[3] : '人数から規模帯と料金が決まります。';
+    var n = parseInt(f.headcount.value, 10); var has = n > 0;
+    document.getElementById('bandHint').textContent = has ? (n > MAX ? '101名以上はお見積りです。お申込み後に金額をご連絡します。' : (n < MIN ? MIN + '名分の料金になります。' : n + '名分の料金です。')) : '1部門から始める場合は、その部門の人数。人数から料金が決まります。';
     document.querySelectorAll('.js-price').forEach(function(el){
-      var p = PLANS[el.dataset.plan]; var v = b ? priceOf(el.dataset.plan, b[0]) : (p.flat || null);
-      var unit = p.unit === 'month' ? '／月' : p.unit === 'year' ? '／年' : '';
-      el.textContent = v ? yen(v) + unit + (p.initialFee ? '＋初期費用 ' + yen(p.initialFee) : '') : (b ? 'お見積り' + (p.initialFee ? '＋初期費用 ' + yen(p.initialFee) : '') : '人数を入れると表示されます');
+      var p = PLANS[el.dataset.plan]; var v = has ? priceOf(el.dataset.plan, n) : null;
+      var unit = p.unit === 'month' ? '／月' : '／年';
+      el.textContent = v ? yen(v) + unit : (has ? 'お見積り' : '人数を入れると表示されます');
     });
     var sel = f.querySelector('input[name=plan]:checked'); var box = document.getElementById('summary');
-    if (sel && b) {
-      var p = PLANS[sel.value], v = priceOf(sel.value, b[0]);
+    if (sel && has) {
+      var p = PLANS[sel.value], v = priceOf(sel.value, n);
       box.hidden = false;
-      box.innerHTML = '<b>' + p.label + '</b>（' + b[3] + '）　' + (v ? '料金 ' + yen(v) + (p.unit==='month'?'／月':p.unit==='year'?'／年':'') : '料金はお見積り') + (p.initialFee ? '　＋　初期費用 ' + yen(p.initialFee) : '') + '　※税抜' + (v ? '　初回のご請求（税込）：' + yen(Math.floor(((p.initialFee||0) + v) * 1.1)) : '');
+      box.innerHTML = '<b>' + p.label + '</b>（' + n + '名）　' + (v ? '料金 ' + yen(v) + (p.unit==='month'?'／月':'／年') : '料金はお見積り') + '　※税抜・初期費用なし' + (v ? '　初回のご請求（税込）：' + yen(Math.floor(v * 1.1)) : '');
     } else box.hidden = true;
   }
   f.addEventListener('input', render); f.addEventListener('change', render); render();
-  fetch(API + '/public/apply/slots').then(function(r){ return r.json(); }).then(function(j){
-    var s = document.getElementById('slots'), c = document.getElementById('earlyChoice');
-    if (j.starterEarlyLeft > 0) s.textContent = '（残り ' + j.starterEarlyLeft + ' 社）';
-    else { s.textContent = '（受付を終了しました）'; c.classList.add('off'); c.querySelector('input').disabled = true; }
-  }).catch(function(){});
   f.addEventListener('submit', function(ev){
     ev.preventDefault(); err.hidden = true;
     var d = {}; new FormData(f).forEach(function(v, k){ d[k] = v; });
     d.agree = f.agree.checked; d.declare = f.declare.checked; d.source = 'remenow.tokyo/apply';
-    var need = [['plan','プラン'],['headcount','従業員数'],['company','会社名'],['contact','ご担当者名'],['email','メールアドレス'],['phone','電話番号'],['zip','郵便番号'],['address','所在地']];
+    var need = [['plan','プラン'],['headcount','診断を受ける人数'],['company','会社名'],['contact','ご担当者名'],['email','メールアドレス'],['phone','電話番号'],['zip','郵便番号'],['address','所在地']];
     for (var i=0;i<need.length;i++) if (!d[need[i][0]]) return fail('「' + need[i][1] + '」を入れてください');
     if (!d.agree) return fail('利用規約とプライバシーポリシーへの同意が必要です');
     if (!d.declare) return fail('反社会的勢力でないことの表明にチェックを入れてください');
@@ -229,7 +222,9 @@ button.btn[disabled]{opacity:.6;cursor:wait}
         <li class="h"><a href="../reme/">人的資本経営 リミー</a></li>
         <li><a href="../service.html">サービス内容</a></li>
         <li><a href="../works.html">実績</a></li>
+        <li><a href="../reme/gaikoku/">外国人社員がいる会社へ</a></li>
         <li><a href="../faq.html">よくある質問</a></li>
+        <li><a href="belong/">be-long（オルタナと提供）</a></li>
       </ul>
       <ul>
         <li class="h"><a href="../mei/">ESG経営支援ツール メイ</a></li>
@@ -239,12 +234,19 @@ button.btn[disabled]{opacity:.6;cursor:wait}
       <ul>
         <li class="h"><a href="../shien.html">個人事業のご支援</a></li>
         <li><a href="../100nen/">事業の続け方（コンサル）</a></li>
+        <li><a href="../post/">止まらない投稿（インスタ＆スレッズ 自動投稿）</a></li>
+        <li><a href="../kit/kokuchi/">まとめて告知</a></li>
+        <li><a href="../kit/line/">止まらない配信（LINE 自動配信）</a></li>
+        <li><a href="../kit/douga/">止まらない動画（自分の声で動画）</a></li>
+        <li><a href="../kit/kouza/">止まらない講座（AIで作るUdemy講座）</a></li>
+        <li><a href="../kit/meishi/">撮るだけ名刺帳（名刺の管理）</a></li>
+        <li><a href="../kit/nyumon/">AIエージェントの入り口（動画講座）</a></li>
+        <li><a href="../kit/prompt/">そのまま使えるAIプロンプト</a></li>
         <li><a href="../cs/">めんどくさがり屋さんのCS</a></li>
-        <li><a href="../post/">リミーPost（インスタ・Threads）</a></li>
-        <li><a href="../kit/kokuchi/">リミー告知キット</a></li>
       </ul>
       <ul>
         <li class="h">会社</li>
+        <li><a href="media/">メディア「WHY WE STAY」</a></li>
         <li><a href="../news.html">最新情報</a></li>
         <li><a href="../representative.html">代表あいさつ</a></li>
         <li><a href="../company.html">会社概要</a></li>
@@ -254,5 +256,6 @@ button.btn[disabled]{opacity:.6;cursor:wait}
     <div class="foot-legal"><a href="../privacy.html">プライバシーポリシー</a><a href="../terms.html">利用規約</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><span>© 2026 株式会社リミー</span></div>
   </div>
 </footer>
+<script src="/kit/ref.js" defer></script>
 </body>
 </html>
