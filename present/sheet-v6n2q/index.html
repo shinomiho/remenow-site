@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>わたしの商品設計シート</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* VOICE bright, quick, sure: fill the template line by line and you have a product design
+   IDEA a printed seminar worksheet: 6 numbered steps, ruled boxes, a road that fills in as you write
+   PICTURE the road on top (型 → だれ → 商品名 → メニュー → 一文 → 3人); at the end your one-page product design and the sentence to send tomorrow
+   COLOUR しのみほ brand: bright cream ground with a soft pink top (light only), navy ink, gold accent
+   TYPE Zen Maru Gothic
+   LAYOUT one column up to 720px; road band on top; steps as cards; phone = same column */
+/* 2026-12-04 12/18 泉さんの会「自分らしさを、最短で売れる商品にする。」用に「1年後のわたしワークシート」から作り替え（同じURL） */
+:root{color-scheme:light;--bg:#FFFBF6;--card:#FFFFFF;--ink:#1F2A44;--sub:#5A6378;--gold:#A8843F;--pink:#E43379;--line:#F0E4D4;--field:#FFFDF9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(180deg,#FFEFF4 0,#FFF6F2 260px,var(--bg) 560px) no-repeat,var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+header{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center}
+header img{width:120px}
+.kick{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);margin-bottom:2px}
+h1{font-size:clamp(28px,6.4vw,40px);line-height:1.15;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header p{margin:0;color:var(--sub)}
+.road{margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 10px 14px}
+.road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.road ol::before{content:"";position:absolute;left:8%;right:8%;top:15px;height:4px;background:var(--line);border-radius:4px}
+.road li{text-align:center;position:relative;font-size:13px;line-height:1.4}
+.road .dot{width:34px;height:34px;margin:0 auto 6px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--sub);transition:background .3s,border-color .3s}
+.road li.done .dot{background:var(--gold);border-color:var(--gold);color:var(--card)}
+.road li:last-child .dot{border-color:var(--ink)}
+.road li.done:last-child .dot{background:var(--ink);border-color:var(--ink)}
+.road b{display:block;font-size:13px}
+.prog{font-size:14px;color:var(--sub);text-align:right;margin-top:8px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.part h2{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 4px;font-weight:900}
+.part h2 span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:16px}
+.part .lead{margin:0 0 14px;color:var(--sub);font-size:15px}
+.f{margin-bottom:14px}
+.f label,.f .lab{display:block;font-weight:700;margin-bottom:4px}
+.f .hint{display:block;font-size:13px;color:var(--sub);font-weight:500;margin-bottom:6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.6}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus{outline:3px solid color-mix(in srgb,var(--gold) 55%,transparent);border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tpl{background:#FFF3F7;border:1.5px dashed #F3B6CC;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.tpl small{display:block;color:var(--pink);font-weight:700;font-size:12px;margin-bottom:2px}
+.out{background:var(--field);border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.7}
+.out .em,.sum .em{opacity:.5;font-weight:500}
+.sum{background:var(--ink);color:var(--bg);border-radius:20px;padding:22px 20px;margin-bottom:16px}
+.sum h2{font-size:20px;margin:0 0 12px;font-weight:900}
+.sum dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.sum dt{color:#E9D3A6;font-weight:700}
+.sum dd{margin:0;overflow-wrap:anywhere}
+.sum .say{margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-size:clamp(17px,4.2vw,20px);line-height:1.8}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:99px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border:0;text-decoration:none}
+.b1{background:var(--gold);color:#1F2A44}
+.b2{background:transparent;color:var(--bg);border:2px solid color-mix(in srgb,var(--bg) 50%,transparent)}
+.cta{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.cta img{width:110px}
+.cta h3{margin:0 0 4px;font-size:19px;font-weight:900}
+.cta p{margin:0 0 10px;font-size:15px}
+.line{background:#06C755;color:#fff}
+.note{font-size:13px;color:var(--sub);margin-top:14px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:520px){header{grid-template-columns:minmax(0,1fr) 84px}header img{width:84px}.two,.three{grid-template-columns:minmax(0,1fr)}.road li{font-size:11px}.road b{font-size:11px}.road .dot{width:28px;height:28px;font-size:12px}.road ol::before{top:12px}.sum dl{grid-template-columns:minmax(0,1fr)}.sum dt{margin-top:6px}.cta{grid-template-columns:72px minmax(0,1fr)}.cta img{width:72px}}
+@media(prefers-reduced-motion:reduce){.road .dot,.toast{transition:none}}
+/* 2026-12-04 社長「一文はいらない。自分の商品の設計が何かという答えが出ればいい。AI を使ってもいい」→ 最後は AI が商品設計を1枚にまとめる */
+.ai{background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:20px;margin-bottom:16px}
+.ai h2{font-size:21px;margin:0 0 6px;font-weight:900}
+.ai .lead{margin:0 0 12px;color:var(--sub);font-size:15px}
+.ai .go{background:var(--pink);color:#fff;width:100%}
+.ai .go[disabled]{opacity:.55;cursor:wait}
+.result{margin-top:14px;line-height:1.8}
+.result h3{font-size:17px;margin:16px 0 4px;color:var(--pink);font-weight:900}
+.result h3:first-child{margin-top:0}
+.result p{margin:0 0 4px}
+.result .wait{color:var(--sub)}
+.gyo-on{font-size:14px;color:var(--pink);font-weight:700;margin:8px 0 0}
+.ai .err{color:#B3261E;font-size:14px;margin-top:8px}
+/* 2026-12-04 社長「職種ごとに選べるようになっていない」→ 型と売り場も、選んだお仕事の言葉と例に */
+.kata button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:0;padding:9px 14px 8px;border-radius:14px;text-align:left;max-width:100%}
+.kata button b{font-size:15px;font-weight:700}
+.kata button small{font-size:12.5px;line-height:1.4;color:var(--sub);font-weight:500}
+.kata button[aria-pressed=true] small{color:color-mix(in srgb,var(--bg) 80%,transparent)}
+.kata .rarelab{flex-basis:100%;font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.kata button.rare{opacity:.8}
+/* 2026-12-04 社長「50分では厳しい。持ち帰ってもらう。動画も付けておいてあげて」→ 最上部に使い方動画（YouTube 限定公開 5yULsUUYjLs・3分49秒） */
+.video{margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 12px}
+.video h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.video h2 span{display:inline-block;background:var(--pink);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+/* アーティファクトの表示側は外部サイトの iframe を遮るので、埋め込みではなくサムネ＋再生ボタン → YouTube を新しいタブで */
+.video .fr{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;text-decoration:none}
+.video .fr img{width:100%;height:100%;object-fit:cover;display:block;opacity:.96}
+.video .fr .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#E43379;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.video .fr .play::after{content:"";position:absolute;left:27px;top:13px;border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff}
+.video .fr .lab{position:absolute;right:10px;bottom:10px;background:rgba(31,42,68,.85);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.video p{margin:8px 0 0;font-size:12.5px;color:var(--sub)}
+.video p a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><span class="kick">私らしさは、テンプレに頼る。</span><h1>わたしの商品設計シート</h1><p>はじめに、あなたのお仕事を選んでください。そのお仕事の例だけが出てきます。テンプレに1行ずつ当てはめれば、あなたの商品設計が1枚にまとまります。</p></div>
+  <img src="img/14_issho.webp" alt="しのみほのスタンプ「一緒にやろう！」">
+</header>
+
+<section class="video" aria-label="使い方の動画">
+  <h2><span>まず動画を見る</span>使い方（3分）</h2>
+  <a class="fr" href="https://youtu.be/5yULsUUYjLs" target="_blank" rel="noopener" aria-label="使い方の動画を YouTube で見る（3分49秒）"><img src="img/douga.jpg" alt="使い方の動画のサムネイル" loading="lazy"><span class="play"></span><span class="lab">▶ 3:49</span></a>
+  <p>押すと YouTube が開きます。見ながら、下を1行ずつ埋めてください。</p>
+</section>
+
+<div class="road" aria-label="商品設計の6つのステップ">
+  <ol id="road">
+    <li data-k="s1"><div class="dot">1</div><b>型</b></li>
+    <li data-k="s2"><div class="dot">2</div><b>だれ・悩み</b></li>
+    <li data-k="s3"><div class="dot">3</div><b>商品名</b></li>
+    <li data-k="s4"><div class="dot">4</div><b>メニュー</b></li>
+    <li data-k="s5"><div class="dot">5</div><b>小さな工夫</b></li>
+    <li data-k="s6"><div class="dot">★</div><b>売り場</b></li>
+  </ol>
+  <div class="prog" id="prog">0 / 6 ステップ</div>
+</div>
+
+<section class="part">
+  <h2><span>0</span>あなたのお仕事</h2>
+  <p class="lead">いちばん近いものを1つ選んでください。ここから下の例が、あなたのお仕事のものに変わります。</p>
+  <div class="f"><div class="chips" id="gyo" role="group" aria-label="あなたのお仕事">
+    <button type="button" data-v="サロン・美容" aria-pressed="false">サロン・美容</button><button type="button" data-v="カフェ・飲食" aria-pressed="false">カフェ・飲食</button><button type="button" data-v="整体・健康" aria-pressed="false">整体・健康</button><button type="button" data-v="コーチング" aria-pressed="false">コーチング</button><button type="button" data-v="スピリチュアル・占い" aria-pressed="false">スピリチュアル・占い</button><button type="button" data-v="コンサル・士業" aria-pressed="false">コンサル・士業</button></div></div>
+  <p class="gyo-on" id="gyoOn" aria-live="polite"></p>
+</section>
+
+<div id="steps" hidden>
+<section class="part">
+  <h2><span>1</span>あなたの型</h2>
+  <p class="lead" id="typeLead">「あなたの商品タイプ診断」の結果を選びます。2つ近い人は、近い方を1つ。</p>
+  <div class="f"><div class="chips kata" id="type" role="group" aria-label="あなたの型"></div></div>
+  <div class="f"><label for="biz">どんなお店・お仕事ですか？（ひとことで）</label><span class="hint" id="h_biz"></span><input type="text" id="biz"></div>
+</section>
+
+<section class="part">
+  <h2><span>2</span>だれの・どんな悩みを・どう変える</h2>
+  <p class="lead">ひとりの人を思い浮かべて。短く、ふだんの言葉で大丈夫です。</p>
+  <div class="f"><label for="who">だれの</label><span class="hint" id="h_who"></span><input type="text" id="who"></div>
+  <div class="f"><label for="pain">どんな悩みを</label><span class="hint" id="h_pain"></span><input type="text" id="pain"></div>
+  <div class="f"><label for="change">どう変える</label><span class="hint" id="h_change"></span><input type="text" id="change"></div>
+</section>
+
+<section class="part">
+  <h2><span>3</span>商品名</h2>
+  <p class="lead">いつもの呼び名ではなく、「悩み＋変化」が伝わる名前に。思いつかなければ空けておけば、AI が案を出します。</p>
+  <div class="tpl"><small>テンプレ</small>（だれ）の（悩み）を、（時間・回数）で（変化）にする「（商品名）」</div>
+  <div class="two">
+    <div class="f"><label for="time">時間・回数</label><span class="hint" id="h_time"></span><input type="text" id="time"></div>
+    <div class="f"><label for="name">商品名</label><span class="hint" id="h_name"></span><input type="text" id="name"></div>
+  </div>
+  <div class="out" id="out3" aria-live="polite"></div>
+</section>
+
+<section class="part">
+  <h2><span>4</span>メニューと値段</h2>
+  <p class="lead">最初から全部そろえなくて大丈夫。分かるところだけ。空いたところは AI が案を出します。値段は「入口は手ごろに、続けるでまとめて」。</p>
+  <div class="two">
+    <div class="f"><label for="mIn">入口（はじめての人が気軽に試す）</label><span class="hint" id="h_mIn"></span><input type="text" id="mIn"></div>
+    <div class="f"><label for="pIn">入口の値段</label><span class="hint">「失敗しても、まあいいか」と思える金額</span><input type="text" id="pIn"></div>
+    <div class="f"><label for="mMain">本命（いちばん届けたいもの）</label><span class="hint" id="h_mMain"></span><input type="text" id="mMain"></div>
+    <div class="f"><label for="pMain">本命の値段</label><span class="hint">ふだんの値段でOK</span><input type="text" id="pMain"></div>
+    <div class="f"><label for="mKeep">続ける（回数券・月ごとのコース）</label><span class="hint" id="h_mKeep"></span><input type="text" id="mKeep"></div>
+    <div class="f"><label for="mTake" id="l_mTake">持ち帰る（なくてもOK）</label><span class="hint" id="h_mTake"></span><input type="text" id="mTake"></div>
+  </div>
+</section>
+
+<section class="part">
+  <h2><span>5</span>私らしさ（小さな工夫）</h2>
+  <p class="lead">ペットボトルのお茶の「静岡県産茶葉」のように。大きく変えなくていい。まわりと比べて、小さな工夫を1つ。</p>
+  <div class="tpl"><small>テンプレ</small>（まわりの〇〇）より、（小さな工夫）。</div>
+  <div class="out" id="out5" aria-live="polite"></div>
+  <div class="two">
+    <div class="f"><label for="rival">まわりの〇〇（比べる相手）</label><span class="hint" id="h_rival"></span><input type="text" id="rival"></div>
+    <div class="f"><label for="kufu">小さな工夫</label><span class="hint" id="h_kufu"></span><input type="text" id="kufu"></div>
+  </div>
+</section>
+
+<section class="part">
+  <h2><span>6</span>売り場</h2>
+  <p class="lead">100人に知ってもらうより、3人に買ってもらう方が、ずっと前に進みます。</p>
+  <div class="f"><div class="chips" id="place" role="group" aria-label="売り場"></div></div>
+</section>
+
+<section class="ai" id="aiBox">
+  <h2>AI に、商品設計をまとめてもらう</h2>
+  <p class="lead">ここまで書いたことから、AI があなたの商品設計を1枚にまとめます。空いた欄は案を出します。何度でもやり直せます。</p>
+  <button class="btn go" id="aiGo" type="button">AI にまとめてもらう</button>
+  <div class="err" id="aiErr" role="status"></div>
+  <div class="result" id="aiOut" aria-live="polite"></div>
+</section>
+
+<section class="sum" aria-live="polite">
+  <h2>わたしの商品設計（書いた内容）</h2>
+  <dl id="sumList"></dl>
+  <div class="btns"><button class="btn b1" id="copy" type="button">商品設計をまとめてコピー</button><button class="btn b2" id="clear" type="button">書いた内容を消す</button></div>
+</section>
+</div>
+
+<div class="cta">
+  <img src="img/16_yoroshiku.webp" alt="">
+  <div><h3>この商品を、売れるところまで</h3><p>このシートをもとに、だれに・どの順番で売るか、しのみほと一緒に事業ロードマップをその場で描きます。公式LINEで「12」と送ってください。</p>
+  <a class="btn line" href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEをひらく</a></div>
+</div>
+<p class="note">書いた内容は、この端末の中だけに残ります。「AI にまとめてもらう」を押したときだけ、書いた内容を AI に渡して答えを作ります（どこにも保存しません）。</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const KEY='shinomiho-shohin-sheet-v2';
+const IDS=['biz','who','pain','change','time','name','mIn','pIn','mMain','pMain','mKeep','mTake','rival','kufu'];
+const CHIPS=['gyo','type','place'];
+const EX={
+'サロン・美容':{biz:'自宅サロンでヘッドスパ',who:'デスクワークの40代の女性',pain:'夕方になると肩と首がつらい',change:'帰り道には、首がふっと軽い',time:'60分',name:'首肩リセットヘッドスパ',mIn:'30分のお試しヘッドスパ',mMain:'60分のヘッドスパ',mKeep:'月2回のメンテナンス券',mTake:'家で使えるケアオイル',rival:'駅前のチェーンのリラクサロン',kufu:'最後に5分、家でできるセルフケアを教える'},
+'カフェ・飲食':{biz:'住宅街の小さなカフェ',who:'朝が慌ただしいママ',pain:'自分の時間が、まったくない',change:'自分のためだけの1時間を',time:'平日10時から1時間',name:'ひとり時間ブランチ',mIn:'季節のドリンク',mMain:'ブランチプレート',mKeep:'コーヒーチケット',mTake:'手づくりの焼き菓子',rival:'近くのチェーンのカフェ',kufu:'ジャムは季節の果物で手づくり'},
+'整体・健康':{biz:'駅の近くの整体院',who:'立ち仕事の50代の女性',pain:'朝起きると、腰が重い',change:'朝、すっと起き上がれる',time:'4回で',name:'朝ラク腰ケア',mIn:'20分の姿勢チェック',mMain:'45分の整体',mKeep:'4回のコース',mTake:'家でできるストレッチ表',rival:'近くの大きな整骨院',kufu:'毎回、姿勢の写真を撮って変化を見せる'},
+'コーチング':{biz:'働くママ向けのコーチング',who:'育休明けのママ',pain:'仕事と家のことで、頭がいっぱい',change:'自分のやりたいことが、1つ言える',time:'3回で',name:'復帰ママの頭すっきりセッション',mIn:'30分のお試しセッション',mMain:'60分のセッション',mKeep:'月2回・3か月のコース',mTake:'毎週の振り返りシート',rival:'オンラインの大手のコーチング',kufu:'セッションのあと、1行の振り返りがLINEで届く'},
+'スピリチュアル・占い':{biz:'オンラインのタロット占い',who:'転職を迷っている30代の女性',pain:'決められなくて、毎日もやもや',change:'次の一歩を、自分で決められる',time:'30分',name:'迷いを決める30分タロット',mIn:'15分の1枚引き',mMain:'30分の鑑定',mKeep:'月1回の定期鑑定',mTake:'お守りのメッセージカード',rival:'電話占いの大手のサイト',kufu:'鑑定のあと、やることを3つ紙にして渡す'},
+'コンサル・士業':{biz:'ひとり社長向けの経営相談',who:'開業3年目のひとり社長',pain:'毎月の数字が、よく分からない',change:'来月やることが、1枚で分かる',time:'月1回60分',name:'ひとり社長の数字1枚相談',mIn:'30分のお試し相談',mMain:'60分の個別相談',mKeep:'月1回・半年の顧問',mTake:'自分用の数字シート',rival:'大きな会計事務所',kufu:'相談したその日のうちに、1枚にまとめて送る'}
+};
+const HID=['biz','who','pain','change','time','name','mIn','mMain','mKeep','mTake','rival','kufu'];
+// 型は5つで共通。お仕事ごとに「その仕事ならこういう商品」の例と、よくある順。rare＝その仕事では少なめ（選んでもよい）
+const TYPES=['お試し体験型','通い続け型','教えて広げる型','ちいさな物販型','となりで伴走型'];
+const KATA={
+'サロン・美容':{order:['お試し体験型','通い続け型','ちいさな物販型','となりで伴走型','教えて広げる型'],rare:['教えて広げる型'],ex:{'お試し体験型':'30分のお試しヘッドスパ','通い続け型':'月2回のメンテナンス券','教えて広げる型':'おうちでできるセルフケア講座','ちいさな物販型':'家で使うケアオイルや石けん','となりで伴走型':'3か月の髪質改善プログラム'},take:'持ち帰る（物販・なくてもOK）',place:['お店の中','知り合いにお試し','ホットペッパー・Google マップ','インスタ・LINE']},
+'カフェ・飲食':{order:['お試し体験型','通い続け型','ちいさな物販型','教えて広げる型','となりで伴走型'],rare:['となりで伴走型'],ex:{'お試し体験型':'季節のドリンク1杯','通い続け型':'コーヒーチケット・モーニング会員','教えて広げる型':'おうちカフェのお菓子教室','ちいさな物販型':'焼き菓子・ジャム・豆の販売','となりで伴走型':'3回でケーキを一緒に作るマンツーマン'},take:'持ち帰る（物販・なくてもOK）',place:['お店の中','近所のマルシェ','Google マップ・口コミ','インスタ・LINE']},
+'整体・健康':{order:['お試し体験型','通い続け型','となりで伴走型','教えて広げる型','ちいさな物販型'],rare:['ちいさな物販型'],ex:{'お試し体験型':'20分の姿勢チェック','通い続け型':'4回のコース・月2回のメンテナンス','教えて広げる型':'セルフストレッチ講座','ちいさな物販型':'ストレッチ表・枕やクッション','となりで伴走型':'3か月の体づくりの伴走'},take:'持ち帰る（物販・資料。なくてもOK）',place:['お店の中','知り合いにお試し','Google マップ・口コミ','地域のイベント・ジム']},
+'コーチング':{order:['お試し体験型','通い続け型','となりで伴走型','教えて広げる型','ちいさな物販型'],rare:['ちいさな物販型'],ex:{'お試し体験型':'30分のお試しセッション','通い続け型':'月2回・3か月のコース','教えて広げる型':'少人数のグループ講座・セミナー','ちいさな物販型':'ワークブック・振り返りシートの販売','となりで伴走型':'3か月の個別の伴走'},take:'持ち帰る（資料・シートなど。なくてもOK）',place:['知り合いにお試し','ココナラ','交流会・セミナー','SNS・LINE']},
+'スピリチュアル・占い':{order:['お試し体験型','通い続け型','ちいさな物販型','教えて広げる型','となりで伴走型'],rare:[],ex:{'お試し体験型':'15分の1枚引き','通い続け型':'月1回の定期鑑定','教えて広げる型':'はじめてのタロット講座','ちいさな物販型':'お守りカード・アロマの販売','となりで伴走型':'人生の節目を3か月いっしょに'},take:'持ち帰る（カード・小物など。なくてもOK）',place:['知り合いにお試し','ココナラ','イベント・マルシェ','SNS・LINE']},
+'コンサル・士業':{order:['お試し体験型','通い続け型','となりで伴走型','教えて広げる型','ちいさな物販型'],rare:['ちいさな物販型'],ex:{'お試し体験型':'30分のお試し相談','通い続け型':'月1回の顧問・定期相談','教えて広げる型':'セミナー・講座','ちいさな物販型':'テンプレ・チェックリストの販売','となりで伴走型':'3か月の伴走プロジェクト'},take:'持ち帰る（資料・テンプレなど。なくてもOK）',place:['知り合い・今のお客さま','交流会・セミナー','紹介（士業・銀行・商工会）','SNS・LINE']}
+};
+function chip(val,pressed,inner,cls){return `<button type="button" data-v="${esc(val)}" aria-pressed="${pressed}"${cls?` class="${cls}"`:''}>${inner}</button>`;}
+function buildChips(){
+  const k=KATA[data.gyo];
+  const tEl=document.getElementById('type'),pEl=document.getElementById('place');
+  if(!k){tEl.innerHTML=TYPES.map(t=>chip(t,data.type===t,`<b>${esc(t)}</b>`)).join('');pEl.innerHTML='';return;}
+  const main=k.order.filter(t=>!k.rare.includes(t)),rare=k.order.filter(t=>k.rare.includes(t));
+  tEl.innerHTML=main.map(t=>chip(t,data.type===t,`<b>${esc(t)}</b><small>${esc(data.gyo)}なら：${esc(k.ex[t])}</small>`)).join('')
+    +(rare.length?`<p class="rarelab">${esc(data.gyo)}では少なめ（選んでもOK）</p>`+rare.map(t=>chip(t,data.type===t,`<b>${esc(t)}</b><small>${esc(data.gyo)}なら：${esc(k.ex[t])}</small>`,'rare')).join(''):'');
+  pEl.innerHTML=k.place.map(t=>chip(t,data.place===t,esc(t))).join('');
+  document.getElementById('typeLead').textContent=`「あなたの商品タイプ診断」の結果を選びます。${data.gyo}でよくある順に並べています。2つ近い人は、近い方を1つ。`;
+  document.getElementById('l_mTake').textContent=k.take;
+}
+function hints(){
+  const ex=EX[data.gyo];
+  document.getElementById('steps').hidden=!ex;
+  document.getElementById('gyoOn').textContent=ex?`ここから下は、${data.gyo}の例です。`:'';
+  buildChips();
+  if(!ex) return;
+  HID.forEach(id=>{document.getElementById('h_'+id).textContent='例：'+ex[id];});
+}
+const toast=document.getElementById('toast');
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){data={};}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v=id=>(data[id]||'').trim();
+const trimEnd=s=>s.replace(/[。、．,.\s]+$/,'');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+function fill(){
+  IDS.forEach(id=>{document.getElementById(id).value=data[id]||'';});
+  CHIPS.forEach(c=>document.getElementById(c).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v||b.textContent)===data[c]))));
+}
+const slot=(id,ph)=>v(id)?esc(trimEnd(v(id))):`<span class="em">（${ph}）</span>`;
+const plain=(id,ph)=>v(id)?trimEnd(v(id)):`（${ph}）`;
+function nameLine(f){return `${f('who','だれ')}の${f('pain','悩み')}を、${f('time','時間・回数')}で${f('change','変化')}にする「${f('name','商品名')}」`;}
+function menuText(){
+  return [['入口','mIn','pIn'],['本命','mMain','pMain'],['続ける','mKeep'],['持ち帰る','mTake']]
+    .filter(([,k])=>v(k)).map(([t,k,p])=>`${t}：${v(k)}${p&&v(p)?`（${v(p)}）`:''}`).join('　');
+}
+function kufuText(){return (v('rival')||v('kufu'))?`${plain('rival','まわり')}より、${plain('kufu','小さな工夫')}`:'';}
+function update(){
+  const done={s1:!!data.type,s2:!!(v('who')&&v('pain')&&v('change')),s3:!!v('name'),s4:!!(v('mIn')||v('mMain')),s5:!!v('kufu'),s6:!!data.place};
+  document.querySelectorAll('#road li').forEach(li=>li.classList.toggle('done',done[li.dataset.k]));
+  document.getElementById('prog').textContent=`${Object.values(done).filter(Boolean).length} / 6 ステップ`;
+  document.getElementById('out3').innerHTML=nameLine(slot);
+  document.getElementById('out5').innerHTML=`${slot('rival','まわりの〇〇')}より、${slot('kufu','小さな工夫')}。`;
+  hints();
+  const row=(t,val,ph)=>`<dt>${t}</dt><dd>${val?esc(val):`<span class="em">（${ph}）</span>`}</dd>`;
+  document.getElementById('sumList').innerHTML=
+    row('お仕事',[data.gyo,v('biz')].filter(Boolean).join('／'),'STEP 0')+
+    row('あなたの型',data.type,'STEP 1')+
+    row('商品名',v('name'),'STEP 3')+
+    row('だれの・悩み・変化',(v('who')||v('pain')||v('change'))?`${plain('who','だれ')}の、${plain('pain','悩み')}を、${plain('change','変化')}`:'','STEP 2')+
+    row('メニュー',menuText(),'STEP 4')+
+    row('私らしさ（小さな工夫）',kufuText(),'STEP 5')+
+    row('売り場',data.place,'STEP 6');
+}
+function text(){
+  const L=(t,val)=>`■${t}\n${val||'（未記入）'}`;
+  const ai=document.getElementById('aiOut').innerText.trim();
+  return ['【わたしの商品設計シート】',
+    L('お仕事',[data.gyo,v('biz')].filter(Boolean).join('／')),L('あなたの型',data.type),L('だれの',v('who')),L('どんな悩みを',v('pain')),L('どう変える',v('change')),
+    L('商品名',v('name')),L('商品の一文',nameLine(plain)),L('メニュー',menuText()),L('私らしさ（小さな工夫）',kufuText()),L('売り場',data.place)]
+    .concat(ai?['','【AI がまとめた商品設計】',ai]:[]).join('\n');
+}
+let tt;
+function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2400);}
+IDS.forEach(id=>document.getElementById(id).addEventListener('input',e=>{data[id]=e.target.value;save();update();}));
+CHIPS.forEach(c=>document.getElementById(c).addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const val=b.dataset.v||b.textContent;
+  data[c]=data[c]===val?'':val;
+  if(c==='gyo'){const k=KATA[val];if(k&&data.place&&!k.place.includes(data.place)) data.place='';}
+  save();fill();update();
+}));
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(text());show('コピーしました。メモやLINEに貼れます');}catch(e){show('コピーできませんでした');}
+});
+let armed=false,at;
+document.getElementById('clear').addEventListener('click',e=>{
+  if(!armed){armed=true;e.target.textContent='もう一度押すと消えます';clearTimeout(at);at=setTimeout(()=>{armed=false;e.target.textContent='書いた内容を消す';},3000);return;}
+  armed=false;e.target.textContent='書いた内容を消す';data={};save();fill();update();document.getElementById('aiOut').textContent='';show('消しました');
+});
+
+// AI にまとめてもらう
+const aiBox=document.getElementById('aiBox'),aiGo=document.getElementById('aiGo'),aiOut=document.getElementById('aiOut'),aiErr=document.getElementById('aiErr');
+function render(t){
+  aiOut.textContent='';
+  t.split('\n').forEach(line=>{
+    const s=line.trim(); if(!s) return;
+    const el=document.createElement(s.startsWith('■')?'h3':'p');
+    el.textContent=s.replace(/^■\s*/,'').replace(/\*\*/g,'');
+    aiOut.appendChild(el);
+  });
+}
+function prompt(){
+  const A=(t,val)=>`- ${t}：${val||'（空欄）'}`;
+  return `あなたは、外資系企業でプライベートブランドの商品開発をしてきた商品設計の専門家です。個人で事業をしている人の答えから、その人の「商品設計」を1枚にまとめてください。業種は「${data.gyo||'（未選択）'}」です。この業種のお客さまと売り方に合わせて、その業種の人だけに向けた言葉と例で書いてください。ほかの業種の話は出さない。
+
+# 答え
+${[A('業種',data.gyo),A('どんなお店・お仕事',v('biz')),A('型（売れる形）',data.type+(KATA[data.gyo]&&data.type&&KATA[data.gyo].ex[data.type]?`（${data.gyo}なら ${KATA[data.gyo].ex[data.type]} のような形）`:'')),A('だれの',v('who')),A('どんな悩みを',v('pain')),A('どう変える',v('change')),A('時間・回数',v('time')),A('商品名',v('name')),A('メニュー',menuText()),A('比べる相手',v('rival')),A('小さな工夫',v('kufu')),A('売り場',data.place)].join('\n')}
+
+# 書き方
+- 次の見出しを、この順に、この形のまま使う（見出しの行は「■」で始める）。
+■商品名
+■だれの、どんな悩みを、どう変える
+■あなたの型
+■私らしさ（まわりとの差）
+■メニュー（入口・本命・続ける・持ち帰る）
+■値段の考え方
+■売り場と、最初の3人
+- 各見出しの下は1〜3行。やさしい日本語で、短く言い切る。
+- 本人が書いたことは生かす。空欄のところは、答えから考えた「案」として出す（案には文の頭に「案：」と付ける）。商品名は空欄なら案を2つ。
+- 私らしさは、ペットボトルのお茶で「大手と同じ緑茶でも、手ごろな価格と、静岡県産の茶葉を少しだけ使うことで差をつける」ように、まわりとの差を2つまでで書く。大きく変えなくていい、小さな工夫でいい。
+- 値段は金額を決めつけない。本人が書いた金額があれば使い、なければ「入口は手ごろに、続けるでまとめて」の考え方で書く。
+- 「必ず売れる」「売上が立つ」とは書かない。前置き・あいさつ・まとめの文は書かない。マークダウンの太字や表は使わない。`;
+}
+let busy=false,ctrl=null;
+(async()=>{
+  const sample=window.claude&&await window.claude.use('sample');
+  if(!sample){aiBox.hidden=true;return;}
+  aiGo.addEventListener('click',async()=>{
+    if(busy) return;
+    if(!v('who')&&!v('pain')&&!v('biz')){aiErr.textContent='先に、STEP 1〜2 を少しだけ書いてください。';return;}
+    busy=true;aiGo.disabled=true;aiGo.textContent='まとめています…';aiErr.textContent='';
+    aiOut.innerHTML='<p class="wait">考えています…</p>';
+    ctrl=new AbortController();
+    try{
+      const r=await sample(prompt(),{modelTier:'default',signal:ctrl.signal,onText:({text})=>render(text)});
+      render(r.text);
+      aiGo.textContent='もう一度まとめてもらう';
+    }catch(e){
+      if(e&&e.code==='not_granted'){aiErr.textContent='AI を使うことが許可されませんでした。下の「書いた内容」をお使いください。';}
+      else if(e&&e.code==='rate_limited'){aiErr.textContent='いま混み合っています。少し待ってから、もう一度押してください。';}
+      else{aiErr.textContent='うまくまとめられませんでした。少し待ってから、もう一度押してください。';}
+      if(e&&e.text) render(e.text); else aiOut.textContent='';
+      aiGo.textContent='AI にまとめてもらう';
+    }finally{busy=false;aiGo.disabled=false;}
+  });
+})();
+fill();update();
+}
+</script>
+</body>
+</html>
