@@ -199,13 +199,6 @@ textarea:focus,input:focus{outline:3px solid color-mix(in srgb,var(--gold) 55%,t
   <div class="f"><div class="chips" id="place" role="group" aria-label="売り場"></div></div>
 </section>
 
-<section class="ai" id="aiBox">
-  <h2>AI に、商品設計をまとめてもらう</h2>
-  <p class="lead">ここまで書いたことから、AI があなたの商品設計を1枚にまとめます。空いた欄は案を出します。何度でもやり直せます。</p>
-  <button class="btn go" id="aiGo" type="button">AI にまとめてもらう</button>
-  <div class="err" id="aiErr" role="status"></div>
-  <div class="result" id="aiOut" aria-live="polite"></div>
-</section>
 
 <section class="sum" aria-live="polite">
   <h2>わたしの商品設計（書いた内容）</h2>
@@ -219,7 +212,7 @@ textarea:focus,input:focus{outline:3px solid color-mix(in srgb,var(--gold) 55%,t
   <div><h3>この商品を、売れるところまで</h3><p>このシートをもとに、だれに・どの順番で売るか、しのみほと一緒に事業ロードマップをその場で描きます。公式LINEで「12」と送ってください。</p>
   <a class="btn line" href="https://lin.ee/qdIdyeF" target="_blank" rel="noopener">公式LINEをひらく</a></div>
 </div>
-<p class="note">書いた内容は、この端末の中だけに残ります。「AI にまとめてもらう」を押したときだけ、書いた内容を AI に渡して答えを作ります（どこにも保存しません）。</p>
+<p class="note">書いた内容は、この端末の中だけに残ります（どこにも送られません）。</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -304,7 +297,7 @@ function update(){
 }
 function text(){
   const L=(t,val)=>`■${t}\n${val||'（未記入）'}`;
-  const ai=document.getElementById('aiOut').innerText.trim();
+  const ai='';
   return ['【わたしの商品設計シート】',
     L('お仕事',[data.gyo,v('biz')].filter(Boolean).join('／')),L('あなたの型',data.type),L('だれの',v('who')),L('どんな悩みを',v('pain')),L('どう変える',v('change')),
     L('商品名',v('name')),L('商品の一文',nameLine(plain)),L('メニュー',menuText()),L('私らしさ（小さな工夫）',kufuText()),L('売り場',data.place)]
@@ -326,65 +319,9 @@ document.getElementById('copy').addEventListener('click',async()=>{
 let armed=false,at;
 document.getElementById('clear').addEventListener('click',e=>{
   if(!armed){armed=true;e.target.textContent='もう一度押すと消えます';clearTimeout(at);at=setTimeout(()=>{armed=false;e.target.textContent='書いた内容を消す';},3000);return;}
-  armed=false;e.target.textContent='書いた内容を消す';data={};save();fill();update();document.getElementById('aiOut').textContent='';show('消しました');
+  armed=false;e.target.textContent='書いた内容を消す';data={};save();fill();update();show('消しました');
 });
 
-// AI にまとめてもらう
-const aiBox=document.getElementById('aiBox'),aiGo=document.getElementById('aiGo'),aiOut=document.getElementById('aiOut'),aiErr=document.getElementById('aiErr');
-function render(t){
-  aiOut.textContent='';
-  t.split('\n').forEach(line=>{
-    const s=line.trim(); if(!s) return;
-    const el=document.createElement(s.startsWith('■')?'h3':'p');
-    el.textContent=s.replace(/^■\s*/,'').replace(/\*\*/g,'');
-    aiOut.appendChild(el);
-  });
-}
-function prompt(){
-  const A=(t,val)=>`- ${t}：${val||'（空欄）'}`;
-  return `あなたは、外資系企業でプライベートブランドの商品開発をしてきた商品設計の専門家です。個人で事業をしている人の答えから、その人の「商品設計」を1枚にまとめてください。業種は「${data.gyo||'（未選択）'}」です。この業種のお客さまと売り方に合わせて、その業種の人だけに向けた言葉と例で書いてください。ほかの業種の話は出さない。
-
-# 答え
-${[A('業種',data.gyo),A('どんなお店・お仕事',v('biz')),A('型（売れる形）',data.type+(KATA[data.gyo]&&data.type&&KATA[data.gyo].ex[data.type]?`（${data.gyo}なら ${KATA[data.gyo].ex[data.type]} のような形）`:'')),A('だれの',v('who')),A('どんな悩みを',v('pain')),A('どう変える',v('change')),A('時間・回数',v('time')),A('商品名',v('name')),A('メニュー',menuText()),A('比べる相手',v('rival')),A('小さな工夫',v('kufu')),A('売り場',data.place)].join('\n')}
-
-# 書き方
-- 次の見出しを、この順に、この形のまま使う（見出しの行は「■」で始める）。
-■商品名
-■だれの、どんな悩みを、どう変える
-■あなたの型
-■私らしさ（まわりとの差）
-■メニュー（入口・本命・続ける・持ち帰る）
-■値段の考え方
-■売り場と、最初の3人
-- 各見出しの下は1〜3行。やさしい日本語で、短く言い切る。
-- 本人が書いたことは生かす。空欄のところは、答えから考えた「案」として出す（案には文の頭に「案：」と付ける）。商品名は空欄なら案を2つ。
-- 私らしさは、ペットボトルのお茶で「大手と同じ緑茶でも、手ごろな価格と、静岡県産の茶葉を少しだけ使うことで差をつける」ように、まわりとの差を2つまでで書く。大きく変えなくていい、小さな工夫でいい。
-- 値段は金額を決めつけない。本人が書いた金額があれば使い、なければ「入口は手ごろに、続けるでまとめて」の考え方で書く。
-- 「必ず売れる」「売上が立つ」とは書かない。前置き・あいさつ・まとめの文は書かない。マークダウンの太字や表は使わない。`;
-}
-let busy=false,ctrl=null;
-(async()=>{
-  const sample=window.claude&&await window.claude.use('sample');
-  if(!sample){aiBox.hidden=true;return;}
-  aiGo.addEventListener('click',async()=>{
-    if(busy) return;
-    if(!v('who')&&!v('pain')&&!v('biz')){aiErr.textContent='先に、STEP 1〜2 を少しだけ書いてください。';return;}
-    busy=true;aiGo.disabled=true;aiGo.textContent='まとめています…';aiErr.textContent='';
-    aiOut.innerHTML='<p class="wait">考えています…</p>';
-    ctrl=new AbortController();
-    try{
-      const r=await sample(prompt(),{modelTier:'default',signal:ctrl.signal,onText:({text})=>render(text)});
-      render(r.text);
-      aiGo.textContent='もう一度まとめてもらう';
-    }catch(e){
-      if(e&&e.code==='not_granted'){aiErr.textContent='AI を使うことが許可されませんでした。下の「書いた内容」をお使いください。';}
-      else if(e&&e.code==='rate_limited'){aiErr.textContent='いま混み合っています。少し待ってから、もう一度押してください。';}
-      else{aiErr.textContent='うまくまとめられませんでした。少し待ってから、もう一度押してください。';}
-      if(e&&e.text) render(e.text); else aiOut.textContent='';
-      aiGo.textContent='AI にまとめてもらう';
-    }finally{busy=false;aiGo.disabled=false;}
-  });
-})();
 fill();update();
 }
 </script>
