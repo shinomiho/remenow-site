@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あなたの事業、余白タイプ診断｜しのみほ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* VOICE everyday, playful: a little quiz game for salon, cafe and wellness owners who have not made a product yet
+   IDEA a fortune-card game: tap a card, and a type card with しのみほ's stamp is dealt at the end
+   PICTURE the question card itself (stamp + big question + tappable answer cards); at the end, the dealt type card
+   COLOUR しのみほ brand: bright cream ground with a soft pink top (light only), navy ink, gold; each type has one soft colour of its own
+   TYPE Zen Maru Gothic (rounded, friendly) for everything
+   LAYOUT one centred column up to 640px; results stack into cards; phone = same column */
+:root{color-scheme:light;--bg:#FFFBF6;--card:#FFFFFF;--ink:#1F2A44;--sub:#5A6378;--gold:#A8843F;--line:#F0E4D4;--tc:#E98AA6}
+/* 2026-12-04 社長「背景を明るく」：ダークモードでも紺にしない・上に薄いピンク */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(180deg,#FFEFF4 0,#FFF6F2 260px,var(--bg) 560px) no-repeat,var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+.top b{color:var(--ink)}
+.top .rs{margin-left:auto;background:none;border:0;color:var(--sub);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:10px 4px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 2px 0 var(--line)}
+.hero{text-align:center}
+.hero img{width:min(220px,56vw);margin:0 auto 4px}
+h1{font-size:clamp(30px,7vw,42px);line-height:1.15;margin:6px 0 10px;font-weight:900;text-wrap:balance}
+.hero p{margin:0 auto 18px;max-width:30em;color:var(--sub)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px;padding:0;list-style:none}
+.pills li{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 34px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.go:focus-visible,.opt:focus-visible,.rs:focus-visible,.ghost:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.qhead{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:16px}
+.qhead img{width:96px}
+.qn{font-size:14px;color:var(--gold);font-weight:700}
+.qt{font-size:clamp(21px,5vw,26px);line-height:1.35;font-weight:900;margin:2px 0 0;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit;font-size:17px;cursor:pointer;transition:transform .12s,border-color .12s}
+.opt:hover{border-color:var(--gold)}
+.opt:active{transform:scale(.98)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px;color:var(--gold)}
+.opt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--bg))}
+.ghost{background:none;border:0;color:var(--sub);font:inherit;font-size:15px;padding:12px 4px;cursor:pointer}
+.deal{text-align:center;padding:40px 20px}
+.deal img{width:180px;margin:0 auto;animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-12px)}}
+.tcard{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--card);animation:flip .6s ease-out}
+@keyframes flip{from{transform:rotateY(80deg) scale(.9);opacity:0}}
+.tface{background:color-mix(in srgb,var(--tc) 26%,var(--card));padding:20px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:end}
+.tface .lab{font-size:14px;color:var(--sub);margin:0}
+.tface h2{font-size:clamp(30px,7.4vw,40px);line-height:1.15;margin:4px 0 8px;font-weight:900}
+.tface .cp{margin:0 0 18px;font-size:16px}
+.tface img{width:150px}
+.meter{padding:16px 20px 4px}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.mrow .tr{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.mrow .tr i{display:block;height:100%;border-radius:99px}
+.mrow .v{text-align:right;white-space:nowrap;color:var(--sub)}
+.sec{padding:16px 20px;border-top:1px dashed var(--line)}
+.sec h3{font-size:18px;margin:0 0 8px;font-weight:900}
+.sec p{margin:0 0 8px}
+.sec ul{margin:0;padding-left:1.2em}
+.sec li{margin-bottom:4px}
+.tmpl{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.8}
+.tmpl u{text-decoration:none;border-bottom:2px solid var(--gold);padding:0 2px}
+.ex{font-size:14px;color:var(--sub);margin-top:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;margin-bottom:10px}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.cta{margin-top:18px;text-align:center}
+.cta .card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;text-align:left}
+.cta img{width:120px}
+.cta h3{margin:0 0 4px;font-size:19px;font-weight:900}
+.cta p{margin:0 0 10px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.line{background:#06C755;color:#fff;text-decoration:none}
+.sub2{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.note{font-size:13px;color:var(--sub);text-align:center;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:480px){.tface{grid-template-columns:minmax(0,1fr) 110px}.tface img{width:110px}.qhead{grid-template-columns:72px minmax(0,1fr)}.qhead img{width:72px}.cta .card{grid-template-columns:84px minmax(0,1fr)}.cta img{width:84px}.mrow{grid-template-columns:6.5em minmax(0,1fr) 2.6em}}
+@media(prefers-reduced-motion:reduce){.deal img,.tcard{animation:none}.bar i,.opt{transition:none}}
+</style>
+<style>
+/* 余白タイプ診断の追加分（2026-12-05）：結果のロードマップとマイルール */
+.rmap{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:10px}
+.rmap::before{content:"";position:absolute;left:12%;right:12%;top:11px;border-top:3px solid var(--gold)}
+.rmap div{text-align:center;position:relative;padding:0 3px}
+.rmap i{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px;background:#fff;border:3px solid var(--ink)}
+.rmap div:last-child i{background:#FFC93C}
+.rmap b{display:block;font-size:13px}
+.rmap span{display:block;font-size:12px;line-height:1.5;color:var(--sub);margin-top:2px}
+.rule{background:#FFF6DA;border-radius:14px;padding:12px 14px;font-weight:900;line-height:1.6}
+.stop{font-size:20px;font-weight:900;line-height:1.45}
+.booth{background:#B8343A;color:#fff;border-radius:16px;padding:14px 16px;margin-top:14px;font-weight:700;line-height:1.6}
+.booth b{display:block;font-size:17px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="card hero">
+    <img src="img/06_ai_omakase.webp" alt="しのみほのスタンプ「AIにおまかせ♪」">
+    <h1>あなたの事業、余白タイプ診断</h1>
+    <p>8つの質問にタップで答えるだけ。あなたの余白を奪っているものと、来年まずやめることがわかります。</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+// 2026-12-05 12/12 夢色クリスマスマルシェ（ブース10-1）のポップの QR から開く。答えはどこにも送らない。非公開URL・サイトからリンクしない・noindex
+const LINE = 'https://lin.ee/qdIdyeF';
+const T = {
+  A:{name:'ぜんぶ自分で、職人タイプ',img:'07_makasete',c:'#E3B15C',cp:'なんでも自分でできてしまう、腕のいい人。',
+    take:'「自分でやった方が早い」が積み重なって、準備・案内・事務まで、ぜんぶあなたの手の中にあります。腕がいいほど、休めなくなる形です。',
+    stop:'毎回ゼロから作ること',
+    stopx:'案内文・投稿・お礼のメッセージ。毎回書いているものを「型」にして、使い回します。',
+    map:['ぜんぶ自分。<br>休むと止まる','毎回作るものを<br>型にしている','週1回30分の<br>見直しで回る','あなたが休んでも<br>申込が入る'],
+    rule:'2回やった作業は、3回目の前に型にする'},
+  B:{name:'やさしすぎる、尽くしタイプ',img:'02_arigatou',c:'#E98AA6',cp:'お客さまの「ありがとう」が、いちばんの力になる人。',
+    take:'時間の延長、無料のおまけ相談、夜の返信。やさしさの分だけ、あなたの時間と売上がこぼれています。',
+    stop:'時間の延長と、無料のおまけ',
+    stopx:'延びた分・おまけの分は「次回の枠」か「別のメニュー」に。お客さまにとっても、そのほうが選びやすくなります。',
+    map:['延長とおまけで<br>時間が消える','時間どおりに<br>終えている','おまけを<br>メニューにした','自分を後回しに<br>しない毎日'],
+    rule:'時間を超える相談は、次回の枠で受ける'},
+  C:{name:'ひらめき多め、アイデアタイプ',img:'03_sugoi',c:'#7FA6D9',cp:'「それ、面白そう！」から、どんどん形にできる人。',
+    take:'新しいメニュー、新しい企画、新しい学び。始めたものが多すぎて、どれも育ちきる前に次へ進んでいます。',
+    stop:'新しいメニューを増やすこと',
+    stopx:'いちばん喜ばれているものを1つ選んで、来年の柱にします。ほかは「お休み中」にするだけで大丈夫です。',
+    map:['メニューが多くて<br>柱がない','柱を1つに<br>決めている','柱だけで<br>週1回30分回す','1本の太い柱で<br>収入が安定'],
+    rule:'新しいことを始めるときは、1つやめてから'},
+  D:{name:'発信がんばり、SNSタイプ',img:'15_yoru',c:'#7FB8A4',cp:'毎日コツコツ、届け続けられる人。',
+    take:'毎日の投稿、DMの返事、ストーリーの確認。発信に追われて、本業の時間と気力がけずられています。',
+    stop:'毎日、手で投稿すること',
+    stopx:'投稿は週2〜3回に。ネタづくりと下書きは AI にまかせて、あなたは「出す」だけにします。',
+    map:['発信に追われて<br>本業が後回し','投稿の回数を<br>決めている','下書きは AI、<br>あなたは出すだけ','SNSに追われず<br>申込が入る'],
+    rule:'DMの返事は1日2回、決まった時間だけ'},
+  E:{name:'じっくり準備、慎重タイプ',img:'12_dousuru',c:'#B49AD6',cp:'ていねいに考えて、まちがえない人。',
+    take:'「もう少し準備してから」「値段はどうしよう」。考えている時間が長くて、出す前に月日が過ぎています。',
+    stop:'完璧になるまで出さないこと',
+    stopx:'7割できたら、まず3人に出してみる。出してから直すほうが、早く・正しく仕上がります。',
+    map:['準備ばかりで<br>出せていない','7割で<br>出している','反応を見て<br>週1回30分で直す','迷わず出せる<br>自信と売上'],
+    rule:'7割できたら出す。直すのは出してから'}
+};
+const ORDER = ['A','B','C','D','E'];
+const IND = [['uranai','占い・鑑定'],['heal','ヒーリング・セッション'],['salon','サロン・美容'],['koza','講座・教室'],['mono','ものづくり・販売'],['coach','コーチ・カウンセラー'],['other','そのほか']];
+const Q = [
+  {q:'いまのお仕事は？',img:'12_dousuru',ind:true},
+  {q:'気づくと1日が終わっている。\nいちばん時間を使ったのは？',img:'15_yoru',o:[['準備や作業を、ぜんぶ自分で','A'],['お客さまとの長いやりとり','B'],['新しい企画を考えること','C'],['SNSの投稿やDMの返事','D'],['調べものや準備のやり直し','E']]},
+  {q:'お客さまに「もう少しいいですか？」\nと言われたら？',img:'02_arigatou',o:[['「じゃあ、私がやっておきます」','A'],['「もちろん！」（時間を延ばす）','B'],['「それなら、こんなメニューも！」','C'],['「あとでDMしますね」','D'],['「確認して、お返事します」','E']]},
+  {q:'お休みの日、\nついやってしまうのは？',img:'14_issho',o:[['たまった作業を片づける','A'],['お客さまのことを考える','B'],['新しいアイデアをメモする','C'],['スマホでSNSをチェック','D'],['本や講座で勉強する','E']]},
+  {q:'あなたをRPGの職業に\nたとえると？',img:'13_yaruzo',o:[['なんでも作れる鍛冶屋','A'],['みんなを癒す僧侶','B'],['ひらめきの魔法使い','C'],['旗をふる吟遊詩人','D'],['地図を読む学者','E']]},
+  {q:'口ぐせに近いのは？',img:'03_sugoi',o:[['「自分でやった方が早い」','A'],['「大丈夫ですよ」','B'],['「それ、面白そう！」','C'],['「投稿しなきゃ」','D'],['「もう少し準備してから」','E']]},
+  {q:'お金の悩みで、\nいちばん近いのは？',img:'12_dousuru',o:[['売上はあるのに、休めない','A'],['値段を上げられない','B'],['いろいろやっているのに、柱がない','C'],['発信しているのに、申込が少ない','D'],['値段や商品が、なかなか決まらない','E']]},
+  {q:'来年こそ、\n手に入れたいのは？',img:'06_ai_omakase',o:[['自分がいなくても回る仕組み','A'],['自分を後回しにしない時間','B'],['1本の太い柱','C'],['SNSに追われない毎日','D'],['迷わず出せる自信','E']]}
+];
+const app = document.getElementById('app');
+const toast = document.getElementById('toast');
+let st = {i:-1,a:[],ind:null};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const br = s => esc(s).replace(/\n/g,'<br>');
+function score(){const s={A:0,B:0,C:0,D:0,E:0};st.a.forEach((k,n)=>{if(k)s[k]+=(n===st.a.length-1?1.1:1);});return s;}
+function top(){const s=score();return ORDER.slice().sort((x,y)=>s[y]-s[x]||ORDER.indexOf(x)-ORDER.indexOf(y));}
+function head(n){return `<div class="top"><span><b>${n}</b> / ${Q.length} 問目</span><button class="rs" id="rs" type="button">最初から</button></div><div class="bar"><i style="width:${(n-1)/Q.length*100}%"></i></div>`;}
+function start(){
+  app.innerHTML = `<div class="card hero">
+    <img src="img/06_ai_omakase.webp" alt="しのみほのスタンプ「AIにおまかせ♪」">
+    <h1>あなたの事業、<br>余白タイプ診断</h1>
+    <p>8つの質問にタップで答えるだけ。あなたの余白を奪っているものと、来年まずやめること、ロードマップの例がわかります。</p>
+    <ul class="pills"><li>約1分</li><li>タップだけ</li><li>答えは保存されません</li></ul>
+    <button class="go" id="go" type="button">はじめる</button>
+  </div>
+  <p class="note">占い・ヒーリング・サロン・講座・ものづくりなど、ひとりで事業をしている方向けです。</p>`;
+  document.getElementById('go').onclick=()=>{st={i:0,a:[],ind:null};render();};
+}
+function question(){
+  const q=Q[st.i];
+  const opts = q.ind ? IND.map(([k,l])=>[l,k]) : q.o;
+  const cur = q.ind ? st.ind : st.a[st.i];
+  app.innerHTML = head(st.i+1)+`<div class="card">
+    <div class="qhead"><img src="img/${q.img}.webp" alt=""><div><div class="qn">Q${st.i+1}</div><p class="qt">${br(q.q)}</p></div></div>
+    <div class="opts">${opts.map(([l,k],n)=>`<button class="opt${cur===k?' on':''}" type="button" data-k="${k}"><span class="k">${'ABCDEFG'[n]}</span><span>${esc(l)}</span></button>`).join('')}</div>
+  </div>${st.i>0?'<button class="ghost" id="back" type="button">← ひとつ前にもどる</button>':''}`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(q.ind) st.ind=b.dataset.k; else st.a[st.i]=b.dataset.k;
+    b.classList.add('on');
+    setTimeout(()=>{st.i++;render();},180);
+  });
+  const bk=document.getElementById('back'); if(bk) bk.onclick=()=>{st.i--;render();};
+  document.getElementById('rs').onclick=()=>{st={i:-1,a:[],ind:null};render();};
+}
+function deal(){
+  app.innerHTML = `<div class="card deal"><img src="img/13_yaruzo.webp" alt=""><p class="qt">あなたのタイプを<br>読み解いています…</p></div>`;
+  setTimeout(()=>{st.i=Q.length+1;render();}, matchMedia('(prefers-reduced-motion: reduce)').matches?100:1300);
+}
+function result(){
+  const order=top(), k=order[0], k2=order[1], t=T[k], t2=T[k2], s=score();
+  const max=Math.max(...Object.values(s))||1;
+  const indName=(IND.find(x=>x[0]===(st.ind||'other'))||IND[IND.length-1])[1];
+  document.documentElement.style.setProperty('--tc',t.c);
+  const summary=`【余白タイプ診断】\nわたしは「${t.name}」でした（次に近いのは「${t2.name}」）。\nお仕事：${indName}\n来年まずやめること：${t.stop}\n事業ロードマップを、その場で描く会に申し込みたいです。`;
+  app.innerHTML = `<div class="top"><span><b>結果</b></span><button class="rs" id="rs" type="button">もう一度</button></div>
+  <div class="tcard">
+    <div class="tface"><div><p class="lab">あなたは</p><h2>${t.name.replace('、','、<br>')}</h2><p class="cp">${t.cp}</p></div><img src="img/${t.img}.webp" alt="しのみほのスタンプ"></div>
+    <div class="meter">${ORDER.map(x=>`<div class="mrow"><span>${T[x].name.split('、')[1].replace('タイプ','')}</span><span class="tr"><i style="width:${Math.round(s[x]/max*100)}%;background:${T[x].c}"></i></span><span class="v">${Math.round(s[x]/max*100)}%</span></div>`).join('')}</div>
+    <div class="sec"><h3>あなたの余白を奪っているもの</h3><p>${t.take}</p></div>
+    <div class="sec"><h3>来年、まずやめること</h3><p class="stop">${t.stop}</p><p>${t.stopx}</p></div>
+    <div class="sec"><h3>あなたのロードマップ（例）</h3><div class="rmap">
+      <div><i></i><b>いま</b><span>${t.map[0]}</span></div>
+      <div><i></i><b>3か月後</b><span>${t.map[1]}</span></div>
+      <div><i></i><b>半年後</b><span>${t.map[2]}</span></div>
+      <div><i></i><b>1年後</b><span>${t.map[3]}</span></div></div></div>
+    <div class="sec"><h3>迷ったときのマイルール</h3><p class="rule">${t.rule}</p></div>
+    <div class="sec"><h3>次に近いのは「${t2.name}」</h3><p>あわせて「${t2.stop}」も見直すと、余白がもっと広がります。</p></div>
+  </div>
+  <div class="booth"><b>12/12 マルシェ当日は、ブース10-1へ。</b>この結果をもとに、あなたの事業に合わせたロードマップを、AI でその場でお見せします（15分・無料）。この画面を見せてください。</div>
+  <div class="cta"><div class="card"><img src="img/14_issho.webp" alt=""><div>
+    <h3>ロードマップを、60分で描き切る</h3>
+    <p>「事業ロードマップを、その場で描く会」（オンライン・先着5名さま無料）。公式LINEで「12」と送ってください。</p>
+  </div></div>
+  <div class="btns"><a class="go line" href="${LINE}" target="_blank" rel="noopener">公式LINEをひらく</a><button class="go sub2" id="cp" type="button">結果をコピー</button></div>
+  <p class="note">コピーした結果をLINEに貼ってもらうと、話がスムーズです。この診断は、あなたの答えをどこにも送りません。結果は目安です。</p></div>`;
+  document.getElementById('rs').onclick=()=>{st={i:-1,a:[],ind:null};render();};
+  document.getElementById('cp').onclick=async()=>{
+    try{await navigator.clipboard.writeText(summary);show('コピーしました。LINEに貼ってください');}
+    catch(e){show('コピーできませんでした。画面を長押ししてコピーしてください');}
+  };
+}
+let tt;
+function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2400);}
+function render(){window.scrollTo({top:0});if(st.i<0)start();else if(st.i<Q.length)question();else if(st.i===Q.length)deal();else result();}
+render();
+}
+</script>
+</body>
+</html>
