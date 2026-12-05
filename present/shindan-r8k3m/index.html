@@ -204,7 +204,7 @@ function result(){
   const max=Math.max(...Object.values(s))||1;
   const ind=st.ind||'other', indName=(IND.find(x=>x[0]===ind)||IND[IND.length-1])[1];
   document.documentElement.style.setProperty('--tc',t.c);
-  const summary=`【あなたの商品タイプ診断】\nわたしは「${t.name}」でした（次に近いのは「${t2.name}」）。\nお仕事：${indName}\n描く会で、ロードマップを一緒に描いてほしいです。`;
+  const summary=`【あなたの商品タイプ診断】\nわたしは「${t.name}」でした（次に近いのは「${t2.name}」）。\nお仕事：${indName}\n作る会で、商品設計を一緒に仕上げてほしいです。`;
   app.innerHTML = `<div class="top"><span><b>結果</b></span><button class="rs" id="rs" type="button">もう一度</button></div>
   <div class="tcard">
     <div class="tface"><div><p class="lab">あなたは</p><h2>${t.name}</h2><p class="cp">${t.cp}</p></div><img src="img/${t.img}.webp" alt="しのみほのスタンプ"></div>
@@ -217,7 +217,7 @@ function result(){
   </div>
   <div class="cta"><div class="card"><img src="img/16_yoroshiku.webp" alt=""><div>
     <h3>この形で、いつ・何から売るか</h3>
-    <p>しのみほと一緒に、2027年のゴールから逆算した事業ロードマップを、その場で描きます。公式LINEで「12」と送ってください。</p>
+    <p>しのみほと一緒に、あなたの商品設計をその場で仕上げます。公式LINEで「18」と送ってください。</p>
   </div></div>
   <div class="btns"><a class="go line" href="${LINE}" target="_blank" rel="noopener">公式LINEをひらく</a><button class="go sub2" id="cp" type="button">結果をコピー</button></div>
   <p class="note">コピーした結果をLINEに貼ってもらうと、相談がスムーズです。この診断は、あなたの答えをどこにも送りません。</p></div>`;
