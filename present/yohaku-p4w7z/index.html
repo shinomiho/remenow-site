@@ -112,7 +112,7 @@ h1{font-size:clamp(30px,7vw,42px);line-height:1.15;margin:6px 0 10px;font-weight
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-// 2026-12-05 12/12 夢色クリスマスマルシェのポップの QR から開く。答えはどこにも送らない。非公開URL・サイトからリンクしない・noindex
+// 2026-12-05 12/12 夢色クリスマスマルシェのポップの QR から開く。結果は自動でしのみほにメール（line-worker POST /yohaku・2026-12-05 社長「診断終わったら自動で飛ぶように」）。名前・連絡先は聞かない。非公開URL・サイトからリンクしない・noindex
 const LINE = 'https://lin.ee/qdIdyeF';
 const T = {
   A:{name:'ぜんぶ自分で、職人タイプ',img:'07_makasete',c:'#E3B15C',cp:'なんでも自分でできてしまう、腕のいい人。',
@@ -171,7 +171,7 @@ function start(){
     <img src="img/14_issho.webp" alt="しのみほのスタンプ">
     <h1>あなたの事業の<br>余白診断</h1>
     <p>8つの質問にタップで答えるだけ。あなたの余白を奪っているものと、来年まずやめること、ロードマップの例がわかります。</p>
-    <ul class="pills"><li>約1分</li><li>タップだけ</li><li>答えは保存されません</li></ul>
+    <ul class="pills"><li>約1分</li><li>タップだけ</li><li>結果はしのみほにも届きます</li></ul>
     <button class="go" id="go" type="button">はじめる</button>
   </div>
   <p class="note">占い・ヒーリング・サロン・講座・ものづくりなど、ひとりで事業をしている方向けです。</p>`;
@@ -223,12 +223,67 @@ function result(){
     <p>「事業ロードマップを、その場で描く会」（オンライン・先着5名さま無料）。公式LINEで「12」と送ってください。</p>
   </div></div>
   <div class="btns"><a class="go line" href="${LINE}" target="_blank" rel="noopener">公式LINEをひらく</a><button class="go sub2" id="cp" type="button">結果をコピー</button></div>
-  <p class="note">コピーした結果をLINEに貼ってもらうと、話がスムーズです。この診断は、あなたの答えをどこにも送りません。結果は目安です。</p></div>`;
+  <p class="note">コピーした結果をLINEに貼ってもらうと、話がスムーズです。結果は、相談会でお話しするため、しのみほにも届いています（お名前・連絡先は届きません）。結果は目安です。</p></div>`;
+  sendResult(t,t2,s,max,indName);
   document.getElementById('rs').onclick=()=>{st={i:-1,a:[],ind:null};render();};
   document.getElementById('cp').onclick=async()=>{
     try{await navigator.clipboard.writeText(summary);show('コピーしました。LINEに貼ってください');}
     catch(e){show('コピーできませんでした。画面を長押ししてコピーしてください');}
   };
+}
+// しのみほ用の「15分の話し方」。お客さまの画面には出さず、結果メールの一番上に入れる（2026-12-05 社長「どう話したらいいか、文面をくれたら」）
+//   業種×タイプの具体例（EX）と、本人の答え（口ぐせ・お金の悩み・来年ほしいもの）を差し込む。
+const EX = {
+  uranai:{A:'鑑定書・鑑定後のメッセージを毎回手書きしている',B:'鑑定後のLINE相談に、無料で何往復も付き合っている',C:'タロット・数秘・オラクルと、メニューが増え続けている',D:'毎日の運勢投稿に追われて、鑑定の時間が削れている',E:'鑑定料を決めきれず、ずっとお試し価格のまま'},
+  heal:{A:'予約受付・リマインド・アフターメールを全部手でやっている',B:'セッションが毎回延びて、次の予約や自分の休みが削れている',C:'新しい手法を学ぶたびにメニューが増えている',D:'投稿は毎日しているのに、予約につながらない',E:'資格や講座を取り続けて、まだ自信を持って出せていない'},
+  salon:{A:'予約管理・カウンセリング記録・物販まで1人で回している',B:'施術時間のオーバーや、おまけのケアが当たり前になっている',C:'新メニューを次々出して、看板メニューがぼやけている',D:'ビフォーアフター投稿とDM対応で夜が終わる',E:'値上げしたいのに、お客さまが離れるのが怖くて止まっている'},
+  koza:{A:'資料・案内・募集ページを毎回ゼロから作っている',B:'受講後の個別質問に、無料でずっと答え続けている',C:'講座のテーマがどんどん増えて、柱になる講座がない',D:'告知投稿を頑張っても、申込が数名で止まっている',E:'カリキュラムを作り込みすぎて、募集が始められない'},
+  mono:{A:'制作・撮影・出品・発送まで全部自分でやっている',B:'オーダーの細かい要望に、値段を据え置いたまま応えている',C:'新作ばかり作って、売れ筋を育てきれていない',D:'作品投稿とストーリーに追われ、制作時間が減っている',E:'値付けに迷って、原価ぎりぎりの値段のまま'},
+  coach:{A:'セッション記録・フォローの連絡・請求を全部手で回している',B:'セッション外のLINE相談に、いつでも応じている',C:'コースや肩書きが増えて、何の人か伝わりにくい',D:'発信は続けているのに、体験セッション止まり',E:'本命のコースを作り込みすぎて、まだ売り出せていない'},
+  other:{A:'準備・案内・事務まで全部自分で抱えている',B:'お客さまの「もう少し」に、時間と値段を削って応えている',C:'やりたいことが多くて、柱が1本に決まっていない',D:'SNSに時間を使っているのに、申込につながっていない',E:'準備が終わらず、商品や値段がなかなか決まらない'}
+};
+function talkGuide(t,t2,indName){
+  const ans=n=>{const q=Q[n],k=st.a[n],o=(q&&q.o||[]).find(x=>x[1]===k);return o?o[0]:'';};
+  const ex=(EX[st.ind||'other']||EX.other)[top()[0]];
+  const short=t.name.split('、')[1];
+  const plain=x=>String(x).replace(/<br>/g,'');
+  return [
+`■ 15分の話し方（${indName}・${short}）`,
+`※ 結果画面を一緒に見ながら。値段の話・値引きはしない。15分で切る。`,
+``,
+`【0〜2分】つかみ`,
+`「${short}でしたね。${ans(5)?`口ぐせ、${ans(5)}って言っちゃいません？`:'当たってました？'}」`,
+`→ 笑ってもらえたら、次へ。お仕事は「${indName}」。どんなお客さまが多いか、1つだけ聞く。`,
+``,
+`【2〜5分】余白を奪っているもの`,
+`「${indName}で${short}の方に多いのが、${ex}こと。思い当たりますか？」`,
+`→ 画面の「あなたの余白を奪っているもの」を指さす。${plain(t.take)}`,
+`→ 1つだけ聞く：「いま、いちばん時間を取られているのは何ですか？」`,
+``,
+`【5〜10分】来年まずやめること → ロードマップ`,
+`「来年まずやめるのは『${t.stop}』。${plain(t.stopx)}」`,
+`「来年ほしいのは『${ans(7)||'－'}』でしたよね。そこまでの道筋はこうです」と、ロードマップ（例）を指でなぞる：`,
+`　いま：${plain(t.map[0])} → 3か月後：${plain(t.map[1])} → 半年後：${plain(t.map[2])} → 1年後：${plain(t.map[3])}`,
+`→ 聞いたお仕事の言葉に置きかえて話す（例：${indName}なら「${ex}」をやめた先）。`,
+``,
+`【10〜13分】お金の悩みとマイルール`,
+`お金の悩みは『${ans(6)||'－'}』。「ここが変わると、売上は手元に残りやすくなります」`,
+`マイルール：「${t.rule}」。迷ったらこれだけ、と渡す。`,
+`次に近いのは「${t2.name}」。時間があれば「${t2.stop}」も一言だけ。`,
+``,
+`【13〜15分】描く会への案内`,
+`「今日は例でお見せしましたが、${indName}のあなたの事業に合わせて、60分で来年までの道筋を描き切る「事業ロードマップを、その場で描く会」があります。オンラインで、先着5名さまは無料です。公式LINEで『12』と送ってください」`,
+`→ その場で LINE を開いてもらい「12」を送るところまで見届ける。チラシを渡す。`
+  ].join('\n');
+}
+// 結果が出たら1回だけ、しのみほにメールで届ける（LINE の「1212」から開いた人は ?u= の目印で LINE の名前が付く）
+const U=(new URLSearchParams(location.search).get('u')||'').replace(/[^0-9a-f]/g,'').slice(0,18);
+function sendResult(t,t2,s,max,indName){
+  if(st.sent) return; st.sent=true;
+  const answers=Q.slice(1).map((q,n)=>{const k=st.a[n+1];const o=(q.o||[]).find(x=>x[1]===k);return `Q${n+2} ${q.q.replace(/\n/g,'')} → ${o?o[0]:'－'}`;}).join('\n');
+  const scores=ORDER.map(x=>`${T[x].name.split('、')[1].replace('タイプ','')} ${Math.round(s[x]/max*100)}%`).join('・');
+  try{fetch('https://shinomiho-line.remeops.workers.dev/yohaku',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+    body:JSON.stringify({u:U,talk:talkGuide(t,t2,indName),type:t.name,type2:t2.name,industry:indName,stop:t.stop,rule:t.rule,scores,answers})}).catch(()=>{});}catch(e){}
 }
 let tt;
 function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2400);}
