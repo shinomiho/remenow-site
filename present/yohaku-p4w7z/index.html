@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>あなたの事業、余白タイプ診断｜しのみほ</title>
+<title>あなたの事業の余白診断｜しのみほ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -87,7 +87,7 @@ h1{font-size:clamp(30px,7vw,42px);line-height:1.15;margin:6px 0 10px;font-weight
 @media(prefers-reduced-motion:reduce){.deal img,.tcard{animation:none}.bar i,.opt{transition:none}}
 </style>
 <style>
-/* 余白タイプ診断の追加分（2026-12-05）：結果のロードマップとマイルール */
+/* 余白診断の追加分（2026-12-05）：結果のロードマップとマイルール */
 .rmap{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:10px}
 .rmap::before{content:"";position:absolute;left:12%;right:12%;top:11px;border-top:3px solid var(--gold)}
 .rmap div{text-align:center;position:relative;padding:0 3px}
@@ -105,7 +105,7 @@ h1{font-size:clamp(30px,7vw,42px);line-height:1.15;margin:6px 0 10px;font-weight
 <div class="wrap" id="app">
   <div class="card hero">
     <img src="img/06_ai_omakase.webp" alt="しのみほのスタンプ「AIにおまかせ♪」">
-    <h1>あなたの事業、余白タイプ診断</h1>
+    <h1>あなたの事業の余白診断</h1>
     <p>8つの質問にタップで答えるだけ。あなたの余白を奪っているものと、来年まずやめることがわかります。</p>
   </div>
 </div>
@@ -169,7 +169,7 @@ function head(n){return `<div class="top"><span><b>${n}</b> / ${Q.length} 問目
 function start(){
   app.innerHTML = `<div class="card hero">
     <img src="img/06_ai_omakase.webp" alt="しのみほのスタンプ「AIにおまかせ♪」">
-    <h1>あなたの事業、<br>余白タイプ診断</h1>
+    <h1>あなたの事業の<br>余白診断</h1>
     <p>8つの質問にタップで答えるだけ。あなたの余白を奪っているものと、来年まずやめること、ロードマップの例がわかります。</p>
     <ul class="pills"><li>約1分</li><li>タップだけ</li><li>答えは保存されません</li></ul>
     <button class="go" id="go" type="button">はじめる</button>
@@ -202,7 +202,7 @@ function result(){
   const max=Math.max(...Object.values(s))||1;
   const indName=(IND.find(x=>x[0]===(st.ind||'other'))||IND[IND.length-1])[1];
   document.documentElement.style.setProperty('--tc',t.c);
-  const summary=`【余白タイプ診断】\nわたしは「${t.name}」でした（次に近いのは「${t2.name}」）。\nお仕事：${indName}\n来年まずやめること：${t.stop}\n事業ロードマップを、その場で描く会に申し込みたいです。`;
+  const summary=`【余白診断】\nわたしは「${t.name}」でした（次に近いのは「${t2.name}」）。\nお仕事：${indName}\n来年まずやめること：${t.stop}\n事業ロードマップを、その場で描く会に申し込みたいです。`;
   app.innerHTML = `<div class="top"><span><b>結果</b></span><button class="rs" id="rs" type="button">もう一度</button></div>
   <div class="tcard">
     <div class="tface"><div><p class="lab">あなたは</p><h2>${t.name.replace('、','、<br>')}</h2><p class="cp">${t.cp}</p></div><img src="img/${t.img}.webp" alt="しのみほのスタンプ"></div>
